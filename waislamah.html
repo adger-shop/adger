@@ -44,11 +44,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
 
-    /* قفل التمرير التام في الصفحة الرئيسية عند فتح أي نافذة منبثقة */
-    html.modal-open,
-    body.modal-open {
+  /* قفل التمرير التام في الصفحة الرئيسية مع تثبيت موضع الخلفية تماماً */
+    html.modal-open {
       overflow: hidden !important;
-      height: 100% !important;
+      overscroll-behavior: none !important;
+    }
+    body.modal-open {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      overflow: hidden !important;
       touch-action: none !important;
     }
 
@@ -314,10 +320,22 @@
     .search-box span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); opacity: 0.6; }
 
     .sheikh-select {
-      padding: 11px 14px; border-radius: 12px;
-      border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding: 11px 14px 11px 44px; border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2318221e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 18px center;
+      background-size: 14px;
+      color: var(--text);
       font-family: 'Cairo', sans-serif; font-size: 0.9rem; font-weight: 700;
       cursor: pointer; max-width: 100%;
+    }
+    body.dark .sheikh-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23edf3f0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     }
 
     .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -597,6 +615,7 @@
       padding: 20px; overflow-y: auto; overflow-x: hidden;
       display: flex; flex-direction: column; gap: 14px; background: var(--bg); flex: 1;
       overscroll-behavior: contain;
+      overflow-anchor: none;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -637,6 +656,7 @@
     }
 
     .reader-sidebar {
+      position: relative;
       background: var(--surface-soft);
       border-left: 2px solid var(--border);
       padding: 14px;
@@ -647,6 +667,7 @@
       gap: 8px;
       width: 100%;
       overscroll-behavior: contain;
+      overflow-anchor: none;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -668,8 +689,9 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      overflow-y: auto;
+      overflow-y: visible;
       overflow-x: hidden;
+      overflow-anchor: none;
       width: 100%;
     }
 
@@ -723,6 +745,7 @@
     }
 
     .reader-page {
+      position: relative;
       padding: 26px 32px;
       overflow-y: auto;
       overflow-x: hidden;
@@ -733,6 +756,7 @@
       flex-direction: column;
       word-break: break-word;
       overscroll-behavior: contain;
+      overflow-anchor: none;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -758,10 +782,9 @@
       box-shadow: 0 2px 8px rgba(198, 150, 54, 0.35) !important;
     }
 
-    /* زر الفصول يظهر فقط في الشاشات الصغيرة كأيقونة */
+    /* زر الفصول يظهر فقط في الشاشات الصغيرة كنص واضح بدون علامة كتاب */
     #btnToggleChapters { display: none; }
-    #btnToggleChapters .ch-icon { font-size: 1.15rem; }
-    #btnToggleChapters .ch-text { display: none; }
+    #btnToggleChapters .ch-text { display: inline; }
 
     .book-reader-text { font-size: 1.38rem; line-height: 2.05; white-space: pre-line; }
 
@@ -782,7 +805,7 @@
       font-family: 'Amiri', serif; font-size: 1.65rem; color: var(--primary);
       margin: 24px 0 12px; padding-bottom: 6px;
       border-bottom: 2px solid rgba(198, 150, 54, 0.45);
-      scroll-margin-top: 16px;
+      scroll-margin-top: 0;
     }
     .reader-page.mode-night .story-section-title { color: #ffd882; }
 
@@ -919,18 +942,15 @@
     /* تحويل الفهرس إلى درج جانبي سلس (Drawer) للشاشات الصغيرة */
     @media (max-width: 980px) {
       .hero-grid, .fiqh-grid { grid-template-columns: 1fr; }
-      /* إظهار زر الفصول كأيقونة فقط في الشاشات الصغيرة */
+      /* إظهار زر الفصول كنص واضح في الشاشات الصغيرة بدون أيقونة تشبه الكتاب */
       #btnToggleChapters {
         display: inline-flex !important;
-        width: 40px;
-        height: 40px;
-        padding: 0;
+        height: 36px;
+        padding: 0 10px;
         justify-content: center;
         align-items: center;
-        min-width: 40px;
       }
-      #btnToggleChapters .ch-icon { display: inline; }
-      #btnToggleChapters .ch-text { display: none; }
+      #btnToggleChapters .ch-text { display: inline; }
       .dock-inner { grid-template-columns: 1fr; gap: 8px; }
       .dock-right { justify-content: space-between; }
       #volBar { display: none; }
@@ -1319,7 +1339,7 @@
       <div class="cards-grid" id="cardsGrid"></div>
 
       <div class="load-more-wrap">
-        <button class="btn-gold" id="loadMoreBtn" onclick="loadMore()">عرض المزيد من الصوتيات ↓</button>
+        <button class="btn-gold" id="loadMoreBtn" onclick="loadMore()">عرض المزيد من الصوتيات <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
       </div>
     </section>
 
@@ -1458,7 +1478,7 @@
         </div>
         <div class="reader-actions-row">
           <!-- زر الفصول البارز المخصص لفتح الفهرس على الجوال والشاشات المختلفة -->
-          <button class="dock-btn btn-chapters-highlight" id="btnToggleChapters" onclick="toggleReaderSidebar()" title="عرض الفهرس"><span class="ch-icon">📑</span><span class="ch-text"> الفصول</span></button>
+          <button class="dock-btn btn-chapters-highlight" id="btnToggleChapters" onclick="toggleReaderSidebar()" title="عرض الفهرس"><span class="ch-text">الفصول</span></button>
           <button class="dock-btn" id="modeBtnSepia" onclick="changeReaderMode('sepia')">ورقي 📜</button>
           <button class="dock-btn" id="modeBtnWhite" onclick="changeReaderMode('white')">أبيض ☀️</button>
           <button class="dock-btn" id="modeBtnNight" onclick="changeReaderMode('night')">ليلي 🌙</button>
@@ -1470,7 +1490,7 @@
 
       <div class="adhkar-win-tabs">
         <div style="display:flex; gap:8px; flex-wrap:wrap;" id="readerViewTabs">
-          <button class="adhkar-tab-btn active" id="btnViewText" onclick="switchReaderView('text')">📖 القراءة النصية الكاملة</button>
+          <button class="adhkar-tab-btn active" id="btnViewText" onclick="switchReaderView('text')">القراءة النصية الكاملة</button>
           <button class="adhkar-tab-btn" id="btnViewPdf" onclick="switchReaderView('pdf')">📄 استعراض الكتاب المصور</button>
         </div>
         <div id="readerDownloadZone" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
@@ -1484,7 +1504,7 @@
         <div class="reader-page" id="readerPage">
           <!-- شريط تنبيهي لسهولة فتح الفهرس على الهواتف -->
           <div class="mobile-chapters-banner">
-            <span>📑 تتصفح الفصول والأبواب؟</span>
+            <span>تتصفح الفصول والأبواب؟</span>
             <button class="btn-gold" style="padding: 4px 10px; font-size: 0.78rem;" onclick="toggleReaderSidebar(true)">فتح الفهرس ⇦</button>
           </div>
         </div>
@@ -1520,7 +1540,7 @@
 
       <div class="dock-right">
         <input type="range" id="volBar" min="0" max="1" step="0.05" value="1" title="مستوى الصوت" style="width:76px; accent-color:var(--gold);" />
-        <button id="dockDownloadBtn" class="dock-btn" onclick="downloadCurrentTrack(this)">⬇ تحميل الصوت</button>
+        <button id="dockDownloadBtn" class="dock-btn" onclick="downloadCurrentTrack(this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -3px; margin-inline-end: 5px;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل الصوت</button>
         <button class="dock-btn" onclick="closeDock()">✕</button>
       </div>
     </div>
@@ -1531,12 +1551,14 @@
 </html>
 
 <script>
-        function closeMobileMenu() {
-      document.getElementById('navLinks').classList.remove('show');
-    }
+  let savedPageScrollY = 0;
 
-    // دوال قفل وفك تمرير الصفحة الرئيسية لمنع أي حركة خلف النوافذ
+    // دوال قفل وفك تمرير الصفحة الرئيسية مع تثبيت الخلفية في موضعها تماماً
     function lockPageScroll() {
+      if (!document.documentElement.classList.contains('modal-open')) {
+        savedPageScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        document.body.style.top = `-${savedPageScrollY}px`;
+      }
       document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
@@ -1554,7 +1576,13 @@
       if (!anyOpen.length) {
         document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
+        document.body.style.top = '';
         document.body.style.overflow = '';
+
+        const prevBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, savedPageScrollY);
+        document.documentElement.style.scrollBehavior = prevBehavior;
       }
     }
 
@@ -2195,7 +2223,7 @@
       "المسد","الإخلاص","الفلق","الناس"
     ];
 
-    const BASE_CDN = 'https://cdn.jsdelivr.net/gh/AhmedBaset/hadith-json@v1.2.0/db/by_book';
+ const BASE_CDN = 'https://cdn.jsdelivr.net/gh/AhmedBaset/hadith-json@v1.2.0/db/by_book';
     const BASE_RAW = 'https://raw.githubusercontent.com/AhmedBaset/hadith-json/v1.2.0/db/by_book';
     const HADITH_API_CDN = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions';
 
@@ -2204,7 +2232,7 @@
         id: 'b_quran', cat: 'القرآن والتفسير', type: 'quran_tafsir',
         title: 'القرآن الكريم كاملاً (١١٤ سورة)',
         author: 'كلام الله المنزل بالرسم العثماني',
-        coverImg: 'https://archive.org/services/img/tafsir-sa3di-dar-hadith',
+        coverImg: 'https://files.catbox.moe/ezuc3u.png',
         tafsirSlugs: [], quranEncKey: '', archiveId: '',
         desc: 'المصحف الشريف كاملاً بجميع سوره المئة والأربع عشرة، منظم السور على الجانب.'
       },
@@ -2212,7 +2240,7 @@
         id: 'b_t_ibnkathir', cat: 'القرآن والتفسير', type: 'quran_tafsir',
         title: 'تفسير القرآن العظيم — ابن كثير (١١٤ سورة)',
         author: 'الإمام الحافظ عماد الدين ابن كثير',
-        coverImg: 'https://archive.org/services/img/20190901_20190901_0952',
+        coverImg: 'https://files.catbox.moe/sv0zts.jpg',
         tafsirSlugs: ['ar-tafsir-ibn-kathir', 'ar-tafseer-ibn-kathir'], quranEncKey: '', archiveId: '',
         desc: 'أشهر تفاسير أهل السنة بالمأثور (تفسير القرآن بالقرآن والسنة وأقوال الصحابة والسلف).'
       },
@@ -2220,7 +2248,7 @@
         id: 'b_t_saadi', cat: 'القرآن والتفسير', type: 'quran_tafsir',
         title: 'تفسير السعدي — تيسير الكريم الرحمن (١١٤ سورة)',
         author: 'العلامة عبد الرحمن بن ناصر السعدي',
-        coverImg: 'https://archive.org/services/img/tafsir-sa3di-dar-hadith',
+        coverImg: 'https://files.catbox.moe/14n45u.jpg',
         tafsirSlugs: ['ar-tafseer-al-saddi', 'ar-tafsir-as-saadi'],
         quranEncKey: 'arabic_saadi', archiveId: 'tafsir-sa3di-dar-hadith',
         desc: 'تفسير سلفي رصين وميسر لجميع سور القرآن الكريم مع الفوائد العقدية والتربوية.'
@@ -2229,7 +2257,7 @@
         id: 'b_t_muyassar', cat: 'القرآن والتفسير', type: 'quran_tafsir',
         title: 'التفسير الميسر للقرآن الكريم (١١٤ سورة)',
         author: 'مجمع الملك فهد لطباعة المصحف الشريف',
-        coverImg: 'https://archive.org/services/img/tafsir-sa3di-dar-hadith',
+        coverImg: 'https://files.catbox.moe/761vg0.jpg',
         tafsirSlugs: ['ar-tafsir-muyassar', 'ar-tafseer-al-muyassar'],
         quranEncKey: 'arabic_moyassar', alquranEd: 'ar.muyassar', archiveId: '',
         desc: 'تفسير وجيز واضح على عقيدة السلف الصالح لكل آية في ١١٤ سورة.'
@@ -2238,7 +2266,7 @@
         id: 'b1', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'صحيح البخاري (كاملاً ٧٥٦٣ حديثاً)',
         author: 'الإمام محمد بن إسماعيل البخاري',
-        coverImg: 'https://archive.org/services/img/20221106_20221106_0622',
+        coverImg: 'https://files.catbox.moe/g7pjc7.jpg',
         jsonUrl: `${BASE_CDN}/the_9_books/bukhari.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/bukhari.json`,
         hadithApiSlug: 'ara-bukhari', archiveId: '',
@@ -2248,7 +2276,7 @@
         id: 'b2', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'صحيح مسلم (كاملاً ٧٥٦٣ حديثاً)',
         author: 'الإمام مسلم بن الحجاج النيسابوري',
-        coverImg: 'https://archive.org/services/img/arbaoon-nawawi-darul-minhaj',
+        coverImg: 'https://files.catbox.moe/nid3le.jpg',
         jsonUrl: `${BASE_CDN}/the_9_books/muslim.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/muslim.json`,
         hadithApiSlug: 'ara-muslim', archiveId: '',
@@ -2258,7 +2286,7 @@
         id: 'b3', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'سنن أبي داود (كاملاً ٥٢٧٤ حديثاً)',
         author: 'الإمام أبو داود السجستاني',
-        coverImg: 'https://archive.org/services/img/rain_bow2020_yahoo_20181223',
+        coverImg: 'https://files.catbox.moe/9qsk91.jpg',
         jsonUrl: `${BASE_CDN}/the_9_books/abudawud.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/abudawud.json`,
         hadithApiSlug: 'ara-abudawud', archiveId: '',
@@ -2268,7 +2296,7 @@
         id: 'b4', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'جامع الترمذي (كاملاً ٣٩٥٦ حديثاً)',
         author: 'الإمام أبو عيسى الترمذي',
-        coverImg: 'https://archive.org/services/img/tafsir-sa3di-dar-hadith',
+        coverImg: 'https://files.catbox.moe/t0av7j.webp',
         jsonUrl: `${BASE_CDN}/the_9_books/tirmidhi.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/tirmidhi.json`,
         hadithApiSlug: 'ara-tirmidhi', archiveId: '',
@@ -2278,7 +2306,7 @@
         id: 'b5', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'سنن النسائي (كاملاً ٥٧٥٨ حديثاً)',
         author: 'الإمام أحمد بن شعيب النسائي',
-        coverImg: 'https://archive.org/services/img/rain_bow2020_yahoo_20181223',
+        coverImg: 'https://files.catbox.moe/co6usl.webp',
         jsonUrl: `${BASE_CDN}/the_9_books/nasai.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/nasai.json`,
         hadithApiSlug: 'ara-nasai', archiveId: '',
@@ -2288,7 +2316,7 @@
         id: 'b6', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'سنن ابن ماجه (كاملاً ٤٣٤١ حديثاً)',
         author: 'الإمام محمد بن يزيد ابن ماجه',
-        coverImg: 'https://archive.org/services/img/Boulough_al-Maram',
+        coverImg: 'https://files.catbox.moe/f0muze.jpg',
         jsonUrl: `${BASE_CDN}/the_9_books/ibnmajah.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/ibnmajah.json`,
         hadithApiSlug: 'ara-ibnmajah', archiveId: '',
@@ -2298,7 +2326,7 @@
         id: 'b7', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'موطأ الإمام مالك (كاملاً ١٨٥٨ حديثاً)',
         author: 'إمام دار الهجرة مالك بن أنس',
-        coverImg: 'https://archive.org/services/img/rain_bow2020_yahoo_20181223',
+        coverImg: 'https://files.catbox.moe/goeowt.jpg',
         jsonUrl: `${BASE_CDN}/the_9_books/malik.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/malik.json`,
         hadithApiSlug: 'ara-malik', archiveId: '',
@@ -2308,7 +2336,7 @@
         id: 'b8', cat: 'الكتب التسعة', type: 'hadith_json',
         title: 'سنن الدارمي (كاملاً ٣٤٠٦ حديثاً)',
         author: 'الإمام عبد الله بن عبد الرحمن الدارمي',
-        coverImg: 'https://archive.org/services/img/arbaoon-nawawi-darul-minhaj',
+        coverImg: 'https://files.catbox.moe/8710jw.jpg',
         jsonUrl: `${BASE_CDN}/the_9_books/darimi.json`,
         fallbackJsonUrl: `${BASE_RAW}/the_9_books/darimi.json`,
         hadithApiSlug: '', archiveId: '',
@@ -2318,7 +2346,7 @@
         id: 'b9', cat: 'الأربعون والأدب', type: 'hadith_json',
         title: 'رياض الصالحين (كاملاً ١٨٩٦ حديثاً)',
         author: 'الإمام محيي الدين النووي',
-        coverImg: 'https://archive.org/services/img/20221106_20221106_0622',
+        coverImg: 'https://files.catbox.moe/8i1w25.jpg',
         jsonUrl: `${BASE_CDN}/other_books/riyad_assalihin.json`,
         fallbackJsonUrl: `${BASE_RAW}/other_books/riyad_assalihin.json`,
         hadithApiSlug: '', archiveId: '20221106_20221106_0622',
@@ -2328,7 +2356,7 @@
         id: 'b10', cat: 'الأربعون والأدب', type: 'hadith_json',
         title: 'الأدب المفرد (كاملاً ١٣٢٦ حديثاً)',
         author: 'الإمام محمد بن إسماعيل البخاري',
-        coverImg: 'https://archive.org/services/img/arbaoon-nawawi-darul-minhaj',
+        coverImg: 'https://files.catbox.moe/w1c481.jpg',
         jsonUrl: `${BASE_CDN}/other_books/aladab_almufrad.json`,
         fallbackJsonUrl: `${BASE_RAW}/other_books/aladab_almufrad.json`,
         hadithApiSlug: '', archiveId: '',
@@ -2338,7 +2366,7 @@
         id: 'b11', cat: 'الأربعون والأدب', type: 'hadith_json',
         title: 'الأربعون النووية (كاملة ٤٢ حديثاً)',
         author: 'الإمام محيي الدين النووي',
-        coverImg: 'https://archive.org/services/img/arbaoon-nawawi-darul-minhaj',
+        coverImg: 'https://files.catbox.moe/to5sxk.jpg',
         jsonUrl: `${BASE_CDN}/forties/nawawi40.json`,
         fallbackJsonUrl: `${BASE_RAW}/forties/nawawi40.json`,
         hadithApiSlug: 'ara-nawawi', archiveId: 'arbaoon-nawawi-darul-minhaj',
@@ -2348,7 +2376,7 @@
         id: 'b12', cat: 'الأربعون والأدب', type: 'hisn_json',
         title: 'حصن المسلم كاملاً (١٣٢ باباً للأذكار)',
         author: 'د. سعيد بن علي بن وهف القحطاني',
-        coverImg: 'https://archive.org/services/img/a1544n',
+        coverImg: 'https://files.catbox.moe/gigrts.jpg',
         jsonUrl: 'https://cdn.jsdelivr.net/gh/rn0x/Adhkar-json@main/adhkar.json',
         fallbackJsonUrl: 'https://raw.githubusercontent.com/rn0x/Adhkar-json/main/adhkar.json',
         archiveId: 'a1544n',
@@ -2358,7 +2386,7 @@
         id: 'b13', cat: 'العقيدة والفقه', type: 'hadith_json',
         title: 'بلوغ المرام من أدلة الأحكام (كاملاً)',
         author: 'الحافظ ابن حجر العسقلاني',
-        coverImg: 'https://archive.org/services/img/Boulough_al-Maram',
+        coverImg: 'https://files.catbox.moe/3zt99l.jpg',
         jsonUrl: `${BASE_CDN}/other_books/bulugh_almaram.json`,
         fallbackJsonUrl: `${BASE_RAW}/other_books/bulugh_almaram.json`,
         hadithApiSlug: '', archiveId: '',
@@ -2368,60 +2396,122 @@
         id: 'b14', cat: 'العقيدة والفقه', type: 'hadith_json',
         title: 'الشمائل المحمدية (كاملاً)',
         author: 'الإمام أبو عيسى الترمذي',
-        coverImg: 'https://archive.org/services/img/2014-alraheq_almakhtom-almubarakfuri',
+        coverImg: 'https://files.catbox.moe/qaute7.jpg',
         jsonUrl: `${BASE_CDN}/other_books/shamail_muhammadiyah.json`,
         fallbackJsonUrl: `${BASE_RAW}/other_books/shamail_muhammadiyah.json`,
         hadithApiSlug: '', archiveId: '',
         desc: 'وصف خَلق النبي ﷺ وخُلقه وهديه وعبادته ومعيشته كاملاً بجميع أبوابه.'
       },
-      {
-        id: 'b18', cat: 'العقيدة والفقه', type: 'archive',
-        title: 'شرح العقيدة الواسطية لشيخ الإسلام ابن تيمية',
-        author: 'الإمام محمد بن صالح العثيمين',
-        coverImg: 'https://archive.org/services/img/270-pdf_20210110',
-        archiveId: '270-pdf_20210110', pdfMatch: '',
-        desc: 'شرح سلفي مؤصل لعقيدة أهل السنة والجماعة في توحيد الأسماء والصفات والإيمان والصحابة.'
+     {
+        id: 'b18', cat: 'العقيدة والفقه', type: 'wikisource',
+        title: 'البداية والنهاية — تاريخ الأمم والقرآن والفتوحات (كتاب جامع)',
+        author: 'الإمام الحافظ عماد الدين ابن كثير',
+        coverImg: 'https://files.catbox.moe/b95294.jpg',
+        wikisourcePages: [
+          'البداية والنهاية/الجزء الأول/باب خلق آدم عليه السلام',
+          'البداية والنهاية/الجزء الأول/قصة قابيل وهابيل',
+          'البداية والنهاية/الجزء الأول/قصة نوح عليه السلام',
+          'البداية والنهاية/الجزء الأول/قصة هود عليه السلام',
+          'البداية والنهاية/الجزء الأول/قصة صالح نبي ثمود عليه السلام',
+          'البداية والنهاية/الجزء الأول/قصة إبراهيم خليل الرحمن',
+          'البداية والنهاية/الجزء الأول/بناء البيت العتيق',
+          'البداية والنهاية/الجزء الأول/قصة الذبيح',
+          'البداية والنهاية/الجزء الأول/قصة مدين قوم شعيب عليه السلام',
+          'البداية والنهاية/الجزء الأول/قصة نبي الله أيوب',
+          'البداية والنهاية/الجزء الأول/قصة موسى الكليم',
+          'البداية والنهاية/الجزء الأول/هلاك فرعون وجنوده',
+          'البداية والنهاية/الجزء الأول/قصة موسى والخضر عليهما السلام',
+          'البداية والنهاية/الجزء الأول/قصة قارون مع موسى عليه السلام',
+          'البداية والنهاية/الجزء الثاني/قصة داود وما كان في أيامه وذكر فضائله وشمائله ودلائل نبوته وإعلامه',
+          'البداية والنهاية/الجزء الثاني/قصة سليمان بن داود عليهما السلام',
+          'البداية والنهاية/الجزء الثاني/قصة أصحاب الكهف',
+          'البداية والنهاية/الجزء الثاني/خبر ذي القرنين',
+          'البداية والنهاية/الجزء الثاني/ذكر أمتي يأجوج ومأجوج وصفاتهم',
+          'البداية والنهاية/الجزء الثاني/خروج أبرهة الأشرم على أرياط واختلافهما',
+          'البداية والنهاية/الجزء الثاني/سبب قصد أبرهة بالفيل مكة ليخرب الكعبة',
+          'البداية والنهاية/الجزء الثاني/قصة عيسى بن مريم عبد الله ورسوله وابن أمته عليه من الله أفضل الصلاة والسلام',
+          'البداية والنهاية/الجزء الثاني/ذكر رفع عيسى عليه السلام إلى السماء',
+          'البداية والنهاية/الجزء السابع/فتح بيت المقدس على يدي عمر بن الخطاب',
+          'البداية والنهاية/الجزء السابع/وقعة اليرموك'
+        ],
+        archiveId: '',
+        desc: 'موسوعة تاريخية جامعة للحافظ ابن كثير: بدء الخلق، وأخبار الأمم السابقة، وقصص القرآن، وفتح بيت المقدس واليرموك بنص سليم كامل.'
       },
       {
         id: 'b19', cat: 'العقيدة والفقه', type: 'wikisource',
         title: 'قصص الأنبياء (الكتاب الكامل جزآن)',
         author: 'الإمام الحافظ ابن كثير',
-        coverImg: 'https://archive.org/services/img/20190901_20190901_0952',
+        coverImg: 'https://files.catbox.moe/r47v6g.jpg',
         wikisourcePages: ['قصص الأنبياء لابن كثير/الجزء الأول', 'قصص الأنبياء لابن كثير/الجزء الثاني'],
         archiveId: '20190901_20190901_0952', pdfMatch: '',
         desc: 'الكتاب الكامل بجزأيه الأول والثاني مرتب الفصول على الجانب، مع النسخة المصورة الكاملة.'
       },
-      {
-        id: 'b20', cat: 'العقيدة والفقه', type: 'archive',
-        title: 'صور من حياة الصحابة (٥٨٨ صفحة)',
-        author: 'د. عبد الرحمن رأفت الباشا',
-        coverImg: 'https://archive.org/services/img/1997-swr_hayat_alsahaba-albasha',
-        archiveId: '1997-swr_hayat_alsahaba-albasha', pdfMatch: '',
-        desc: 'الكتاب الكامل في سير ومواقف عشرات الصحابة الكرام بأسلوب أدبي بديع (٥٨٨ صفحة).'
+     {
+        id: 'b20', cat: 'العقيدة والفقه', type: 'wikisource',
+        title: 'تاريخ الخلفاء (الإمام الحافظ السيوطي)',
+        author: 'الإمام الحافظ جلال الدين السيوطي',
+        coverImg: 'https://files.catbox.moe/5u1xpc.jpg',
+        wikisourceCandidates: [
+          'تاريخ الخلفاء',
+          'تاريخ الخلفاء (السيوطي)',
+          'صفة الصفوة',
+          'الاستيعاب في معرفة الأصحاب',
+          'أسد الغابة في معرفة الصحابة',
+          'الإصابة في تمييز الصحابة'
+        ],
+        archiveId: '',
+        desc: 'كتاب تاريخ الخلفاء للإمام الحافظ جلال الدين السيوطي في سير الخلفاء الراشدين وتاريخ الأمة بنص سليم من ويكي مصدر.'
       },
       {
-        id: 'b21', cat: 'العقيدة والفقه', type: 'archive',
-        title: 'الرحيق المختوم (٤٧٢ صفحة كاملة)',
-        author: 'الشيخ صفي الرحمن المباركفوري',
-        coverImg: 'https://archive.org/services/img/2014-alraheq_almakhtom-almubarakfuri',
-        archiveId: '2014-alraheq_almakhtom-almubarakfuri', pdfMatch: '',
-        desc: 'كتاب السيرة النبوية الحائز على الجائزة العالمية كاملاً بجميع فصوله (٤٧٢ صفحة).'
+        id: 'b21', cat: 'العقيدة والفقه', type: 'wikisource',
+        title: 'السيرة النبوية الشريفة من البداية والنهاية',
+        author: 'الإمام الحافظ عماد الدين ابن كثير',
+        coverImg: 'https://i.postimg.cc/2ys4J2q3/60699517.jpg',
+        wikisourcePages: [
+          'البداية والنهاية/الجزء الثالث/فصل الإسراء برسول الله صلى الله عليه وسلم من مكة إلى بيت المقدس',
+          'البداية والنهاية/الجزء الثالث/فصل نزول فرضية الصلاة صبيحة الإسراء',
+          'البداية والنهاية/الجزء الثالث/باب الهجرة من مكة إلى المدينة',
+          'البداية والنهاية/الجزء الثالث/باب هجرة رسول الله صلى الله عليه وسلم بنفسه الكريمة من مكة إلى المدينة ومعه أبو بكر الصديق رضي الله عنه',
+          'البداية والنهاية/الجزء الثالث/فصل تأسيس مسجد قباء',
+          'البداية والنهاية/الجزء الثالث/فصل بناء الحجرات لرسول الله حول مسجده الشريف',
+          'البداية والنهاية/الجزء الثالث/غزوة بدر العظمى يوم الفرقان يوم التقى الجمعان',
+          'البداية والنهاية/الجزء الثالث/فصل رجوع النبي عليه السلام من بدر إلى المدينة',
+          'البداية والنهاية/الجزء الرابع/غزوة أحد في شوال سنة ثلاث',
+          'البداية والنهاية/الجزء الرابع/غزوة الخندق أو الأحزاب',
+          'البداية والنهاية/الجزء الرابع/صفة دخوله صلى الله عليه وسلم مكة',
+          'البداية والنهاية/الجزء الرابع/فصل عدد الذين شهدوا فتح مكة'
+        ],
+        archiveId: '',
+        desc: 'أحداث السيرة النبوية الشريفة كاملةً بالإسراء والهجرة والغزوات وفتح مكة بنص سليم كامل لابن كثير.'
       },
       {
-        id: 'b23', cat: 'العقيدة والفقه', type: 'archive',
-        title: 'الداء والدواء — الجواب الكافي (كاملاً)',
+        id: 'b23', cat: 'العقيدة والفقه', type: 'wikisource',
+        title: 'طب القلوب والرقائق (الداء والدواء / الفوائد / الوابل الصيب)',
         author: 'الإمام شمس الدين ابن قيم الجوزية',
-        coverImg: 'https://archive.org/services/img/IbnKayem_Dadw',
+        coverImg: 'https://files.catbox.moe/vhm23f.jpg',
+        wikisourceCandidates: [
+          'الداء والدواء',
+          'الجواب الكافي لمن سأل عن الدواء الشافي',
+          'الفوائد (ابن القيم)',
+          'الوابل الصيب من الكلم الطيب',
+          'مدارج السالكين'
+        ],
         archiveId: 'IbnKayem_Dadw', pdfMatch: '',
-        desc: 'الكتاب الكامل في طب القلوب والدعاء والتوبة وعلاج أمراض النفس بمئات الصفحات.'
+        desc: 'روائع الإمام ابن القيم في أمراض القلوب والتوبة والدعاء والذكر بنص سليم من ويكي مصدر.'
       },
-      {
-        id: 'b24', cat: 'العقيدة والفقه', type: 'archive',
-        title: 'الفقه الميسر في ضوء الكتاب والسنة',
-        author: 'نخبة من العلماء — مجمع الملك فهد',
-        coverImg: 'https://archive.org/services/img/rain_bow2020_yahoo_20181223',
-        archiveId: 'rain_bow2020_yahoo_20181223', pdfMatch: '',
-        desc: 'مرجع فقهي سلفي شامل للعبادات والمعاملات والأسرة والجنايات كاملاً بالأدلة الشرعية.'
+{
+        id: 'b24', cat: 'العقيدة والفقه', type: 'wikisource',
+        title: 'العمدة في الفقه',
+        author: 'الإمام موفق الدين ابن قدامة المقدسي',
+        coverImg: 'https://i.postimg.cc/k5TW9nVh/images.jpg',
+        requireFiqh: true,
+        wikisourceCandidates: [
+          'العمدة في الفقه',
+          'عمدة الفقه',
+          'عمدة الفقه لابن قدامة'
+        ],
+        archiveId: '',
+        desc: 'كتاب فقهي جامع لأبواب الطهارة والصلاة والجنائز والزكاة والصيام والحج والبيوع والنكاح والأقضية والشهادات بنص سليم كامل.'
       }
     ];
 
@@ -3206,7 +3296,7 @@
         return;
       }
 
-      grid.innerHTML = slice.map(item => {
+   grid.innerHTML = slice.map(item => {
         const isFav = favorites.includes(item.id);
         const isPlaying = item.id === currentPlayingId;
         const cleanDur = formatDuration(item.duration);
@@ -3220,7 +3310,7 @@
             <h3 class="card-title">${item.title}</h3>
             <div class="card-actions">
               <button class="act-btn act-audio" onclick="playLecture('${item.id}')">${isPlaying ? '🔊 قيد التشغيل' : '🎧 استماع الآن'}</button>
-              <button class="act-btn act-dl" onclick="downloadAudioFile('${item.id}', this)">⬇ تحميل</button>
+              <button class="act-btn act-dl" onclick="downloadAudioFile('${item.id}', this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل</button>
               <button class="act-btn act-icon ${isFav ? 'fav-active' : ''}" title="أضف للمفضلة" onclick="toggleFav('${item.id}')">♥</button>
             </div>
           </article>
@@ -3498,7 +3588,7 @@
       document.getElementById('favBadge').textContent = favorites.length;
     }
 
-    // =========================================================================
+ // =========================================================================
     // مكتبة الكتب والقصص
     // =========================================================================
     function renderBooks() {
@@ -3566,12 +3656,12 @@
 
       sidebar.innerHTML = `
         <div class="sidebar-header-mobile">
-          <span>📑 فهرس الفصول (${allChapters.length})</span>
+          <span>فهرس الفصول (${allChapters.length})</span>
           <button style="background:transparent; color:var(--primary); font-weight:800; font-size:1.15rem; padding:2px 8px;" onclick="toggleReaderSidebar(false)">✕</button>
         </div>
         <input type="text" class="sidebar-search" placeholder="🔍 ابحث في الفصول والأبواب..." value="${readerSession.sidebarFilter}" oninput="onSidebarSearch(this.value)" />
         <div class="sidebar-meta">
-          <span>📑 الفصول والأقسام</span>
+          <span>الفصول والأقسام</span>
           <span>${allChapters.length}</span>
         </div>
         <div id="sidebarChapterList">
@@ -3587,20 +3677,33 @@
 
     function highlightActiveSidebarChapter(idx) {
       const list = document.getElementById('sidebarChapterList');
+      const sidebar = document.getElementById('readerSidebar');
       if (!list) return;
       const btns = list.querySelectorAll('.chapter-btn');
       btns.forEach((btn) => {
         const bIdx = parseInt(btn.getAttribute('data-idx'), 10);
         const isActive = (bIdx === idx);
         btn.classList.toggle('active', isActive);
-        if (isActive) {
-          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (isActive && sidebar && !isManualChapterScroll) {
+          const btnTop = btn.offsetTop;
+          const btnBottom = btnTop + btn.offsetHeight;
+          const viewTop = sidebar.scrollTop;
+          const viewBottom = viewTop + sidebar.clientHeight;
+          if (btnTop < viewTop) {
+            sidebar.scrollTop = btnTop - 8;
+          } else if (btnBottom > viewBottom) {
+            sidebar.scrollTop = btnBottom - sidebar.clientHeight + 8;
+          }
         }
       });
     }
 
-    function handleReaderPageScroll() {
-      if (isManualChapterScroll) return;
+   function handleReaderPageScroll() {
+      if (isManualChapterScroll) {
+        clearTimeout(window._manualChapterScrollTimer);
+        window._manualChapterScrollTimer = setTimeout(() => { isManualChapterScroll = false; }, 200);
+        return;
+      }
       const page = document.getElementById('readerPage');
       if (!page) return;
 
@@ -3643,23 +3746,40 @@
       `).join('');
     }
 
-    // اختيار الفصل مع إغلاق الفهرس تلقائياً على الشاشات الصغيرة
+    // اختيار الفصل مع إغلاق الفهرس تلقائياً على الشاشات الصغيرة ومنع أي تمرير زائد عند تكرار النقر
     async function selectReaderChapter(idx) {
       if (window.innerWidth <= 980) {
         toggleReaderSidebar(false);
       }
 
       readerSession.activeIdx = idx;
-      highlightActiveSidebarChapter(idx);
 
-      const target = document.getElementById(`storySec_${idx}`) || document.getElementById(`bookSec_${idx}`);
-      if (target) {
+      const page = document.getElementById('readerPage');
+      const bookTarget = document.getElementById(`bookSec_${idx}`);
+      const storyTarget = document.getElementById(`storySec_${idx}`);
+
+      if (bookTarget && page) {
         isManualChapterScroll = true;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => { isManualChapterScroll = false; }, 850);
+        clearTimeout(window._manualChapterScrollTimer);
+        highlightActiveSidebarChapter(idx);
+        page.scrollTo({ top: 0, behavior: 'smooth' });
+        window._manualChapterScrollTimer = setTimeout(() => { isManualChapterScroll = false; }, 850);
         return;
       }
 
+      if (storyTarget && page) {
+        isManualChapterScroll = true;
+        clearTimeout(window._manualChapterScrollTimer);
+        highlightActiveSidebarChapter(idx);
+        const pageRect = page.getBoundingClientRect();
+        const targetRect = storyTarget.getBoundingClientRect();
+        const targetTop = Math.max(0, page.scrollTop + (targetRect.top - pageRect.top) - 16);
+        page.scrollTo({ top: targetTop, behavior: 'smooth' });
+        window._manualChapterScrollTimer = setTimeout(() => { isManualChapterScroll = false; }, 850);
+        return;
+      }
+
+      highlightActiveSidebarChapter(idx);
       const myToken = ++activeReaderToken;
       await renderCurrentReaderChapter(myToken);
     }
@@ -3680,7 +3800,7 @@
 
       page.innerHTML = `
         <div class="mobile-chapters-banner">
-          <span>📑 تتصفح الفصول والأبواب؟</span>
+          <span>تتصفح الفصول والأبواب؟</span>
           <button class="btn-gold" style="padding: 4px 10px; font-size: 0.78rem;" onclick="toggleReaderSidebar(true)">فتح الفهرس ⇦</button>
         </div>
         <h2 id="bookSec_${idx}" data-ch-idx="${idx}" style="font-size:1.75rem; color:var(--primary); margin-bottom:16px; border-bottom:2px solid var(--gold); padding-bottom:8px;">
@@ -3715,7 +3835,7 @@
         loadBookPdfIntoViewer(readerSession.item, myToken);
       } else {
         sidebar.style.display = 'flex';
-        if (toggleBtn) toggleBtn.style.display = 'inline-flex';
+        if (toggleBtn) toggleBtn.style.display = '';
         layout.style.gridTemplateColumns = '';
         renderReaderSidebar();
         renderCurrentReaderChapter(myToken);
@@ -4103,60 +4223,188 @@
       await renderCurrentReaderChapter(myToken);
     }
 
+    function extractChaptersFromWikisourceHtml(htmlStr, defaultTitle) {
+      const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
+      doc.querySelectorAll(
+        '.mw-editsection, .ws-noexport, .noprint, .headertemplate, .footertemplate, .navbox, .vertical-navbox, .sistersitebox, .hatnote, table, style, script, #toc, .toc'
+      ).forEach(el => el.remove());
+
+      const root = doc.querySelector('.mw-parser-output') || doc.body;
+      const chapters = [];
+      let curTitle = defaultTitle;
+      let curLines = [];
+
+      const flushSection = () => {
+        const joined = curLines.join('\n\n').trim();
+        if (joined.length > 60) chapters.push({ title: curTitle, text: joined });
+        curLines = [];
+      };
+
+      Array.from(root.children).forEach(node => {
+        const tag = node.tagName;
+        if (/^H[2-4]$/.test(tag) || node.classList?.contains('mw-heading')) {
+          flushSection();
+          curTitle = node.textContent.replace(/\[.*?\]/g, '').trim() || curTitle;
+        } else {
+          const txt = node.textContent.trim();
+          if (txt) curLines.push(txt);
+        }
+      });
+      flushSection();
+      return chapters;
+    }
+
+   async function resolveDynamicWikisourceChapters(candidates, myToken) {
+      const countVisibleAt = (html) => {
+        const plain = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/gi, '');
+        return (plain.match(/@/g) || []).length;
+      };
+
+      for (const cand of candidates) {
+        if (myToken !== activeReaderToken) return null;
+        try {
+          let rootTitle = '';
+          let subTitles = [];
+
+          const prefixRes = await fetch(`https://ar.wikisource.org/w/api.php?action=query&list=allpages&apprefix=${encodeURIComponent(cand)}&aplimit=50&format=json&origin=*`);
+          if (prefixRes.ok) {
+            const pData = await prefixRes.json();
+            const pages = pData?.query?.allpages || [];
+            if (pages.length) {
+              const exact = pages.find(p => p.title === cand);
+              rootTitle = exact ? exact.title : pages[0].title.split('/')[0];
+              subTitles = pages.filter(p => p.title.startsWith(rootTitle + '/')).map(p => p.title);
+            }
+          }
+
+          if (!rootTitle) {
+            const searchUrl = `https://ar.wikisource.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent('intitle:' + cand)}&srnamespace=0&srlimit=5&format=json&origin=*`;
+            const sRes = await fetch(searchUrl);
+            if (sRes.ok) {
+              const sData = await sRes.json();
+              const hits = sData?.query?.search || [];
+              if (hits.length) rootTitle = hits[0].title;
+            }
+          }
+
+          if (!rootTitle) continue;
+
+          if (!subTitles.length) {
+            const subRes = await fetch(`https://ar.wikisource.org/w/api.php?action=query&list=allpages&apprefix=${encodeURIComponent(rootTitle + '/')}&aplimit=100&format=json&origin=*`);
+            if (subRes.ok) {
+              const subData = await subRes.json();
+              subTitles = (subData?.query?.allpages || []).map(p => p.title);
+            }
+          }
+
+          const collected = [];
+          let rawAtCount = 0;
+
+          if (subTitles.length > 0) {
+            for (const pTitle of subTitles) {
+              if (myToken !== activeReaderToken) return null;
+              const pRes = await fetch(`https://ar.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(pTitle)}&prop=text&redirects=1&format=json&origin=*`);
+              if (!pRes.ok) continue;
+              const pData = await pRes.json();
+              const htmlStr = pData.parse?.text?.['*'] || '';
+              if (htmlStr) {
+                rawAtCount += countVisibleAt(htmlStr);
+                if (rawAtCount > 2) break; // تجاهل هذه النسخة فوراً إذا كانت تحتوي على @ والانتقال للكتاب التالي
+                collected.push(...extractChaptersFromWikisourceHtml(htmlStr, pTitle.split('/').pop()));
+              }
+            }
+          } else {
+            const pRes = await fetch(`https://ar.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(rootTitle)}&prop=text&redirects=1&format=json&origin=*`);
+            if (pRes.ok) {
+              const pData = await pRes.json();
+              const htmlStr = pData.parse?.text?.['*'] || '';
+              if (htmlStr) {
+                const parsed = extractChaptersFromWikisourceHtml(htmlStr, rootTitle);
+                const totalLen = parsed.reduce((sum, c) => sum + c.text.length, 0);
+                if (totalLen >= 1000) {
+                  rawAtCount += countVisibleAt(htmlStr);
+                  collected.push(...parsed);
+                } else {
+                  const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
+                  const root = doc.querySelector('.mw-parser-output') || doc.body;
+                  const links = Array.from(root.querySelectorAll('a[href^="/wiki/"]'))
+                    .map(a => decodeURIComponent(a.getAttribute('href').replace(/^\/wiki\//, '').replace(/_/g, ' ')))
+                    .filter(t => !/^(تصنيف|ملف|نقاش|ويكي مصدر|مؤلف|خاص|مساعدة):/.test(t))
+                    .filter(t => t.startsWith(rootTitle) || /(كتاب|باب|فصل)\s/.test(t));
+
+                  for (const lp of [...new Set(links)].slice(0, 60)) {
+                    if (myToken !== activeReaderToken) return null;
+                    const lpRes = await fetch(`https://ar.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(lp)}&prop=text&redirects=1&format=json&origin=*`);
+                    if (!lpRes.ok) continue;
+                    const lpData = await lpRes.json();
+                    const lpHtml = lpData.parse?.text?.['*'] || '';
+                    if (lpHtml) {
+                      rawAtCount += countVisibleAt(lpHtml);
+                      if (rawAtCount > 2) break;
+                      collected.push(...extractChaptersFromWikisourceHtml(lpHtml, lp.split('/').pop()));
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          const finalLen = collected.reduce((sum, c) => sum + c.text.length, 0);
+          if (collected.length > 0 && finalLen >= 1000 && rawAtCount <= 2) {
+            return { matchedTitle: rootTitle, chapters: collected };
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
     async function prepareWikisourceChapters(book, myToken) {
       const sidebar = document.getElementById('readerSidebar');
       const page = document.getElementById('readerPage');
 
       if (!book._wsChapters) {
         sidebar.innerHTML = '<div style="padding:12px; font-weight:700;">⏳ جاري تجهيز الفصول...</div>';
-        page.innerHTML = '<div style="text-align:center; padding:50px;"><h3>⏳ جاري جلب كتاب قصص الأنبياء كاملاً بجميع فصوله من ويكي مصدر...</h3></div>';
+        page.innerHTML = `<div style="text-align:center; padding:50px;"><h3>⏳ جاري جلب كتاب ${book.title} كاملاً بجميع فصوله من ويكي مصدر...</h3></div>`;
 
         try {
           const chapters = [];
-          for (const wsPage of book.wikisourcePages) {
-            const url = `https://ar.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(wsPage)}&prop=text&format=json&origin=*`;
-            const res = await fetch(url);
-            if (!res.ok) continue;
-            const data = await res.json();
-            const htmlStr = data.parse?.text?.['*'] || '';
-            if (!htmlStr) continue;
-
-            const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
-            doc.querySelectorAll('.mw-editsection, .ws-noexport, .noprint, table, style, script, #toc, .toc').forEach(el => el.remove());
-
-            const root = doc.querySelector('.mw-parser-output') || doc.body;
-            let curTitle = wsPage.split('/').pop();
-            let curLines = [];
-
-            const flushSection = () => {
-              const joined = curLines.join('\n\n').trim();
-              if (joined.length > 60) chapters.push({ title: curTitle, text: joined });
-              curLines = [];
-            };
-
-            Array.from(root.children).forEach(node => {
-              const tag = node.tagName;
-              if (/^H[2-4]$/.test(tag) || node.classList?.contains('mw-heading')) {
-                flushSection();
-                curTitle = node.textContent.replace(/\[.*?\]/g, '').trim() || curTitle;
-              } else {
-                const txt = node.textContent.trim();
-                if (txt) curLines.push(txt);
-              }
-            });
-            flushSection();
+          if (Array.isArray(book.wikisourcePages) && book.wikisourcePages.length) {
+            for (const wsPage of book.wikisourcePages) {
+              const url = `https://ar.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(wsPage)}&prop=text&format=json&origin=*`;
+              const res = await fetch(url);
+              if (!res.ok) continue;
+              const data = await res.json();
+              const htmlStr = data.parse?.text?.['*'] || '';
+              if (!htmlStr) continue;
+              chapters.push(...extractChaptersFromWikisourceHtml(htmlStr, wsPage.split('/').pop()));
+            }
+          } else if (Array.isArray(book.wikisourceCandidates) && book.wikisourceCandidates.length) {
+            const found = await resolveDynamicWikisourceChapters(book.wikisourceCandidates, myToken);
+            if (myToken !== activeReaderToken) return;
+            if (found && found.chapters.length) {
+              book._resolvedWsTitle = found.matchedTitle;
+              chapters.push(...found.chapters);
+            }
           }
 
           if (!chapters.length) throw new Error('لم تُستخرج فصول');
           book._wsChapters = chapters;
         } catch (err) {
           if (myToken !== activeReaderToken) return;
+          if (book.archiveId) {
+            await prepareArchiveBookChapters(book, myToken);
+            return;
+          }
           switchReaderView('pdf');
           return;
         }
       }
 
       if (myToken !== activeReaderToken) return;
+      if (book._resolvedWsTitle) {
+        document.getElementById('readerTitle').textContent = book._resolvedWsTitle;
+      }
+
       readerSession.chapters = book._wsChapters.map((c, idx) => ({
         idx,
         title: c.title,
@@ -4167,52 +4415,219 @@
       await renderCurrentReaderChapter(myToken);
     }
 
+    function isPdfArabicTextValid(text) {
+      if (!text) return false;
+      const sample = text.slice(0, 10000).normalize('NFKC');
+      const noSpace = sample.replace(/\s+/g, '');
+      if (noSpace.length < 150) return false;
+      const arChars = (noSpace.match(/[\u0621-\u064A]/g) || []).length;
+      if ((arChars / noSpace.length) < 0.55) return false;
+
+      const tokens = sample.replace(/[\u064B-\u0652\u0670]/g, '').split(/\s+/)
+        .map(t => t.replace(/[^\u0621-\u064A]/g, '')).filter(Boolean);
+      if (tokens.length < 30) return false;
+
+      const singleLetters = tokens.filter(t => t.length === 1 && t !== 'و').length;
+      if ((singleLetters / tokens.length) > 0.12) return false;
+
+      const commonWords = tokens.filter(t =>
+        /^(في|من|على|إلى|الى|عن|أن|ان|إن|ما|لا|قال|الله|كان|هذا|هذه|التي|الذي|بن|أبي|ابي|رضي|عنه|صلى|وسلم|باب|فصل|كتاب)$/.test(t)
+      ).length;
+      return (commonWords / tokens.length) >= 0.04;
+    }
+
+    function cleanArchiveArabicText(raw) {
+      if (!raw) return '';
+      return raw.normalize('NFKC')
+        .replace(/\r/g, '')
+        .replace(/[\u200E\u200F\u202A-\u202E\uFEFF\u00AD]/g, '')
+        .replace(/([\u064B-\u0652\u0670])\1+/g, '$1')
+        .replace(/(^|[\s\d٠-٩()\[\]])[\u064B-\u0652\u0670]+/g, '$1')
+        .replace(/ـ{2,}/g, '')
+        .split('\n')
+        .map(l => l.replace(/[ \t]{2,}/g, ' ').trim())
+        .map(l => l.replace(/^[)\]}*\\/|~^]+\s*\d+\s+/, '• '))
+        .filter(l => !/^[-–—*•()\[\]\d٠-٩\s]{1,12}$/.test(l))
+        .filter(l => !/^(صفحة|ص)\s*[:.]?\s*[\d٠-٩]+$/i.test(l))
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function isGoodChapterHeading(line) {
+      const l = line.trim();
+      if (l.length < 6 || l.length > 62) return false;
+      if (/^[\d٠-٩()\[\]•\-_*.)]/.test(l)) return false;
+      if (/[.،؛:!؟]$/.test(l) || l.includes(':')) return false;
+
+      if (/^(باب|فصل|كتاب|المطلب|المبحث|المسألة|قصة|سيرة|غزوة|الجزء|تمهيد|مقدمة|خاتمة|الفرع|أولاً|ثانياً|ثالثاً)\b/.test(l)) {
+        return true;
+      }
+      const compact = l.replace(/\s+/g, '');
+      const arCount = (compact.match(/[\u0621-\u064A]/g) || []).length;
+      return arCount >= 6 && (arCount / compact.length) >= 0.80 && l.split(/\s+/).length <= 8;
+    }
+
+    function buildSmartArchiveChapters(cleanText) {
+      const paragraphs = cleanText.split('\n');
+      const chapters = [];
+      let curTitle = 'مقدمة الكتاب';
+      let curLines = [];
+      let curLen = 0;
+      let partNum = 1;
+
+      const flush = () => {
+        const body = curLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        if (body.length > 80) {
+          chapters.push({ title: curTitle || `القسم ${partNum}`, text: body });
+          partNum++;
+        }
+        curLines = [];
+        curLen = 0;
+      };
+
+      for (const line of paragraphs) {
+        const trimmed = line.trim();
+        const headingDetected = trimmed && isGoodChapterHeading(trimmed);
+
+        if (headingDetected && curLen >= 2500) {
+          flush();
+          curTitle = trimmed;
+          continue;
+        }
+        if (curLen >= 6800 && trimmed === '') {
+          flush();
+          curTitle = `القسم ${partNum}`;
+          continue;
+        }
+        if (headingDetected && curLen === 0 && curTitle.startsWith('القسم')) {
+          curTitle = trimmed;
+          continue;
+        }
+
+        curLines.push(line);
+        curLen += line.length + 1;
+      }
+      flush();
+
+      if (!chapters.length && cleanText.length > 0) {
+        chapters.push({ title: 'النص الكامل', text: cleanText });
+      }
+      return chapters;
+    }
+
+    async function ensurePdfJsLoaded() {
+      if (window.pdfjsLib) return window.pdfjsLib;
+      await new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload = resolve;
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      return window.pdfjsLib;
+    }
+
+    async function extractPdfTextWithPdfJs(pdfUrl, myToken, statusEl) {
+      try {
+        const pdfjsLib = await ensurePdfJsLoaded();
+        if (myToken !== activeReaderToken) return null;
+
+        const pdf = await pdfjsLib.getDocument({ url: pdfUrl }).promise;
+        const pagesText = [];
+        let arabicTotal = 0;
+
+        for (let p = 1; p <= pdf.numPages; p++) {
+          if (myToken !== activeReaderToken) return null;
+          if (statusEl && (p === 1 || p % 10 === 0)) {
+            statusEl.textContent = `⏳ جاري استخراج النص من صفحات الكتاب (${p} من ${pdf.numPages})...`;
+          }
+
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+
+          const lineMap = new Map();
+          for (const item of content.items) {
+            if (!item.str) continue;
+            const y = Math.round((item.transform?.[5] || 0) / 4) * 4;
+            if (!lineMap.has(y)) lineMap.set(y, []);
+            lineMap.get(y).push(item.str);
+          }
+
+          const pageLines = Array.from(lineMap.entries())
+            .sort((a, b) => b[0] - a[0])
+            .map(entry => entry[1].join(' ').trim())
+            .filter(Boolean);
+
+          const pageStr = pageLines.join('\n').normalize('NFKC');
+          arabicTotal += (pageStr.match(/[\u0621-\u064A]/g) || []).length;
+          pagesText.push(pageStr);
+
+          if (p === 12) {
+            if (arabicTotal < 150 || !isPdfArabicTextValid(pagesText.join('\n\n'))) {
+              return null;
+            }
+          }
+        }
+
+        const fullText = pagesText.join('\n\n');
+        return isPdfArabicTextValid(fullText) ? fullText : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function prepareArchiveBookChapters(book, myToken) {
       const sidebar = document.getElementById('readerSidebar');
       const page = document.getElementById('readerPage');
 
       if (!book._archChapters) {
         sidebar.innerHTML = '<div style="padding:12px; font-weight:700;">⏳ جاري تحليل فصول الكتاب...</div>';
-        page.innerHTML = '<div style="text-align:center; padding:50px;"><h3>⏳ جاري تجهيز صفحات الكتاب وفصوله كاملة من الأرشيف...</h3></div>';
+        page.innerHTML = '<div style="text-align:center; padding:50px;"><h3 id="archiveTxtStatus">⏳ جاري تجهيز صفحات الكتاب وفصوله كاملة من الأرشيف...</h3></div>';
+        const statusEl = document.getElementById('archiveTxtStatus');
+
+        let rawText = '';
+
+        if (book.txtUrl) {
+          try {
+            const res = await fetch(book.txtUrl);
+            if (res.ok) {
+              const txt = await res.text();
+              if (txt.trim().length > 400) rawText = txt;
+            }
+          } catch (e) {}
+        }
 
         if (!book._metaResolved) await resolveSingleBookArchive(book);
         if (myToken !== activeReaderToken) return;
 
-        if (!book.fullTxtUrl) {
-          switchReaderView('pdf');
-          return;
+        if (!rawText && book.fullTxtUrl) {
+          try {
+            const res = await fetch(book.fullTxtUrl);
+            if (res.ok) {
+              const txt = await res.text();
+              if (txt.trim().length > 400) rawText = txt;
+            }
+          } catch (e) {}
         }
 
-        try {
-          const res = await fetch(book.fullTxtUrl);
-          if (!res.ok) throw new Error('فشل');
-          let raw = await res.text();
-          raw = raw.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
-          if (raw.length < 400) throw new Error('نص غير مكتمل');
+        if (!rawText && book.pdfUrl) {
+          if (statusEl) statusEl.textContent = '⏳ جاري استخراج النص من صفحات الكتاب...';
+          const extracted = await extractPdfTextWithPdfJs(book.pdfUrl, myToken, statusEl);
+          if (myToken !== activeReaderToken) return;
+          if (extracted) rawText = extracted;
+        }
 
-          const chapters = [];
-          const step = 6500;
-          let pos = 0;
-          let partNum = 1;
-          while (pos < raw.length) {
-            let end = Math.min(raw.length, pos + step);
-            if (end < raw.length) {
-              const nl = raw.lastIndexOf('\n', end);
-              if (nl > pos + 2500) end = nl;
-            }
-            const chunk = raw.slice(pos, end).trim();
-            const firstLine = chunk.split('\n').find(l => l.trim().length > 6 && l.trim().length < 55) || '';
-            const chTitle = firstLine ? `القسم ${partNum}: ${firstLine.trim()}` : `القسم ${partNum}`;
-            chapters.push({ title: chTitle, text: chunk });
-            pos = end;
-            partNum++;
-          }
-          book._archChapters = chapters;
-        } catch (e) {
+        if (!rawText || rawText.trim().length < 400) {
           if (myToken !== activeReaderToken) return;
           switchReaderView('pdf');
           return;
         }
+
+        const cleaned = cleanArchiveArabicText(rawText);
+        book._archChapters = buildSmartArchiveChapters(cleaned);
       }
 
       if (myToken !== activeReaderToken) return;
@@ -4233,7 +4648,6 @@
       const data = await res.json();
       return data.parse?.text?.['*'] || null;
     }
-
     // فتح القصة كاملةً من كتب أئمة السلف الكبار (قفل التمرير الخلفي التام + تفعيل وضع ورقي الافتراضي)
     async function openUnifiedStory(storyId) {
       const st = storiesData.find(s => s.id === storyId);
@@ -4787,20 +5201,32 @@
       selectSheikh('all', false);
     });
 
-    document.getElementById('favFilterBtn').addEventListener('click', () => {
+  document.getElementById('favFilterBtn').addEventListener('click', () => {
       showFavOnly = !showFavOnly;
+      selectedSheikh = 'all';
+      selectedTopic = 'all';
+      searchQuery = '';
+      visibleCount = 12;
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('#topicChips .chip').forEach(c => c.classList.remove('active'));
+      document.querySelector('#topicChips .chip[data-topic="all"]').classList.add('active');
+      syncSheikhActiveClasses();
       renderLectures();
       document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
     });
-
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.body.classList.toggle('dark');
       localStorage.setItem('manar_dark', document.body.classList.contains('dark') ? '1' : '0');
     });
 
-    document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('menuToggle').addEventListener('click', () => {
       document.getElementById('navLinks').classList.toggle('show');
     });
+
+    function closeMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      if (navLinks) navLinks.classList.remove('show');
+    }
 
     document.querySelectorAll('.modal-backdrop').forEach(m => {
       m.addEventListener('click', (e) => {
@@ -4841,3 +5267,1181 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========================================================================= -->
+<!-- كود مشهد التأمل المرئي الواقعي الفائق (خفيف تماماً + مزامنة كاملة)         -->
+<!-- ========================================================================= -->
+
+<style>
+  /* ضبط موضع زر الطبيعة في مشغل الصوت وتقليص المسافة مع زر التحميل على جميع الشاشات */
+  #playerDock .dock-right {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #playerDock.dock-is-rtl .dock-right {
+    justify-content: flex-start !important;
+  }
+  #playerDock.dock-is-ltr .dock-right {
+    justify-content: flex-end !important;
+  }
+
+  #playerDock .dock-right #btnRelaxScene {
+    order: 1 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  #playerDock .dock-right #dockDownloadBtn {
+    order: 2 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  #playerDock.dock-is-rtl .dock-right .relax-existing-close-btn {
+    order: 99 !important;
+    margin-right: auto !important;
+    margin-left: 0 !important;
+  }
+  #playerDock.dock-is-ltr .dock-right .relax-existing-close-btn {
+    order: -1 !important;
+    margin-right: auto !important;
+    margin-left: 0 !important;
+  }
+
+  .btn-relax-launch {
+    background: linear-gradient(135deg, #105543, #c69636) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    border: 1px solid rgba(255, 216, 130, 0.5) !important;
+    box-shadow: 0 0 12px rgba(198, 150, 54, 0.35) !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    flex-shrink: 0 !important;
+  }
+  .btn-relax-launch:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px rgba(198, 150, 54, 0.6) !important;
+  }
+
+  /* تحسينات الهواتف:
+     - زر التأمل وزر التحميل صغيران بمسافة صغيرة على يمين الخلفية
+     - زر X الفعلي الموجود مسبقاً يبقى بالأسفل في أقصى يسار الخلفية */
+  @media (max-width: 720px) {
+    #playerDock .dock-right.has-existing-close {
+      width: 100% !important;
+    }
+
+    #playerDock .dock-right:not(.has-existing-close) {
+      width: auto !important;
+      margin-left: auto !important;
+      margin-right: 0 !important;
+    }
+    #playerDock.has-direct-close {
+      padding-left: 42px !important;
+    }
+    #playerDock.has-direct-close .relax-existing-close-btn {
+      position: absolute !important;
+      left: 10px !important;
+      bottom: 10px !important;
+      top: auto !important;
+      right: auto !important;
+      margin: 0 !important;
+    }
+
+    .btn-relax-launch {
+      margin: 0 !important;
+      padding: 4px 8px !important;
+      font-size: 0.68rem !important;
+      line-height: 1.1 !important;
+      min-height: 27px !important;
+      height: 27px !important;
+      border-radius: 14px !important;
+    }
+    #playerDock .dock-right .dock-btn:not(.btn-relax-launch):not(.relax-existing-close-btn),
+    #playerDock .dock-right #dockDownloadBtn {
+      margin: 0 !important;
+      padding: 4px 7px !important;
+      min-width: 27px !important;
+      height: 27px !important;
+      font-size: 0.74rem !important;
+      line-height: 1.1 !important;
+    }
+    #playerDock .relax-existing-close-btn {
+      min-width: 27px !important;
+      height: 27px !important;
+      padding: 0 7px !important;
+      font-size: 0.78rem !important;
+    }
+  }
+
+  /* الحاوية الكلية للمشهد: مخفية تماماً خارج شجرة الرسم عند الإغلاق */
+  #relaxSceneModal {
+    position: fixed;
+    inset: 0;
+    z-index: 2800;
+    background: #010408;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  #relaxSceneModal.active {
+    display: flex;
+  }
+
+  #relaxCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+  }
+
+  /* الشريط العلوي واختيار المناظر */
+  .relax-top-bar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    background: linear-gradient(180deg, rgba(1, 4, 8, 0.9) 0%, rgba(1, 4, 8, 0.35) 75%, transparent 100%);
+  }
+
+  .relax-scene-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 6px 4px;
+    flex: 1;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .relax-scene-pills::-webkit-scrollbar { display: none; }
+
+  .scene-pill {
+    background: rgba(15, 23, 36, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+    font-family: 'Cairo', sans-serif;
+    flex-shrink: 0;
+  }
+  .scene-pill:hover,
+  .scene-pill.active {
+    background: linear-gradient(135deg, #c69636, #9f7521);
+    color: #062920;
+    border-color: #ffd882;
+    box-shadow: 0 4px 16px rgba(198, 150, 54, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .relax-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .relax-circle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(15, 23, 36, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .relax-circle-btn:hover {
+    background: #c69636;
+    color: #062920;
+    transform: scale(1.08);
+  }
+
+  /* المشغل السفلي العائم */
+  .relax-bottom-dock {
+    position: relative;
+    z-index: 20;
+    margin-top: auto;
+    padding: 16px 22px 20px;
+    background: linear-gradient(0deg, rgba(2, 6, 12, 0.95) 0%, rgba(2, 6, 12, 0.72) 75%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid rgba(198, 150, 54, 0.35);
+  }
+
+  .relax-dock-content {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .relax-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .relax-titles { min-width: 0; flex: 1; }
+  .relax-titles h4 {
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+  }
+  .relax-titles span {
+    font-size: 0.85rem;
+    color: #ffd882;
+    font-weight: 700;
+  }
+
+  .relax-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .relax-play-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c69636, #ab7e20);
+    color: #062920;
+    font-size: 1.3rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 20px rgba(198, 150, 54, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: none;
+  }
+  .relax-play-btn:hover { transform: scale(1.08); }
+
+  .relax-seek-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: #edf3f0;
+    font-weight: 700;
+  }
+  .relax-seek-row input[type="range"] {
+    flex: 1;
+    accent-color: #c69636;
+    height: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 720px) {
+    .relax-top-bar { padding: 10px 12px; gap: 8px; }
+    .scene-pill { padding: 7px 13px; font-size: 0.78rem; }
+    .relax-circle-btn { width: 34px; height: 34px; font-size: 0.95rem; }
+    .relax-bottom-dock { padding: 12px 14px 16px; }
+    .relax-titles h4 { font-size: 1.15rem; }
+    .relax-play-btn { width: 44px; height: 44px; font-size: 1.1rem; }
+  }
+
+  @media (max-height: 480px) {
+    .relax-top-bar { padding: 6px 12px; }
+    .scene-pill { padding: 5px 12px; font-size: 0.74rem; }
+    .relax-circle-btn { width: 32px; height: 32px; font-size: 0.9rem; }
+    .relax-bottom-dock { padding: 8px 14px 10px; gap: 6px; }
+    .relax-dock-content { gap: 6px; }
+    .relax-titles h4 { font-size: 1.05rem; }
+    .relax-play-btn { width: 38px; height: 38px; font-size: 1rem; }
+  }
+</style>
+
+<!-- عناصر واجهة المشهد -->
+<div id="relaxSceneModal" aria-hidden="true">
+  <canvas id="relaxCanvas" width="1" height="1"></canvas>
+
+  <!-- الشريط العلوي لاختيار المناظر -->
+  <div class="relax-top-bar">
+    <div class="relax-scene-pills" id="relaxScenePillsContainer">
+      <button class="scene-pill active" onclick="switchRelaxScene(0)">🌊 غروب المحيط الحي</button>
+      <button class="scene-pill" onclick="switchRelaxScene(1)">🏜️ كثبان الصحراء والهلال</button>
+      <button class="scene-pill" onclick="switchRelaxScene(2)">☁️ قمم الجبال وبحر السحاب</button>
+    </div>
+    <div class="relax-top-actions">
+      <button class="relax-circle-btn" onclick="toggleSceneFullscreen()" title="ملء الشاشة">⛶</button>
+      <button class="relax-circle-btn" onclick="closeRelaxScene()" title="الرجوع للصفحة">✕</button>
+    </div>
+  </div>
+
+  <!-- شريط التحكم الصوتي -->
+  <div class="relax-bottom-dock">
+    <div class="relax-dock-content">
+      <div class="relax-info-row">
+        <div class="relax-titles">
+          <h4 id="relaxDockTitle">اختر خطبة للاستماع</h4>
+          <span id="relaxDockSheikh">وا إسلاماه</span>
+        </div>
+        <div class="relax-controls-row">
+          <button class="dock-btn" onclick="window._relaxStepAudio('prev')" title="السابق">⏮</button>
+          <button class="relax-play-btn" id="relaxPlayPauseBtn" onclick="if(typeof togglePlayPause==='function') togglePlayPause()">▶</button>
+          <button class="dock-btn" onclick="window._relaxStepAudio('next')" title="التالي">⏭</button>
+        </div>
+      </div>
+
+      <div class="relax-seek-row">
+        <span id="relaxCurTime">00:00</span>
+        <input type="range" id="relaxSeekBar" min="0" max="100" value="0" />
+        <span id="relaxDurTime">00:00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // 1. حقن زر التأمل بجوار زر التحميل وتحديد زر X الموجود مسبقاً مرة واحدة بدون إجهاد للمتصفح
+    let dockReady = false;
+    let initAttempts = 0;
+
+    function injectDockEnhancements() {
+      const playerDock = document.getElementById('playerDock');
+      if (!playerDock) return false;
+
+      const dockRight = playerDock.querySelector('.dock-right');
+
+      if (!playerDock.classList.contains('dock-dir-checked')) {
+        const isRTL = getComputedStyle(dockRight || playerDock).direction === 'rtl';
+        playerDock.classList.add('dock-dir-checked', isRTL ? 'dock-is-rtl' : 'dock-is-ltr');
+      }
+
+      if (dockRight && !document.getElementById('btnRelaxScene')) {
+        const btn = document.createElement('button');
+        btn.id = 'btnRelaxScene';
+        btn.className = 'dock-btn btn-relax-launch';
+        btn.title = 'عرض مشهد تأمل سينمائي حي';
+        btn.innerHTML = '🌿 تأمل الطبيعة';
+        btn.onclick = openRelaxScene;
+        const dlBtn = document.getElementById('dockDownloadBtn');
+        if (dlBtn && dlBtn.parentNode === dockRight) {
+          dockRight.insertBefore(btn, dlBtn);
+        } else if (dlBtn) {
+          dockRight.prepend(btn);
+          dockRight.insertBefore(dlBtn, btn.nextSibling);
+        } else {
+          dockRight.prepend(btn);
+        }
+      }
+
+      if (!playerDock.querySelector('.relax-existing-close-btn')) {
+        const candidates = playerDock.querySelectorAll('button, a');
+        for (const el of candidates) {
+          if (el.id === 'btnRelaxScene' || el.id === 'dockDownloadBtn') continue;
+          if (el.closest('.dock-center')) continue;
+          const txt = (el.textContent || '').trim();
+          const title = (el.getAttribute('title') || el.getAttribute('aria-label') || '').toLowerCase();
+          const cls = (el.className || '').toLowerCase();
+          const id = (el.id || '').toLowerCase();
+          const oncl = (el.getAttribute('onclick') || '').toLowerCase();
+          const isClose =
+            txt === '✕' || txt === '×' || txt === '✖' || txt.toLowerCase() === 'x' ||
+            cls.includes('close') || id.includes('close') || oncl.includes('close') || oncl.includes('hide') ||
+            title.includes('إغلاق') || title.includes('اخفاء') || title.includes('close') || title.includes('hide');
+          if (isClose) {
+            el.classList.add('relax-existing-close-btn');
+            if (dockRight && dockRight.contains(el)) {
+              dockRight.classList.add('has-existing-close');
+            } else {
+              playerDock.classList.add('has-direct-close');
+            }
+            break;
+          }
+        }
+      }
+
+      dockReady = !!document.getElementById('btnRelaxScene');
+      return dockReady;
+    }
+
+    const checkTimer = setInterval(() => {
+      initAttempts++;
+      injectDockEnhancements();
+      bindAudioSync();
+      if ((dockReady && audioBound) || initAttempts > 25) {
+        clearInterval(checkTimer);
+      }
+    }, 350);
+
+    // 2. التمرير الذكي للشريط العلوي (متماثل تماماً يميناً ويساراً)
+    window.switchRelaxScene = function(idx) {
+      relaxSceneIndex = idx;
+      const pillsContainer = document.getElementById('relaxScenePillsContainer');
+      const pills = Array.from(document.querySelectorAll('#relaxScenePillsContainer .scene-pill'));
+
+      pills.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+
+      const btn = pills[idx];
+      if (!btn || !pillsContainer) return;
+
+      const cRect = pillsContainer.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      const nextBtn = pills[idx + 1] || null;
+      const prevBtn = pills[idx - 1] || null;
+      const isRTL = getComputedStyle(pillsContainer).direction === 'rtl';
+      const pad = 16;
+      let deltaX = 0;
+
+      const rightSibling = isRTL ? prevBtn : nextBtn;
+      const leftSibling = isRTL ? nextBtn : prevBtn;
+
+      const clippedLeft = bRect.left < cRect.left + pad;
+      const clippedRight = bRect.right > cRect.right - pad;
+      const leftSiblingHidden = leftSibling && leftSibling.getBoundingClientRect().left < cRect.left + pad;
+      const rightSiblingHidden = rightSibling && rightSibling.getBoundingClientRect().right > cRect.right - pad;
+
+      const inLeftHalf = bRect.left < cRect.left + cRect.width * 0.42;
+      const inRightHalf = bRect.right > cRect.right - cRect.width * 0.42;
+
+      if (clippedLeft || (leftSiblingHidden && inLeftHalf && !clippedRight)) {
+        const targetLeft = leftSibling
+          ? leftSibling.getBoundingClientRect().left - pad
+          : bRect.left - pad;
+        const needed = targetLeft - cRect.left;
+        const safeLimit = bRect.right - (cRect.right - pad);
+        deltaX = Math.max(needed, safeLimit);
+      } else if (clippedRight || (rightSiblingHidden && inRightHalf && !clippedLeft)) {
+        const targetRight = rightSibling
+          ? rightSibling.getBoundingClientRect().right + pad
+          : bRect.right + pad;
+        const needed = targetRight - cRect.right;
+        const safeLimit = bRect.left - (cRect.left + pad);
+        deltaX = Math.min(needed, safeLimit);
+      }
+
+      if (Math.abs(deltaX) > 2) {
+        pillsContainer.scrollBy({ left: deltaX, behavior: 'smooth' });
+      }
+    };
+
+    // 3. مزامنة كاملة للصوت والعنوان واسم الشيخ (تعمل فقط والنافذة مفتوحة)
+    let audioBound = false;
+    let titleObserver = null;
+
+    function syncSceneAudioInfo() {
+      const audio = document.getElementById('mainAudio');
+      const dTitle = document.getElementById('dockTitle');
+      const dSheikh = document.getElementById('dockSheikh');
+      const rTitle = document.getElementById('relaxDockTitle');
+      const rSheikh = document.getElementById('relaxDockSheikh');
+      const curEl = document.getElementById('relaxCurTime');
+      const durEl = document.getElementById('relaxDurTime');
+      const seekEl = document.getElementById('relaxSeekBar');
+      const playBtn = document.getElementById('relaxPlayPauseBtn');
+
+      if (dTitle && rTitle) rTitle.textContent = dTitle.textContent;
+      if (dSheikh && rSheikh) rSheikh.textContent = dSheikh.textContent;
+
+      if (audio) {
+        if (playBtn) playBtn.textContent = audio.paused ? '▶' : '⏸';
+        if (typeof formatTime === 'function') {
+          if (curEl) curEl.textContent = formatTime(audio.currentTime || 0);
+          if (durEl) {
+            durEl.textContent = (audio.duration && isFinite(audio.duration))
+              ? formatTime(audio.duration)
+              : '00:00';
+          }
+        }
+        if (seekEl) {
+          seekEl.value = (audio.duration && isFinite(audio.duration) && audio.duration > 0)
+            ? (audio.currentTime / audio.duration) * 100
+            : 0;
+        }
+      }
+    }
+
+    window._relaxStepAudio = function(dir) {
+      if (dir === 'prev' && typeof playPrev === 'function') playPrev();
+      if (dir === 'next' && typeof playNext === 'function') playNext();
+      syncSceneAudioInfo();
+      setTimeout(() => { if (relaxActive) syncSceneAudioInfo(); }, 50);
+      setTimeout(() => { if (relaxActive) syncSceneAudioInfo(); }, 200);
+    };
+
+    function startTitleObserver() {
+      stopTitleObserver();
+      const dTitle = document.getElementById('dockTitle');
+      const dSheikh = document.getElementById('dockSheikh');
+      if ((!dTitle && !dSheikh) || typeof MutationObserver !== 'function') return;
+
+      titleObserver = new MutationObserver(() => {
+        if (relaxActive) syncSceneAudioInfo();
+      });
+      const opts = { childList: true, characterData: true, subtree: true };
+      if (dTitle) titleObserver.observe(dTitle, opts);
+      if (dSheikh) titleObserver.observe(dSheikh, opts);
+    }
+
+    function stopTitleObserver() {
+      if (titleObserver) {
+        titleObserver.disconnect();
+        titleObserver = null;
+      }
+    }
+
+    function bindAudioSync() {
+      if (audioBound) return;
+      const mainAudio = document.getElementById('mainAudio');
+      const relaxSeek = document.getElementById('relaxSeekBar');
+      if (!mainAudio) return;
+      audioBound = true;
+
+      const onMetaOrTrackChange = () => { if (relaxActive) syncSceneAudioInfo(); };
+      mainAudio.addEventListener('loadstart', onMetaOrTrackChange);
+      mainAudio.addEventListener('loadedmetadata', onMetaOrTrackChange);
+      mainAudio.addEventListener('durationchange', onMetaOrTrackChange);
+      mainAudio.addEventListener('play', onMetaOrTrackChange);
+      mainAudio.addEventListener('playing', onMetaOrTrackChange);
+      mainAudio.addEventListener('pause', onMetaOrTrackChange);
+      mainAudio.addEventListener('ended', onMetaOrTrackChange);
+      mainAudio.addEventListener('timeupdate', () => {
+        if (!relaxActive) return;
+        const curEl = document.getElementById('relaxCurTime');
+        const durEl = document.getElementById('relaxDurTime');
+        const seekEl = document.getElementById('relaxSeekBar');
+        const playBtn = document.getElementById('relaxPlayPauseBtn');
+
+        if (typeof formatTime === 'function') {
+          if (curEl) curEl.textContent = formatTime(mainAudio.currentTime || 0);
+          if (durEl && isFinite(mainAudio.duration)) durEl.textContent = formatTime(mainAudio.duration);
+        }
+        if (seekEl && isFinite(mainAudio.duration) && mainAudio.duration > 0) {
+          seekEl.value = (mainAudio.currentTime / mainAudio.duration) * 100;
+        }
+        if (playBtn) playBtn.textContent = mainAudio.paused ? '▶' : '⏸';
+      });
+
+      if (relaxSeek) {
+        relaxSeek.addEventListener('input', (e) => {
+          if (mainAudio.duration && isFinite(mainAudio.duration)) {
+            mainAudio.currentTime = (e.target.value / 100) * mainAudio.duration;
+          }
+        });
+      }
+    }
+
+    // 4. محرك WebGL GLSL السينمائي (تجميع كسول + تحرير كامل للموارد عند الإغلاق)
+    let relaxActive = false;
+    let relaxSceneIndex = 0;
+    let relaxAnimId = null;
+    let relaxCanvas = null;
+    let gl = null;
+    let programs = [];
+    let quadBuffer = null;
+    let startTime = 0;
+    let ctx2d = null;
+    let resizeObs = null;
+    let safeCenterPx = [0.5, 0.52];
+    let safeScalePx = 500;
+    let listenersBound = false;
+
+    const VERT_SRC = `
+      attribute vec2 a_pos;
+      void main() {
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const GLSL_HEADER = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform vec2 u_res;
+      uniform vec2 u_safeCenter;
+      uniform float u_safeScale;
+      uniform float u_time;
+
+      float invSmooth(float a, float b, float x) {
+        return 1.0 - smoothstep(a, b, x);
+      }
+      vec2 screenUV() {
+        return (gl_FragCoord.xy - u_safeCenter) / max(u_safeScale, 1.0);
+      }
+      float hash11(float p) {
+        p = fract(p * 0.1031);
+        p *= p + 33.33;
+        p *= p + p;
+        return fract(p);
+      }
+      float hash21(vec2 p) {
+        vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.x + p3.y) * p3.z);
+      }
+      vec2 hash22(vec2 p) {
+        vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.xx + p3.yz) * p3.zy);
+      }
+      float noise2(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        float a = hash21(i);
+        float b = hash21(i + vec2(1.0, 0.0));
+        float c = hash21(i + vec2(0.0, 1.0));
+        float d = hash21(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise2(p);
+          p = rot * p * 2.02;
+          a *= 0.5;
+        }
+        return v;
+      }
+      float fbm5(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 5; i++) {
+          v += a * noise2(p);
+          p = rot * p * 2.03;
+          a *= 0.5;
+        }
+        return v;
+      }
+      vec3 aces(vec3 x) {
+        return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+      }
+      float stars(vec2 uv, float scale, float t) {
+        vec2 gv = fract(uv * scale) - 0.5;
+        vec2 id = floor(uv * scale);
+        vec2 h = hash22(id);
+        if (h.x < 0.80) return 0.0;
+        vec2 pos = (h - 0.5) * 0.72;
+        float d = length(gv - pos);
+        float tw = 0.65 + 0.35 * sin(t * (1.4 + h.y * 2.8) + h.x * 40.0);
+        return exp(-d * d * 2400.0) * tw * (0.45 + 0.55 * h.y);
+      }
+    `;
+
+    // 0: غروب المحيط الحي (البداية)
+    const SHADER_OCEAN = GLSL_HEADER + `
+      float wave(vec2 p, float t) {
+        float h = 0.0;
+        float a = 0.28;
+        vec2 d1 = vec2(0.8, 0.6);
+        for (int i = 0; i < 5; i++) {
+          float fi = float(i);
+          float s = sin(dot(p, d1) * (0.9 + fi * 0.55) + t * (1.2 + fi * 0.35));
+          h += a * pow(max(0.5 + 0.5 * s, 0.0), 1.6);
+          p = mat2(0.75, -0.66, 0.66, 0.75) * p * 1.55;
+          a *= 0.52;
+        }
+        return h;
+      }
+
+      vec3 oceanNormal(vec2 p, float dist, float t) {
+        float e = 0.02 + dist * 0.0028;
+        float h0 = wave(p, t);
+        float hx = wave(p + vec2(e, 0.0), t);
+        float hz = wave(p + vec2(0.0, e), t);
+        return normalize(vec3(h0 - hx, e * 1.35, h0 - hz));
+      }
+
+      vec3 skyCol(vec3 rd, vec3 sunDir, float t) {
+        float y = clamp(rd.y, 0.0, 1.0);
+        vec3 zenith = vec3(0.05, 0.09, 0.24);
+        vec3 mid = vec3(0.36, 0.16, 0.34);
+        vec3 hor = vec3(0.98, 0.46, 0.18);
+        vec3 col = mix(hor, mix(mid, zenith, smoothstep(0.12, 0.65, y)), smoothstep(0.0, 0.28, y));
+
+        if (rd.y > 0.01) {
+          vec2 cuv = rd.xz / (rd.y + 0.14);
+          float cl = fbm5(cuv * 0.35 + vec2(t * 0.025, t * 0.01));
+          float clMask = smoothstep(0.48, 0.82, cl) * smoothstep(0.01, 0.18, rd.y);
+          vec3 clCol = mix(vec3(0.28, 0.14, 0.28), vec3(1.0, 0.68, 0.35), smoothstep(0.35, 0.9, dot(rd, sunDir) * 0.5 + 0.5));
+          col = mix(col, clCol, clMask * 0.55);
+        }
+
+        float sunDot = max(dot(rd, sunDir), 0.0);
+        col += vec3(1.0, 0.55, 0.2) * pow(sunDot, 10.0) * 0.55;
+        col += vec3(1.0, 0.88, 0.65) * pow(sunDot, 220.0) * 2.2;
+        col += vec3(1.0, 0.95, 0.85) * smoothstep(0.9988, 0.9994, sunDot) * 2.5;
+        return col;
+      }
+
+      void main() {
+        vec2 uv = screenUV();
+        float t = u_time;
+        vec3 ro = vec3(0.0, 2.4, t * 0.9);
+        vec3 rd = normalize(vec3(uv.x, uv.y - 0.04, 1.38));
+        vec3 sunDir = normalize(vec3(0.10 * sin(t * 0.08), 0.10, 1.0));
+
+        vec3 col = skyCol(rd, sunDir, t);
+
+        if (rd.y < -0.002) {
+          float dist = -ro.y / rd.y;
+          vec3 pos = ro + rd * dist;
+          vec3 n = oceanNormal(pos.xz, dist, t);
+          vec3 refl = reflect(rd, n);
+          refl.y = abs(refl.y);
+
+          float fresnel = 0.03 + 0.97 * pow(max(1.0 - max(dot(-rd, n), 0.0), 0.0), 5.0);
+          vec3 skyR = skyCol(refl, sunDir, t);
+          vec3 deepWater = vec3(0.01, 0.08, 0.13) + vec3(0.02, 0.16, 0.18) * max(n.z, 0.0);
+          vec3 water = mix(deepWater, skyR, clamp(fresnel * 0.9, 0.0, 1.0));
+
+          float spec = pow(max(dot(refl, sunDir), 0.0), 160.0);
+          water += vec3(1.0, 0.78, 0.42) * spec * 3.8;
+
+          float fog = exp(-dist * 0.009);
+          col = mix(col, water, fog);
+        }
+
+        col = aces(col * 1.05);
+        gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0);
+      }
+    `;
+
+    // 1: كثبان الصحراء والهلال تحت سماء الغسق
+    const SHADER_DESERT = GLSL_HEADER + `
+      float duneH(vec2 p) {
+        float w = fbm(p * 0.16) * 2.6;
+        float r1 = 1.0 - abs(sin(p.x * 0.32 + p.y * 0.18 + w));
+        float r2 = 1.0 - abs(sin(p.x * 0.14 - p.y * 0.24 + w * 0.6));
+        return pow(max(r1, 0.0), 1.5) * 1.35 + pow(max(r2, 0.0), 1.7) * 0.9 + fbm(p * 0.09) * 0.8;
+      }
+
+      vec3 duneNorm(vec2 p) {
+        float e = 0.04;
+        float h = duneH(p);
+        float hx = duneH(p + vec2(e, 0.0));
+        float hz = duneH(p + vec2(0.0, e));
+        float rip = sin(p.x * 22.0 + fbm(p * 2.5) * 4.0) * 0.008;
+        return normalize(vec3(h - hx + rip, e * 1.2, h - hz));
+      }
+
+      void main() {
+        vec2 uv = screenUV();
+        float t = u_time;
+        vec3 ro = vec3(t * 0.35, 3.0, t * 0.45);
+        vec3 rd = normalize(vec3(uv.x, uv.y - 0.06, 1.38));
+        vec3 sunDir = normalize(vec3(-0.55, 0.16, 0.82));
+
+        vec3 sky = mix(vec3(0.94, 0.45, 0.18), vec3(0.06, 0.07, 0.22), smoothstep(-0.02, 0.45, rd.y));
+        sky += vec3(1.0, 0.68, 0.32) * pow(max(dot(rd, sunDir), 0.0), 8.0) * 0.55;
+        sky += vec3(0.9, 0.94, 1.0) * stars(uv + vec2(t * 0.001, 0.0), 36.0, t) * smoothstep(0.08, 0.38, uv.y);
+
+        vec2 mPos = uv - vec2(0.22, 0.23);
+        float m1 = invSmooth(0.046, 0.050, length(mPos));
+        float m2 = smoothstep(0.043, 0.047, length(mPos - vec2(-0.017, 0.012)));
+        float crescent = m1 * m2;
+        float mGlow = exp(-length(mPos) * 14.0) * 0.34;
+        sky += vec3(1.0, 0.93, 0.78) * (crescent * 1.6 + mGlow);
+
+        vec3 col = sky;
+        float dist = 0.2;
+        bool hit = false;
+        for (int i = 0; i < 44; i++) {
+          vec3 p = ro + rd * dist;
+          float h = duneH(p.xz);
+          float diff = p.y - h;
+          if (diff < 0.03) {
+            hit = true;
+            break;
+          }
+          dist += max(diff * 0.55, 0.065);
+          if (dist > 34.0) break;
+        }
+
+        if (hit) {
+          vec3 p = ro + rd * dist;
+          vec3 n = duneNorm(p.xz);
+          float diffL = max(dot(n, sunDir), 0.0);
+          float rim = pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0), 3.0);
+          vec3 sandLit = vec3(0.95, 0.56, 0.24);
+          vec3 sandShad = vec3(0.18, 0.09, 0.19);
+          vec3 sand = mix(sandShad, sandLit, diffL) + vec3(1.0, 0.75, 0.4) * rim * diffL * 0.35;
+          float fog = exp(-dist * 0.045);
+          col = mix(sky, sand, fog);
+        }
+
+        col = aces(col * 1.1);
+        gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0);
+      }
+    `;
+
+    // 2: قمم الجبال وبحر السحاب الذهبي
+    const SHADER_CLOUDS = GLSL_HEADER + `
+      void main() {
+        vec2 uv = screenUV();
+        float t = u_time;
+
+        vec2 sunPos = vec2(-0.16, 0.21);
+        float sd = length(uv - sunPos);
+
+        vec3 sky = mix(vec3(0.98, 0.62, 0.36), vec3(0.13, 0.22, 0.48), smoothstep(-0.15, 0.52, uv.y));
+        sky = mix(sky, vec3(0.95, 0.48, 0.38), smoothstep(-0.05, 0.22, uv.y) * 0.35);
+        sky += vec3(1.0, 0.84, 0.56) * exp(-sd * 3.8) * 0.85;
+        sky += vec3(1.0, 0.96, 0.88) * exp(-sd * 22.0) * 1.6;
+
+        vec2 dirS = uv - sunPos;
+        float ang = atan(dirS.y, dirS.x);
+        float rays = 0.5 + 0.5 * sin(ang * 9.0 + t * 0.12) * sin(ang * 14.0 - t * 0.08);
+        sky += vec3(1.0, 0.82, 0.55) * pow(max(rays, 0.0), 3.0) * exp(-sd * 2.2) * 0.28;
+
+        vec3 col = sky;
+
+        for (int m = 0; m < 2; m++) {
+          float fm = float(m);
+          float mScale = 1.6 + fm * 1.1;
+          float mBase = 0.02 - fm * 0.09;
+          float ridge = fbm(vec2(uv.x * mScale + fm * 5.4, 2.1 + fm * 3.0)) * (0.22 - fm * 0.04);
+          float sharp = abs(sin(uv.x * (2.5 + fm) + fbm(vec2(uv.x * 2.0, fm)) * 2.5)) * 0.06;
+          float mh = mBase + ridge + sharp;
+          float mMask = invSmooth(mh - 0.004, mh + 0.004, uv.y);
+
+          float slope = fbm(vec2((uv.x + 0.02) * mScale + fm * 5.4, 2.1 + fm * 3.0)) - ridge / (0.22 - fm * 0.04);
+          vec3 mDark = mix(vec3(0.16, 0.18, 0.32), vec3(0.08, 0.09, 0.18), fm);
+          vec3 mLit = vec3(0.95, 0.64, 0.38);
+          vec3 mCol = mix(mDark, mLit, smoothstep(-0.02, 0.06, -slope) * 0.65);
+          mCol = mix(mCol, sky * 0.9, 0.32 - fm * 0.14);
+          col = mix(col, mCol, mMask);
+        }
+
+        for (int i = 0; i < 5; i++) {
+          float fi = float(i);
+          float depth = fi / 4.0;
+          float speed = 0.035 + fi * 0.022;
+          float baseY = -0.02 - fi * 0.085;
+          float freq = 1.8 + fi * 0.55;
+
+          vec2 cp = vec2(uv.x * freq + t * speed + fi * 3.1, uv.y * 2.4 + fi * 2.3);
+          float puff = fbm5(cp);
+          float topEdge = baseY + puff * (0.19 + fi * 0.025);
+
+          float cAlpha = invSmooth(topEdge - 0.055, topEdge + 0.015, uv.y);
+          float detail = fbm(cp * 2.1 + vec2(t * 0.02, 0.0));
+
+          float sunEdge = smoothstep(topEdge - 0.09, topEdge + 0.01, uv.y);
+          vec3 cShadow = mix(vec3(0.32, 0.30, 0.48), vec3(0.18, 0.19, 0.33), depth);
+          vec3 cMid = mix(vec3(0.88, 0.66, 0.56), vec3(0.75, 0.56, 0.54), depth);
+          vec3 cGold = vec3(1.0, 0.90, 0.72);
+
+          vec3 cCol = mix(cShadow, cMid, smoothstep(0.25, 0.75, detail));
+          cCol = mix(cCol, cGold, sunEdge * (0.65 + 0.35 * exp(-sd * 2.5)));
+
+          col = mix(col, cCol, cAlpha * (0.72 + 0.25 * depth));
+        }
+
+        float vig = 1.0 - 0.18 * dot(uv, uv);
+        col = aces(col * max(vig, 0.45) * 1.1);
+        gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0);
+      }
+    `;
+
+    const SHADER_SOURCES = [
+      SHADER_OCEAN,
+      SHADER_DESERT,
+      SHADER_CLOUDS
+    ];
+
+    function compileShader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.warn('Shader compile error:', gl.getShaderInfoLog(s));
+        gl.deleteShader(s);
+        return null;
+      }
+      return s;
+    }
+
+    function buildProgram(fragSrc) {
+      const vs = compileShader(gl.VERTEX_SHADER, VERT_SRC);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fragSrc);
+      if (!vs || !fs) {
+        if (vs) gl.deleteShader(vs);
+        if (fs) gl.deleteShader(fs);
+        return null;
+      }
+      const p = gl.createProgram();
+      gl.attachShader(p, vs);
+      gl.attachShader(p, fs);
+      gl.linkProgram(p);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        console.warn('Program link error:', gl.getProgramInfoLog(p));
+        gl.deleteProgram(p);
+        return null;
+      }
+      return {
+        prog: p,
+        aPos: gl.getAttribLocation(p, 'a_pos'),
+        uRes: gl.getUniformLocation(p, 'u_res'),
+        uSafeCenter: gl.getUniformLocation(p, 'u_safeCenter'),
+        uSafeScale: gl.getUniformLocation(p, 'u_safeScale'),
+        uTime: gl.getUniformLocation(p, 'u_time')
+      };
+    }
+
+    function getOrBuildProgram(idx) {
+      if (!gl) return null;
+      if (!programs[idx] && SHADER_SOURCES[idx]) {
+        programs[idx] = buildProgram(SHADER_SOURCES[idx]);
+      }
+      return programs[idx] || null;
+    }
+
+    function onOrientationResize() {
+      if (relaxActive) setTimeout(resizeCanvas, 120);
+    }
+    function onFullscreenResize() {
+      if (relaxActive) setTimeout(resizeCanvas, 80);
+    }
+
+    function initEngine() {
+      relaxCanvas = document.getElementById('relaxCanvas');
+      if (!relaxCanvas) return;
+
+      gl = relaxCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'default' })
+        || relaxCanvas.getContext('experimental-webgl');
+
+      if (gl) {
+        quadBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        programs = new Array(SHADER_SOURCES.length).fill(null);
+      } else {
+        ctx2d = relaxCanvas.getContext('2d');
+      }
+
+      resizeCanvas();
+
+      if (!listenersBound) {
+        listenersBound = true;
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', onOrientationResize);
+        document.addEventListener('fullscreenchange', onFullscreenResize);
+      }
+
+      const modal = document.getElementById('relaxSceneModal');
+      if (modal && typeof ResizeObserver === 'function' && !resizeObs) {
+        resizeObs = new ResizeObserver(resizeCanvas);
+        resizeObs.observe(modal);
+      }
+    }
+
+    function destroyEngine() {
+      if (listenersBound) {
+        listenersBound = false;
+        window.removeEventListener('resize', resizeCanvas);
+        window.removeEventListener('orientationchange', onOrientationResize);
+        document.removeEventListener('fullscreenchange', onFullscreenResize);
+      }
+      if (resizeObs) {
+        resizeObs.disconnect();
+        resizeObs = null;
+      }
+      if (gl) {
+        programs.forEach(p => { if (p && p.prog) gl.deleteProgram(p.prog); });
+        if (quadBuffer) gl.deleteBuffer(quadBuffer);
+        const loseExt = gl.getExtension('WEBGL_lose_context');
+        if (loseExt) loseExt.loseContext();
+      }
+      gl = null;
+      ctx2d = null;
+      programs = [];
+      quadBuffer = null;
+
+      if (relaxCanvas && relaxCanvas.parentNode) {
+        const fresh = document.createElement('canvas');
+        fresh.id = 'relaxCanvas';
+        fresh.width = 1;
+        fresh.height = 1;
+        relaxCanvas.parentNode.replaceChild(fresh, relaxCanvas);
+        relaxCanvas = fresh;
+      }
+    }
+
+    function resizeCanvas() {
+      if (!relaxActive || !relaxCanvas) return;
+      const modal = document.getElementById('relaxSceneModal');
+      const cssW = (modal && modal.clientWidth) ? modal.clientWidth : window.innerWidth;
+      const cssH = (modal && modal.clientHeight) ? modal.clientHeight : window.innerHeight;
+      if (!cssW || !cssH) return;
+
+      const dpr = gl ? Math.min(window.devicePixelRatio || 1, 1.05) : Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.floor(cssW * dpr);
+      const h = Math.floor(cssH * dpr);
+      if (relaxCanvas.width !== w || relaxCanvas.height !== h) {
+        relaxCanvas.width = w;
+        relaxCanvas.height = h;
+      }
+
+      const topBar = modal ? modal.querySelector('.relax-top-bar') : null;
+      const botDock = modal ? modal.querySelector('.relax-bottom-dock') : null;
+      const topH = topBar ? topBar.offsetHeight : 60;
+      const botH = botDock ? botDock.offsetHeight : 110;
+      const safeH = Math.max(cssH - topH - botH, cssH * 0.42);
+      const centerFromBottomCss = botH + safeH * 0.5;
+
+      safeCenterPx = [w * 0.5, centerFromBottomCss * dpr];
+      safeScalePx = Math.min(cssW * 0.94, safeH * 1.18) * dpr;
+
+      if (gl) gl.viewport(0, 0, w, h);
+    }
+
+    function renderLoop(now) {
+      if (!relaxActive) return;
+      if (!startTime) startTime = now;
+      const elapsed = (now - startTime) * 0.001;
+
+      if (gl) {
+        const pInfo = getOrBuildProgram(relaxSceneIndex);
+        if (pInfo) {
+          gl.useProgram(pInfo.prog);
+          gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+          gl.enableVertexAttribArray(pInfo.aPos);
+          gl.vertexAttribPointer(pInfo.aPos, 2, gl.FLOAT, false, 0, 0);
+          gl.uniform2f(pInfo.uRes, relaxCanvas.width, relaxCanvas.height);
+          gl.uniform2f(pInfo.uSafeCenter, safeCenterPx[0], safeCenterPx[1]);
+          gl.uniform1f(pInfo.uSafeScale, safeScalePx);
+          gl.uniform1f(pInfo.uTime, elapsed);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+      } else if (ctx2d) {
+        const w = relaxCanvas.width, h = relaxCanvas.height;
+        const g = ctx2d.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#040b18');
+        g.addColorStop(1, '#0d2b3e');
+        ctx2d.fillStyle = g;
+        ctx2d.fillRect(0, 0, w, h);
+      }
+
+      relaxAnimId = requestAnimationFrame(renderLoop);
+    }
+
+    // 5. فتح وإغلاق النافذة مع حفظ واستعادة حالة الصفحة وتحرير الموارد كلياً
+    let savedHtmlOverflow = null;
+    let savedBodyOverflow = null;
+
+    window.openRelaxScene = function() {
+      const modal = document.getElementById('relaxSceneModal');
+      if (!modal) return;
+
+      if (savedHtmlOverflow === null) {
+        savedHtmlOverflow = document.documentElement.style.overflow;
+        savedBodyOverflow = document.body.style.overflow;
+      }
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('active');
+      relaxActive = true;
+      syncSceneAudioInfo();
+      startTitleObserver();
+
+      if (!gl && !ctx2d) initEngine();
+      requestAnimationFrame(resizeCanvas);
+
+      cancelAnimationFrame(relaxAnimId);
+      startTime = 0;
+      relaxAnimId = requestAnimationFrame(renderLoop);
+    };
+
+    window.closeRelaxScene = function() {
+      const modal = document.getElementById('relaxSceneModal');
+      if (!modal) return;
+
+      relaxActive = false;
+      cancelAnimationFrame(relaxAnimId);
+      relaxAnimId = null;
+      stopTitleObserver();
+
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      // تحرير الذاكرة وكرت الشاشة والمستمعين بالكامل عند الإغلاق
+      destroyEngine();
+
+      const anyOtherModal = document.querySelectorAll('.modal-backdrop.open').length > 0;
+      if (!anyOtherModal) {
+        document.documentElement.style.overflow = savedHtmlOverflow !== null ? savedHtmlOverflow : '';
+        document.body.style.overflow = savedBodyOverflow !== null ? savedBodyOverflow : '';
+      }
+      savedHtmlOverflow = null;
+      savedBodyOverflow = null;
+    };
+
+    window.toggleSceneFullscreen = function() {
+      const modal = document.getElementById('relaxSceneModal');
+      if (!document.fullscreenElement) {
+        if (modal.requestFullscreen) modal.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    };
+  })();
+</script>
+<!-- ========================================================================= -->
+<!-- نهاية كود مشهد التأمل المرئي الواقعي الفائق                                 -->
+<!-- ========================================================================= -->

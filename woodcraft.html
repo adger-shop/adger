@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أدجر برو | استوديو الذكاء الاصطناعي للغرف والنجارة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --soft: #efe8dd;
+      --primary: #a85d20;
+      --primary-2: #c97a38;
+      --ai: #2563eb;
+      --ai-2: #4f46e5;
+      --ai-soft: #eef4ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e4dbce;
+      --shadow: 0 12px 34px rgba(30, 41, 59, 0.07);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1220px; margin: auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--primary); }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav-links a { font-size: 0.9rem; font-weight: 700; color: var(--muted); transition: .2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      min-height: 44px; padding: 10px 18px; border-radius: 13px; font-weight: 700; font-size: 0.92rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: .22s;
+    }
+    .btn-ai { background: linear-gradient(135deg, var(--ai), var(--ai-2)); color: #fff; box-shadow: 0 8px 22px rgba(37,99,235,0.22); }
+    .btn-ai:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary-2), var(--primary)); color: #fff; box-shadow: 0 8px 20px rgba(168,93,32,0.18); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-soft { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { border-color: var(--primary); color: var(--primary); }
+
+    .container { max-width: 1220px; margin: auto; padding: 20px 16px 50px; }
+
+    /* Hero Upload Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fbf7f1 100%);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+      background: var(--ai-soft); color: var(--ai); border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; margin-bottom: 8px;
+    }
+    .hero-card h1 { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 900; line-height: 1.35; }
+    .hero-card h1 span { color: var(--primary); }
+    .hero-card p { color: var(--muted); font-size: 0.94rem; margin-top: 4px; max-width: 620px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Main Card */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 22px;
+    }
+
+    /* Scanner Grid */
+    .scanner-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 920px) {
+      .scanner-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    /* Image Stage & Loading Overlay */
+    .stage {
+      position: relative; background: #faf7f2; border: 2px dashed #cfc5b6;
+      border-radius: 18px; min-height: 360px; display: flex; align-items: center;
+      justify-content: center; overflow: hidden; flex-direction: column;
+    }
+    #roomCanvas { width: 100%; height: auto; max-height: 540px; object-fit: contain; display: none; cursor: crosshair; }
+    #cameraVideo { width: 100%; max-height: 440px; display: none; border-radius: 14px; }
+    .empty-msg { text-align: center; padding: 32px 18px; color: var(--muted); cursor: pointer; width: 100%; }
+
+    .loading-overlay {
+      position: absolute; inset: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(8px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+    }
+    .spinner-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 5px solid #dbeafe; border-top-color: var(--ai);
+      animation: spin 0.9s linear infinite; margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .countdown-badge {
+      background: var(--ai); color: #fff; padding: 5px 16px; border-radius: 999px;
+      font-weight: 800; font-size: 0.95rem; margin: 8px 0 12px;
+    }
+    .progress-track {
+      width: min(320px, 85%); height: 10px; background: #e2e8f0;
+      border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 10%; background: linear-gradient(90deg, var(--ai), var(--primary-2));
+      transition: width 0.5s ease;
+    }
+
+    .stage-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* Metrics & Panels */
+    .status-pill {
+      background: var(--ai-soft); border: 1px solid #bfdbfe; color: #1e40af;
+      padding: 11px 14px; border-radius: 13px; font-size: 0.88rem; margin-bottom: 12px; font-weight: 700;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .metric { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; }
+    .metric small { display: block; color: var(--muted); font-size: 0.77rem; font-weight: 700; }
+    .metric strong { font-size: 1.08rem; color: var(--primary); }
+
+    .info-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px; margin-bottom: 12px; font-size: 0.88rem;
+    }
+    .det-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 0; border-bottom: 1px dashed var(--border); flex-wrap: wrap;
+    }
+    .det-item:last-child { border-bottom: none; }
+
+    details {
+      margin-top: 12px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 14px; font-size: 0.86rem;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+
+    label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 11px; background: #fcfbf9;
+      border: 1px solid var(--border); color: var(--text); font-family: inherit; font-size: 0.94rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+    /* Dual AI Chat Section */
+    .ai-dual-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .mode-switch {
+      display: flex; background: var(--soft); padding: 4px; border-radius: 14px;
+      border: 1px solid var(--border); gap: 4px; flex-wrap: wrap;
+    }
+    .mode-pill {
+      padding: 8px 15px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      background: transparent; color: var(--muted); transition: .2s;
+    }
+    .mode-pill.active-img { background: var(--ai); color: #fff; }
+    .mode-pill.active-gen { background: var(--primary); color: #fff; }
+
+    .chat-box {
+      height: 350px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;
+    }
+    .msg { max-width: 88%; padding: 11px 15px; border-radius: 15px; font-size: 0.92rem; white-space: pre-line; }
+    .msg-bot { background: #fff; border: 1px solid var(--border); align-self: flex-start; border-top-right-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .msg-user { background: var(--primary); color: #fff; align-self: flex-end; border-top-left-radius: 4px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; background: var(--soft);
+      border: 1px solid var(--border); font-size: 0.8rem; font-weight: 700;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Tabs for Extra AI Features */
+    .tabs-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 9px 15px; border-radius: 12px; background: var(--soft); color: var(--text);
+      font-weight: 700; font-size: 0.88rem; border: 1px solid var(--border);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .mini-card { background: var(--bg); border: 1px solid var(--border); border-radius: 15px; padding: 15px; }
+    .mini-card h4 { color: var(--primary); margin-bottom: 6px; font-size: 1rem; }
+
+    .palette-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    .color-dot { width: 40px; height: 40px; border-radius: 11px; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+    .wood-preview-box {
+      height: 54px; border-radius: 12px; border: 1px solid var(--border); margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    #planCanvas { width: 100%; max-width: 560px; background: #fff; border: 1px solid var(--border); border-radius: 14px; margin: 12px 0; display: block; }
+    #depthPreviewCanvas { max-width: 100%; max-height: 220px; border-radius: 12px; border: 1px solid var(--border); margin-top: 8px; }
+
+    .grid-inputs { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; max-width: 680px; }
+    @media (max-width: 600px) {
+      .grid-inputs { grid-template-columns: 1fr 1fr; }
+      .hero-btns, .stage-tools { width: 100%; }
+      .hero-btns .btn, .hero-btns label { flex: 1; }
+      .card { padding: 15px; }
+    }
+
+    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">🪵 أدجر <span>برو</span></div>
+      <div class="nav-links">
+        <a href="#scanner">📷 تحليل الغرفة</a>
+        <a href="#chatSection">💬 الذكاء الاصطناعي</a>
+        <a href="#toolsSection">🛠️ أدوات النجارة الذكية</a>
+      </div>
+      <label class="btn btn-ai" style="margin:0;">
+        🖼️ رفع صورة غرفة
+        <input type="file" accept="image/*" id="navUpload" style="display:none;" onchange="loadUploadedImage(event)" />
+      </label>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Clean Hero Bar -->
+    <div class="hero-card">
+      <div>
+        <div class="hero-pill">✨ ذكاء اصطناعي مجاني 24/7 — مناسب للهواتف والكمبيوتر</div>
+        <h1>صوّر غرفتك ليحلّلها <span>الذكاء الاصطناعي</span> ويرسم المقاسات بدون تداخل</h1>
+        <p>رفع فوري، عدّاد انتظار حي، كشف السرير والأثاث، ودردشة مزدوجة: ذكاء خاص بالصورة + ذكاء عام لكل أسئلة النجارة وحل المشاكل.</p>
+      </div>
+      <div class="hero-btns">
+        <label class="btn btn-ai" style="margin:0;">
+          🖼️ اختيار صورة
+          <input type="file" accept="image/*" id="imgUpload" style="display:none;" onchange="loadUploadedImage(event)" />
+        </label>
+        <button class="btn btn-primary" onclick="startCamera()">📷 الكاميرا</button>
+        <button class="btn btn-soft" onclick="loadDemoRoom()">🧪 تجربة غرفة</button>
+      </div>
+    </div>
+
+    <!-- 1. Room Scanner & Non-overlapping Annotated Image -->
+    <div class="card scanner-grid" id="scanner">
+      <div>
+        <div class="stage">
+          <video id="cameraVideo" autoplay playsinline></video>
+          <canvas id="roomCanvas"></canvas>
+
+          <div class="empty-msg" id="emptyStage" onclick="document.getElementById('imgUpload').click()">
+            <div style="font-size:3.2rem; margin-bottom:8px;">📸🏠</div>
+            <h3>اضغط هنا لرفع صورة غرفتك</h3>
+            <p style="font-size:0.9rem; margin-top:4px;">سيبدأ التحليل تلقائياً مع عدّاد الانتظار وترسم المقاسات بوضوح فوق الصورة.</p>
+          </div>
+
+          <!-- Animated Loading Overlay inside the image box -->
+          <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner-ring"></div>
+            <h3 id="loadingStageMsg">جاري تحليل الغرفة بالذكاء الاصطناعي...</h3>
+            <div class="countdown-badge">⏳ انتظر تقريباً: <span id="countdownSec">24</span> ثانية</div>
+            <div class="progress-track"><div class="progress-fill" id="loadingProgressBar"></div></div>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:10px;">يقل الوقت تلقائياً بمجرد اكتمال قراءة الأثاث والعمق</p>
+          </div>
+        </div>
+
+        <div class="stage-tools">
+          <button class="btn btn-primary" id="snapBtn" style="display:none;" onclick="takeSnapshot()">📸 التقاط وتحليل</button>
+          <label class="btn btn-soft" style="margin:0;">
+            🔄 صورة أخرى
+            <input type="file" accept="image/*" style="display:none;" onchange="loadUploadedImage(event)" />
+          </label>
+          <button class="btn btn-soft" onclick="window.autoAnalyzeAll()">🤖 إعادة التحليل</button>
+          <button class="btn btn-soft" onclick="detectRoomEdges()">✨ كشف الحدود</button>
+          <button class="btn btn-soft" onclick="copyReport()">📋 نسخ تقرير المقاسات</button>
+        </div>
+
+        <details>
+          <summary>📏 ضبط المقياس يدوياً بمرجع (اختياري للدقة المليمترية)</summary>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:end;">
+            <div style="flex:1; min-width:130px;">
+              <label>المرجع:</label>
+              <select id="refPreset" onchange="updateRefLength()">
+                <option value="210">باب قياسي (210 سم)</option>
+                <option value="60">بلاطة (60 سم)</option>
+                <option value="29.7">ورقة A4 (29.7 سم)</option>
+                <option value="custom">مخصص</option>
+              </select>
+            </div>
+            <div style="width:90px;">
+              <label>سم:</label>
+              <input type="number" id="refCm" value="210" onchange="recalculateManual()" />
+            </div>
+            <button class="btn btn-soft" onclick="setMode('calibrate')">1️⃣ المرجع</button>
+            <button class="btn btn-soft" onclick="setMode('width')">2️⃣ العرض</button>
+            <button class="btn btn-soft" onclick="setMode('height')">3️⃣ الارتفاع</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Written Results Panel -->
+      <div>
+        <div class="status-pill" id="aiStatus">
+          💡 في انتظار رفع صورة... بمجرد الرفع سيعمل الذكاء الاصطناعي تلقائياً!
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><small>نوع الغرفة</small><strong id="roomTypeRes">--</strong></div>
+          <div class="metric"><small>عرض الجدار</small><strong id="widthRes">-- سم</strong></div>
+          <div class="metric"><small>الارتفاع التقديري</small><strong id="heightRes">-- سم</strong></div>
+          <div class="metric"><small>العمق التقديري</small><strong id="depthRes">-- متر</strong></div>
+        </div>
+
+        <div class="info-box" id="detectedList">
+          <strong>🔎 العناصر والمقاسات المكتشفة (كتابةً):</strong>
+          <div style="color:var(--muted); margin-top:4px;">ارفع صورة لتظهر تفاصيل السرير والأثاث وموقع كل قطعة ومقاسها هنا.</div>
+        </div>
+
+        <div class="info-box" id="aiRoomAdvice">
+          <strong>🪵 التوصية الهندسية لغرفتك:</strong>
+          <div style="color:var(--muted); margin-top:4px;">سيتم تحليل المساحة المتاحة واقتراح الأثاث المناسب لها.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Dual AI Chat Section (Image-Only AI vs General Expert AI) -->
+    <div class="card" id="chatSection">
+      <div class="ai-dual-header">
+        <div>
+          <h2 style="font-size:1.35rem; font-weight:800;">💬 الذكاء الاصطناعي التفاعلي</h2>
+          <p style="font-size:0.88rem; color:var(--muted);">اختر وضع الدردشة المناسب لسؤالك:</p>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-pill active-img" id="btnModeImg" onclick="setChatMode('image')">📸 ذكاء الصورة فقط</button>
+          <button class="mode-pill" id="btnModeGen" onclick="setChatMode('general')">🧠 الذكاء العام (أي سؤال تماماً)</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div class="chips" id="chatChips" style="margin:0;"></div>
+        <button class="btn btn-soft" style="min-height:36px; padding:6px 12px; font-size:0.8rem; display:none;" onclick="toggleApiBox()">⚙️ إعدادات متقدمة</button>
+      </div>
+
+      <div id="apiConfigBox" style="display:none; background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:12px; margin-bottom:12px; font-size:0.84rem;">
+        <label>مفتاح Groq API مجاني (من console.groq.com) لردود GPT-OSS المتقدمة في كل موضوعات العالم:</label>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <input type="password" id="groqKeyInput" placeholder="gsk_..." />
+          <button class="btn btn-primary" onclick="saveGroqKey()">حفظ</button>
+        </div>
+      </div>
+
+      <div class="chat-box" id="chatBox">
+        <div class="msg msg-bot">أهلاً بك في **ذكاء الصورة** 📸
+هنا يمكنك سؤالي عن أي شيء داخل الصورة التي رفعتها: محتوياتها، أبعاد السرير والأثاث، أماكنها (يمين/يسار/وسط)، ألوان الغرفة، أو هل يتسع المكان لدولاب أو مكتب!
+*(وإذا أردت سؤالاً عاماً عن أي شيء حرفياً مثل أي ذكاء اصطناعي، اضغط على زر **"🧠 الذكاء العام"** بالأعلى).*</div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="chatInput" placeholder="اسأل عن الصورة الحالية..." onkeypress="if(event.key==='Enter') sendChat()" />
+        <button class="btn btn-ai" onclick="sendChat()">إرسال</button>
+      </div>
+    </div>
+
+    <!-- 3. Extra Smart AI Tools (Tabbed & Clean) -->
+    <div class="card" id="toolsSection">
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="switchTab('tabPlanner', this)">📐 مخطط القص وحاسبة الألواح</button>
+        <button class="tab-btn" onclick="switchTab('tabColors', this)">🎨 مستشار الألوان والخشب والإضاءة</button>
+        <button class="tab-btn" onclick="switchTab('tabDepth', this)">🧠 خريطة العمق 3D وممر الحركة</button>
+      </div>
+
+      <!-- Tab 1: Cut-List + Hardware Estimator -->
+      <div class="tab-panel active" id="tabPlanner">
+        <div class="grid-inputs">
+          <div>
+            <label>القطعة</label>
+            <select id="pType" onchange="generateCutList()">
+              <option value="wardrobe">دولاب ملابس</option>
+              <option value="kitchen">وحدة مطبخ</option>
+              <option value="door">باب خشبي</option>
+              <option value="bookcase">مكتبة</option>
+              <option value="desk">مكتب</option>
+            </select>
+          </div>
+          <div><label>العرض (سم)</label><input type="number" id="pW" value="200" oninput="generateCutList()" /></div>
+          <div><label>الارتفاع (سم)</label><input type="number" id="pH" value="220" oninput="generateCutList()" /></div>
+          <div><label>العمق / السمك (سم)</label><input type="number" id="pD" value="60" oninput="generateCutList()" /></div>
+        </div>
+        <canvas id="planCanvas" width="560" height="220"></canvas>
+        <div class="info-box" id="cutList"></div>
+        <button class="btn btn-soft" onclick="window.print()">🖨️ طباعة خطة التنفيذ</button>
+      </div>
+
+      <!-- Tab 2: Colors & Interactive Wood Visualizer -->
+      <div class="tab-panel" id="tabColors">
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>🎨 ألوان غرفتك الحقيقية</h4>
+            <p style="font-size:0.85rem; color:var(--muted);">الألوان المستخرجة تلقائياً من الصورة:</p>
+            <div class="palette-row" id="paletteRow"><span style="color:var(--muted);">ارفع صورة أولاً.</span></div>
+          </div>
+          <div class="mini-card">
+            <h4>🪵 الخشب الأنسب لغرفتك</h4>
+            <p id="colorText" style="font-size:0.88rem;">سيظهر اقتراح الخشب المتناسق تلقائياً بعد رفع الصورة.</p>
+            <div class="wood-preview-box" id="woodSwatchPreview" style="background:#b46927;">بلوط دافئ (Oak)</div>
+          </div>
+          <div class="mini-card">
+            <h4>💡 توصية الإضاءة والستائر</h4>
+            <p id="lightText" style="font-size:0.88rem;">سيتم تحليل إضاءة الصورة لاقتراح درجة الإضاءة (Kelvin) وألوان الستائر.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Depth Map & Ergonomics -->
+      <div class="tab-panel" id="tabDepth">
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>🧠 خريطة العمق البصرية 3D</h4>
+            <p style="font-size:0.85rem; color:var(--muted);">الأفتح/الأدفأ أقرب للكاميرا، والأزرق الداكن أبعد.</p>
+            <canvas id="depthPreviewCanvas"></canvas>
+          </div>
+          <div class="mini-card">
+            <h4>🚶 فحص ممر الحركة والاتساع</h4>
+            <p id="ergoDetail" style="font-size:0.9rem;">ارفع صورة لمعرفة نسبة امتلاء الغرفة وهل ممر الحركة مريح (70+ سم).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>أدجر برو — ذكاء اصطناعي متكامل لتحليل الغرف والنجارة</footer>
+
+  <script>
+    const canvas = document.getElementById('roomCanvas');
+    const ctx = canvas.getContext('2d');
+    const video = document.getElementById('cameraVideo');
+    let stream = null, baseImage = null, currentMode = null, tempPoint = null;
+    let chatMode = 'image';
+    const manualLines = { calibrate: null, width: null, height: null };
+
+    window.roomReport = {
+      analyzed: false, roomType: 'غير محدد', wallW: 0, wallH: 0, depthM: 0,
+      items: [], woodAdvice: '', lightAdvice: '', brightnessLabel: ''
+    };
+
+    const labelAr = {
+      'chair': 'كرسي', 'couch': 'كنبة', 'bed': 'سرير', 'dining table': 'طاولة',
+      'tv': 'تلفاز', 'potted plant': 'نبات زينة', 'refrigerator': 'ثلاجة',
+      'oven': 'فرن', 'sink': 'حوض', 'microwave': 'ميكروويف', 'book': 'كتب',
+      'laptop': 'مكتب', 'clock': 'ساعة', 'vase': 'ديكور', 'person': 'شخص',
+      'bench': 'مقعد', 'toilet': 'حمام'
+    };
+
+    const refSizeMap = {
+      'bed': { axis: 'w', cm: 185, stdDesc: 'قياسي ~180×200 سم' },
+      'couch': { axis: 'w', cm: 205, stdDesc: 'قياسي ~200×90 سم' },
+      'dining table': { axis: 'w', cm: 145, stdDesc: 'ارتفاع قياسي 75 سم' },
+      'chair': { axis: 'h', cm: 85, stdDesc: 'ارتفاع قياسي 85 سم' },
+      'tv': { axis: 'w', cm: 115, stdDesc: 'شاشة ~50 بوصة' },
+      'refrigerator': { axis: 'h', cm: 175, stdDesc: 'ارتفاع 175 سم' },
+      'oven': { axis: 'h', cm: 85, stdDesc: 'ارتفاع 85 سم' },
+      'sink': { axis: 'h', cm: 85, stdDesc: 'ارتفاع 85 سم' },
+      'person': { axis: 'h', cm: 170, stdDesc: 'مرجع ~170 سم' }
+    };
+
+    /* ======= Loading Countdown Controller ======= */
+    let countdownTimer = null;
+    window.startLoadingOverlay = function (firstRun) {
+      const ov = document.getElementById('loadingOverlay');
+      const secEl = document.getElementById('countdownSec');
+      const msgEl = document.getElementById('loadingStageMsg');
+      const barEl = document.getElementById('loadingProgressBar');
+      ov.style.display = 'flex';
+      let total = firstRun ? 24 : 5;
+      let rem = total;
+      secEl.innerText = rem;
+      barEl.style.width = '8%';
+
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        if (rem > 1) rem--;
+        secEl.innerText = rem;
+        barEl.style.width = Math.min(94, Math.round(((total - rem) / total) * 86) + 8) + '%';
+        if (rem > 14) msgEl.innerText = 'جاري تجهيز نماذج الذكاء الاصطناعي (أول مرة فقط)...';
+        else if (rem > 5) msgEl.innerText = 'جاري قراءة الأثاث وعمق الغرفة...';
+        else msgEl.innerText = 'جاري رسم المقاسات بدقة دون تداخل...';
+      }, 1000);
+    };
+
+    window.stopLoadingOverlay = function () {
+      clearInterval(countdownTimer);
+      document.getElementById('loadingProgressBar').style.width = '100%';
+      setTimeout(() => { document.getElementById('loadingOverlay').style.display = 'none'; }, 220);
+    };
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    }
+
+    async function startCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = stream; video.style.display = 'block'; canvas.style.display = 'none';
+        document.getElementById('emptyStage').style.display = 'none';
+        document.getElementById('snapBtn').style.display = 'inline-flex';
+      } catch { alert('تعذر فتح الكاميرا. يمكنك رفع صورة من جهازك.'); }
+    }
+
+    function takeSnapshot() {
+      const t = document.createElement('canvas');
+      t.width = video.videoWidth; t.height = video.videoHeight;
+      t.getContext('2d').drawImage(video, 0, 0);
+      if (stream) stream.getTracks().forEach(tr => tr.stop());
+      video.style.display = 'none'; document.getElementById('snapBtn').style.display = 'none';
+      const img = new Image(); img.onload = () => setCanvasImage(img); img.src = t.toDataURL('image/png');
+    }
+
+    function loadUploadedImage(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => { const img = new Image(); img.onload = () => setCanvasImage(img); img.src = ev.target.result; };
+      r.readAsDataURL(file);
+    }
+
+    function loadDemoRoom() {
+      const off = document.createElement('canvas'); off.width = 960; off.height = 580;
+      const c = off.getContext('2d');
+      c.fillStyle = '#ece6dc'; c.fillRect(0, 0, 960, 580);
+      c.fillStyle = '#f8f5ef'; c.fillRect(150, 70, 660, 360);
+      c.fillStyle = '#d3be9e'; c.beginPath(); c.moveTo(0, 580); c.lineTo(150, 430); c.lineTo(810, 430); c.lineTo(960, 580); c.closePath(); c.fill();
+      c.fillStyle = '#8d5b36'; c.fillRect(190, 270, 270, 160);
+      c.fillStyle = '#cbd5e1'; c.fillRect(205, 240, 240, 55);
+      c.fillStyle = '#64748b'; c.fillRect(550, 300, 170, 130);
+      const img = new Image(); img.onload = () => setCanvasImage(img); img.src = off.toDataURL();
+    }
+
+    // High-res Canvas with clean outer margins so dimensions NEVER overlap furniture
+    window.imgFrame = { x: 64, y: 14, w: 1000, h: 600 };
+
+    function setCanvasImage(img) {
+      baseImage = img;
+      const targetW = Math.max(1000, Math.min(1300, img.width));
+      const targetH = Math.round((img.height / img.width) * targetW);
+      const marginLeft = 68, marginRight = 18, marginTop = 18, marginBottom = 56;
+
+      window.imgFrame = { x: marginLeft, y: marginTop, w: targetW, h: targetH };
+      canvas.width = targetW + marginLeft + marginRight;
+      canvas.height = targetH + marginTop + marginBottom;
+
+      canvas.style.display = 'block';
+      document.getElementById('emptyStage').style.display = 'none';
+      video.style.display = 'none';
+      manualLines.calibrate = manualLines.width = manualLines.height = null;
+
+      drawCleanBaseCanvas();
+      analyzeColorsFromImage();
+      setTimeout(() => { if (window.autoAnalyzeAll) window.autoAnalyzeAll(); }, 100);
+    }
+
+    window.drawCleanBaseCanvas = function () {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const f = window.imgFrame;
+      ctx.drawImage(baseImage, f.x, f.y, f.w, f.h);
+      ctx.strokeStyle = '#e2d9cb'; ctx.lineWidth = 2;
+      ctx.strokeRect(f.x, f.y, f.w, f.h);
+    };
+
+    /* ======= Non-overlapping Label Engine ======= */
+    window.placedRects = [];
+    function rectsOverlap(a, b) {
+      return !(a.x + a.w + 4 < b.x || b.x + b.w + 4 < a.x || a.y + a.h + 4 < b.y || b.y + b.h + 4 < a.y);
+    }
+
+    window.drawNonOverlappingPill = function (cx, cy, text, bgColor, textColor = '#fff', allowShift = true) {
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.font = 'bold 18px Cairo';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const padX = 14, boxH = 32;
+      const tw = ctx.measureText(text).width + padX * 2;
+      const f = window.imgFrame;
+
+      let x = Math.max(f.x + 6, Math.min(f.x + f.w - tw - 6, cx - tw / 2));
+      let y = Math.max(f.y + 6, Math.min(f.y + f.h - boxH - 6, cy - boxH / 2));
+
+      if (allowShift) {
+        for (let i = 0; i < 16; i++) {
+          const cand = { x, y, w: tw, h: boxH };
+          if (!window.placedRects.some(p => rectsOverlap(cand, p))) {
+            window.placedRects.push(cand);
+            break;
+          }
+          const dir = i % 2 === 0 ? 1 : -1;
+          const offset = Math.ceil((i + 1) / 2) * 36 * dir;
+          y = Math.max(f.y + 6, Math.min(f.y + f.h - boxH - 6, (cy - boxH / 2) + offset));
+        }
+      }
+
+      const r = 9;
+      ctx.fillStyle = bgColor;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.lineTo(x + tw - r, y);
+      ctx.quadraticCurveTo(x + tw, y, x + tw, y + r);
+      ctx.lineTo(x + tw, y + boxH - r);
+      ctx.quadraticCurveTo(x + tw, y + boxH, x + tw - r, y + boxH);
+      ctx.lineTo(x + r, y + boxH);
+      ctx.quadraticCurveTo(x, y + boxH, x, y + boxH - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = textColor;
+      ctx.fillText(text, x + tw / 2, y + boxH / 2 + 1);
+      ctx.restore();
+    };
+
+    window.drawOuterDimBar = function (x1, y1, x2, y2, label, color) {
+      ctx.save();
+      ctx.strokeStyle = color; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const isHoriz = Math.abs(y2 - y1) < Math.abs(x2 - x1);
+      ctx.beginPath();
+      if (isHoriz) {
+        ctx.moveTo(x1, y1 - 9); ctx.lineTo(x1, y1 + 9);
+        ctx.moveTo(x2, y2 - 9); ctx.lineTo(x2, y2 + 9);
+      } else {
+        ctx.moveTo(x1 - 9, y1); ctx.lineTo(x1 + 9, y1);
+        ctx.moveTo(x2 - 9, y2); ctx.lineTo(x2 + 9, y2);
+      }
+      ctx.stroke();
+
+      ctx.direction = 'rtl'; ctx.font = 'bold 18px Cairo'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const tw = ctx.measureText(label).width + 24, boxH = 30;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      ctx.fillStyle = color;
+      ctx.fillRect(mx - tw / 2, my - boxH / 2, tw, boxH);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(label, mx, my + 1);
+      ctx.restore();
+    };
+
+    /* ======= Color, Wood & Lighting AI ======= */
+    function analyzeColorsFromImage() {
+      const f = window.imgFrame;
+      const d = ctx.getImageData(f.x, f.y, f.w, f.h).data;
+      const buckets = {};
+      let brightSum = 0, warmSum = 0, samples = 0;
+
+      for (let i = 0; i < d.length; i += 4 * 30) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        brightSum += (r + g + b) / 3; warmSum += (r - b); samples++;
+        const key = `${Math.round(r / 32) * 32},${Math.round(g / 32) * 32},${Math.round(b / 32) * 32}`;
+        buckets[key] = (buckets[key] || 0) + 1;
+      }
+
+      const top = Object.entries(buckets).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+      document.getElementById('paletteRow').innerHTML = top.map(rgb => `<div class="color-dot" style="background:rgb(${rgb})"></div>`).join('');
+
+      const avgB = brightSum / (samples || 1);
+      const warm = (warmSum / (samples || 1)) > 10;
+      const sw = document.getElementById('woodSwatchPreview');
+
+      let woodRec, lightRec;
+      if (avgB > 150) {
+        woodRec = warm
+          ? 'غرفتك مضيئة ودافئة: يناسبها خشب الجوز أو البلوط الدافئ (Oak) لإبراز الفخامة.'
+          : 'غرفتك مشرقة وباردة: يناسبها خشب الزان الفاتح أو الأبيض المطفي مع لمسة أرو.';
+        sw.style.background = warm ? '#7c4d2b' : '#c79b6c';
+        sw.innerText = warm ? 'جوز دافئ (Walnut)' : 'زان / أرو فاتح (Natural Oak)';
+        lightRec = 'إضاءة الغرفة ممتازة: استخدم شرائط LED محايدة (4000K) وستائر بيج أو رمادي فاتح.';
+      } else {
+        woodRec = 'غرفتك دافئة/هادئة الإضاءة: ننصح بأخشاب فاتحة (بيج / أرو فاتح) لتوسيع المكان بصرياً.';
+        sw.style.background = '#d2ad82';
+        sw.innerText = 'أرو فاتح (Light Oak)';
+        lightRec = 'ركّب إضاءة دافئة (3000K) مخفية داخل الأثاث مع مرايا لتعزيز الإضاءة والاتساع.';
+      }
+
+      document.getElementById('colorText').innerText = woodRec;
+      document.getElementById('lightText').innerText = lightRec;
+      window.roomReport.woodAdvice = woodRec;
+      window.roomReport.lightAdvice = lightRec;
+      window.roomReport.brightnessLabel = avgB > 150 ? 'مضيئة ومشرقة' : 'دافئة / متوسطة الإضاءة';
+    }
+
+    function detectRoomEdges() {
+      if (!baseImage) return alert('ارفع صورة أولاً.');
+      window.drawCleanBaseCanvas();
+      const f = window.imgFrame;
+      const src = ctx.getImageData(f.x, f.y, f.w, f.h), d = src.data, out = ctx.createImageData(f.w, f.h), gray = new Float32Array(f.w * f.h);
+      for (let i = 0; i < f.w * f.h; i++) gray[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+      for (let y = 1; y < f.h - 1; y++) for (let x = 1; x < f.w - 1; x++) {
+        const i = y * f.w + x;
+        const gx = -gray[i - f.w - 1] + gray[i - f.w + 1] - 2 * gray[i - 1] + 2 * gray[i + 1] - gray[i + f.w - 1] + gray[i + f.w + 1];
+        const gy = -gray[i - f.w - 1] - 2 * gray[i - f.w] - gray[i - f.w + 1] + gray[i + f.w - 1] + 2 * gray[i + f.w] + gray[i + f.w + 1];
+        const idx = i * 4;
+        if (Math.hypot(gx, gy) > 65) { out.data[idx] = 37; out.data[idx + 1] = 99; out.data[idx + 2] = 235; out.data[idx + 3] = 240; }
+        else { out.data[idx] = d[idx]; out.data[idx + 1] = d[idx + 1]; out.data[idx + 2] = d[idx + 2]; out.data[idx + 3] = 175; }
+      }
+      ctx.putImageData(out, f.x, f.y);
+    }
+
+    function copyReport() {
+      if (!window.roomReport.analyzed) return alert('ارفع وحلّل صورة أولاً.');
+      const r = window.roomReport;
+      const txt = `تقرير أدجر الذكي:\n• نوع الغرفة: ${r.roomType}\n• الأبعاد التقديرية: عرض ${r.wallW} سم × ارتفاع ${r.wallH} سم (العمق ${r.depthM} م)\n• العناصر:\n` +
+        r.items.map(i => `  - ${i.name} (${i.pos}): ${i.w} × ${i.h} سم`).join('\n') +
+        `\n• نصيحة الخشب: ${r.woodAdvice}`;
+      navigator.clipboard.writeText(txt).then(() => alert('تم نسخ التقرير الهندسي الكامل بنجاح!'));
+    }
+
+    /* ======= Manual Calibration (Optional) ======= */
+    function setMode(m) { currentMode = m; tempPoint = null; }
+    function updateRefLength() {
+      const v = document.getElementById('refPreset').value;
+      if (v !== 'custom') document.getElementById('refCm').value = v;
+      recalculateManual();
+    }
+    canvas.addEventListener('click', (e) => {
+      if (!baseImage || !currentMode) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      if (!tempPoint) {
+        tempPoint = { x, y };
+        ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+      } else {
+        manualLines[currentMode] = { x1: tempPoint.x, y1: tempPoint.y, x2: x, y2: y };
+        tempPoint = null;
+        recalculateManual();
+        if (currentMode === 'calibrate') currentMode = 'width';
+        else if (currentMode === 'width') currentMode = 'height';
+        else currentMode = null;
+      }
+    });
+    function dist(l) { return Math.hypot(l.x2 - l.x1, l.y2 - l.y1); }
+    function recalculateManual() {
+      if (!baseImage) return;
+      window.drawCleanBaseCanvas();
+      const refCm = parseFloat(document.getElementById('refCm').value) || 210;
+      const pxPerCm = manualLines.calibrate ? dist(manualLines.calibrate) / refCm : 0;
+      const f = window.imgFrame;
+      if (manualLines.calibrate) window.drawOuterDimBar(manualLines.calibrate.x1, manualLines.calibrate.y1, manualLines.calibrate.x2, manualLines.calibrate.y2, `مرجع: ${refCm} سم`, '#d97706');
+      if (manualLines.width && pxPerCm > 0) {
+        const w = +(dist(manualLines.width) / pxPerCm).toFixed(1);
+        window.drawOuterDimBar(manualLines.width.x1, manualLines.width.y1, manualLines.width.x2, manualLines.width.y2, `العرض: ${w} سم`, '#2563eb');
+        document.getElementById('widthRes').innerText = w + ' سم (معاير)';
+        document.getElementById('pW').value = Math.round(w);
+      }
+      if (manualLines.height && pxPerCm > 0) {
+        const h = +(dist(manualLines.height) / pxPerCm).toFixed(1);
+        window.drawOuterDimBar(manualLines.height.x1, manualLines.height.y1, manualLines.height.x2, manualLines.height.y2, `الارتفاع: ${h} سم`, '#15803d');
+        document.getElementById('heightRes').innerText = h + ' سم (معاير)';
+        document.getElementById('pH').value = Math.round(h);
+      }
+      generateCutList();
+    }
+
+    /* ======= Dual AI Chat System ======= */
+    const imageChips = [
+      'ماذا يوجد في الصورة؟',
+      'أين يقع السرير أو الأثاث؟',
+      'كم مقاسات الغرفة والأثاث؟',
+      'هل تتسع الغرفة لدولاب؟',
+      'ما أفضل لون خشب وإضاءة لهذه الغرفة؟'
+    ];
+    const generalChips = [
+      'كيف أصنع باب خشب من الصفر؟',
+      'الباب بيحك في الأرض ومش بيقفل ما الحل؟',
+      'الخشب انتفخ من الماء كيف أعالجه؟',
+      'المفصلة اتخلعت والخشب فرّط ما الحل؟',
+      'احسب لي دولاب عرض 200 وارتفاع 220'
+    ];
+
+    function renderChips() {
+      const list = chatMode === 'image' ? imageChips : generalChips;
+      document.getElementById('chatChips').innerHTML = list.map(c =>
+        `<button class="chip" onclick="askPreset('${c}')">${c}</button>`
+      ).join('');
+    }
+    renderChips();
+
+    function setChatMode(m) {
+      chatMode = m;
+      document.getElementById('btnModeImg').className = 'mode-pill ' + (m === 'image' ? 'active-img' : '');
+      document.getElementById('btnModeGen').className = 'mode-pill ' + (m === 'general' ? 'active-gen' : '');
+      document.getElementById('chatInput').placeholder = m === 'image'
+        ? 'اسأل عن أي شيء داخل الصورة المرفوعة...'
+        : 'اسأل أي سؤال تماماً (علم، تاريخ، نصائح، نجارة، أي شيء)...';
+      renderChips();
+      addMsg(m === 'image'
+        ? '📸 تم التبديل إلى **ذكاء الصورة فقط** — اسألني عن أي قطعة أو مقاس أو لون داخل صورتك.'
+        : '🧠 تم التبديل إلى **الذكاء العام** — اسألني أي سؤال تريده حرفياً، مثل أي ذكاء اصطناعي متقدم!', 'bot');
+    }
+
+    function toggleApiBox() {
+      const b = document.getElementById('apiConfigBox');
+      b.style.display = b.style.display === 'none' ? 'block' : 'none';
+      document.getElementById('groqKeyInput').value = localStorage.getItem('adger_groq_key') || '';
+    }
+    function saveGroqKey() {
+      localStorage.setItem('adger_groq_key', document.getElementById('groqKeyInput').value.trim());
+      alert('تم الحفظ! سيعمل نموذج GPT-OSS 120B للرد على كل الأسئلة.');
+      document.getElementById('apiConfigBox').style.display = 'none';
+    }
+    function askPreset(txt) { document.getElementById('chatInput').value = txt; sendChat(); }
+
+    function addMsg(text, who) {
+      const box = document.getElementById('chatBox');
+      const div = document.createElement('div');
+      div.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+      div.innerText = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function sendChat() {
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      addMsg(q, 'user');
+      inp.value = '';
+
+      // استخدام Cloudflare Worker (المفتاح مخفي على السيرفر)
+      const wait = addMsg('⏳ جاري التفكير...', 'bot');
+      const r = window.roomReport;
+      const imgCtx = r.analyzed
+        ? `بيانات الصورة: نوع الغرفة (${r.roomType})، عرض الجدار ${r.wallW} سم، الارتفاع ${r.wallH} سم، العمق ${r.depthM}م، الإضاءة ${r.brightnessLabel}، العناصر: ${r.items.map(i => `${i.name} (${i.pos}) بمقاس ${i.w}×${i.h} سم`).join('، ')}.`
+        : 'لم يرفع المستخدم صورة بعد.';
+      const sysPrompt = chatMode === 'image'
+        ? `أنت مساعد خبير متخصص في الإجابة عن الأسئلة الخاصة بصورة الغرفة المرفوعة فقط. ${imgCtx}`
+        : `أنت ذكاء اصطناعي عام متقدم تجيب بالعربية على أي سؤال تماماً، حرفياً أي سؤال مثل أي نموذج ذكاء اصطناعي (مثل ChatGPT أو Grok). يمكنك الإجابة عن أي موضوع في العالم: علم، تاريخ، برمجة، نصائح يومية، طب، جغرافيا، وأي شيء آخر. وأنت أيضاً خبير في النجارة وهندسة الأثاث. ${imgCtx}`;
+
+      try {
+        const res = await fetch('https://adger-ai.saifeddinealdesoueki.workers.dev/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: [
+              { role: 'system', content: sysPrompt },
+              { role: 'user', content: q }
+            ]
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          const errMsg = data.error?.message || data.error?.code || JSON.stringify(data.error || data);
+          wait.innerText = '❌ خطأ: ' + errMsg;
+          return;
+        }
+
+        const content = data.choices?.[0]?.message?.content;
+        wait.innerText = content || 'تعذر الحصول على الرد.';
+        return;
+      } catch (err) {
+        wait.innerText = 'تعذر الاتصال بالذكاء الاصطناعي. جاري الإجابة محلياً...';
+        // يستمر للكود المحلي في الأسفل
+      }
+
+      if (chatMode === 'image') {
+        addMsg(answerImageOnly(q), 'bot');
+        return;
+      }
+
+      // General AI Brain
+      const genAns = answerGeneralSmart(q);
+      if (genAns) { addMsg(genAns, 'bot'); return; }
+
+      // Strict factual lookup ONLY when asking "ما هو / من هو"
+      if (/^(ما هو|ما هي|من هو|من هي|عرّف|عرف)\s+/.test(q)) {
+        const topic = q.replace(/^(ما هو|ما هي|من هو|من هي|عرّف|عرف)\s+/, '').replace(/[؟?]/g, '').trim();
+        const wait = addMsg('🔎 جاري البحث في الموسوعة...', 'bot');
+        try {
+          const r = await fetch(`https://ar.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+          if (r.ok) {
+            const d = await r.json();
+            if (d.extract && d.type !== 'disambiguation') {
+              wait.innerText = `📘 ${d.title}:\n${d.extract}`;
+              return;
+            }
+          }
+        } catch {}
+        wait.innerText = `لم أجد تعريفاً مباشراً لـ "${topic}". يمكنك إضافة مفتاح Groq مجاني من زر (⚙️) للإجابة على كل الأسئلة المفتوحة بذكاء كامل.`;
+        return;
+      }
+
+      addMsg(`أهلاً! في **الذكاء العام** أجيب على **أي سؤال تماماً** حرفياً مثل أي ذكاء اصطناعي متقدم.
+
+يمكنك سؤالي عن أي موضوع: علم، تاريخ، نصائح، برمجة، نجارة، أو أي شيء آخر.`, 'bot');
+    }
+
+    function answerImageOnly(q) {
+      const r = window.roomReport;
+      if (!r.analyzed) {
+        return '⚠️ لم ترفع صورة غرفة بعد! ارفع صورة من الزر بالأعلى وسأجيبك عن كل تفاصيلها ومقاساتها ومحتوياتها فوراً.';
+      }
+      const t = q.toLowerCase();
+      const itemsSummary = r.items.length
+        ? r.items.map(i => `• ${i.name}: مقاسه تقريباً ${i.w} × ${i.h} سم (موقعه: ${i.pos})`).join('\n')
+        : '• لم يتم رصد قطع أثاث مستقلة واضحة في هذه الزاوية.';
+
+      if (t.includes('لون') || t.includes('خشب') || t.includes('إضاءة') || t.includes('دهان')) {
+        return `🎨 تحليل الألوان والإضاءة في صورتك:\n• حالة الغرفة: ${r.brightnessLabel}\n• الخشب الأنسب: ${r.woodAdvice}\n• الإضاءة والستائر: ${r.lightAdvice}`;
+      }
+      if (t.includes('دولاب') || t.includes('مكتب') || t.includes('تسع') || t.includes('مساح') || t.includes('توزيع')) {
+        const freeW = Math.max(80, r.wallW - 180);
+        return `📐 بناءً على مقاسات صورتك (${r.wallW} × ${r.wallH} سم، وعمق ${r.depthM} م):
+• المساحة التقديرية تسمح بوضع دولاب بعرض حتى ${Math.min(240, Math.round(r.wallW * 0.55))} سم وارتفاع ${Math.min(240, r.wallH - 15)} سم بعمق 60 سم.
+• لو توجد قطعة كبيرة كالسرير، يتبقى جانبها تقريباً ${freeW} سم (تأكّد من ترك 70 سم ممر حركة مريح).`;
+      }
+      if (t.includes('أين') || t.includes('فين') || t.includes('مكان') || t.includes('موقع')) {
+        return `📍 مواقع العناصر داخل الصورة:\n${itemsSummary}`;
+      }
+      // Default rich image summary
+      return `📸 تقرير صورتك الحالية (${r.roomType}):
+• الجدار/المشهد: عرض ${r.wallW} سم × ارتفاع ${r.wallH} سم (العمق ${r.depthM} متر).
+• العناصر المكتشفة ومقاساتها:\n${itemsSummary}
+• الإضاءة: ${r.brightnessLabel}.`;
+    }
+
+    function answerGeneralSmart(q) {
+      const t = q.toLowerCase();
+      if (/^(السلام|مرحبا|اهلا|أهلا|هاي)/.test(t)) return 'وعليكم السلام ورحمة الله! أهلاً بك 👋 اسألني كيف تصنع أي قطعة أو حل أي مشكلة نجارة أو أي حساب مقاسات.';
+
+      // Numeric calculator
+      const nums = q.match(/\d+/g)?.map(Number) || [];
+      if (nums.length >= 2) {
+        const w = nums[0], h = nums[1], d = nums[2] || 60;
+        const area = ((w / 100) * (h / 100) * 2 + (h / 100) * (d / 100) * 2 + (w / 100) * (d / 100) * 5);
+        const sheets = Math.ceil((area * 1.12) / 2.9768);
+        const doors = Math.max(2, Math.round(w / 50));
+        return `📐 حساب تفصيل مقاس (${w} × ${h} × ${d} سم):
+• الألواح المطلوبة: ${sheets} لوح خشب (122×244 سم) بسمك 18 مم + ظهر 6 مم.
+• التقسيم: ${doors} ضلف بعرض ${(w / doors).toFixed(1)} سم للضلفة + ${doors * 3} مفصلة سوفت كلوز + ~${Math.round((w + h) * 0.12)} متر شريط PVC.`;
+      }
+
+      // How to make a Door
+      if (t.includes('باب')) {
+        if (t.includes('يحك') || t.includes('حك') || t.includes('مش بيقفل') || t.includes('لا يغلق') || t.includes('مشكله') || t.includes('مشكلة')) {
+          return `🛠️ حل مشكلة الباب الذي يحك في الأرض أو لا يغلق:
+1. افحص مسامير المفصلة العلوية أولاً: غالباً تكون ارتخت فتسبب ميل الضلفة للأسفل — اربطها أو غيّر المسامير بأطول منها (4–5 سم).
+2. إذا استمر الاحتكاك: حدّد مكان الاحتكاك بالضبط بطباشير، ثم فك الباب وامسحه بـ "فارة النجار" أو صنفرة خشنة (80) بمقدار 2–3 مم فقط، ثم أعد دهان الحافة السفلية لحمايتها من الرطوبة.
+3. لو الباب منتفخ من الرطوبة في الشتاء: انتظره يجف ثم صنفر الحافة وادهنها بسيلر عازل للماء.`;
+        }
+        return `🚪 خطوات صنع باب خشب متين من الصفر:
+1. المقاس القياسي: ارتفاع 210 سم × عرض 80–90 سم للغرف (100 سم لباب الشقة)، وسمك الضلفة 4–4.5 سم.
+2. الحلق (الفريم): خشب سويد أو زان بسمك 5 سم وعرض 12–15 سم حسب سمك الجدار، يُثبت بميزان المياه (شاقولي 100%).
+3. هيكل الضلفة: قوائم جانبية وعوارض (رأس علوي ووسطي وسفلي) تُجمع بتعشيق (نقر ولسان) وغراء أبيض قوي (D3) + كبس.
+4. التكسية/الحشو: حشوات زان أو تجليد MDF قشرة (أو كبس قرص عسل/شرائح للداخل).
+5. التركيب: 3 مفصلات ثقيلة (واحدة أعلى، واحدة أسفل، والثالثة في الثلث العلوي لمنع التهدّل) + كالون ولسان، ثم سيلر ولاكيه أو أستر.`;
+      }
+
+      // Common Carpentry Problem-Solving
+      if (t.includes('مفصل') || t.includes('فرط') || t.includes('انخلع') || t.includes('مفكوك')) {
+        return `🔧 حل مشكلة انخلاع المفصلة وتآكل الخشب (خاصة الـ MDF):
+1. نظّف الثقوب المتوسّعة من نشارة الخشب المفككة.
+2. املأ الثقب بأعواد كبريت/خلة أسنان خشبية مدهونة بغراء خشب أبيض (أو معجون إيبوكسي + نشارة ناعمة) واتركها تجف تماماً 3 ساعات.
+3. ركّب "بليتة/صفيحة إصلاح المفصلات" المعدنية (Hinge Repair Plate) لتوزيع الضغط على مساحة أوسع، ثم أعد ربط المفصلة.`;
+      }
+      if (t.includes('درج') || t.includes('يعلق') || t.includes('صعب')) {
+        return `🗄️ حل مشكلة الدرج الذي يعلق أو يتحرك بصعوبة:
+• لو كان على مجرى حديد/تلسكوبي: تأكد من تساوي ارتفاع المجرى في الجانبين بميزان المياه وتشديد البراغي الغاطسة، ورش قليلاً من شحم السيليكون (وليس زيت طعام!).
+• لو كان درجاً خشبياً تقليدياً بدون مجرى: امسح الجوانب بالصنفرة وافرك مجرى الاحتكاك بشمعة بيضاء (شمع البرافين) لينزلق بسلاسة تامة.`;
+      }
+      if (t.includes('انتفخ') || t.includes('رطوب') || t.includes('ماء') || t.includes('عفن')) {
+        return `💧 حل مشكلة انتفاخ الخشب من الماء أو الرطوبة:
+• إذا كان خشباً طبيعياً: جففه ببطء (بدون حرارة عالية مباشرة)، صنفره وأعد دهانه بورنيش عازل للماء (بولي يوريثان).
+• إذا كان MDF منتفخاً بشدة: للأسف الألياف المنتفخة لا تعود لوضعها الطبيعي؛ الحل العملي قص الجزء التالف أو استبدال اللوح السفلي بـ PVC مقاوم للماء 100% وسد الحواف بالسيليكون.`;
+      }
+      if (t.includes('دولاب') || t.includes('خزانة')) {
+        return `👔 طريقة تفصيل دولاب ملابس مثالي:
+• العمق 60 سم، الارتفاع 220–240 سم، مع سوكل سفلي 8 سم.
+• استخدم كونتر أو MDF 18 مم، ولا تجعل عرض الرف أكثر من 80 سم بدون قاطع رأسي بالمنتصف لمنع التقوس.`;
+      }
+      if (t.includes('مطبخ')) {
+        return `🍽️ مواصفات المطبخ الاحترافي:
+• السفلي: ارتفاع 85 سم + رخام، بعمق 60 سم (بألواح PVC أو كونتر HPL مقاوم للماء).
+• العلوي: عمق 33 سم على ارتفاع 60 سم فوق الرخام، مع مجاري أدراج سوفت كلوز.`;
+      }
+      if (t.includes('دهان') || t.includes('أستر') || t.includes('لاكيه') || t.includes('ورنيش')) {
+        return `🎨 خطوات دهان الخشب بشكل احترافي:
+1. صنفرة متدرجة (120 ثم 220 ثم 320 مع اتجاه ألياف الخشب).
+2. معجون الخشب لسد المسام والثقوب ثم صنفرة ناعمة.
+3. طبقتان سيلر (مانع تشرب) مع صنفرة خفيفة بينهما.
+4. التشطيب النهائي: لاكيه (ألوان مصمتة) أو دوكو سيارات أو ورنيش أستر (لإظهار عروق الخشب الطبيعي).`;
+      }
+      return null;
+    }
+
+    /* ======= Cut-List & Material Estimator ======= */
+    function generateCutList() {
+      const type = document.getElementById('pType').value;
+      const w = Math.max(40, +document.getElementById('pW').value || 200);
+      const h = Math.max(40, +document.getElementById('pH').value || 220);
+      const d = Math.max(4, +document.getElementById('pD').value || 60);
+      const t = 1.8;
+
+      const pc = document.getElementById('planCanvas');
+      const pctx = pc.getContext('2d');
+      pctx.clearRect(0, 0, pc.width, pc.height);
+      pctx.fillStyle = '#fdfbf8'; pctx.fillRect(0, 0, pc.width, pc.height);
+
+      const pad = 32;
+      const scale = Math.min((pc.width - pad * 2) / w, (pc.height - pad * 2) / h);
+      const dw = w * scale, dh = h * scale;
+      const sx = (pc.width - dw) / 2, sy = (pc.height - dh) / 2;
+
+      pctx.fillStyle = '#f5ebe0'; pctx.strokeStyle = '#92400e'; pctx.lineWidth = 2.5;
+      pctx.fillRect(sx, sy, dw, dh); pctx.strokeRect(sx, sy, dw, dh);
+
+      const cols = type === 'door' ? 1 : (type === 'desk' ? 2 : Math.max(2, Math.round(w / 55)));
+      pctx.strokeStyle = '#b46927'; pctx.lineWidth = 1.4;
+      for (let i = 1; i < cols; i++) {
+        pctx.beginPath(); pctx.moveTo(sx + (dw / cols) * i, sy); pctx.lineTo(sx + (dw / cols) * i, sy + dh); pctx.stroke();
+      }
+      if (type === 'door') {
+        pctx.strokeRect(sx + dw * 0.16, sy + dh * 0.1, dw * 0.68, dh * 0.35);
+        pctx.strokeRect(sx + dw * 0.16, sy + dh * 0.52, dw * 0.68, dh * 0.38);
+      } else if (type !== 'desk') {
+        pctx.setLineDash([4, 4]);
+        for (let r = 1; r <= 3; r++) {
+          pctx.beginPath(); pctx.moveTo(sx, sy + (dh / 4) * r); pctx.lineTo(sx + dw, sy + (dh / 4) * r); pctx.stroke();
+        }
+        pctx.setLineDash([]);
+      }
+
+      pctx.fillStyle = '#1e293b'; pctx.font = 'bold 12px Cairo'; pctx.textAlign = 'center';
+      pctx.fillText(`العرض: ${w} سم (${cols} أقسام)`, pc.width / 2, sy - 9);
+      pctx.fillText(`الارتفاع: ${h} سم | العمق/السمك: ${d} سم`, pc.width / 2, sy + dh + 18);
+
+      const areaM2 = ((w / 100) * (h / 100) * 2 + (h / 100) * (d / 100) * 2 + (w / 100) * (d / 100) * 5);
+      const sheets = type === 'door' ? 2 : Math.ceil((areaM2 * 1.12) / 2.9768);
+      const list = type === 'door'
+        ? [
+            { name: 'قائمان جانبيان (زان/سويد)', size: `2 × (${h} × 10 × 4.5 سم)` },
+            { name: '3 عوارض أفقية', size: `3 × (${(w - 20).toFixed(1)} × 12 × 4.5 سم)` },
+            { name: 'تجليد الوجهين أو الحشوات', size: `2 × (${w} × ${h} سم)` },
+            { name: 'الإكسسوارات', size: `3 مفصلات ثقيلة + كالون` }
+          ]
+        : [
+            { name: 'الأجناب (18 مم)', size: `2 × (${h} × ${d} سم)` },
+            { name: 'القاعدة والسقف (18 مم)', size: `2 × (${(w - t * 2).toFixed(1)} × ${d} سم)` },
+            { name: 'الظهر الخلفي (6 مم)', size: `1 × (${(w - 1).toFixed(1)} × ${(h - 1).toFixed(1)} سم)` },
+            { name: `الأرفف (${cols * 3} رف - 18 مم)`, size: `${((w - t * (cols + 1)) / cols).toFixed(1)} × ${(d - 2).toFixed(1)} سم` },
+            { name: `الضلف (${cols} ضلفة - 18 مم)`, size: `${(w / cols - 0.3).toFixed(1)} × ${(h - 0.4).toFixed(1)} سم` },
+            { name: 'ملخص الخامات التقديري', size: `${sheets} ألواح (122×244) | ${cols * 3} مفصلة` }
+          ];
+
+      document.getElementById('cutList').innerHTML = list.map(i =>
+        `<div class="det-item"><strong>${i.name}</strong><span style="color:var(--primary); font-weight:700;">${i.size}</span></div>`
+      ).join('');
+    }
+    generateCutList();
+  </script>
+
+  <!-- Dual AI Vision Engine -->
+  <script type="module">
+    import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3';
+    let detector = null;
+    let depthEstimator = null;
+
+    window.autoAnalyzeAll = async function () {
+      if (!baseImage) return;
+      const firstRun = (!detector || !depthEstimator);
+      window.startLoadingOverlay(firstRun);
+      const st = document.getElementById('aiStatus');
+      st.innerHTML = '⏳ <strong>جاري التحليل الذكي للغرفة...</strong>';
+
+      // Extract clean image without margins for pure AI vision
+      const off = document.createElement('canvas');
+      off.width = Math.min(800, baseImage.width);
+      off.height = Math.round((baseImage.height / baseImage.width) * off.width);
+      off.getContext('2d').drawImage(baseImage, 0, 0, off.width, off.height);
+      const dataUrl = off.toDataURL('image/jpeg', 0.92);
+
+      try {
+        if (!detector) detector = await pipeline('object-detection', 'Xenova/detr-resnet-50');
+        if (!depthEstimator) depthEstimator = await pipeline('depth-estimation', 'onnx-community/depth-anything-v2-small');
+
+        const [detections, depthRes] = await Promise.all([
+          detector(dataUrl, { threshold: 0.55 }),
+          depthEstimator(dataUrl)
+        ]);
+
+        // 1. Render Depth Map
+        const dImg = depthRes.depth;
+        const dw = dImg.width, dh = dImg.height;
+        const step = Math.max(1, Math.floor(dImg.data.length / (dw * dh)));
+        const dCanvas = document.getElementById('depthPreviewCanvas');
+        dCanvas.width = dw; dCanvas.height = dh;
+        const dCtx = dCanvas.getContext('2d');
+        const imgData = dCtx.createImageData(dw, dh);
+        let centerSum = 0, centerCnt = 0;
+
+        for (let y = 0; y < dh; y++) {
+          for (let x = 0; x < dw; x++) {
+            const idx = y * dw + x;
+            const val = dImg.data[idx * step];
+            imgData.data[idx * 4] = val;
+            imgData.data[idx * 4 + 1] = Math.round(val * 0.7);
+            imgData.data[idx * 4 + 2] = 255 - val;
+            imgData.data[idx * 4 + 3] = 255;
+            if (y >= dh * 0.35 && y < dh * 0.65 && x >= dw * 0.35 && x < dw * 0.65) {
+              centerSum += val; centerCnt++;
+            }
+          }
+        }
+        dCtx.putImageData(imgData, 0, 0);
+
+        // 2. Map Detected Objects to High-Res Image Frame
+        const f = window.imgFrame;
+        const boxes = (detections || []).map(det => {
+          const isNorm = det.box.xmax <= 1.5 && det.box.ymax <= 1.5;
+          const rx1 = isNorm ? det.box.xmin : det.box.xmin / off.width;
+          const ry1 = isNorm ? det.box.ymin : det.box.ymin / off.height;
+          const rx2 = isNorm ? det.box.xmax : det.box.xmax / off.width;
+          const ry2 = isNorm ? det.box.ymax : det.box.ymax / off.height;
+          const x1 = f.x + rx1 * f.w, y1 = f.y + ry1 * f.h;
+          const x2 = f.x + rx2 * f.w, y2 = f.y + ry2 * f.h;
+          const cxNorm = (rx1 + rx2) / 2;
+          const pos = cxNorm < 0.36 ? 'الجهة اليسرى' : (cxNorm > 0.64 ? 'الجهة اليمنى' : 'المنتصف');
+          return { label: det.label, score: det.score, x1, y1, x2, y2, wPx: x2 - x1, hPx: y2 - y1, pos };
+        }).slice(0, 6);
+
+        let pxPerCm = 0;
+        let calibNote = 'التقدير الهندسي من عمق الغرفة';
+        for (const b of boxes) {
+          const ref = refSizeMap[b.label];
+          if (ref && b.wPx > 45 && b.hPx > 45) {
+            const pxSpan = ref.axis === 'w' ? b.wPx : b.hPx;
+            const cand = pxSpan / ref.cm;
+            if (cand >= 1.2 && cand <= 10.0) {
+              pxPerCm = cand;
+              calibNote = `المعايرة تلقائياً على (${labelAr[b.label] || b.label})`;
+              break;
+            }
+          }
+        }
+
+        const centerDepthVal = Math.max(15, centerSum / (centerCnt || 1));
+        const estDepthM = +(2.5 + (255 - centerDepthVal) / 110).toFixed(2);
+        const focalPx = (f.w / 2.0) / Math.tan((65.0 / 2.0) * Math.PI / 180);
+
+        let wallW, wallH;
+        if (pxPerCm > 0) {
+          wallW = Math.min(580, Math.max(220, Math.round((f.w * 0.88) / pxPerCm)));
+          wallH = Math.min(340, Math.max(230, Math.round((f.h * 0.88) / pxPerCm)));
+        } else {
+          wallW = Math.min(520, Math.max(240, Math.round(((f.w * 0.78 * estDepthM) / focalPx) * 100)));
+          wallH = Math.min(320, Math.max(240, Math.round(((f.h * 0.75 * estDepthM) / focalPx) * 100)));
+          pxPerCm = (f.w * 0.82) / wallW;
+        }
+
+        // 3. Classify Room & Advice
+        const labelsSet = new Set(boxes.map(b => b.label));
+        let roomType = 'غرفة متعددة الاستخدام';
+        let advice = 'يمكن إضافة وحدة تخزين بعرض 160–220 سم وعمق 50–60 سم.';
+        if (labelsSet.has('bed')) {
+          roomType = 'غرفة نوم';
+          advice = `تم رصد سرير؛ يُنصح بدولاب ارتفاع ${Math.min(240, wallH - 15)} سم وعمق 60 سم مع ممر 70+ سم حول السرير.`;
+        } else if (labelsSet.has('refrigerator') || labelsSet.has('oven') || labelsSet.has('sink') || labelsSet.has('microwave')) {
+          roomType = 'مطبخ';
+          advice = 'مطبخ: الوحدات السفلية بارتفاع 85 سم وعمق 60 سم، والعلوية بعمق 33 سم ضد الرطوبة.';
+        } else if (labelsSet.has('couch') || labelsSet.has('tv')) {
+          roomType = 'غرفة معيشة / صالة';
+          advice = 'غرفة معيشة: يناسبها مكتبة تلفاز بعرض 180–240 سم وعمق 40 سم.';
+        }
+
+        // 4. Draw Clean Image + Non-Overlapping Labels + Outer Blueprint Dimensions
+        window.drawCleanBaseCanvas();
+        window.placedRects = [];
+        const palette = ['#2563eb', '#15803d', '#d97706', '#7c3aed', '#0f766e', '#be185d'];
+        const detectedItems = [];
+
+        boxes.forEach((b, i) => {
+          const wCm = Math.round(b.wPx / pxPerCm);
+          const hCm = Math.round(b.hPx / pxPerCm);
+          const name = labelAr[b.label] || b.label;
+          const color = palette[i % palette.length];
+          const stdNote = refSizeMap[b.label]?.stdDesc || `${wCm}×${hCm} سم`;
+
+          ctx.save();
+          ctx.strokeStyle = color; ctx.lineWidth = 3.5;
+          ctx.strokeRect(b.x1, b.y1, b.wPx, b.hPx);
+          ctx.restore();
+
+          // Non-overlapping label placement
+          window.drawNonOverlappingPill((b.x1 + b.x2) / 2, b.y1 + 18, `${name}: ${wCm}×${hCm} سم`, color, '#fff', true);
+          detectedItems.push({ name, w: wCm, h: hCm, pos: b.pos, note: stdNote });
+        });
+
+        // Overall Wall Dimensions placed cleanly in the outer white margin (zero overlap!)
+        window.drawOuterDimBar(f.x, f.y + f.h + 28, f.x + f.w, f.y + f.h + 28, `عرض الجدار / المشهد: ${wallW} سم`, '#dc2626');
+        window.drawOuterDimBar(32, f.y, 32, f.y + f.h, `${wallH} سم`, '#0f766e');
+
+        // 5. Update Written Panels & Room Memory
+        document.getElementById('roomTypeRes').innerText = roomType;
+        document.getElementById('widthRes').innerText = wallW + ' سم';
+        document.getElementById('heightRes').innerText = wallH + ' سم';
+        document.getElementById('depthRes').innerText = estDepthM + ' متر';
+
+        document.getElementById('detectedList').innerHTML =
+          `<strong>🔎 العناصر والمقاسات المكتشفة (كتابةً):</strong>` +
+          (detectedItems.length
+            ? detectedItems.map(it => `<div class="det-item"><span>• <strong>${it.name}</strong> <small style="color:var(--muted)">(${it.pos} — ${it.note})</small></span><strong>${it.w} × ${it.h} سم</strong></div>`).join('')
+            : '<div style="color:var(--muted); margin-top:4px;">لم تُرصد قطع منفصلة واضحة؛ يمكنك استخدام المعايرة اليدوية بالأسفل.</div>');
+
+        document.getElementById('aiRoomAdvice').innerHTML =
+          `<strong>🪵 التوصية الهندسية لغرفتك:</strong><div style="margin-top:4px;">${advice}</div>`;
+
+        document.getElementById('ergoDetail').innerText =
+          `نوع الغرفة: ${roomType} | العمق التقديري: ${estDepthM} م | ${advice} (توصية الممر المريح: لا يقل عن 70 سم أمام الأثاث).`;
+
+        document.getElementById('pW').value = Math.min(260, Math.round(wallW * 0.65));
+        document.getElementById('pH').value = Math.min(240, Math.round(wallH * 0.85));
+        generateCutList();
+
+        window.roomReport = {
+          analyzed: true, roomType, wallW, wallH, depthM: estDepthM,
+          items: detectedItems,
+          woodAdvice: window.roomReport.woodAdvice,
+          lightAdvice: window.roomReport.lightAdvice,
+          brightnessLabel: window.roomReport.brightnessLabel
+        };
+
+        st.innerHTML = `✅ <strong>تم تحليل الصورة وكتابة المقاسات بدون تداخل!</strong> (${calibNote}).`;
+      } catch (err) {
+        console.error(err);
+        st.innerHTML = '❌ تعذر تشغيل نموذج الرؤية بالمتصفح. تأكد من الإنترنت أو استخدم المعايرة اليدوية.';
+      } finally {
+        window.stopLoadingOverlay();
+      }
+    };
+  </script>
+</body>
+</html>

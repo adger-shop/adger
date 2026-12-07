@@ -1997,7 +1997,7 @@
     </style>
   </head>
   <body>
-    <!-- Hidden unified file input -->
+   <!-- Hidden unified file input -->
     <input type="file" accept="image/*" id="imgUpload" style="display: none;" onchange="loadUploadedImage(event)" />
 
     <!-- Top Sticky Header with Attractive AI Field -->
@@ -2349,9 +2349,9 @@
                 <option value="تسريحة أو بوفيه">تسريحة أو بوفيه</option>
               </select>
             </div>
-            <div><label>العرض المطلوب (سم)</label><input type="number" id="specW" value="220" /></div>
-            <div><label>الارتفاع المطلوب (سم)</label><input type="number" id="specH" value="240" /></div>
-            <div><label>العمق المطلوب (سم)</label><input type="number" id="specD" value="60" /></div>
+            <div><label>العرض المطلوب (سم)</label><input type="number" id="specW" placeholder="مثال: 220" /></div>
+            <div><label>الارتفاع المطلوب (سم)</label><input type="number" id="specH" placeholder="مثال: 240" /></div>
+            <div><label>العمق المطلوب (سم)</label><input type="number" id="specD" placeholder="مثال: 60" /></div>
           </div>
 
           <div class="grid-inputs" style="margin-top:12px;">
@@ -2412,9 +2412,9 @@
                 <span>حاسبة الألواح وشريط الحافة PVC</span>
               </h4>
               <div class="grid-inputs" style="margin-top:8px;">
-                <div><label>العرض (سم)</label><input type="number" id="calcW" value="200" oninput="updateMaterialCalc()" /></div>
-                <div><label>الارتفاع (سم)</label><input type="number" id="calcH" value="220" oninput="updateMaterialCalc()" /></div>
-                <div><label>العمق (سم)</label><input type="number" id="calcD" value="60" oninput="updateMaterialCalc()" /></div>
+                <div><label>العرض (سم)</label><input type="number" id="calcW" placeholder="مثال: 200" oninput="updateMaterialCalc()" /></div>
+                <div><label>الارتفاع (سم)</label><input type="number" id="calcH" placeholder="مثال: 220" oninput="updateMaterialCalc()" /></div>
+                <div><label>العمق (سم)</label><input type="number" id="calcD" placeholder="مثال: 60" oninput="updateMaterialCalc()" /></div>
                 <div>
                   <label>مقاس اللوح</label>
                   <select id="calcSheet" onchange="updateMaterialCalc()">
@@ -2447,8 +2447,8 @@
                 <span>حاسبة فتحة الباب والحلق والمفصلات</span>
               </h4>
               <div class="grid-inputs" style="margin-top:8px;">
-                <div><label>عرض الفتحة (سم)</label><input type="number" id="doorOpenW" value="95" oninput="updateDoorCalc()" /></div>
-                <div><label>ارتفاع الفتحة (سم)</label><input type="number" id="doorOpenH" value="215" oninput="updateDoorCalc()" /></div>
+                <div><label>عرض الفتحة (سم)</label><input type="number" id="doorOpenW" placeholder="مثال: 95" oninput="updateDoorCalc()" /></div>
+                <div><label>ارتفاع الفتحة (سم)</label><input type="number" id="doorOpenH" placeholder="مثال: 215" oninput="updateDoorCalc()" /></div>
                 <div>
                   <label>سمك الحلق (سم)</label>
                   <select id="doorFrameThick" onchange="updateDoorCalc()">
@@ -2473,7 +2473,7 @@
               <span>محول وحدات النجارة الفوري</span>
             </h4>
             <div class="grid-inputs" style="margin-top:8px;">
-              <div><label>القيمة</label><input type="number" id="unitVal" value="244" oninput="updateUnitConverter()" /></div>
+              <div><label>القيمة</label><input type="number" id="unitVal" placeholder="مثال: 244" oninput="updateUnitConverter()" /></div>
               <div>
                 <label>من وحدة</label>
                 <select id="unitFrom" onchange="updateUnitConverter()">
@@ -2609,11 +2609,11 @@
               <span>فحص ملاءمة قطعة أثاث للغرفة بالذكاء الاصطناعي</span>
             </h4>
             <div class="grid-inputs" style="margin-top:8px;">
-              <div><label>اسم القطعة</label><input type="text" id="fitPieceName" value="دولاب ملابس 4 ضلفة" /></div>
-              <div><label>العرض (سم)</label><input type="number" id="fitW" value="180" /></div>
-              <div><label>الارتفاع (سم)</label><input type="number" id="fitH" value="220" /></div>
-              <div><label>العمق (سم)</label><input type="number" id="fitD" value="60" /></div>
-              <div><label>الموقع المقترح</label><input type="text" id="fitPlacement" value="الجدار الجانبي الفارغ" /></div>
+              <div><label>اسم القطعة</label><input type="text" id="fitPieceName" placeholder="مثال: دولاب ملابس 4 ضلفة" /></div>
+              <div><label>العرض (سم)</label><input type="number" id="fitW" placeholder="مثال: 180" /></div>
+              <div><label>الارتفاع (سم)</label><input type="number" id="fitH" placeholder="مثال: 220" /></div>
+              <div><label>العمق (سم)</label><input type="number" id="fitD" placeholder="مثال: 60" /></div>
+              <div><label>الموقع المقترح</label><input type="text" id="fitPlacement" placeholder="مثال: الجدار الجانبي الفارغ" /></div>
             </div>
             <div class="tool-actions-row">
               <button type="button" class="btn btn-ai" onclick="runFitCheckAi(this)">
@@ -2788,7 +2788,2797 @@
       </div>
     </div>
 
-    <script>
+    <!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أدجر -عربين | استوديو الذكاء الاصطناعي للغرف والنجارة</title>
+    <meta name="description" content="استوديو الذكاء الاصطناعي لتحليل الغرف من الصور وتقدير المقاسات ومخططات القص والنجارة." />
+    <meta property="og:title" content="أدجر -عربين | استوديو الذكاء الاصطناعي للغرف والنجارة" />
+    <meta property="og:description" content="استوديو الذكاء الاصطناعي لتحليل الغرف من الصور وتقدير المقاسات ومخططات القص والنجارة." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f2f4f8;
+        --surface: #ffffff;
+        --surface-soft: #f8f9fc;
+        --wood-dark: #231812;
+        --primary: #b45309;
+        --primary-2: #d97706;
+        --primary-lip: #78350f;
+        --ai: #2563eb;
+        --ai-2: #4f46e5;
+        --ai-lip: #1e40af;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --shadow-3d:
+          0 10px 24px -10px rgba(15, 23, 42, 0.1),
+          0 3px 10px rgba(15, 23, 42, 0.04),
+          inset 0 2px 0 rgba(255, 255, 255, 0.9);
+        --radius: 26px;
+        --section-gap: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Cairo', sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08), transparent 36%),
+          radial-gradient(circle at 88% 18%, rgba(217, 119, 6, 0.09), transparent 38%),
+          radial-gradient(circle at 50% 90%, rgba(79, 70, 229, 0.06), transparent 45%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+      button {
+        cursor: pointer;
+        font-family: inherit;
+        border: none;
+        background: none;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      [id] {
+        scroll-margin-top: calc(var(--header-h, 66px) + var(--section-gap, 18px));
+      }
+
+      svg.icon {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+
+      /* ================= HEADER ================= */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 300;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      }
+
+      .nav {
+        max-width: 1560px;
+        margin: auto;
+        padding: 10px clamp(12px, 1.5vw, 22px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.32rem;
+        font-weight: 900;
+        color: var(--wood-dark);
+        cursor: pointer;
+        user-select: none;
+        padding: 4px 8px;
+        border-radius: 14px;
+        transition: transform 0.18s ease, opacity 0.18s ease;
+        flex-shrink: 0;
+      }
+
+      .brand:hover {
+        transform: translateY(-1px);
+        opacity: 0.92;
+      }
+
+      .brand:active {
+        transform: scale(0.96);
+      }
+
+      .brand-cube {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, var(--primary-2), var(--primary));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow:
+          0 4px 0 var(--primary-lip),
+          0 10px 18px rgba(180, 83, 9, 0.25);
+      }
+
+      .brand span {
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Attractive AI Field in Top Header */
+      .header-ai-trigger {
+        flex: 1;
+        max-width: 470px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 8px 6px 12px;
+        background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
+        border: 1.5px solid #bfdbfe;
+        border-radius: 999px;
+        box-shadow:
+          0 6px 20px rgba(37, 99, 235, 0.12),
+          inset 0 1px 0 #ffffff;
+        cursor: pointer;
+        transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .header-ai-trigger:hover {
+        border-color: var(--ai);
+        transform: translateY(-1px);
+        box-shadow:
+          0 10px 26px rgba(37, 99, 235, 0.2),
+          inset 0 1px 0 #ffffff;
+      }
+
+      .header-ai-trigger:active {
+        transform: translateY(1px);
+      }
+
+      .header-ai-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        padding-right: 4px;
+      }
+
+      .header-ai-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--ai), var(--ai-2));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+      }
+
+      .header-ai-placeholder {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #334155;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header-ai-pill {
+        display: none;
+        flex-shrink: 0;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--ai), var(--ai-2));
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 800;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+      }
+
+      .header-ai-pill.visible {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 6px;
+        background: var(--surface-soft);
+        padding: 5px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.03);
+        flex-shrink: 0;
+      }
+
+      .nav-links a {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--muted);
+        padding: 7px 14px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        background: #fff;
+        color: var(--ai);
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      }
+
+      /* ================= 3D BUTTONS ================= */
+      .btn {
+        min-height: 46px;
+        padding: 10px 20px;
+        border-radius: 15px;
+        font-weight: 800;
+        font-size: 0.92rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+        white-space: nowrap;
+        position: relative;
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-ai {
+        background: linear-gradient(180deg, #3b82f6 0%, var(--ai) 55%, var(--ai-2) 100%);
+        color: #fff;
+        box-shadow: 0 5px 0 var(--ai-lip), 0 12px 24px rgba(37, 99, 235, 0.28);
+      }
+
+      .btn-ai:hover:not(:disabled) {
+        filter: brightness(1.06);
+        transform: translateY(-2px);
+        box-shadow: 0 7px 0 var(--ai-lip), 0 16px 28px rgba(37, 99, 235, 0.34);
+      }
+
+      .btn-ai:active:not(:disabled) {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 var(--ai-lip), 0 4px 10px rgba(37, 99, 235, 0.2);
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, #f59e0b 0%, var(--primary-2) 55%, var(--primary) 100%);
+        color: #fff;
+        box-shadow: 0 5px 0 var(--primary-lip), 0 12px 24px rgba(180, 83, 9, 0.25);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        filter: brightness(1.05);
+        transform: translateY(-2px);
+        box-shadow: 0 7px 0 var(--primary-lip), 0 16px 28px rgba(180, 83, 9, 0.3);
+      }
+
+      .btn-primary:active:not(:disabled) {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 var(--primary-lip), 0 4px 10px rgba(180, 83, 9, 0.18);
+      }
+
+      .btn-soft {
+        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+        color: var(--text);
+        border: 1px solid #dbe2ec;
+        box-shadow: 0 4px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.05);
+      }
+
+      .btn-soft:hover:not(:disabled) {
+        color: var(--ai);
+        border-color: #bfdbfe;
+        transform: translateY(-1px);
+      }
+
+      .btn-soft:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #cbd5e1;
+      }
+
+      /* ================= LAYOUT & COMPACT INTRO ================= */
+      .container {
+        max-width: 1560px;
+        margin: auto;
+        padding: var(--section-gap) clamp(12px, 1.5vw, 22px) 0;
+      }
+
+      .studio-intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 22px;
+        margin-bottom: var(--section-gap);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.92));
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 26px;
+        box-shadow: var(--shadow-3d);
+      }
+
+      .studio-intro h1 {
+        font-size: clamp(1.28rem, 2.3vw, 1.75rem);
+        font-weight: 900;
+        line-height: 1.4;
+        color: var(--wood-dark);
+        margin-bottom: 6px;
+      }
+
+      .studio-intro h1 span {
+        background: linear-gradient(135deg, var(--ai), var(--ai-2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .studio-intro p {
+        color: var(--muted);
+        font-size: 0.94rem;
+        max-width: 660px;
+      }
+
+      /* Pure CSS 3D Floating Isometric Room */
+      .scene-3d-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 900px;
+        min-width: 170px;
+        min-height: 125px;
+      }
+
+      .iso-room {
+        position: relative;
+        width: 108px;
+        height: 108px;
+        transform-style: preserve-3d;
+        transform: rotateX(58deg) rotateZ(-42deg);
+        animation: floatRoom 5s ease-in-out infinite;
+      }
+
+      @keyframes floatRoom {
+        0%, 100% {
+          transform: rotateX(58deg) rotateZ(-42deg) translateZ(0px);
+        }
+        50% {
+          transform: rotateX(60deg) rotateZ(-38deg) translateZ(10px);
+        }
+      }
+
+      .iso-floor {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #e7c697, #c68b59);
+        border-radius: 14px;
+        box-shadow: 0 22px 35px rgba(15, 23, 42, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.85);
+      }
+
+      .iso-wall-left {
+        position: absolute;
+        width: 108px;
+        height: 68px;
+        top: 0;
+        left: 0;
+        background: linear-gradient(180deg, #ffffff, #e2e8f0);
+        transform-origin: top;
+        transform: rotateX(-90deg);
+        border-radius: 8px 8px 0 0;
+        border: 2px solid #fff;
+      }
+
+      .iso-wall-right {
+        position: absolute;
+        width: 68px;
+        height: 108px;
+        top: 0;
+        right: 0;
+        background: linear-gradient(180deg, #f8fafc, #dbeafe);
+        transform-origin: right;
+        transform: rotateY(-90deg);
+        border-radius: 0 8px 8px 0;
+        border: 2px solid #fff;
+      }
+
+      .iso-bed {
+        position: absolute;
+        width: 48px;
+        height: 60px;
+        bottom: 12px;
+        left: 12px;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        border-radius: 8px;
+        transform: translateZ(14px);
+        box-shadow: 0 8px 14px rgba(30, 64, 175, 0.35);
+        border: 2px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .iso-wardrobe {
+        position: absolute;
+        width: 24px;
+        height: 52px;
+        top: 12px;
+        right: 12px;
+        background: linear-gradient(135deg, #d97706, #92400e);
+        border-radius: 6px;
+        transform: translateZ(26px);
+        box-shadow: 0 10px 16px rgba(120, 53, 15, 0.35);
+        border: 2px solid rgba(255, 255, 255, 0.55);
+      }
+
+      /* ================= CARDS ================= */
+      .card {
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow-3d);
+        margin-bottom: 16px;
+      }
+
+      .container > .card:last-child {
+        margin-bottom: 0;
+      }
+
+      #scanner {
+        margin-bottom: var(--section-gap);
+      }
+
+      /* ================= SCANNER VIEWPORT ================= */
+      .scanner-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .stage {
+        position: relative;
+        background: linear-gradient(145deg, #f8fafc, #eef2f7);
+        border-radius: 24px;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-direction: column;
+        box-shadow: inset 0 4px 14px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+        border: 2px dashed #cbd5e1;
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+
+      .stage.has-media {
+        border-style: solid;
+        border-color: #e2e8f0;
+        background: #ffffff;
+        min-height: auto;
+      }
+
+      .stage:hover {
+        border-color: #93c5fd;
+      }
+
+      #roomCanvas {
+        width: 100%;
+        height: auto;
+        max-height: 540px;
+        object-fit: contain;
+        display: none;
+        cursor: crosshair;
+      }
+
+      .stage-dl-btn {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 35;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid #cbd5e1;
+        color: var(--ai);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+        transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+
+      .stage-dl-btn.visible {
+        display: inline-flex;
+      }
+
+      .stage-dl-btn:hover {
+        background: var(--ai);
+        color: #fff;
+        border-color: var(--ai);
+        transform: translateY(-1px);
+      }
+
+      .stage-dl-btn:active {
+        transform: scale(0.94);
+      }
+
+      #cameraVideo {
+        width: 100%;
+        max-height: 450px;
+        display: none;
+        border-radius: 18px;
+      }
+
+      .empty-msg {
+        text-align: center;
+        padding: 42px 24px;
+        color: var(--muted);
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .empty-3d-badge {
+        width: 82px;
+        height: 82px;
+        margin: 0 auto 16px;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #ffffff, #e2e8f0);
+        box-shadow: 0 12px 26px rgba(37, 99, 235, 0.14), inset 0 3px 0 #ffffff;
+        color: var(--ai);
+        display: grid;
+        place-items: center;
+        transition: transform 0.25s ease;
+      }
+
+      .empty-msg:hover .empty-3d-badge {
+        transform: translateY(-5px) scale(1.04);
+      }
+
+      .empty-msg h3 {
+        color: var(--text);
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .loading-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 26px;
+        transition: all 0.22s ease;
+      }
+
+      .loading-overlay.is-compact {
+        inset: auto 12px 12px 12px;
+        border-radius: 16px;
+        padding: 10px 14px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 12px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid #bfdbfe;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        text-align: right;
+      }
+
+      .loading-overlay.is-compact .spinner-ring {
+        width: 24px;
+        height: 24px;
+        border-width: 3px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .loading-overlay.is-compact h3 {
+        font-size: 0.84rem;
+        flex: 1;
+        min-width: 150px;
+      }
+
+      .loading-overlay.is-compact .countdown-badge {
+        margin: 0;
+        padding: 4px 12px;
+        font-size: 0.78rem;
+      }
+
+      .loading-overlay.is-compact .progress-track {
+        width: 100%;
+        height: 6px;
+      }
+
+      .loading-overlay.is-compact .loading-subhint {
+        display: none;
+      }
+
+      .btn.is-active-mode,
+      .calib-mode-btn.is-active-mode {
+        background: linear-gradient(180deg, #3b82f6 0%, var(--ai) 55%, var(--ai-2) 100%);
+        color: #fff;
+        border-color: var(--ai);
+        box-shadow: 0 4px 0 var(--ai-lip), 0 8px 16px rgba(37, 99, 235, 0.24);
+      }
+
+      .btn.is-active-mode:hover:not(:disabled) {
+        color: #fff;
+        filter: brightness(1.06);
+      }
+
+      .spinner-ring {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 5px solid #dbeafe;
+        border-top-color: var(--ai);
+        animation: spin 0.85s linear infinite;
+        margin-bottom: 14px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .countdown-badge {
+        background: linear-gradient(135deg, var(--ai), var(--ai-2));
+        color: #fff;
+        padding: 6px 18px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 0.92rem;
+        margin: 10px 0 14px;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+      }
+
+      .progress-track {
+        width: min(320px, 85%);
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 10%;
+        background: linear-gradient(90deg, var(--ai), var(--primary-2));
+        transition: width 0.5s ease;
+      }
+
+      /* Immediate Ask-About-Image Prompt Bar after upload */
+      .ask-image-now-bar {
+        display: none;
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+        border: 1.5px solid #93c5fd;
+        box-shadow: 0 10px 26px rgba(37, 99, 235, 0.14);
+        flex-direction: column;
+        gap: 8px;
+        animation: slideUpFade 0.28s ease;
+      }
+
+      .ask-image-now-bar.visible {
+        display: flex;
+      }
+
+      @keyframes slideUpFade {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .ask-image-now-label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: #1e40af;
+        padding-inline: 4px;
+      }
+
+      .ask-image-now-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .ask-image-now-row input {
+        background: #ffffff;
+        border-color: #bfdbfe;
+      }
+
+      .stage-tools {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+
+      .stage-tools .btn {
+        min-height: 42px;
+        padding: 8px 14px;
+        font-size: 0.86rem;
+      }
+
+      details {
+        display: none;
+        margin-top: 14px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 12px 16px;
+        font-size: 0.87rem;
+      }
+
+      details.visible {
+        display: block;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 800;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* ================= RIGHT RESULTS PANEL ================= */
+      .status-pill {
+        background: linear-gradient(145deg, #eff6ff, #e0e7ff);
+        border: 1px solid #bfdbfe;
+        color: #1e3a8a;
+        padding: 13px 16px;
+        border-radius: 18px;
+        font-size: 0.89rem;
+        margin-bottom: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .metric {
+        background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 14px 16px;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05), inset 0 2px 0 #fff;
+        transition: transform 0.2s ease;
+      }
+
+      .metric:hover {
+        transform: translateY(-2px);
+      }
+
+      .metric small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .metric strong {
+        font-size: 1.16rem;
+        font-weight: 900;
+        color: var(--primary);
+      }
+
+      .info-box {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 15px 16px;
+        margin-bottom: 12px;
+        font-size: 0.89rem;
+      }
+
+      .info-box-title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 800;
+        color: var(--wood-dark);
+      }
+
+      .det-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--border);
+        flex-wrap: wrap;
+      }
+
+      .det-item:last-child {
+        border-bottom: none;
+      }
+
+      /* ================= INPUTS ================= */
+      label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.93rem;
+        box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.03);
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--ai);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      }
+
+      /* ================= FULLSCREEN AI WINDOW ================= */
+      .ai-fullscreen {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        background: #f1f5f9;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .ai-fullscreen.open {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .ai-fs-topbar {
+        flex-shrink: 0;
+        width: 100%;
+        background: linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 55%, #2563eb 100%);
+        color: #fff;
+        padding: 10px clamp(10px, 2vw, 18px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        box-shadow: 0 8px 24px rgba(30, 58, 138, 0.22);
+        position: relative;
+        z-index: 10;
+      }
+
+      .ai-fs-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-fs-back {
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-weight: 800;
+        font-size: 0.88rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.2s, transform 0.15s;
+      }
+
+      .btn-fs-back:hover {
+        background: rgba(255, 255, 255, 0.26);
+        transform: translateX(2px);
+      }
+
+      .btn-fs-back:active {
+        transform: scale(0.96);
+      }
+
+      .ai-fs-title {
+        font-weight: 900;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .ai-fs-brand-ai {
+        color: #ffffff;
+        letter-spacing: -0.01em;
+      }
+
+      .ai-fs-brand-sep {
+        color: rgba(147, 197, 253, 0.78);
+        font-weight: 700;
+      }
+
+      .ai-fs-brand-name {
+        color: #fde68a;
+        font-weight: 900;
+      }
+
+      .ai-fs-switch {
+        display: none;
+        background: rgba(15, 23, 42, 0.3);
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        gap: 4px;
+      }
+
+      .ai-fs-switch.visible {
+        display: flex;
+      }
+
+      .fs-mode-btn {
+        padding: 7px 13px;
+        border-radius: 9px;
+        font-weight: 800;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.8);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+      }
+
+      .fs-mode-btn.active {
+        background: #ffffff;
+        color: #1e3a8a;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .ai-fs-body {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: clamp(10px, 1.5vw, 14px) clamp(10px, 2vw, 18px) 12px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        scroll-behavior: smooth;
+      }
+
+      .fs-image-card {
+        display: none;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 10px;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      }
+
+      .fs-image-card.visible {
+        display: block;
+      }
+
+      .fs-image-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 0.83rem;
+        font-weight: 800;
+        color: var(--ai);
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .fs-image-card img {
+        width: 100%;
+        max-height: min(240px, 28vh);
+        object-fit: contain;
+        background: #f8fafc;
+        border-radius: 12px;
+        display: block;
+      }
+
+      .fs-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-bottom: 4px;
+      }
+
+      .msg {
+        max-width: 100%;
+        padding: 13px 16px;
+        border-radius: 16px;
+        font-size: 0.95rem;
+        white-space: pre-line;
+        line-height: 1.75;
+        scroll-margin-top: 12px;
+      }
+
+      .msg-bot {
+        width: 100%;
+        max-width: 100%;
+        background: transparent;
+        border: none;
+        padding: 6px 2px;
+        border-radius: 0;
+        align-self: stretch;
+        box-shadow: none;
+        color: var(--text);
+      }
+
+      .msg-bot.msg-welcome {
+        width: fit-content;
+        max-width: 100%;
+        padding: 13px 16px;
+        background: #fff;
+        border: 1px solid var(--border);
+        align-self: flex-start;
+        border-radius: 16px;
+        border-top-right-radius: 4px;
+        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.04);
+      }
+
+      .msg-bot.is-thinking {
+        width: fit-content;
+        max-width: 100%;
+        align-self: flex-start;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+      }
+
+      .msg-user {
+        width: fit-content;
+        max-width: min(86%, 680px);
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        color: #1e3a8a;
+        border: 1px solid #bfdbfe;
+        align-self: flex-end;
+        border-top-left-radius: 4px;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+      }
+
+      .ai-thinking-label {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        color: var(--ai);
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      .ai-tool-body .ai-thinking-label {
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+      }
+
+      .typing-caret,
+      .ai-pulse-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #0f172a;
+        border-radius: 50%;
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+
+      /* Rich structured AI steps, headings & bullet points (zero raw Markdown #) */
+      .msg-bot.is-formatted,
+      .ai-tool-body.is-formatted {
+        white-space: normal;
+      }
+
+      .ai-rich-flow {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        width: 100%;
+      }
+
+      .ai-rich-h {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        padding: 2px 10px 2px 0;
+        border-right: 3px solid var(--ai);
+        background: transparent;
+        color: #0f172a;
+        font-weight: 900;
+        font-size: 0.96rem;
+        line-height: 1.55;
+      }
+
+      .ai-rich-h:first-child {
+        margin-top: 0;
+      }
+
+      .ai-rich-p {
+        margin: 0;
+        color: var(--text);
+        line-height: 1.82;
+        font-size: 0.95rem;
+      }
+
+      .ai-rich-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 3px 2px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      .ai-rich-step-badge {
+        flex-shrink: 0;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--ai), var(--ai-2));
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 0.84rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+        margin-top: 2px;
+      }
+
+      .ai-rich-step-body {
+        flex: 1;
+        min-width: 0;
+        color: var(--text);
+        font-size: 0.94rem;
+        line-height: 1.8;
+      }
+
+      .ai-rich-bullet {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 3px 6px;
+      }
+
+      .ai-rich-bullet.is-sub {
+        padding-right: 26px;
+      }
+
+      .ai-rich-bullet-dot {
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 2.5px;
+        background: linear-gradient(135deg, var(--ai), var(--primary-2));
+        margin-top: 10px;
+        transform: rotate(45deg);
+        box-shadow: 0 2px 5px rgba(37, 99, 235, 0.22);
+      }
+
+      .ai-rich-bullet.is-sub .ai-rich-bullet-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: transparent;
+        border: 2px solid var(--ai);
+        box-shadow: none;
+        transform: none;
+        margin-top: 10px;
+      }
+
+      .ai-rich-bullet-text {
+        flex: 1;
+        min-width: 0;
+        color: var(--text);
+        font-size: 0.94rem;
+        line-height: 1.8;
+      }
+
+      .ai-rich-strong {
+        font-weight: 900;
+        color: #0f172a;
+      }
+
+      .ai-rich-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+        margin: 4px 0;
+      }
+
+      .fd-bg-switch {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 5px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+
+      .fd-bg-btn {
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 0.83rem;
+        color: var(--muted);
+        transition: all 0.18s ease;
+      }
+
+      .fd-bg-btn.active {
+        background: linear-gradient(135deg, var(--ai), var(--ai-2));
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+      }
+
+      .fd-edit-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--border);
+      }
+
+      .fd-edit-row:last-child {
+        border-bottom: none;
+      }
+
+      .fd-edit-fields {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        flex: 1;
+      }
+
+      .fd-edit-fields input {
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 0.86rem;
+        border-radius: 10px;
+      }
+
+      .fd-edit-label {
+        width: 130px;
+      }
+
+      .fd-edit-num {
+        width: 86px;
+        font-weight: 800;
+        color: var(--primary);
+        text-align: center;
+      }
+
+      .fd-edit-unit {
+        width: auto;
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        border-radius: 10px;
+      }
+
+      #freeDrawCanvas {
+        width: 100%;
+        height: auto;
+        max-height: 75vh;
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 18px;
+        margin: 12px 0;
+        display: block;
+        cursor: crosshair;
+        touch-action: none;
+        box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.04);
+      }
+
+      .chips {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        padding: 4px 2px 6px;
+        margin-bottom: 4px;
+      }
+
+      .chip {
+        flex-shrink: 0;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--border);
+        font-size: 0.8rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--text);
+        box-shadow: 0 2px 0 #e2e8f0;
+        white-space: nowrap;
+        transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+      }
+
+      .chip:hover,
+      .chip:active {
+        border-color: var(--ai);
+        color: var(--ai);
+        background: #eff6ff;
+        transform: none;
+      }
+
+      .ai-fs-footer {
+        flex-shrink: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 8px clamp(10px, 2vw, 18px) max(10px, env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.06);
+      }
+
+      .ai-fs-footer-inner {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      .ai-fs-input-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      /* ================= TABS & TOOLS ================= */
+      .tabs-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+        background: var(--surface-soft);
+        padding: 6px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+      }
+
+      .tab-btn {
+        flex: 1;
+        min-width: 155px;
+        padding: 10px 13px;
+        border-radius: 13px;
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition: all 0.2s;
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, var(--primary-2), var(--primary));
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(180, 83, 9, 0.24);
+      }
+
+      .ai-tool-output {
+        display: none;
+        margin-top: 16px;
+        border-radius: 18px;
+        background: linear-gradient(165deg, #f8fafc, #ffffff);
+        border: 1.5px solid #cbd5e1;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+        scroll-margin-top: 88px;
+      }
+
+      .ai-tool-output.visible {
+        display: block;
+      }
+
+      .ai-tool-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 16px;
+        background: #eff6ff;
+        border-bottom: 1px solid #dbeafe;
+        color: var(--ai-lip);
+        font-weight: 900;
+        font-size: 0.9rem;
+      }
+
+      .ai-tool-copy {
+        background: #fff;
+        border: 1px solid #bfdbfe;
+        color: var(--ai);
+        border-radius: 10px;
+        padding: 5px 11px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .ai-tool-body {
+        padding: 16px 18px;
+        font-size: 0.94rem;
+        line-height: 1.85;
+        color: var(--text);
+        white-space: pre-line;
+      }
+
+      .calc-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 16px;
+      }
+
+      .calc-kpi-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .calc-kpi {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px 12px;
+        text-align: center;
+      }
+
+      .calc-kpi small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .calc-kpi strong {
+        display: block;
+        color: var(--primary);
+        font-size: 1.04rem;
+        font-weight: 900;
+        margin-top: 3px;
+      }
+
+      .tool-actions-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 14px;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+
+      .mini-card {
+        background: linear-gradient(160deg, #ffffff, #f8fafc);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 18px;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      }
+
+      .mini-card h4 {
+        color: var(--wood-dark);
+        margin-bottom: 8px;
+        font-size: 1.02rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .palette-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+
+      .color-dot {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        border: 3px solid #fff;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
+      }
+
+      .wood-preview-box {
+        height: 58px;
+        border-radius: 14px;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: #fff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      #planCanvas {
+        width: 100%;
+        max-width: 680px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin: 14px 0;
+        display: block;
+      }
+
+      #depthPreviewCanvas {
+        width: 100%;
+        max-height: 220px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        margin-top: 10px;
+        display: none;
+      }
+
+      .grid-inputs {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 10px;
+      }
+
+      /* ================= 3D UPLOAD CHOICE MODAL ================= */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        opacity: 0;
+        transition: opacity 0.22s ease;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+        opacity: 1;
+      }
+
+      .modal-3d {
+        width: 100%;
+        max-width: 480px;
+        background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+        border-radius: 30px;
+        padding: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 30px 70px rgba(15, 23, 42, 0.28), inset 0 2px 0 #ffffff;
+        transform: scale(0.92) translateY(16px);
+        transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+        position: relative;
+        text-align: center;
+      }
+
+      .modal-backdrop.open .modal-3d {
+        transform: scale(1) translateY(0);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: #f1f5f9;
+        color: var(--muted);
+        font-weight: 900;
+        display: grid;
+        place-items: center;
+      }
+
+      .modal-close:hover {
+        background: #fee2e2;
+        color: #dc2626;
+      }
+
+      .modal-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 22px 0 4px;
+      }
+
+      .option-3d-card {
+        background: #fff;
+        border: 2px solid var(--border);
+        border-radius: 22px;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 6px 0 #e2e8f0, 0 14px 24px rgba(15, 23, 42, 0.06);
+        transition: all 0.16s ease;
+      }
+
+      .option-3d-card:hover {
+        border-color: var(--ai);
+        transform: translateY(-3px);
+        box-shadow: 0 9px 0 #bfdbfe, 0 18px 30px rgba(37, 99, 235, 0.14);
+      }
+
+      .option-3d-card:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #bfdbfe;
+      }
+
+      .option-3d-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+      }
+
+      .icon-gallery {
+        background: linear-gradient(145deg, #3b82f6, #4f46e5);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+      }
+
+      .icon-camera {
+        background: linear-gradient(145deg, #f59e0b, #b45309);
+        box-shadow: 0 8px 18px rgba(180, 83, 9, 0.28);
+      }
+
+      .option-3d-card strong {
+        font-size: 1.02rem;
+        color: var(--text);
+      }
+
+      .option-3d-card small {
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      /* ================= FOOTER ================= */
+      .site-footer {
+        background: linear-gradient(145deg, #1e1510 0%, #2b1d15 55%, #172554 100%);
+        color: #f8fafc;
+        margin-top: var(--section-gap);
+        padding: 28px clamp(12px, 1.5vw, 22px) 18px;
+        border-top: 4px solid var(--primary-2);
+        box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.12);
+      }
+
+      .footer-inner {
+        max-width: 1560px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 24px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.45rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+      }
+
+      .footer-desc {
+        color: rgba(248, 250, 252, 0.76);
+        font-size: 0.9rem;
+        max-width: 420px;
+        line-height: 1.8;
+      }
+
+      .footer-col h4 {
+        font-size: 1rem;
+        font-weight: 800;
+        color: #fbbf24;
+        margin-bottom: 12px;
+      }
+
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.89rem;
+        color: rgba(248, 250, 252, 0.8);
+      }
+
+      .footer-links li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-links a,
+      .footer-links button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: inherit;
+        font-size: inherit;
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: #93c5fd;
+        text-decoration: underline;
+      }
+
+      .footer-badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #e0f2fe;
+      }
+
+      .footer-bottom {
+        max-width: 1560px;
+        margin: 14px auto 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.84rem;
+        color: rgba(248, 250, 252, 0.65);
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 960px) {
+        :root {
+          --section-gap: 10px;
+        }
+        .scanner-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .studio-intro {
+          flex-direction: column;
+          text-align: center;
+          padding: 16px 18px;
+        }
+        .studio-intro p {
+          margin-inline: auto;
+        }
+        .scene-3d-wrap {
+          min-height: 110px;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 10px 14px;
+        }
+        .header-ai-trigger {
+          order: 3;
+          max-width: 100%;
+          flex-basis: 100%;
+        }
+        .container {
+          padding: var(--section-gap) 8px 0;
+        }
+        .grid-inputs {
+          grid-template-columns: 1fr 1fr;
+        }
+        .modal-options {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 14px 12px;
+        }
+        #freeDrawCanvas {
+          width: calc(100% + 24px);
+          max-width: none;
+          margin-inline: -12px;
+          height: auto;
+          max-height: 82vh;
+          border-radius: 12px;
+        }
+        .ask-image-now-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .ai-fs-topbar {
+          padding: 8px 10px;
+          gap: 8px;
+        }
+        .ai-fs-title {
+          font-size: 0.9rem;
+          gap: 5px;
+        }
+        .btn-fs-back {
+          padding: 7px 10px;
+          font-size: 0.82rem;
+        }
+        .fs-mode-btn {
+          padding: 6px 10px;
+          font-size: 0.76rem;
+        }
+        .ai-fs-body {
+          padding: 8px 10px 10px;
+          gap: 8px;
+        }
+        .msg-bot {
+          width: 100%;
+          max-width: 100%;
+          padding: 4px 2px;
+          font-size: 0.92rem;
+        }
+        .msg-bot.msg-welcome {
+          width: fit-content;
+          padding: 11px 13px;
+        }
+        .msg-bot.is-thinking {
+          width: fit-content;
+          padding: 8px 14px;
+        }
+        .msg-user {
+          max-width: 92%;
+          padding: 10px 13px;
+          font-size: 0.9rem;
+        }
+        .chips {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          overflow-y: visible;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding: 6px 2px 8px;
+          margin-bottom: 4px;
+        }
+        .chips::-webkit-scrollbar {
+          display: none;
+        }
+        .ai-fs-footer {
+          padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+        }
+        .ai-fs-input-row {
+          gap: 6px;
+        }
+        .ai-fs-input-row .btn {
+          min-height: 42px;
+          padding: 8px 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+   <!-- Hidden unified file input -->
+    <input type="file" accept="image/*" id="imgUpload" style="display: none;" onchange="loadUploadedImage(event)" />
+
+    <!-- Top Sticky Header with Attractive AI Field -->
+    <header class="site-header">
+      <div class="nav">
+        <div class="brand" onclick="window.location.reload()" title="إعادة تحميل الصفحة">
+          <div class="brand-cube">
+            <svg class="icon" viewBox="0 0 24 24" style="width:22px;height:22px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </div>
+          <div>أدجر <span>-عربين</span></div>
+        </div>
+
+        <button type="button" class="header-ai-trigger" id="headerAiTrigger" onclick="openAiFullscreen()" aria-label="فتح نافذة الذكاء الاصطناعي">
+          <div class="header-ai-left">
+            <div class="header-ai-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <span class="header-ai-placeholder" id="headerAiPlaceholder">اسأل الذكاء الاصطناعي عن أي شيء...</span>
+          </div>
+          <span class="header-ai-pill" id="headerAiPill">الذكاء العام</span>
+        </button>
+
+        <nav class="nav-links">
+          <a href="#scanner" onclick="smoothNavTo(event, 'scanner')">
+            <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span>تحليل الغرفة</span>
+          </a>
+          <a href="#toolsSection" onclick="smoothNavTo(event, 'toolsSection')">
+            <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span>أدوات النجارة</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Compact Studio Intro (No duplicate upload button) -->
+      <section class="studio-intro">
+        <div>
+          <h1>صوّر غرفتك ليحلّلها <span>الذكاء الاصطناعي</span> ويرسم المقاسات بوضوح</h1>
+          <p>ارفع صورة غرفتك أو افتح الكاميرا من المكان المخصص أدناه ليقرأ الذكاء الاصطناعي الأثاث والمقاسات بدقة ويجهز مخططات النجارة المناسبة فوراً.</p>
+        </div>
+
+        <div class="scene-3d-wrap" aria-hidden="true">
+          <div class="iso-room">
+            <div class="iso-floor"></div>
+            <div class="iso-wall-left"></div>
+            <div class="iso-wall-right"></div>
+            <div class="iso-bed"></div>
+            <div class="iso-wardrobe"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Single Unified Room Scanner & Upload Area -->
+      <section class="card scanner-grid" id="scanner">
+        <div>
+          <div class="stage" id="stageBox">
+            <video id="cameraVideo" autoplay playsinline></video>
+            <canvas id="roomCanvas"></canvas>
+            <button
+              type="button"
+              class="stage-dl-btn"
+              id="roomDlBtn"
+              onclick="downloadRoomCanvas()"
+              title="تحميل صورة الذكاء الاصطناعي بالمقاسات"
+              aria-label="تحميل صورة الذكاء الاصطناعي بالمقاسات"
+            >
+              <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </button>
+
+            <div class="empty-msg" id="emptyStage" onclick="openSourceModal()">
+              <div class="empty-3d-badge">
+                <svg class="icon" viewBox="0 0 24 24" style="width:36px;height:36px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </div>
+              <h3>اضغط هنا لاختيار صورة الغرفة أو فتح الكاميرا</h3>
+              <p style="font-size:0.9rem; margin-top:4px;">سيبدأ التحليل بالذكاء الاصطناعي تلقائياً وتُعرض المقاسات بوضوح دون تعقيد.</p>
+            </div>
+
+            <div class="loading-overlay" id="loadingOverlay">
+              <div class="spinner-ring"></div>
+              <h3 id="loadingStageMsg" style="font-weight:800;">جاري قراءة الأثاث وعمق الغرفة بالذكاء الاصطناعي...</h3>
+              <div class="countdown-badge" id="countdownBadge">الوقت المتبقي تقريباً: <span id="countdownSec">6</span> ثوانٍ</div>
+              <div class="progress-track"><div class="progress-fill" id="loadingProgressBar"></div></div>
+              <p class="loading-subhint" style="font-size:0.82rem; color:var(--muted); margin-top:10px;">يتم التحقق بدقة من كل عنصر ورسم المقاسات باللغة العربية</p>
+            </div>
+          </div>
+
+          <!-- Immediate Ask-About-Image Field shown right after uploading an image -->
+          <form class="ask-image-now-bar" id="askImageNowBar" onsubmit="submitQuickImageQuestion(event)">
+            <div class="ask-image-now-label">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span>اسأل الذكاء الاصطناعي الآن عن الصورة</span>
+            </div>
+            <div class="ask-image-now-row">
+              <input type="text" id="quickImageInput" placeholder="اكتب سؤالك عن هذه الصورة أو اضغط لفتح نافذة الذكاء الاصطناعي..." />
+              <button type="submit" class="btn btn-ai">
+                <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                <span>اسأل الآن</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="stage-tools">
+            <button type="button" class="btn btn-primary" id="snapBtn" style="display:none;" onclick="takeSnapshot()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              <span>التقاط وتحليل</span>
+            </button>
+            <button type="button" class="btn btn-soft" id="uploadTriggerBtn" onclick="openSourceModal()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span id="uploadTriggerText">اختيار صورة أو كاميرا</span>
+            </button>
+            <button type="button" class="btn btn-soft" id="reanalyzeBtn" style="display:none;" onclick="autoAnalyzeAll()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><line x1="7" y1="12" x2="17" y2="12"></line></svg>
+              <span>إعادة التحليل</span>
+            </button>
+            <button type="button" class="btn btn-soft" id="edgesBtn" aria-pressed="false" style="display:none;" onclick="detectRoomEdges()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line></svg>
+              <span>كشف الحدود</span>
+            </button>
+            <button type="button" class="btn btn-soft" id="copyBtn" style="display:none;" onclick="copyReport()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copyBtnText">نسخ التقرير</span>
+            </button>
+          </div>
+
+          <details id="manualCalibDetails">
+            <summary>
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>
+              <span>ضبط المقياس يدوياً بمرجع (اختياري)</span>
+            </summary>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:end;">
+              <div style="flex:1; min-width:130px;">
+                <label>المرجع:</label>
+                <select id="refPreset" onchange="updateRefLength()">
+                  <option value="210">باب قياسي (210 سم)</option>
+                  <option value="60">بلاطة (60 سم)</option>
+                  <option value="29.7">ورقة A4 (29.7 سم)</option>
+                  <option value="custom">مخصص</option>
+                </select>
+              </div>
+              <div style="width:90px;">
+                <label>سم:</label>
+                <input type="number" id="refCm" value="210" onchange="recalculateManual()" />
+              </div>
+              <button type="button" class="btn btn-soft calib-mode-btn" data-calib-mode="calibrate" onclick="setMode('calibrate', true)">1. المرجع</button>
+              <button type="button" class="btn btn-soft calib-mode-btn" data-calib-mode="width" onclick="setMode('width', true)">2. العرض</button>
+              <button type="button" class="btn btn-soft calib-mode-btn" data-calib-mode="height" onclick="setMode('height', true)">3. الارتفاع</button>
+            </div>
+          </details>
+        </div>
+
+        <div>
+          <div class="status-pill" id="aiStatus">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span id="aiStatusText">في انتظار رفع صورة... بمجرد الرفع سيعمل الذكاء الاصطناعي تلقائياً.</span>
+          </div>
+
+          <div class="metrics">
+            <div class="metric"><small>النوع المكتشف</small><strong id="roomTypeRes">--</strong></div>
+            <div class="metric"><small>العرض التقديري</small><strong id="widthRes">-- سم</strong></div>
+            <div class="metric"><small>الارتفاع التقديري</small><strong id="heightRes">-- سم</strong></div>
+            <div class="metric"><small>العمق التقديري</small><strong id="depthRes">-- متر</strong></div>
+          </div>
+
+          <div class="info-box" id="detectedList">
+            <div class="info-box-title">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>العناصر والمقاسات المكتشفة:</span>
+            </div>
+            <div style="color:var(--muted); margin-top:6px;">ارفع صورة لتظهر تفاصيل الأثاث ومقاس كل قطعة هنا.</div>
+          </div>
+
+          <div class="info-box" id="aiRoomAdvice">
+            <div class="info-box-title">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path></svg>
+              <span>التوصية الهندسية لغرفتك:</span>
+            </div>
+            <div style="color:var(--muted); margin-top:6px;">سيتم تحليل المساحة المتاحة واقتراح الأثاث المناسب لها.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Smart Carpentry Tools -->
+      <section class="card" id="toolsSection">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" onclick="switchTab('tabPlanner', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path></svg>
+            <span>مخطط القص والألواح</span>
+          </button>
+          <button type="button" class="tab-btn" onclick="switchTab('tabFreeDraw', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path></svg>
+            <span>رسم الخطوط والمقاسات الحر</span>
+          </button>
+          <button type="button" class="tab-btn" onclick="switchTab('tabAiDesigner', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+            <span>مستشار التفصيل والكميات</span>
+          </button>
+          <button type="button" class="tab-btn" onclick="switchTab('tabCalculators', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8" y2="10"></line><line x1="12" y1="10" x2="12" y2="10"></line><line x1="16" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="8" y2="14"></line><line x1="12" y1="14" x2="12" y2="14"></line><line x1="16" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="16" y2="18"></line></svg>
+            <span>حاسبات النجارة والأبواب</span>
+          </button>
+          <button type="button" class="tab-btn" onclick="switchTab('tabRepairAi', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span>فاحص الأعطال والصيانة</span>
+          </button>
+          <button type="button" class="tab-btn" onclick="switchTab('tabColors', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+            <span>الألوان والخشب والإضاءة</span>
+          </button>
+          <button type="button" class="tab-btn" onclick="switchTab('tabDepth', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><polyline points="5 9 2 12 5 15"></polyline><polyline points="9 5 12 2 15 5"></polyline><polyline points="15 19 12 22 9 19"></polyline><polyline points="19 9 22 12 19 15"></polyline><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg>
+            <span>خريطة العمق وفحص الاتساع</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Cut-list & AI Optimizer -->
+        <div class="tab-panel active" id="tabPlanner">
+          <div class="grid-inputs">
+            <div>
+              <label>القطعة</label>
+              <select id="pType" onchange="generateCutList()">
+                <option value="wardrobe">دولاب ملابس</option>
+                <option value="kitchen">وحدة مطبخ</option>
+                <option value="door">باب خشبي</option>
+                <option value="bookcase">مكتبة</option>
+                <option value="desk">مكتب</option>
+                <option value="bed">سرير بتخزين</option>
+                <option value="tv">وحدة تلفاز</option>
+                <option value="dressing">دريسينج روم</option>
+              </select>
+            </div>
+            <div><label>العرض (سم)</label><input type="number" id="pW" value="200" oninput="userEditedPlannerDims=true; generateCutList()" /></div>
+            <div><label>الارتفاع (سم)</label><input type="number" id="pH" value="220" oninput="userEditedPlannerDims=true; generateCutList()" /></div>
+            <div><label>العمق / السمك (سم)</label><input type="number" id="pD" value="60" oninput="generateCutList()" /></div>
+          </div>
+          <canvas id="planCanvas" width="680" height="260"></canvas>
+          <div class="info-box" id="cutList"></div>
+          <div class="tool-actions-row">
+            <button type="button" class="btn btn-ai" onclick="runOptimizeCutAi(this)">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              <span>تحليل وتحسين القص بالذكاء الاصطناعي</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="window.print()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <span>طباعة خطة التنفيذ</span>
+            </button>
+          </div>
+          <div class="ai-tool-output" id="outOptimizeCut"></div>
+        </div>
+
+        <!-- Tab: Custom Free-Draw Lines & Measurements Canvas -->
+        <div class="tab-panel" id="tabFreeDraw">
+          <div class="grid-inputs">
+            <div>
+              <label>أداة الرسم</label>
+              <select id="drawToolMode">
+                <option value="width">خط عرض أفقي مستقيم</option>
+                <option value="height">خط ارتفاع رأسي مستقيم</option>
+                <option value="free">خط حر مائل بأي زاوية</option>
+                <option value="rect">رسم قطعة (عرض × ارتفاع)</option>
+              </select>
+            </div>
+            <div>
+              <label>تسمية العنصر (اختياري)</label>
+              <input type="text" id="drawLabel" placeholder="مثال: باب، دولاب، جدار..." />
+            </div>
+            <div>
+              <label>القيمة المخصصة (اتركها فارغة للتلقائي)</label>
+              <input type="number" id="drawCustomW" placeholder="مثال: 230" step="0.5" />
+            </div>
+            <div>
+              <label>الوحدة</label>
+              <select id="drawUnit">
+                <option value="سم" selected>سنتيمتر (سم)</option>
+                <option value="متر">متر (متر)</option>
+                <option value="مم">مليمتر (مم)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-inputs" style="margin-top:10px;">
+            <div>
+              <label>الارتفاع المخصص (للمستطيل فقط)</label>
+              <input type="number" id="drawCustomH" placeholder="مثال: 210" step="0.5" />
+            </div>
+            <div>
+              <label>لون الخط</label>
+              <select id="drawColor">
+                <option value="#2563eb">أزرق هندسي</option>
+                <option value="#15803d">أخضر للارتفاع</option>
+                <option value="#d97706">برتقالي خشبي</option>
+                <option value="#dc2626">أحمر بارز</option>
+                <option value="#0f172a">أسود واضح</option>
+              </select>
+            </div>
+            <div>
+              <label>مقياس العرض الكلي (سم)</label>
+              <input type="number" id="drawScaleCm" value="400" min="50" oninput="renderFreeDrawCanvas()" />
+            </div>
+            <div>
+              <label>خلفية اللوحة</label>
+              <div class="fd-bg-switch" style="margin-top:0; width:100%;" role="group" aria-label="التبديل بين الصورة المرفوعة والخريطة الهندسية البيانية">
+                <button type="button" class="fd-bg-btn active" style="flex:1;" id="fdBgBtnPhoto" onclick="setFreeDrawBg('photo')">الصورة المرفوعة</button>
+                <button type="button" class="fd-bg-btn" style="flex:1;" id="fdBgBtnGrid" onclick="setFreeDrawBg('grid')">الخريطة الهندسية</button>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:0.84rem; color:var(--muted); margin-top:8px;">
+            اسحب بالماوس أو الإصبع مباشرة داخل اللوحة لرسم خط العرض أو الارتفاع أو القطعة، ويمكنك تعديل أي رقم أو تسمية مباشرة من القائمة أسفل الرسم.
+          </p>
+
+          <canvas id="freeDrawCanvas" width="900" height="540"></canvas>
+
+          <div class="tool-actions-row">
+            <button type="button" class="btn btn-soft" onclick="undoFreeDraw()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+              <span>تراجع خطوة</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="clearFreeDraw()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              <span>مسح جميع الخطوط</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="downloadFreeDraw()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>تحميل الصورة بالمقاسات</span>
+            </button>
+          </div>
+
+          <div class="info-box" id="drawnItemsList" style="margin-top:14px;">
+            <div class="info-box-title"><span>الخطوط والمقاسات المرسومة:</span></div>
+            <div style="color:var(--muted); margin-top:6px;">ابدأ السحب على اللوحة لرسم أول خط أو مقاس.</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Custom Spec & AI Cost/BOM Advisor -->
+        <div class="tab-panel" id="tabAiDesigner">
+          <div class="grid-inputs">
+            <div>
+              <label>نوع القطعة أو المشروع</label>
+              <select id="specType">
+                <option value="دولاب ملابس جرار أو مفصلي">دولاب ملابس جرار أو مفصلي</option>
+                <option value="مطبخ متكامل">مطبخ متكامل</option>
+                <option value="غرفة نوم كاملة">غرفة نوم كاملة</option>
+                <option value="باب شقة أو باب داخلي">باب شقة أو باب داخلي</option>
+                <option value="وحدة تلفاز ومكتبة حائط">وحدة تلفاز ومكتبة حائط</option>
+                <option value="دريسينج روم مفتوح">دريسينج روم مفتوح</option>
+                <option value="تسريحة أو بوفيه">تسريحة أو بوفيه</option>
+              </select>
+            </div>
+            <div><label>العرض المطلوب (سم)</label><input type="number" id="specW" placeholder="مثال: 220" /></div>
+            <div><label>الارتفاع المطلوب (سم)</label><input type="number" id="specH" placeholder="مثال: 240" /></div>
+            <div><label>العمق المطلوب (سم)</label><input type="number" id="specD" placeholder="مثال: 60" /></div>
+          </div>
+
+          <div class="grid-inputs" style="margin-top:12px;">
+            <div>
+              <label>نوع الخشب والخامة</label>
+              <select id="specMat">
+                <option value="كونتر قشرة أرو طبيعي">كونتر قشرة أرو طبيعي</option>
+                <option value="MDF إسباني 18 مم مقاوم للرطوبة">MDF إسباني 18 مم</option>
+                <option value="خشب زان مجفف">خشب زان مجفف</option>
+                <option value="PVC مقاوم للماء للمطابخ والحمامات">PVC مقاوم للماء</option>
+                <option value="ميلامين عملي اقتصادي">ميلامين عملي</option>
+                <option value="HPL مضاد للخدش">HPL مضاد للخدش</option>
+              </select>
+            </div>
+            <div>
+              <label>نوع التشطيب</label>
+              <select id="specFinish">
+                <option value="لاكيه مطفي ناعم">لاكيه مطفي ناعم</option>
+                <option value="أستر طبيعي يبرز عروق الخشب">أستر طبيعي</option>
+                <option value="دوكو ناعم قابل للغسل">دوكو ناعم</option>
+                <option value="جلوسي لامع عصري">جلوسي لامع</option>
+              </select>
+            </div>
+            <div>
+              <label>فئة الميزانية</label>
+              <select id="specBudget">
+                <option value="اقتصادية موفرة">اقتصادية موفرة</option>
+                <option value="قياسية متوازنة" selected>قياسية متوازنة</option>
+                <option value="فاخرة عالية التحمل">فاخرة عالية التحمل</option>
+              </select>
+            </div>
+            <div>
+              <label>ملاحظات إضافية للعميل</label>
+              <input type="text" id="specNotes" placeholder="مثال: أرفف كثيرة، أدراج بسوفت كلوز..." />
+            </div>
+          </div>
+
+          <div class="tool-actions-row">
+            <button type="button" class="btn btn-ai" onclick="runCustomSpecAi(this)">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path></svg>
+              <span>توليد المواصفات والكميات بالذكاء الاصطناعي</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="fillRoomDimsIntoSpec()">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path></svg>
+              <span>استيراد مقاسات الغرفة المحللة</span>
+            </button>
+          </div>
+          <div id="specSyncHint" style="font-size:0.82rem; color:var(--ai); font-weight:700; margin-top:8px; display:none;"></div>
+          <div class="ai-tool-output" id="outCustomSpec"></div>
+        </div>
+
+        <!-- Tab 3: Wood Sheet, Door Frame & Unit Calculators -->
+        <div class="tab-panel" id="tabCalculators">
+          <div class="calc-grid-2">
+            <div class="mini-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span>حاسبة الألواح وشريط الحافة PVC</span>
+              </h4>
+              <div class="grid-inputs" style="margin-top:8px;">
+                <div><label>العرض (سم)</label><input type="number" id="calcW" placeholder="مثال: 200" oninput="updateMaterialCalc()" /></div>
+                <div><label>الارتفاع (سم)</label><input type="number" id="calcH" placeholder="مثال: 220" oninput="updateMaterialCalc()" /></div>
+                <div><label>العمق (سم)</label><input type="number" id="calcD" placeholder="مثال: 60" oninput="updateMaterialCalc()" /></div>
+                <div>
+                  <label>مقاس اللوح</label>
+                  <select id="calcSheet" onchange="updateMaterialCalc()">
+                    <option value="2.9768" data-label="122×244 سم">122 × 244 سم</option>
+                    <option value="4.4652" data-label="183×244 سم">183 × 244 سم</option>
+                    <option value="5.88" data-label="210×280 سم">210 × 280 سم</option>
+                  </select>
+                </div>
+                <div>
+                  <label>نسبة الهالك</label>
+                  <select id="calcWaste" onchange="updateMaterialCalc()">
+                    <option value="10">10% (قص احترافي)</option>
+                    <option value="12" selected>12% (قياسي)</option>
+                    <option value="15">15% (تفصيل معقد)</option>
+                    <option value="20">20% (أجزاء صغيرة)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-kpi-row">
+                <div class="calc-kpi"><small>عدد الألواح</small><strong id="calcSheetsRes">0 لوح</strong></div>
+                <div class="calc-kpi"><small>شريط PVC</small><strong id="calcPvcRes">0 م</strong></div>
+                <div class="calc-kpi"><small>المساحة الصافية</small><strong id="calcAreaRes">0 م²</strong></div>
+                <div class="calc-kpi"><small>المسامير التقديرية</small><strong id="calcScrewsRes">0 مسمار</strong></div>
+              </div>
+            </div>
+
+            <div class="mini-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"></path><path d="M2 20h20"></path><path d="M14 12v.01"></path></svg>
+                <span>حاسبة فتحة الباب والحلق والمفصلات</span>
+              </h4>
+              <div class="grid-inputs" style="margin-top:8px;">
+                <div><label>عرض الفتحة (سم)</label><input type="number" id="doorOpenW" placeholder="مثال: 95" oninput="updateDoorCalc()" /></div>
+                <div><label>ارتفاع الفتحة (سم)</label><input type="number" id="doorOpenH" placeholder="مثال: 215" oninput="updateDoorCalc()" /></div>
+                <div>
+                  <label>سمك الحلق (سم)</label>
+                  <select id="doorFrameThick" onchange="updateDoorCalc()">
+                    <option value="4">4 سم</option>
+                    <option value="4.5" selected>4.5 سم (قياسي)</option>
+                    <option value="5">5 سم (ثقيل)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-kpi-row">
+                <div class="calc-kpi"><small>عرض الضلفة الصافي</small><strong id="doorLeafWRes">0 سم</strong></div>
+                <div class="calc-kpi"><small>ارتفاع الضلفة الصافي</small><strong id="doorLeafHRes">0 سم</strong></div>
+                <div class="calc-kpi"><small>عدد المفصلات</small><strong id="doorHingesRes">3 مفصلات</strong></div>
+                <div class="calc-kpi"><small>خلوص الأرضية</small><strong>1 سم</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card" style="margin-top:16px;">
+            <h4>
+              <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              <span>محول وحدات النجارة الفوري</span>
+            </h4>
+            <div class="grid-inputs" style="margin-top:8px;">
+              <div><label>القيمة</label><input type="number" id="unitVal" placeholder="مثال: 244" oninput="updateUnitConverter()" /></div>
+              <div>
+                <label>من وحدة</label>
+                <select id="unitFrom" onchange="updateUnitConverter()">
+                  <option value="cm" selected>سنتيمتر (سم)</option>
+                  <option value="mm">مليمتر (مم)</option>
+                  <option value="m">متر (م)</option>
+                  <option value="in">بوصة (Inch)</option>
+                  <option value="ft">قدم (Foot)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-kpi-row" id="unitResultsRow"></div>
+          </div>
+
+          <div class="tool-actions-row">
+            <button type="button" class="btn btn-ai" onclick="runMaterialAuditAi(this)">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>مراجعة الحسابات وتقليل الهالك بالذكاء الاصطناعي</span>
+            </button>
+          </div>
+          <div class="ai-tool-output" id="outMaterialAudit"></div>
+        </div>
+
+        <!-- Tab 4: AI Repair & Troubleshooting Diagnostics -->
+        <div class="tab-panel" id="tabRepairAi">
+          <div class="grid-inputs">
+            <div>
+              <label>المشكلة التي تواجهك</label>
+              <select id="repairIssue">
+                <option value="باب يحك في الأرض أو لا يغلق بسلاسة">باب يحك في الأرض أو لا يغلق</option>
+                <option value="انتفاخ الخشب بسبب الماء أو الرطوبة">انتفاخ الخشب بسبب الماء والرطوبة</option>
+                <option value="انخلاع المفصلات وتآكل مكان المسامير">انخلاع المفصلات وتآكل الخشب</option>
+                <option value="درج يعلق أو سكة تالفة">درج يعلق أو مسار تالف</option>
+                <option value="تقوس أو التواء في الضلفة أو اللوح">تقوس أو التواء الخشب</option>
+                <option value="تشقق أو بهتان الدهان والورنيش">تشقق الدهان والورنيش</option>
+                <option value="مشكلة نجارة أخرى">مشكلة نجارة أخرى</option>
+              </select>
+            </div>
+            <div>
+              <label>نوع الخشب أو القطعة</label>
+              <select id="repairWood">
+                <option value="MDF أو خشب مضغوط">MDF أو خشب مضغوط</option>
+                <option value="كونتر قشرة أو طبيعي">كونتر قشرة أو طبيعي</option>
+                <option value="خشب زان أو سويد صلب">خشب زان أو سويد صلب</option>
+                <option value="مطبخ خشب أو PVC">مطبخ خشب أو PVC</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <label>وصف إضافي للمشكلة (اختياري)</label>
+            <input type="text" id="repairDetails" placeholder="اكتب تفاصيل المشكلة أو مكان الاحتكاك أو التلف..." />
+          </div>
+          <div class="tool-actions-row">
+            <button type="button" class="btn btn-ai" onclick="runRepairAi(this)">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              <span>تشخيص العطل وخطة الإصلاح بالذكاء الاصطناعي</span>
+            </button>
+          </div>
+          <div class="ai-tool-output" id="outRepairAi"></div>
+        </div>
+
+        <!-- Tab 5: Colors, Wood & Lighting -->
+        <div class="tab-panel" id="tabColors">
+          <div class="grid-3">
+            <div class="mini-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+                <span>ألوان غرفتك</span>
+              </h4>
+              <p style="font-size:0.85rem; color:var(--muted);">الألوان المستخرجة تلقائياً من الصورة:</p>
+              <div class="palette-row" id="paletteRow"><span style="color:var(--muted);">ارفع صورة أولاً.</span></div>
+            </div>
+            <div class="mini-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span>الخشب الأنسب لغرفتك</span>
+              </h4>
+              <p id="colorText" style="font-size:0.88rem;">سيظهر اقتراح الخشب المتناسق تلقائياً بعد رفع الصورة.</p>
+              <div class="wood-preview-box" id="woodSwatchPreview" style="background:#b46927;">بلوط دافئ (Oak)</div>
+            </div>
+            <div class="mini-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <span>توصية الإضاءة والستائر</span>
+              </h4>
+              <p id="lightText" style="font-size:0.88rem;">سيتم تحليل إضاءة الصورة لاقتراح درجة الإضاءة وألوان الستائر.</p>
+            </div>
+          </div>
+
+          <div class="tool-actions-row" style="margin-top:16px;">
+            <div style="min-width:220px; flex:1;">
+              <label>أسلوب الديكور المطلوب</label>
+              <select id="finishStyle">
+                <option value="عصري دافئ">عصري دافئ (Modern Warm)</option>
+                <option value="مودرن هادئ بألوان محايدة">مودرن هادئ (Minimalist)</option>
+                <option value="اسكندنافي فاتح">اسكندنافي فاتح (Scandinavian)</option>
+                <option value="كلاسيك فاخر">كلاسيك فاخر</option>
+                <option value="نيو كلاسيك ببانوهات">نيو كلاسيك</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-ai" onclick="runFinishPlanAi(this)" style="margin-top:20px;">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><circle cx="13.5" cy="6.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+              <span>توليد خطة ألوان ودهان وإضاءة بالذكاء الاصطناعي</span>
+            </button>
+          </div>
+          <div class="ai-tool-output" id="outFinishPlan"></div>
+        </div>
+
+        <!-- Tab 6: 3D Depth & Room Fit Check -->
+        <div class="tab-panel" id="tabDepth">
+          <div class="grid-3">
+            <div class="mini-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span>خريطة العمق البصرية 3D</span>
+              </h4>
+              <p style="font-size:0.85rem; color:var(--muted);">الأفتح والأدفأ أقرب للكاميرا، والأزرق الداكن أبعد.</p>
+              <p id="depthEmptyHint" style="font-size:0.86rem; color:var(--muted); margin-top:12px;">ارفع صورة أولاً لعرض خريطة العمق البصرية.</p>
+              <canvas id="depthPreviewCanvas"></canvas>
+            </div>
+            <div class="mini-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><polyline points="5 9 2 12 5 15"></polyline><polyline points="9 5 12 2 15 5"></polyline><polyline points="15 19 12 22 9 19"></polyline><polyline points="19 9 22 12 19 15"></polyline><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg>
+                <span>فحص ممر الحركة والاتساع</span>
+              </h4>
+              <p id="ergoDetail" style="font-size:0.9rem;">ارفع صورة لمعرفة نسبة امتلاء الغرفة وهل ممر الحركة مريح.</p>
+            </div>
+          </div>
+
+          <div class="mini-card" style="margin-top:16px;">
+            <h4>
+              <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path></svg>
+              <span>فحص ملاءمة قطعة أثاث للغرفة بالذكاء الاصطناعي</span>
+            </h4>
+            <div class="grid-inputs" style="margin-top:8px;">
+              <div><label>اسم القطعة</label><input type="text" id="fitPieceName" placeholder="مثال: دولاب ملابس 4 ضلفة" /></div>
+              <div><label>العرض (سم)</label><input type="number" id="fitW" placeholder="مثال: 180" /></div>
+              <div><label>الارتفاع (سم)</label><input type="number" id="fitH" placeholder="مثال: 220" /></div>
+              <div><label>العمق (سم)</label><input type="number" id="fitD" placeholder="مثال: 60" /></div>
+              <div><label>الموقع المقترح</label><input type="text" id="fitPlacement" placeholder="مثال: الجدار الجانبي الفارغ" /></div>
+            </div>
+            <div class="tool-actions-row">
+              <button type="button" class="btn btn-ai" onclick="runFitCheckAi(this)">
+                <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>فحص الاتساع وممر الحركة بالذكاء الاصطناعي</span>
+              </button>
+            </div>
+            <div class="ai-tool-output" id="outFitCheck"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <div class="brand-cube" style="width:38px; height:38px;">
+              <svg class="icon" viewBox="0 0 24 24" style="width:19px;height:19px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <div>أدجر <span style="color:#fbbf24;">-عربين</span></div>
+          </div>
+          <p class="footer-desc">
+            منصة <strong>أدجر -عربين</strong> هي استوديو ذكاء اصطناعي متكامل لتحليل الغرف من الصور، تقدير المقاسات والأبعاد، استخراج الألوان، وتجهيز مخططات القص والنجارة بدقة وسهولة.
+          </p>
+          <div class="footer-badge-pill">
+            <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>يعمل بالذكاء الاصطناعي — متوافق مع الجوال والكمبيوتر</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>أقسام المنصة</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="#scanner" onclick="smoothNavTo(event, 'scanner')">
+                <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                <span>تحليل الغرفة والمقاسات</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" onclick="openAiFullscreen()">
+                <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>المساعد الذكي التفاعلي</span>
+              </button>
+            </li>
+            <li>
+              <a href="#toolsSection" onclick="smoothNavTo(event, 'toolsSection')">
+                <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path></svg>
+                <span>مخطط القص وحاسبة الألواح</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>المميزات الرئيسية</h4>
+          <ul class="footer-links">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><circle cx="13.5" cy="6.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+              <span>ترشيح أنواع الأخشاب والإضاءة</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <span>كشف الأثاث والعمق ثلاثي الأبعاد</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <span>طباعة خطط التنفيذ ومقاسات الألواح</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© جميع الحقوق محفوظة — <strong>أدجر -عربين</strong></div>
+        <div>صُمم لتسهيل أعمال التصميم الداخلي والنجارة الذكية</div>
+      </div>
+    </footer>
+
+    <!-- Fullscreen AI Chat Window -->
+    <div class="ai-fullscreen" id="aiFullscreen" aria-hidden="true">
+      <div class="ai-fs-topbar">
+        <div class="ai-fs-left">
+          <button type="button" class="btn-fs-back" onclick="closeAiFullscreen()">
+            <svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            <span>رجوع</span>
+          </button>
+          <div class="ai-fs-title">
+            <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px; color:#93c5fd;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span class="ai-fs-brand-ai">ذكاء اصطناعي</span>
+            <span class="ai-fs-brand-sep">/</span>
+            <span class="ai-fs-brand-name">أدجر-عربين</span>
+          </div>
+        </div>
+
+        <div class="ai-fs-switch" id="aiFsSwitch">
+          <button type="button" class="fs-mode-btn active" id="fsBtnGen" onclick="setChatMode('general')">
+            <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            <span>الذكاء العام</span>
+          </button>
+          <button type="button" class="fs-mode-btn" id="fsBtnImg" onclick="setChatMode('image')">
+            <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <span>اسأل عن الصورة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ai-fs-body" id="aiFsBody">
+        <div class="fs-image-card" id="fsImageCard">
+          <div class="fs-image-head">
+            <span>الصورة المرفوعة حالياً للتحليل</span>
+            <span style="color:var(--muted); font-weight:700;">يمكنك السؤال عن أي تفاصيل فيها بالأسفل</span>
+          </div>
+          <img id="fsPreviewImg" alt="صورة الغرفة المرفوعة" />
+        </div>
+
+        <div class="fs-messages" id="fsChatBoxGeneral">
+          <div class="msg msg-bot msg-welcome" id="fsWelcomeGeneral">أهلاً بك في الذكاء العام بمنصة أدجر -عربين. اسألني أي سؤال عام في النجارة أو حساب المقاسات أو أي مجال آخر.</div>
+        </div>
+        <div class="fs-messages" id="fsChatBoxImage" style="display:none;">
+          <div class="msg msg-bot msg-welcome" id="fsWelcomeImage">وضع السؤال عن الصورة المرفوعة: اسألني عن أي قطعة أثاث أو مقاس أو لون داخل هذه الصورة فقط.</div>
+        </div>
+      </div>
+
+      <div class="ai-fs-footer">
+        <div class="ai-fs-footer-inner">
+          <div class="chips" id="fsChatChips"></div>
+          <form class="ai-fs-input-row" onsubmit="event.preventDefault(); fsSendChat();">
+            <input type="text" id="fsChatInput" placeholder="اسأل أي سؤال عام في النجارة أو أي مجال آخر..." />
+            <button type="submit" class="btn btn-ai" id="fsSendBtn">
+              <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <span>إرسال</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Upload Choice Modal (Gallery vs Camera - No Demo Image) -->
+    <div class="modal-backdrop" id="sourceModal" onclick="if (event.target === this) closeSourceModal()">
+      <div class="modal-3d">
+        <button type="button" class="modal-close" onclick="closeSourceModal()" aria-label="إغلاق">
+          <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div style="width:56px;height:56px;margin:0 auto 10px;border-radius:18px;background:#eff6ff;color:var(--ai);display:grid;place-items:center;">
+          <svg class="icon" viewBox="0 0 24 24" style="width:28px;height:28px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        </div>
+
+        <h3 style="font-size:1.3rem; font-weight:900; color:var(--wood-dark);">كيف تريد إدخال صورة الغرفة؟</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">اختر الطريقة الأسهل لك ليبدأ التحليل فوراً</p>
+
+        <div class="modal-options">
+          <button type="button" class="option-3d-card" onclick="chooseGallery()">
+            <div class="option-3d-icon icon-gallery">
+              <svg class="icon" viewBox="0 0 24 24" style="width:28px;height:28px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <strong>من المعرض</strong>
+            <small>اختر صورة محفوظة من جهازك أو هاتفك</small>
+          </button>
+
+          <button type="button" class="option-3d-card" onclick="chooseCamera()">
+            <div class="option-3d-icon icon-camera">
+              <svg class="icon" viewBox="0 0 24 24" style="width:28px;height:28px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            </div>
+            <strong>فتح الكاميرا</strong>
+            <small>صوّر الغرفة الآن بالكاميرا مباشرة</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+<script>
       const canvas = document.getElementById('roomCanvas');
       const ctx = canvas.getContext('2d');
       const video = document.getElementById('cameraVideo');
@@ -3080,6 +5870,20 @@
         sendChat(text);
       }
 
+      function enforcePalestineName(text) {
+        return String(text || '')
+          .replace(/الإسرائيليين|الاسرائيليين/g, 'الفلسطينيين')
+          .replace(/إسرائيليين|اسرائيليين/g, 'فلسطينيين')
+          .replace(/الإسرائيلية|الاسرائيلية/g, 'الفلسطينية')
+          .replace(/إسرائيلية|اسرائيلية/g, 'فلسطينية')
+          .replace(/الإسرائيلي|الاسرائيلي/g, 'الفلسطيني')
+          .replace(/إسرائيلي|اسرائيلي/g, 'فلسطيني')
+          .replace(/إسرائيل|اسرائيل/g, 'فلسطين')
+          .replace(/\bIsraelis\b/gi, 'Palestinians')
+          .replace(/\bIsraeli\b/gi, 'Palestinian')
+          .replace(/\bIsrael\b/gi, 'Palestine');
+      }
+
       /* ======= Safe Rich Formatter for AI Responses (Steps, Bullets & Clean Headings) ======= */
       function normalizeAiDigits(numStr) {
         return String(numStr || '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
@@ -3153,7 +5957,7 @@
         if (!containerEl) return;
         containerEl.textContent = '';
 
-        const normalized = String(rawText || '').replace(/\r\n/g, '\n');
+        const normalized = enforcePalestineName(String(rawText || '')).replace(/\r\n/g, '\n');
         const lines = normalized.split('\n');
         let lastLeafEl = null;
         let insideList = false;
@@ -3335,7 +6139,7 @@
               document.getElementById('fsSendBtn').disabled = false;
               if (fullReply.trim()) {
                 activeHistory.push({ role: 'user', text: q });
-                activeHistory.push({ role: 'model', text: fullReply });
+                activeHistory.push({ role: 'model', text: enforcePalestineName(fullReply) });
               }
             }
           }, 18);
@@ -3373,8 +6177,8 @@
             : 'لم يرفع المستخدم صورة بعد.';
           const sysPrompt =
             activeMode === 'image'
-              ? `أنت مساعد خبير متخصص في الإجابة عن الأسئلة الخاصة بالصورة المرفوعة فقط باللغة العربية بدون أي رموز تعبيرية وبدون أي علامات ماركداون مثل # أو **؛ رتب الخطوات بأرقام (1. 2. 3.) والنقاط بشرطة (- ). ${imgCtx}`
-              : 'أنت ذكاء اصطناعي عام متقدم تجيب بالعربية على أي سؤال تماماً في كل المجالات بالإضافة إلى خبرتك في النجارة وهندسة الأثاث بدون أي رموز تعبيرية وبدون علامات # أو **؛ رتب الخطوات بأرقام (1. 2. 3.) والنقاط بشرطة (- )، وليس لك أي علاقة بأي صور مرفوعة.';
+              ? `أنت مساعد خبير متخصص في الإجابة عن الأسئلة الخاصة بالصورة المرفوعة فقط باللغة العربية بدون أي رموز تعبيرية وبدون أي علامات ماركداون مثل # أو **؛ رتب الخطوات بأرقام (1. 2. 3.) والنقاط بشرطة (- ). عند الحديث عن دولة فلسطين اذكرها دائماً باسمها الحقيقي فلسطين وليس إسرائيل. ${imgCtx}`
+              : 'أنت ذكاء اصطناعي عام متقدم تجيب بالعربية على أي سؤال تماماً في كل المجالات بالإضافة إلى خبرتك في النجارة وهندسة الأثاث بدون أي رموز تعبيرية وبدون علامات # أو **؛ رتب الخطوات بأرقام (1. 2. 3.) والنقاط بشرطة (- )، وليس لك أي علاقة بأي صور مرفوعة. عند الحديث عن دولة فلسطين اذكرها دائماً باسمها الحقيقي فلسطين وليس إسرائيل.';
 
           return callStandaloneWorker(sysPrompt, question, activeHistory);
         }
@@ -3382,7 +6186,7 @@
         try {
           if (window.location.protocol === 'file:') {
             try {
-              const workerText = await standaloneWorkerChat(q);
+              const workerText = enforcePalestineName(await standaloneWorkerChat(q));
               fullReply = workerText;
               charQueue.push(...workerText.split(''));
             } catch (_) {
@@ -3409,7 +6213,7 @@
 
           if (res.status === 404 || res.status === 405) {
             try {
-              const workerText = await standaloneWorkerChat(q);
+              const workerText = enforcePalestineName(await standaloneWorkerChat(q));
               fullReply = workerText;
               charQueue.push(...workerText.split(''));
             } catch (_) {
@@ -3453,8 +6257,9 @@
                 try {
                   const payload = JSON.parse(payloadStr);
                   if (payload.chunk) {
-                    fullReply += payload.chunk;
-                    for (const ch of payload.chunk) {
+                    const safeChunk = enforcePalestineName(payload.chunk);
+                    fullReply += safeChunk;
+                    for (const ch of safeChunk) {
                       charQueue.push(ch);
                     }
                   } else if (payload.error) {
@@ -4498,7 +7303,7 @@
         let startedToolTyping = false;
 
         copyBtn.onclick = () => {
-          const clean = cleanMarkdownForCopy(fullText);
+          const clean = cleanMarkdownForCopy(enforcePalestineName(fullText));
           if (!clean) return;
           copyTextSafe(clean).then(() => {
             copyBtn.textContent = 'تم النسخ';
@@ -4537,7 +7342,7 @@
                 {
                   role: 'system',
                   content:
-                    'أنت كبير مهندسي النجارة والتصميم الداخلي في منصة أدجر -عربين. أجب بالعربية بدقة وأرقام عملية بدون أي رموز تعبيرية وبدون أي علامات ماركداون مثل # أو **؛ رتب الخطوات بأرقام (1. 2. 3.) والنقاط بشرطة (- ).',
+                    'أنت كبير مهندسي النجارة والتصميم الداخلي في منصة أدجر -عربين. أجب بالعربية بدقة وأرقام عملية بدون أي رموز تعبيرية وبدون أي علامات ماركداون مثل # أو **؛ رتب الخطوات بأرقام (1. 2. 3.) والنقاط بشرطة (- ). عند الحديث عن دولة فلسطين اذكرها دائماً باسمها الحقيقي فلسطين وليس إسرائيل.',
                 },
                 {
                   role: 'user',
@@ -4554,7 +7359,7 @@
 
         try {
           if (window.location.protocol === 'file:') {
-            const txt = await workerToolFallback();
+            const txt = enforcePalestineName(await workerToolFallback());
             fullText = txt;
             charQueue.push(...txt.split(''));
             streamDone = true;
@@ -4572,7 +7377,7 @@
           });
 
           if (res.status === 404 || res.status === 405) {
-            const txt = await workerToolFallback();
+            const txt = enforcePalestineName(await workerToolFallback());
             fullText = txt;
             charQueue.push(...txt.split(''));
             streamDone = true;
@@ -4609,8 +7414,9 @@
                 try {
                   const msg = JSON.parse(raw);
                   if (msg.chunk) {
-                    fullText += msg.chunk;
-                    for (const ch of msg.chunk) charQueue.push(ch);
+                    const safeChunk = enforcePalestineName(msg.chunk);
+                    fullText += safeChunk;
+                    for (const ch of safeChunk) charQueue.push(ch);
                   } else if (msg.error) {
                     fullText = msg.error;
                     for (const ch of msg.error) charQueue.push(ch);
@@ -4645,14 +7451,14 @@
         );
       }
 
-      function runCustomSpecAi(btn) {
+function runCustomSpecAi(btn) {
         runAiToolStream(
           'custom_spec',
           {
             type: document.getElementById('specType').value,
-            w: document.getElementById('specW').value,
-            h: document.getElementById('specH').value,
-            d: document.getElementById('specD').value,
+            w: document.getElementById('specW').value || '220',
+            h: document.getElementById('specH').value || '240',
+            d: document.getElementById('specD').value || '60',
             material: document.getElementById('specMat').value,
             finish: document.getElementById('specFinish').value,
             budget: document.getElementById('specBudget').value,
@@ -4670,15 +7476,15 @@
         runAiToolStream(
           'material_audit',
           {
-            calcW: document.getElementById('calcW').value,
-            calcH: document.getElementById('calcH').value,
-            calcD: document.getElementById('calcD').value,
+            calcW: document.getElementById('calcW').value || '200',
+            calcH: document.getElementById('calcH').value || '220',
+            calcD: document.getElementById('calcD').value || '60',
             sheetSpec: (sheetOpt && sheetOpt.getAttribute('data-label')) || '122×244 سم',
             wastePct: document.getElementById('calcWaste').value,
             sheetsNeeded: document.getElementById('calcSheetsRes').textContent,
             pvcMeters: document.getElementById('calcPvcRes').textContent,
-            doorOpenW: document.getElementById('doorOpenW').value,
-            doorOpenH: document.getElementById('doorOpenH').value,
+            doorOpenW: document.getElementById('doorOpenW').value || '95',
+            doorOpenH: document.getElementById('doorOpenH').value || '215',
             frameThick: document.getElementById('doorFrameThick').value,
             leafW: document.getElementById('doorLeafWRes').textContent,
             leafH: document.getElementById('doorLeafHRes').textContent,
@@ -5360,3 +8166,5 @@
     </script>
   </body>
 </html>
+
+

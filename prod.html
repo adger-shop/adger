@@ -992,13 +992,12 @@ document.addEventListener('DOMContentLoaded', () => {
 </style>
 
 
-
 <!DOCTYPE html>
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <title>عرض المنتج</title>
     <style>
         /* START: تم تعديل هذا الجزء بالكامل لتحسين الدقة */
@@ -1034,12 +1033,74 @@ document.addEventListener('DOMContentLoaded', () => {
             50% { background-color: #d0d0d0; }
             100% { background-color: #e0e0e0; }
         }
-        /* END: نهاية الجزء المعدل (تم حذف كل أحجام min-width و min-height) */
+        /* END: نهاية الجزء المعدل */
+
+        /* START: تنسيق السعر والخط الجديد */
+        .productPrice {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        #price-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            padding: 4px 8px;
+        }
+
+        .zero {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ff004c;
+            margin-left: -2px;
+            margin-right: 22px;
+            line-height: 1;
+        }
 
         .number {
-            font-size: 25px;
+            font-size: 30px;
+            font-weight: 800;
             color: #ff004c;
+            line-height: 1;
+            letter-spacing: -0.5px;
         }
+
+        .letter {
+            font-size: 17px;
+            font-weight: 700;
+            color: #2b2b2b;
+            margin-right: 2px;
+            line-height: 1;
+        }
+
+        #oldPrice {
+            font-family: 'Cairo', sans-serif;
+            font-size: 17px;
+            font-weight: 500;
+            color: #8c8c8c;
+            margin-right: 9px;
+            margin-bottom: -6px;
+        }
+
+        #productDis {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fc0000;
+            margin-right: 9px;
+            font-family: 'Cairo', sans-serif;
+            text-decoration: none;
+        }
+
+        #productDis:not(.placeholder-bg) {
+            background-color: #fff0f4;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        /* END: نهاية تنسيق السعر */
+
         .text-style {
             display: inline-block;
             font-size: 11px;
@@ -1081,16 +1142,16 @@ document.addEventListener('DOMContentLoaded', () => {
 </head>
 <body>
     <div class="container" style="display: flex; flex-direction: column; align-items: flex-start; gap: 5px; width: 100%; margin-top: 26px;">
-        <div class="productPrice" style="display: flex; align-items: center; gap: 5px;">
+        <div class="productPrice">
             <!-- تم إزالة الهامش من هنا ليعمل من خلال CSS فقط -->
-            <div id="price-wrapper" class="placeholder-bg" style="display: flex; align-items: center; gap: 5px; padding: 4px 8px;">
-                <div class="zero" style="margin-left: -5px; font-size: 25px; margin-right: 22px;">00.</div>
+            <div id="price-wrapper" class="placeholder-bg">
+                <div class="zero">00.</div>
                 <div class="number" id="productPri">44</div>
-                <div class="letter" style="margin-right: -3px; font-size: 20px;">EGP</div>
+                <div class="letter">جنيه</div>
             </div>
 
-            <s id="oldPrice" class="placeholder-bg" style="font-size: 20px; margin-right: 9px; margin-bottom: -11px; color: #555555;">444</s>
-            <s id="productDis" class="placeholder-bg" style="margin-top: 12px; font-size: 13px; color: #fc0000; margin-right: 9px; font-family: Cairo, sans-serif; text-decoration: none;">خصم اكثر من 80%</s>
+            <s id="oldPrice" class="placeholder-bg">444</s>
+            <s id="productDis" class="placeholder-bg">خصم اكثر من 80%</s>
         </div>
 
         <div id="text-container" class="text-style placeholder-bg">
@@ -3174,14 +3235,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-
-    <!DOCTYPE html>
+<!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>الصفحة الرئيسية</title>
         <style>
+            /* =====================================================================
+               لوحة التحكم بالمسافات (مطابقة تماماً للكود المحفوظ)
+               ===================================================================== */
+            :root {
+                /* 1. الحشوة الافتراضية يمين ويسار الشريط العلوي */
+                --bar-edge-space: 15px;
+
+                /* 2. المسافة المتساوية بين كل عنصر وآخر في الشريط العلوي (شاملاً سهم الرجوع) */
+                --header-items-gap: 14px;
+            }
+
+            /* شاشات التابلت (769px إلى 1024px) */
+            @media (min-width: 769px) and (max-width: 1024px) {
+                :root {
+                    --bar-edge-space: 15px;
+                }
+            }
+
+            /* الشاشات المتوسطة واللابتوب (1025px إلى 1567px) */
+            @media (min-width: 1025px) and (max-width: 1567px) {
+                :root {
+                    --bar-edge-space: 18px;
+                }
+            }
+
+            /* توسيع المسافة بين عناصر الشريط العلوي بدءاً من 1200px */
+            @media (min-width: 1200px) {
+                :root {
+                    --header-items-gap: 24px;
+                }
+            }
+
+            /* الشاشات الكبيرة جداً (1568px فأكثر) */
+            @media (min-width: 1568px) {
+                :root {
+                    --bar-edge-space: 20px;
+                    --header-items-gap: 24px;
+                }
+            }
+
             /* التنسيق العام */
             body {
                 margin: 0;
@@ -3199,24 +3299,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: var(--header-items-gap); /* مسافة متساوية بين المجموعات وصندوق البحث */
                 height: 66px;
                 background-color: white;
-                padding: 0 20px;
+                padding: 0 var(--bar-edge-space);
+                box-sizing: border-box;
                 z-index: 111111111;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);
             }
     
-            /* بقية التنسيقات كما هي */
+            /* صندوق البحث */
             .search-wrapper {
                 flex-grow: 1;
-                margin: 0 10px;
+                margin: 0;
                 position: relative;
-            }
-            @media (min-width: 768px) { /* تعديل المارغن فقط للشاشات الأكبر من الهواتف */
-                .search-wrapper {
-                    margin-right: 6px;
-                    margin-left: 11px;
-                }
             }
     
             #search-box {
@@ -3232,23 +3328,23 @@ document.addEventListener('DOMContentLoaded', () => {
             }
     
             #search-button {
-    position: absolute;
-    left: 3px;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: black;
-    color: white;
-    width: 70px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 33px;
-    border: none;
-    cursor: pointer;
-    outline: none; /* إزالة التأثير الأزرق عند التركيز */
-    -webkit-tap-highlight-color: transparent; /* إزالة التأثير الأزرق على الأجهزة التي تستخدم WebKit */
-}
+                position: absolute;
+                left: 3px;
+                top: 50%;
+                transform: translateY(-50%);
+                background-color: black;
+                color: white;
+                width: 70px;
+                height: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 33px;
+                border: none;
+                cursor: pointer;
+                outline: none; /* إزالة التأثير الأزرق عند التركيز */
+                -webkit-tap-highlight-color: transparent; /* إزالة التأثير الأزرق على الأجهزة التي تستخدم WebKit */
+            }
             @media (max-width: 1066px) {
                 #search-button {
                     width: 46px;
@@ -3264,12 +3360,16 @@ document.addEventListener('DOMContentLoaded', () => {
             .right-elements {
                 display: flex;
                 align-items: center;
-                gap: 30px;
+                gap: var(--header-items-gap); /* مسافة متساوية بين عناصر اليمين */
             }
     
             .right-elements span {
                 font-size: 16px;
                 color: #333;
+            }
+
+            .element-to-hide {
+                margin: 0;
             }
     
             .user-icon {
@@ -3277,15 +3377,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 display: flex;
                 align-items: center;
                 gap: 10px;
-                margin-left: 20px;
+                margin: 0;
                 justify-content: center;
             }
-                     /* التنسيق الخاص بالشاشات من 767px إلى 867px */
-@media screen and (min-width: 767px) and (max-width: 867px) {
-    .user-icon {
-        margin-right: -8px; /* يمكنك تغيير px إلى rem أو % حسب احتياجك */
-    }
-}
     
             .user-icon svg {
                 width: 24px;
@@ -3310,11 +3404,18 @@ document.addEventListener('DOMContentLoaded', () => {
             .left-elements {
                 display: flex;
                 align-items: center;
-                gap: 30px;
+                gap: var(--header-items-gap); /* مسافة متساوية بين عناصر اليسار */
             }
     
             .menu-icon, .cart-icon, .message-button {
                 cursor: pointer;
+                display: flex;
+                align-items: center;
+                margin: 0;
+            }
+
+            .message-button {
+                gap: 5px;
             }
     
             .menu-icon svg, .cart-icon svg, .message-button svg {
@@ -3326,8 +3427,8 @@ document.addEventListener('DOMContentLoaded', () => {
             .cart-icon {
                 position: relative;
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
             .cart-count {
@@ -3339,19 +3440,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 font-size: 12px;
                 padding: 2px 6px;
                 border-radius: 50%;
-            }
-    
-            /* إخفاء العنصر على الهواتف */
-            @media only screen and (max-width: 767px) {
-                .cart-icon {
-                    margin-left: -10px;
-                    margin-right: -10px;
-                }
-            }
-            @media only screen and (max-width: 767px) {
-                .cart-icon {
-                    margin-left: -12px;
-                }
             }
     
             /* تعديلات النافذة الجانبية */
@@ -3421,50 +3509,28 @@ document.addEventListener('DOMContentLoaded', () => {
             }
     
             .menu-icon {
-                margin-left: 10px;
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
-            }
-    
-            /* إخفاء العنصر على الهواتف */
-            @media only screen and (max-width: 767px) {
-                .menu-icon {
-                    margin-left: -6px;
-                    margin-right: -4px;
-                }
-            }
-
-            @media only screen and (min-width: 767px) {
-                .menu-icon {
-               margin-right: -7px;
-                }
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
             .adger {
                 font-family: Arial, sans-serif;
                 font-size: 27px;
-                margin-left: 10px;
+                margin: 0;
                 font-weight: bold;
                 background: linear-gradient(to right, #f37420, #ffc4c4);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 cursor: pointer;
-                user-select: none;
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
-            @media (max-width: 767px) {
+            @media (max-width: 768px) {
                 .adger {
                     font-size: 20px;
-                }
-            }
-    
-            @media (min-width: 767px) {
-                .adger {
-                    margin-left: 10px;
                 }
             }
     
@@ -3473,22 +3539,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 justify-content: center;
                 align-items: center;
                 text-align: center;
+                margin: 0;
             }
     
             .country-code {
                 display: inline-flex;
                 align-items: center;
+                gap: 5px;
                 font-size: 18px;
+                margin: 0;
             }
     
             .flag {
                 width: 24px;
                 height: 16px;
-                margin-left: 8px;
+                margin: 0;
             }
     
-            /* تعديلات للهواتف */
-            @media only screen and (max-width: 767px) {
+            /* تعديلات للهواتف (768px فأقل - حيث تختفي عناصر البلد واللغة والحساب) */
+            @media only screen and (max-width: 768px) {
+                :root {
+                    --header-items-gap: 14px;
+                }
+
+                .header {
+                    padding-left: 15px;
+                    padding-right: 15px;
+                }
+
                 .search-wrapper {
                     width: 100%; /* Let the search bar take full width on mobile */
                     max-width: none;
@@ -3517,24 +3595,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     .adger-container {
                         display: flex;
                         align-items: center;
+                        gap: var(--header-items-gap); /* مسافة متساوية بين سهم الرجوع وكلمة أدجر */
+                        margin: 0;
                     }
     
                     .adger-container svg {
-                        margin-left: 15px; /* Space between text and arrow */
-                        margin-right: 5px; /* Adjust for better visibility */
+                        margin: 0;
                         cursor: pointer; /* This makes the cursor change to a pointing hand */
                         color: #1a1a1a;
-                        background-color: #f1f1f1; /* Black background */
+                        background-color: #f1f1f1; /* Light background */
                         border-radius: 50%; /* Makes the background circular */
                         padding: 4px; /* Adds some space around the SVG */
-                    }
-    
-                    /* For mobile devices, adjust the arrow's margins */
-                    @media (max-width: 1167px) {
-                        .adger-container svg {
-                            margin-left: 7px; /* Space between text and arrow */
-                            margin-right: -13px;
-                        }
+                        flex-shrink: 0;
                     }
     
                     /* Set cursor for both SVG and text within the container */
@@ -3542,9 +3614,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         cursor: pointer;
                     }
     
-                    /* Differentiate click areas */
                     .adger-container h2 {
-                        margin-left: 5px; /* To ensure space from the arrow */
+                        margin: 0;
                     }
                 </style>
     
@@ -3557,7 +3628,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
                 <style>
                     /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 867px) {
+                    @media only screen and (max-width: 768px) {
                         .element-to-hide {
                             display: none;
                         }
@@ -3568,7 +3639,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <style>
                     /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    @media only screen and (max-width: 768px) {
                         .user-icon {
                             display: none;
                         }
@@ -3615,8 +3686,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <!-- العناصر على اليسار -->
             <div class="left-elements">
                 <style>
-                    /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    /* إخفاء العنصر وحاويته على الهواتف لمنع ترك مسافة فارغة */
+                    @media only screen and (max-width: 768px) {
+                        .container22,
                         .hide-on-mobile {
                             display: none;
                         }
@@ -3625,30 +3697,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     /* منع النص من الانقسام */
                     .country-code {
                         white-space: nowrap;
+                        margin: 0;
                     }
     
                     .flag {
                         width: 20px;
                         height: auto;
-                        margin-left: 5px;
-                    }
-    
-                    /* إضافة مسافة بين العنصر والزر */
-                    .country-code {
-                        margin-right: 2px;
+                        margin: 0;
                     }
                 </style>
                 <div class="container22">
                     <div class="country-code hide-on-mobile">
                         <span>البلد / </span>
-                        <span style="color: #000000; width: 44px;">مصر</span>
+                        <span style="color: #000000;">مصر</span>
                         <img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg" alt="علم مصر">
                     </div>
                 </div>
     
                 <style>
                     /* إخفاء زر المراسلة على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    @media only screen and (max-width: 768px) {
                         .message-button {
                             display: none;
                         }
@@ -3762,7 +3830,6 @@ document.addEventListener('DOMContentLoaded', () => {
              <span style="pointer-events: none;">الفئات</span>
          </p>
         </div>
-    
         <script>
     // استرجاع بيانات المستخدم من localStorage
 const username = localStorage.getItem('username');

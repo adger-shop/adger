@@ -325,16 +325,46 @@
 
 
 
-
-
-
-    <!DOCTYPE html>
+<!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>الصفحة الرئيسية</title>
         <style>
+            /* =====================================================================
+               لوحة التحكم بالمسافات (موحدة لكل أحجام الشاشات)
+               ===================================================================== */
+            :root {
+                --bar-edge-space: 15px;
+                --header-items-gap: 14px;
+            }
+
+            @media (min-width: 769px) and (max-width: 1024px) {
+                :root {
+                    --bar-edge-space: 15px;
+                }
+            }
+
+            @media (min-width: 1025px) and (max-width: 1567px) {
+                :root {
+                    --bar-edge-space: 18px;
+                }
+            }
+
+            @media (min-width: 1200px) {
+                :root {
+                    --header-items-gap: 24px;
+                }
+            }
+
+            @media (min-width: 1568px) {
+                :root {
+                    --bar-edge-space: 20px;
+                    --header-items-gap: 24px;
+                }
+            }
+
             /* التنسيق العام */
             body {
                 margin: 0;
@@ -352,9 +382,11 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: var(--header-items-gap);
                 height: 66px;
                 background-color: white;
-                padding: 0 20px;
+                padding: 0 var(--bar-edge-space);
+                box-sizing: border-box;
                 z-index: 1;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);
             }
@@ -389,8 +421,8 @@
                 position: relative;
                 white-space: nowrap; /* منع النص من الانتقال لسطر جديد */
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
             .sub-header nav a {
@@ -410,18 +442,12 @@
                 transition: all 0.3s ease;
             }
     
-            /* بقية التنسيقات كما هي */
+            /* صندوق البحث */
             .search-wrapper {
                 flex-grow: 1;
-                margin: 0 10px;
+                margin: 0;
                 position: relative;
             }
-            @media (min-width: 768px) { /* تعديل المارغن فقط للشاشات الأكبر من الهواتف */
-    .search-wrapper {
-        margin-right: 6px;
-        margin-left: 11px;
-    }
-}
     
             #search-box {
                 width: 100%;
@@ -436,23 +462,23 @@
             }
     
             #search-button {
-    position: absolute;
-    left: 3px;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: black;
-    color: white;
-    width: 70px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 33px;
-    border: none;
-    cursor: pointer;
-    outline: none; /* إزالة التأثير الأزرق عند التركيز */
-    -webkit-tap-highlight-color: transparent; /* إزالة التأثير الأزرق على الأجهزة التي تستخدم WebKit */
-}
+                position: absolute;
+                left: 3px;
+                top: 50%;
+                transform: translateY(-50%);
+                background-color: black;
+                color: white;
+                width: 70px;
+                height: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 33px;
+                border: none;
+                cursor: pointer;
+                outline: none; /* إزالة التأثير الأزرق عند التركيز */
+                -webkit-tap-highlight-color: transparent; /* إزالة التأثير الأزرق على الأجهزة التي تستخدم WebKit */
+            }
             @media (max-width: 1066px) {
                 #search-button {
                   width: 46px;
@@ -468,12 +494,16 @@
             .right-elements {
                 display: flex;
                 align-items: center;
-                gap: 30px;
+                gap: var(--header-items-gap);
             }
     
             .right-elements span {
                 font-size: 16px;
                 color: #333;
+            }
+
+            .element-to-hide {
+                margin: 0;
             }
     
             .user-icon {
@@ -481,15 +511,9 @@
                 display: flex;
                 align-items: center;
                 gap: 10px;
-                margin-left: 20px;
+                margin: 0;
                 justify-content: center;
             }
-            /* التنسيق الخاص بالشاشات من 767px إلى 867px */
-@media screen and (min-width: 767px) and (max-width: 867px) {
-    .user-icon {
-        margin-right: -8px; /* يمكنك تغيير px إلى rem أو % حسب احتياجك */
-    }
-}
     
             .user-icon svg {
                 width: 24px;
@@ -514,11 +538,18 @@
             .left-elements {
                 display: flex;
                 align-items: center;
-                gap: 30px;
+                gap: var(--header-items-gap);
             }
     
             .menu-icon, .cart-icon, .message-button {
                 cursor: pointer;
+                display: flex;
+                align-items: center;
+                margin: 0;
+            }
+
+            .message-button {
+                gap: 5px;
             }
     
             .menu-icon svg, .cart-icon svg, .message-button svg {
@@ -530,8 +561,8 @@
             .cart-icon {
                 position: relative;
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
             .cart-count {
@@ -543,19 +574,6 @@
                 font-size: 12px;
                 padding: 2px 6px;
                 border-radius: 50%;
-            }
-    
-            /* إخفاء العنصر على الهواتف */
-            @media only screen and (max-width: 767px) {
-                .cart-icon {
-                    margin-left: -3px !important;
-                    margin-right: -15px;
-                }
-            }
-            @media only screen and (max-width: 767px) {
-                .cart-icon {
-                    margin-left: -12px;
-                }
             }
     
             /* تعديلات النافذة الجانبية */
@@ -602,22 +620,21 @@
             }
     
             .menu-popup .back-arrow {
-    cursor: pointer;
-    margin-bottom: 20px;
-    -webkit-tap-highlight-color: transparent; /* إزالة تأثير التظليل */
-}
+                cursor: pointer;
+                margin-bottom: 20px;
+                -webkit-tap-highlight-color: transparent; /* إزالة تأثير التظليل */
+            }
 
-.menu-popup .back-arrow:focus {
-    outline: none; /* منع ظهور التحديد عند التركيز */
-}
+            .menu-popup .back-arrow:focus {
+                outline: none; /* منع ظهور التحديد عند التركيز */
+            }
 
-.menu-popup .back-arrow svg {
-    width: 24px;
-    height: 24px;
-    color: #333;
-    pointer-events: none; /* يمنع التأثير على الـ SVG */
-}
-
+            .menu-popup .back-arrow svg {
+                width: 24px;
+                height: 24px;
+                color: #333;
+                pointer-events: none; /* يمنع التأثير على الـ SVG */
+            }
     
             .menu-popup p {
                 font-size: 18px;
@@ -626,50 +643,36 @@
             }
     
             .menu-icon {
-                margin-left: 10px;
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
-            /* إخفاء العنصر على الهواتف */
-            @media only screen and (max-width: 767px) {
+            /* إخفاء أيقونة القائمة وكلمة أدجر في الهواتف دون ترك مسافة فارغة */
+            @media only screen and (max-width: 768px) {
                 .menu-icon {
-                    margin-left: -6px;
                     display: none;
-                }
-            }
-
-            @media only screen and (min-width: 767px) {
-                .menu-icon {
-               margin-right: -7px;
                 }
             }
     
             .adger {
-    font-family: Arial, sans-serif;
-    font-size: 27px;
-    margin-left: 10px;
-    font-weight: bold;
-    background: linear-gradient(to right, #f37420, #ffc4c4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    cursor: pointer;
-    user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none; /* إزالة أي إطار تحديد عند التركيز */
-}
+                font-family: Arial, sans-serif;
+                font-size: 27px;
+                margin: 0;
+                font-weight: bold;
+                background: linear-gradient(to right, #f37420, #ffc4c4);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                cursor: pointer;
+                user-select: none; /* منع تحديد النص */
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none; /* إزالة أي إطار تحديد عند التركيز */
+            }
     
-            @media (max-width: 767px) {
+            @media (max-width: 768px) {
                 .adger {
                     font-size: 20px;
                     display: none;
-                }
-            }
-    
-            @media (min-width: 767px) {
-                .adger {
-                    margin-left: 10px;
                 }
             }
     
@@ -678,22 +681,34 @@
                 justify-content: center;
                 align-items: center;
                 text-align: center;
+                margin: 0;
             }
     
             .country-code {
                 display: inline-flex;
                 align-items: center;
+                gap: 5px;
                 font-size: 18px;
+                margin: 0;
             }
     
             .flag {
                 width: 24px;
                 height: 16px;
-                margin-left: 8px;
+                margin: 0;
             }
     
-            /* تعديلات للهواتف */
-            @media only screen and (max-width: 767px) {
+            /* تعديلات للهواتف (768px فأقل - حيث تختفي العناصر المحددة مع بقاء المسافات بين العناصر الظاهرة متساوية تماماً) */
+            @media only screen and (max-width: 768px) {
+                :root {
+                    --header-items-gap: 14px;
+                }
+
+                .header {
+                    padding-left: 15px;
+                    padding-right: 15px;
+                }
+
                 .search-wrapper {
                     width: 100%; /* Let the search bar take full width on mobile */
                     max-width: none;
@@ -722,24 +737,18 @@
                     .adger-container {
                         display: flex;
                         align-items: center;
+                        gap: var(--header-items-gap); /* مسافة متساوية تماماً بين سهم الرجوع وكلمة أدجر عند ظهورهما */
+                        margin: 0;
                     }
     
                     .adger-container svg {
-                        margin-left: 15px; /* Space between text and arrow */
-                        margin-right: 5px; /* Adjust for better visibility */
+                        margin: 0;
                         cursor: pointer; /* This makes the cursor change to a pointing hand */
                         color: #1a1a1a;
-                        background-color: #f1f1f1; /* Black background */
+                        background-color: #f1f1f1; /* Light background */
                         border-radius: 50%; /* Makes the background circular */
                         padding: 4px; /* Adds some space around the SVG */
-                    }
-    
-                    /* For mobile devices, adjust the arrow's margins */
-                    @media (max-width: 1167px) {
-                        .adger-container svg {
-                            margin-left: 7px; /* Space between text and arrow */
-                            margin-right: -13px;
-                        }
+                        flex-shrink: 0;
                     }
     
                     /* Set cursor for both SVG and text within the container */
@@ -747,9 +756,8 @@
                         cursor: pointer;
                     }
     
-                    /* Differentiate click areas */
                     .adger-container h2 {
-                        margin-left: 5px; /* To ensure space from the arrow */
+                        margin: 0;
                     }
                 </style>
                 
@@ -762,7 +770,7 @@
     
                 
                 <style>
-                    /* إخفاء العنصر على الهواتف */
+                    /* إخفاء العنصر على الشاشات 867px فأقل دون التأثير على تساوي المسافات */
                     @media only screen and (max-width: 867px) {
                         .element-to-hide {
                             display: none;
@@ -774,7 +782,7 @@
                 </div>
                 <style>
                     /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    @media only screen and (max-width: 768px) {
                         .user-icon {
                             display: none;
                         }
@@ -821,8 +829,9 @@
             <!-- العناصر على اليسار -->
             <div class="left-elements">
                 <style>
-                    /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    /* إخفاء العنصر وحاويته على الهواتف لمنع ترك مسافة فارغة */
+                    @media only screen and (max-width: 768px) {
+                        .container22,
                         .hide-on-mobile {
                             display: none;
                         }
@@ -831,30 +840,26 @@
                     /* منع النص من الانقسام */
                     .country-code {
                         white-space: nowrap;
+                        margin: 0;
                     }
     
                     .flag {
                         width: 20px;
                         height: auto;
-                        margin-left: 5px;
-                    }
-    
-                    /* إضافة مسافة بين العنصر والزر */
-                    .country-code {
-                        margin-right: 2px;
+                        margin: 0;
                     }
                 </style>
                 <div class="container22">
                     <div class="country-code hide-on-mobile">
                         <span>البلد / </span>
-                        <span style="color: #000000; width: 44px;">مصر</span>
+                        <span style="color: #000000;">مصر</span>
                         <img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg" alt="علم مصر">
                     </div>
                 </div>
                 
                 <style>
                     /* إخفاء زر المراسلة على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    @media only screen and (max-width: 768px) {
                         .message-button {
                             display: none;
                         }
@@ -933,15 +938,15 @@
           <body>
 
 
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Example Page</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* التنسيق العام */
+        /* التنسيقات العامة */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -958,6 +963,7 @@
             right: 0;
             height: 12px;
             background-color: white;
+            box-sizing: border-box;
             z-index: 1000;
         }
         @media (max-width: 768px) {
@@ -966,7 +972,7 @@
             }
         }
 
-        /* الشريط العلوي الثابت */
+        /* الشريط العلوي الثابت - متطابق مع متغيرات المسافات */
         .header {
             position: fixed;
             top: 12px;
@@ -975,14 +981,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: var(--header-items-gap);
             height: 66px;
             background-color: white;
-            padding: 0 20px;
+            padding: 0 var(--bar-edge-space);
+            box-sizing: border-box;
             z-index: 1;
         }
         @media (max-width: 768px) {
             .header {
                 top: 1px;
+                padding-left: 15px;
+                padding-right: 15px;
             }
         }
 
@@ -1027,7 +1037,7 @@
         }
         .sub-header nav {
             display: flex;
-            gap: 30px;
+            gap: 28px;
             position: relative;
             white-space: nowrap;
             margin-right: 0; 
@@ -1255,11 +1265,11 @@
             gap: 10px;
             justify-content: center;
             padding: 20px;
-            margin-top: 109px; /* لتجنب التداخل مع sub-header */
+            margin-top: 130px; /* لتجنب التداخل مع sub-header */
         }
         @media (max-width: 768px) {
             .gallery {
-                margin-top: 83px;
+                margin-top: 100px;
             }
         }
         .image-container {
@@ -1283,7 +1293,7 @@
             background-color: #f1f1f1a9;
             border-radius: 30.2px;
         }
-        @media only screen and (max-width: 767px) {
+        @media only screen and (max-width: 768px) {
             .image-wrapper  {
                 background-color: #f3f3f39c;
             }
@@ -1364,7 +1374,68 @@
         }
         @media (max-width: 1024px) and (min-width: 769px) { .image-container { flex: 1 1 calc(25% - 10px); max-width: calc(25% - 10px); } }
         @media (max-width: 768px) { .gallery { padding-left: 5px; padding-right: 5px; margin-bottom: -25px; } .image-container { flex: 1 1 calc(50% - 5px); max-width: calc(50% - 5px); } }
-        .container { display: flex; align-items: center; gap: 5px; width: 100%; margin-top: -7px; }
+
+        /* تنسيق السعر الجديد المعتمد */
+        .container {
+            display: flex;
+            align-items: baseline;
+            gap: 3px;
+            width: 100%;
+            margin-top: -5px;
+            margin-bottom: 3px;
+            font-family: 'Cairo', sans-serif;
+        }
+        @media (min-width: 769px) {
+            .container {
+                margin-bottom: 10px;
+            }
+        }
+        .container .number {
+            font-family: 'Cairo', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+        .container .price-dec {
+            font-family: 'Cairo', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #666666;
+            direction: ltr;
+            unicode-bidi: isolate;
+            position: relative;
+            top: 4px;
+            line-height: 1;
+        }
+        .container .letter {
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            position: relative;
+            top: 4px;
+            margin-right: 1px;
+            line-height: 1;
+        }
+        @media (max-width: 1268px) {
+            .container {
+                margin-top: -5px;
+                gap: 2px;
+            }
+            .container .number {
+                font-size: 17px !important;
+            }
+            .container .price-dec {
+                font-size: 11px !important;
+                top: 3px !important;
+            }
+            .container .letter {
+                font-size: 12.5px !important;
+                top: 3px !important;
+            }
+        }
+
         .rotating-text1212 {
             font-family: 'Cairo', sans-serif;
             color: #ff0000;
@@ -1611,7 +1682,7 @@
             }
         }
 
-        function loadProducts(startIndex, count) { const gallery = document.getElementById('gallery'); const endIndex = Math.min(startIndex + count, filteredProducts.length); for (let i = startIndex; i < endIndex; i++) { const product = filteredProducts[i]; const productDiv = document.createElement('div'); productDiv.className = 'image-container product'; productDiv.setAttribute('data-name', product.search_keywords || product.dataName || product.name); productDiv.setAttribute('data-id', product.id); productDiv.innerHTML = `<div class="image-frame"><a href="${product.link}"><div class="image-wrapper"><img data-src="${product.image}" alt="${product.name}" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAE9gH8dP5TLgAAAABJRU5ErkJggg=="><div class="add-to-cart" onclick="event.preventDefault(); event.stopPropagation(); window.addToCart(this, '${product.id}', '${product.name.replace(/'/g, "\\'")}', '${product.image}', ${product.price}, '${product.dataName.replace(/'/g, "\\'")}', '${(product.discountTexts[0] || '').replace(/'/g, "\\'")}');"><svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6"/></svg></div></div></a><div class="text-under"><h1>${product.name}</h1><h2 style="font-family: Cairo, sans-serif; color: #ffa600; font-size: 13px; margin-top: -5px;">${product.dataName}</h2><div class="container"><div class="number" style="font-size: 20px;">${product.price.toFixed(2)}</div><div class="letter" style="margin-right: -4px; font-size: 17px;">EGP</div></div><div class="product1212"><h3 class="rotating-text1212" data-texts='${JSON.stringify(product.discountTexts)}'>${product.discountTexts[0] || ''}</h3></div></div></div>`; gallery.appendChild(productDiv); } loadedItems = endIndex; document.querySelectorAll("img[data-src]:not(.loaded)").forEach(img => observer.observe(img)); startRotatingText(".rotating-text1212:not(.rotating)"); isLoading = false; }
+        function loadProducts(startIndex, count) { const gallery = document.getElementById('gallery'); const endIndex = Math.min(startIndex + count, filteredProducts.length); for (let i = startIndex; i < endIndex; i++) { const product = filteredProducts[i]; const [intPrice, decPrice] = product.price.toFixed(2).split('.'); const productDiv = document.createElement('div'); productDiv.className = 'image-container product'; productDiv.setAttribute('data-name', product.search_keywords || product.dataName || product.name); productDiv.setAttribute('data-id', product.id); productDiv.innerHTML = `<div class="image-frame"><a href="${product.link}"><div class="image-wrapper"><img data-src="${product.image}" alt="${product.name}" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAE9gH8dP5TLgAAAABJRU5ErkJggg=="><div class="add-to-cart" onclick="event.preventDefault(); event.stopPropagation(); window.addToCart(this, '${product.id}', '${product.name.replace(/'/g, "\\'")}', '${product.image}', ${product.price}, '${product.dataName.replace(/'/g, "\\'")}', '${(product.discountTexts[0] || '').replace(/'/g, "\\'")}');"><svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6"/></svg></div></div></a><div class="text-under"><h1>${product.name}</h1><h2 style="font-family: Cairo, sans-serif; color: #ffa600; font-size: 13px; margin-top: -5px;">${product.dataName}</h2><div class="container"><div class="price-dec">.${decPrice}</div><div class="number">${intPrice}</div><div class="letter">جنيه</div></div><div class="product1212"><h3 class="rotating-text1212" data-texts='${JSON.stringify(product.discountTexts)}'>${product.discountTexts[0] || ''}</h3></div></div></div>`; gallery.appendChild(productDiv); } loadedItems = endIndex; document.querySelectorAll("img[data-src]:not(.loaded)").forEach(img => observer.observe(img)); startRotatingText(".rotating-text1212:not(.rotating)"); isLoading = false; }
         window.addToCart = function (element, productId, name, image, price, sold, discount) { let cart = JSON.parse(localStorage.getItem('cart')) || []; const productLink = `prod.html?id=${productId}`; if (cart.find(item => item.link === productLink)) { alert('المنتج موجود بالفعل في العربة'); return; } cart.push({ link: productLink, name, image, price, sold, discount: discount || '' }); localStorage.setItem('cart', JSON.stringify(cart)); updateCartCount(); }
         function updateCategoryUI(element) { if (!element) return; document.querySelectorAll('.sub-header nav a').forEach(i => i.classList.remove('active')); element.classList.add('active'); const underline = document.querySelector('.underline'); const itemRect = element.getBoundingClientRect(); const navRect = element.parentElement.getBoundingClientRect(); underline.style.width = `${itemRect.width}px`; underline.style.left = `${itemRect.left - navRect.left}px`; }
         window.selectItem = function(item, element) { fetchAndFilterProducts(item); updateCategoryUI(element); element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); window.scrollTo(0, 0); }

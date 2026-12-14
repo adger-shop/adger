@@ -159,8 +159,8 @@
         .cart-icon {
             position: relative;
             user-select: none; /* منع تحديد النص */
--webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-outline: none;
+            -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+            outline: none;
         }
 
         .cart-count {
@@ -256,8 +256,8 @@ outline: none;
         .menu-icon {
             margin-left: 10px;
             user-select: none; /* منع تحديد النص */
--webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-outline: none;
+            -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+            outline: none;
         }
 
         /* إخفاء العنصر على الهواتف */
@@ -285,8 +285,8 @@ outline: none;
             cursor: pointer;
             user-select: none;
             user-select: none; /* منع تحديد النص */
--webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-outline: none;
+            -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+            outline: none;
         }
 
         @media (max-width: 767px) {
@@ -994,3 +994,129 @@ menuPopup.addEventListener('touchmove', function(event) {
     }
 }, { passive: false });
 </script>
+
+<!-- =========================================================================
+     كود توحيد مسافات وحشوات الشريط العلوي (مفصول في النهاية بالكامل)
+     ========================================================================= -->
+<style>
+:root {
+    --bar-edge-space: 15px;
+    --header-items-gap: 14px;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    :root {
+        --bar-edge-space: 15px;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1567px) {
+    :root {
+        --bar-edge-space: 18px;
+    }
+}
+
+@media (min-width: 1200px) {
+    :root {
+        --header-items-gap: 24px;
+    }
+}
+
+@media (min-width: 1568px) {
+    :root {
+        --bar-edge-space: 20px;
+        --header-items-gap: 24px;
+    }
+}
+
+.header {
+    gap: var(--header-items-gap);
+    padding: 0 var(--bar-edge-space);
+    box-sizing: border-box;
+}
+
+.header .right-elements,
+.header .left-elements,
+.header .adger-container {
+    display: flex;
+    align-items: center;
+    gap: var(--header-items-gap);
+    margin: 0;
+}
+
+.header .adger-container svg {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.header .adger-container h2,
+.header .adger,
+.header .element-to-hide,
+.header .user-icon,
+.header .search-wrapper,
+.header .container22,
+.header .country-code,
+.header .flag {
+    margin: 0;
+}
+
+.header .country-code {
+    gap: 5px;
+}
+
+.header .country-code span {
+    width: auto !important;
+}
+
+.header .message-button,
+.header .cart-icon,
+.header .menu-icon {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.header .message-button {
+    gap: 5px;
+}
+
+@media only screen and (max-width: 768px) {
+    :root {
+        --header-items-gap: 14px;
+    }
+
+    .header {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .header .adger {
+        font-size: 20px;
+    }
+
+    .header .element-to-hide,
+    .header .user-icon,
+    .header .container22,
+    .header .hide-on-mobile,
+    .header .message-button {
+        display: none;
+    }
+
+    .header .search-wrapper {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    #search-box {
+        padding: 10px 12px 10px 45px;
+        font-size: 14px;
+    }
+
+    #search-button {
+        left: 3px;
+        width: 45px;
+        height: 32px;
+    }
+}
+</style>

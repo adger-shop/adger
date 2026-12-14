@@ -355,258 +355,1071 @@
 </html>
     
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خلفية بعرض الشاشة وارتفاع 350 بكسل</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!DOCTYPE html>
-    <html lang="ar" dir="rtl">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>خلفية بعرض الشاشة وارتفاع 350 بكسل</title>
-        <style>
-            body {
-                margin: 0;
-                padding: 0;
-                font-family: Arial, sans-serif;
-            }
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', Arial, sans-serif;
+        }
+
+        /* ================= الحاوية الرئيسية بعرض الشاشة وارتفاع 350 بكسل ================= */
+        .main-container {
+            --right-bg: #f7f7f7;
+            margin-top: 137px;
+            margin-bottom: -94px;
+            width: 100%;
+            height: 350px;
+            background-color: var(--right-bg);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: stretch;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+            contain: layout paint;
+        }
+
+        /* يظهر بدءاً من عرض 1250px ويختفي في الأقل من 1250px */
+        @media (max-width: 1249px) {
             .main-container {
-                margin-top: 119px;
-                width: 100%; /* عرض الشاشة بالكامل */
-                height: 350px; /* ارتفاع 350 بكسل */
-                background-color: #f1f1f1;
-                background-image: url('your-image-url.jpg'); /* رابط الصورة الخلفية */
-                background-size: cover; /* تغطية الخلفية بالكامل */
-                background-position: center; /* تمركز الخلفية */
-                background-repeat: no-repeat; /* عدم تكرار الخلفية */
-                position: relative; /* لجعل العناصر الداخلية قابلة للتحديد بشكل نسبي */
-                display: flex;
-                align-items: center;
-                margin-bottom: -90px;
+                display: none;
             }
-    
-            /* لتصغير الارتفاع على الهواتف المحمولة */
-            @media (max-width: 1568px) {
-                .main-container {
-                    display: none;
-                }
+        }
+
+        .main-container * {
+            box-sizing: border-box;
+        }
+
+        /* ================= النصف الأيمن: المساحة البيضاء النقية ================= */
+        .wave-right-canvas {
+            width: 68%;
+            height: 100%;
+            padding: 20px 48px 20px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .wave-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .wave-hijri-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            border-radius: 99px;
+            padding: 3px 14px;
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .wave-hijri-chip svg {
+            width: 15px;
+            height: 15px;
+            color: #ff4800;
+            flex-shrink: 0;
+        }
+
+        .wave-legal-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .wave-legal-btn {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 99px;
+            padding: 4px 13px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .wave-legal-btn:hover {
+            background: #fff3ed;
+            border-color: #ff4800;
+            color: #ff4800;
+        }
+
+        /* ================= صف العنوان الرئيسي + الكبسولة المتحركة ================= */
+        .wave-title-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .wave-headline {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .wave-headline span {
+            color: #ff4800;
+        }
+
+        .wave-ticker-pill {
+            position: relative;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: linear-gradient(90deg, #fff5ef 0%, #ffece2 100%);
+            border: 1px solid #ffcab3;
+            border-radius: 99px;
+            padding: 0 16px;
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .wave-ticker-pill:hover {
+            border-color: #ff4800;
+        }
+
+        .wave-ticker-sheen {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 55px;
+            right: -60px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+            transform: skewX(-22deg);
+            pointer-events: none;
+        }
+
+        .wave-ticker-pill.is-sheening .wave-ticker-sheen {
+            animation: tickerSheenSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes tickerSheenSweep {
+            0% { right: -60px; }
+            100% { right: calc(100% + 60px); }
+        }
+
+        .wave-ticker-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #ff4800;
+            flex-shrink: 0;
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        .wave-ticker-viewport {
+            position: relative;
+            height: 28px;
+            overflow: hidden;
+            transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ticker-item {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #d94300;
+            white-space: nowrap;
+            will-change: transform, opacity, filter;
+        }
+
+        .wave-ticker-progress {
+            position: absolute;
+            bottom: 0;
+            right: 14px;
+            left: 14px;
+            height: 2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #ff4800, #fbbf24);
+            transform-origin: right center;
+            transform: scaleX(0);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* ================= الصف الأوسط: 3 بطاقات أفقية عريضة ================= */
+        .wave-products-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            height: 116px;
+        }
+
+        .wave-prod-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 9px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            overflow: hidden;
+        }
+
+        .wave-prod-card:hover {
+            background-color: #ffffff;
+            border-color: #ff4800;
+        }
+
+        .wave-prod-card.is-skeleton {
+            background-color: #f1f5f9;
+            cursor: default;
+            animation: wavePulse 1.3s infinite ease-in-out;
+        }
+
+        @keyframes wavePulse {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 0.9; }
+        }
+
+        .wave-prod-img {
+            width: 96px;
+            height: 96px;
+            border-radius: 14px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+
+        .wave-prod-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .wave-prod-details {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 6px 0 2px;
+        }
+
+        .wave-prod-name {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .wave-prod-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .wave-prod-price {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ff4800;
+        }
+
+        .wave-prod-add {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .wave-prod-add:hover {
+            background-color: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .wave-prod-add svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ================= الصف السفلي: 4 أقسام + وا إسلاماه ================= */
+        .wave-cats-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            height: 68px;
+        }
+
+        .wave-cat-pill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 7px 10px;
+            color: #0f172a;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .wave-cat-pill:hover {
+            border-color: #ff4800;
+            background-color: #fff9f6;
+            transform: translateY(-2px);
+        }
+
+        .wave-cat-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .wave-cat-thumb {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background-color: #fff3ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wave-cat-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .wave-cat-name {
+            font-size: 12.5px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .wave-cat-arrow {
+            width: 15px;
+            height: 15px;
+            color: #94a3b8;
+            flex-shrink: 0;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .wave-cat-pill:hover .wave-cat-arrow {
+            color: #ff4800;
+            transform: translateX(-3px);
+        }
+
+        .wave-cat-pill.waislamah-card {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+            border: 1px solid #10b981;
+            color: #ffffff;
+        }
+
+        .wave-cat-pill.waislamah-card:hover {
+            background: linear-gradient(135deg, #022c22 0%, #065f46 100%);
+            border-color: #fbbf24;
+        }
+
+        .waislamah-card .wave-cat-thumb {
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+
+        .waislamah-card .wave-cat-name {
+            color: #fef3c7;
+            font-weight: 900;
+        }
+
+        .waislamah-card .wave-cat-arrow {
+            color: #fbbf24;
+        }
+
+        .waislamah-card:hover .wave-cat-arrow {
+            color: #fde68a;
+        }
+
+        /* ضبط دقيق للشاشات بين 1250px و 1460px حتى لا ينضغط أي نص */
+        @media (min-width: 1250px) and (max-width: 1460px) {
+            .wave-right-canvas {
+                padding: 20px 26px 20px 12px;
             }
-    
-            .main-container .left-image {
-                position: absolute;
-                left: 11vw; /* زيادة النسبة لجعل left يتناقص بشكل أسرع */
-                top: 50%;
-                transform: translateY(-50%);
-                height: 80%;
-                width: auto;
-                z-index: 1;
-                border-radius: 50px;
+            .wave-headline {
+                font-size: 19px;
             }
-    
-            .right-content {
-                position: absolute;
-                right: 20px; /* المسافة من الجانب الأيمن */
-                top: 50%;
-                transform: translateY(-50%);
-                width: 60%; /* عرض المستطيل الكبير */
-                height: 80%; /* ارتفاع المستطيل الكبير */
-                background-color: rgba(255, 255, 255, 0.8); /* لون خلفية المستطيل */
-                padding: 20px;
-                box-sizing: border-box;
-                display: flex;
-                justify-content: space-between; /* توزيع المساحة بين العناصر */
-                align-items: center; /* توسيط العناصر عموديًا */
+            .wave-prod-img {
+                width: 84px;
+                height: 84px;
             }
-    
-            .content-section {
-                display: flex;
-                flex-direction: column; /* تغيير الاتجاه إلى عمودي */
-                align-items: flex-start; /* توسيط العناصر إلى اليمين */
-                width: 30%; /* عرض القسم النصي */
+            .wave-prod-name {
+                font-size: 12.5px;
             }
-    
-            .text-wrapper {
-                margin-bottom: 20px; /* المسافة بين النصوص */
+            .wave-cats-row {
+                gap: 7px;
             }
-    
-            .text-wrapper h3 {
-                margin: 0 0 10px 0;
-                font-size: 18px;
-                color: #333;
+            .wave-cat-pill {
+                padding: 6px 8px;
             }
-    
-            .text-wrapper p {
-                margin: 0;
-                font-size: 14px;
-                color: #666;
+            .wave-cat-left {
+                gap: 6px;
             }
-    
-            .middle-text {
-                font-size: 16px;
-                color: #444;
-                text-align: center; /* توسيط النص */
-                flex: 1; /* يأخذ المساحة المتبقية */
-                margin: 0 50px; /* زيادة المسافة الجانبية إلى 50px */
+            .wave-cat-thumb {
+                width: 38px;
+                height: 38px;
             }
-    
-            .changing-text {
-                font-size: 14px;
-                color: #555;
-                text-align: center; /* توسيط النص */
-                margin-top: 10px; /* مسافة بين النص الثابت والمتغير */
+            .wave-cat-name {
+                font-size: 11.5px;
             }
-    
-            .image-section {
-                display: flex;
-                flex-direction: row; /* عرض الصور في صف واحد */
-                gap: 10px; /* المسافة بين الصور */
-                width: 30%; /* عرض قسم الصور */
+            .wave-cat-arrow {
+                width: 13px;
+                height: 13px;
             }
-    
-            .image-wrapper2 {
-                display: flex;
-                flex-direction: column; /* تغيير الاتجاه إلى عمودي */
-                align-items: center; /* توسيط العناصر عموديًا */
-                width: 100px; /* عرض المستطيل الصغير */
-                height: auto; /* جعل الارتفاع يتكيف مع المحتوى */
-                background-color: #000000; /* لون خلفية المستطيل الصغير */
-                padding: 10px;
-                box-sizing: border-box;
-            }
-    
-            .image-wrapper2 img {
-                max-width: 100%;
-                max-height: 100%;
-            }
-    
-            .image-wrapper2 p {
-                margin: 10px 0 0 0; /* مسافة بين الصورة والنص */
-                font-size: 12px;
-                color: #333;
-                text-align: center;
-            }
-    
-            /* قسم الصور المصغرة */
-            .thumbnail-section {
-                display: flex;
-                justify-content: center;
-                gap: 5px; /* مسافة صغيرة بين الصور */
-                margin-top: 10px; /* مسافة بين النص المتحرك والصورة */
-            }
-    
-            .thumbnail-section img {
-                margin-bottom: -22px;
-                width: 50px; /* حجم الصورة المصغرة */
-                height: 50px;
-                cursor: pointer;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="main-container">
-            <img class="left-image" src="https://i.postimg.cc/qRtjHDLK/2025-04-12-11-44-16-adbf45fe-removebg-preview.png" alt="صورة داخلية">
-            <div class="right-content">
-                <div class="content-section">
-                    <div class="text-wrapper">
-                        <h3>الخصوصية و الأمان</h3>
-                        <h2 style="font-family: 'Cairo', sans-serif;  color: #555555;  font-size: 14px;">لا تصل معلومات حسابك الى المستخدمين الأخرين ابداً</h2>
-                    </div>
-                    <div class="text-wrapper">
-                        <h3>الشروط و الأحكام</h3>
-                        <h2 style="font-family: 'Cairo', sans-serif;  color: #555555;  font-size: 14px;">يرجى قراءة الشروط والأحكام بعناية قبل استخدام الموقع.</h2>
-                    </div>
+        }
+
+        /* ================= النصف الأيسر: الموجة البرتقالية-الذهبية + اللوحة ================= */
+        .wave-left-zone {
+            width: 32%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(145deg, #ff4800 0%, #ff7a18 55%, #fbbf24 100%);
+        }
+
+        .wave-svg-divider {
+            position: absolute;
+            right: -1px;
+            top: 0;
+            width: 72px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .wave-svg-divider path {
+            fill: var(--right-bg);
+        }
+
+        .wave-art-frame {
+            position: absolute;
+            top: 26px;
+            bottom: 26px;
+            left: 26px;
+            right: 66px;
+            z-index: 2;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow: hidden;
+        }
+
+        .wave-art-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* ================= النوافذ والإشعار ================= */
+        .adger-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+            padding: 16px;
+        }
+
+        .adger-modal-backdrop.open {
+            display: flex;
+        }
+
+        .adger-modal-box {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 470px;
+            width: 100%;
+            padding: 24px;
+            position: relative;
+            color: #0f172a;
+        }
+
+        .adger-modal-close {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .adger-modal-box h3 {
+            margin: 0 0 12px;
+            color: #ff4800;
+            font-size: 18px;
+        }
+
+        .adger-modal-box p {
+            margin: 7px 0;
+            font-size: 13.5px;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .adger-modal-links {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .adger-modal-link-btn {
+            background: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            transition: background 0.2s ease;
+        }
+
+        .adger-modal-link-btn:hover {
+            background: #273142;
+        }
+
+        .adger-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 1000000;
+        }
+
+        .adger-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- النصف الأيمن: المساحة البيضاء النقية -->
+        <div class="wave-right-canvas">
+            <div class="wave-meta-bar">
+                <div class="wave-hijri-chip" aria-label="التاريخ الهجري اليوم">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span id="heroHijriDate">...</span>
                 </div>
-                <!-- النص الأكبر (الثابت) -->
-                <div class="middle-text">
-                    <h2 style="font-family: 'Cairo', sans-serif;  color: #000000;  font-size: 14px;">ها قد اشرقت الشمس و صنع سيف الدين أدجر</h2>
-                    <!-- النص المتغير -->
-                    <h2 id="changing-text" class="changing-text" style="font-family: 'Cairo', sans-serif; margin-bottom: 22px; color: #ff2600; font-size: 14px; text-shadow: 1px 1px 0 #ccc, 2px 2px 0 #bbb, 2px 2px 0 #aaa, 3px 3px 0 #999, 2px 2px 0 #888, 3px 3px 0 #777;">
-                        أكثر من 50 منتج
-                        </h2>
-                    <!-- قسم الصور المصغرة -->
-                    <div class="thumbnail-section">
-                        <img src="e1.jpg" alt="صورة مصغرة 1" onclick="window.location.href='deals.html';">
-                        <img src="e3.jpg" alt="صورة مصغرة 3" onclick="window.location.href='adgerfashion.html';">
-                        <img src="e2.jpg" alt="صورة مصغرة 2" onclick="window.location.href='adgerlibrary.html';">
-                        <img src="e4.jpg" alt="صورة مصغرة 4" onclick="window.location.href='categories.html';">
-                    </div>
-                </div>
-                <div class="image-section">
-                    <div class="image-wrapper2">
-                        <img src="https://i.postimg.cc/k5BR8sS6/1.jpg" alt="صورة 1" style="cursor: pointer;" onclick="window.location.href='prod.html?id=1';">
-                        <h2 style="font-family: 'Cairo', sans-serif; color: #ffffff; font-size: 11px;">كتاب ابقَ قويًا 365 يومًا  </h2>
-                    </div>
-                    <div class="image-wrapper2">
-                        <img src="https://files.catbox.moe/g2tzgl.webp" alt="صورة 3" style="cursor: pointer;" onclick="window.location.href='prod.html?id=21';">
-                        <h2 style="font-family: 'Cairo', sans-serif; color: #ffffff; font-size: 11px;">سماعة بلوتوث TWS</h2>
-                    </div>
-                    <div class="image-wrapper2">
-                        <img src="https://i.postimg.cc/nVmJf8kW/1703917864-DSC04765.jpg" alt="صورة 2" style="cursor: pointer;" onclick="window.location.href='prod.html?id=2';">
-                        <h2 style="font-family: 'Cairo', sans-serif; color: #ffffff; font-size: 11px;">حذاء جلد عالي الجودة</h2>
-                    </div>
+
+                <div class="wave-legal-group">
+                    <button type="button" class="wave-legal-btn" onclick="openAdgerPolicy('privacy')">الخصوصية والأمان</button>
+                    <button type="button" class="wave-legal-btn" onclick="openAdgerPolicy('terms')">الشروط والأحكام</button>
                 </div>
             </div>
+
+            <div class="wave-title-row">
+                <h2 class="wave-headline">ها قد أشرقت الشمس وصُنع <span>أدجر</span></h2>
+                <div class="wave-ticker-pill" id="tickerPill" title="اضغط للتبديل للعبارة التالية">
+                    <span class="wave-ticker-sheen"></span>
+                    <span class="wave-ticker-dot"></span>
+                    <div class="wave-ticker-viewport" id="tickerViewport">
+                        <span class="ticker-item" id="tickerSlotA">جودة عالية وأسعار تنافسية</span>
+                        <span class="ticker-item" id="tickerSlotB" style="opacity:0; transform:translateY(24px);"></span>
+                    </div>
+                    <span class="wave-ticker-progress" id="tickerProgress"></span>
+                </div>
+            </div>
+
+            <div class="wave-products-row" id="heroDbProducts">
+                <div class="wave-prod-card is-skeleton"></div>
+                <div class="wave-prod-card is-skeleton"></div>
+                <div class="wave-prod-card is-skeleton"></div>
+            </div>
+
+            <div class="wave-cats-row">
+                <a class="wave-cat-pill" href="deals.html">
+                    <div class="wave-cat-left">
+                        <div class="wave-cat-thumb">
+                            <img src="e1.jpg" alt="صفقة رابحة" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#ff4800&quot; stroke-width=&quot;2&quot;><path d=&quot;M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z&quot;/></svg>';">
+                        </div>
+                        <span class="wave-cat-name">صفقة رابحة</span>
+                    </div>
+                    <svg class="wave-cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </a>
+
+                <a class="wave-cat-pill" href="adgerfashion.html">
+                    <div class="wave-cat-left">
+                        <div class="wave-cat-thumb">
+                            <img src="e3.jpg" alt="أدجر أزياء" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#ff4800&quot; stroke-width=&quot;2&quot;><path d=&quot;M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z&quot;/></svg>';">
+                        </div>
+                        <span class="wave-cat-name">أدجر أزياء</span>
+                    </div>
+                    <svg class="wave-cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </a>
+
+                <a class="wave-cat-pill" href="adgerlibrary.html">
+                    <div class="wave-cat-left">
+                        <div class="wave-cat-thumb">
+                            <img src="e2.jpg" alt="مكتبة أدجر" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#ff4800&quot; stroke-width=&quot;2&quot;><path d=&quot;M4 19.5A2.5 2.5 0 016.5 17H20&quot;/><path d=&quot;M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z&quot;/></svg>';">
+                        </div>
+                        <span class="wave-cat-name">مكتبة أدجر</span>
+                    </div>
+                    <svg class="wave-cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </a>
+
+                <a class="wave-cat-pill" href="categories.html">
+                    <div class="wave-cat-left">
+                        <div class="wave-cat-thumb">
+                            <img src="e4.jpg" alt="الفئات" onerror="this.remove(); this.parentElement.innerHTML='<svg width=&quot;20&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#ff4800&quot; stroke-width=&quot;2&quot;><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;7&quot; height=&quot;7&quot;/><rect x=&quot;14&quot; y=&quot;3&quot; width=&quot;7&quot; height=&quot;7&quot;/><rect x=&quot;14&quot; y=&quot;14&quot; width=&quot;7&quot; height=&quot;7&quot;/><rect x=&quot;3&quot; y=&quot;14&quot; width=&quot;7&quot; height=&quot;7&quot;/></svg>';">
+                        </div>
+                        <span class="wave-cat-name">الفئات</span>
+                    </div>
+                    <svg class="wave-cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </a>
+
+                <a class="wave-cat-pill waislamah-card" href="waislamah.html">
+                    <div class="wave-cat-left">
+                        <div class="wave-cat-thumb">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.5A7.5 7.5 0 0 1 14.5 3.5Z" fill="#fbbf24"/>
+                                <path d="M18.5 6.2l.65 1.35 1.5.22-1.08 1.05.25 1.48-1.32-.7-1.32.7.25-1.48-1.08-1.05 1.5-.22.65-1.35Z" fill="#fef08a"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="wave-cat-name">وا إسلاماه</span>
+                        </div>
+                    </div>
+                    <svg class="wave-cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </a>
+            </div>
         </div>
-    </body>
-    </html>
-    
- 
-            <style>
-                #text-container {
-                    overflow: hidden; /* لإخفاء النص الذي يتحرك خارج الإطار */
-                    height: 40px; /* ارتفاع الحاوية لتحديد المساحة */
+
+        <!-- النصف الأيسر: الموجة البرتقالية-الذهبية + اللوحة بمسافات متساوية تماماً -->
+        <div class="wave-left-zone">
+            <svg class="wave-svg-divider" viewBox="0 0 80 350" preserveAspectRatio="none">
+                <path d="M80,0 L36,0 C64,115 12,235 36,350 L80,350 Z" fill="#ffffff"/>
+            </svg>
+
+            <div class="wave-art-frame" aria-label="واجهة أدجر للتسوق">
+                <svg class="wave-art-svg" viewBox="40 16 244 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="160" cy="115" r="88" fill="rgba(255,255,255,0.16)"/>
+                    <circle cx="160" cy="115" r="64" fill="rgba(254,240,138,0.28)"/>
+                    <circle cx="160" cy="108" r="42" fill="#FEF08A"/>
+                    <ellipse cx="160" cy="218" rx="95" ry="12" fill="rgba(124,45,18,0.22)"/>
+
+                    <path d="M134 94V78C134 63.64 145.64 52 160 52C174.36 52 186 63.64 186 78V94" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="106" y="92" width="108" height="118" rx="20" fill="#FFFFFF"/>
+                    <path d="M106 112C106 100.954 114.954 92 126 92H194C205.046 92 214 100.954 214 112V122H106V112Z" fill="#FFF7ED"/>
+
+                    <circle cx="160" cy="156" r="24" fill="#FFF1EB"/>
+                    <path d="M160 140L164.6 150.2L175.8 151.5L167.5 159.1L169.8 170.2L160 164.6L150.2 170.2L152.5 159.1L144.2 151.5L155.4 150.2L160 140Z" fill="#FF4800"/>
+
+                    <rect x="64" y="144" width="60" height="66" rx="14" fill="#0F172A"/>
+                    <rect x="60" y="138" width="68" height="18" rx="7" fill="#1E293B"/>
+                    <rect x="89" y="138" width="10" height="72" fill="#FBBF24"/>
+                    <path d="M94 138C86 126 75 128 77 138H94Z" fill="#FDE047"/>
+                    <path d="M94 138C102 126 113 128 111 138H94Z" fill="#FDE047"/>
+
+                    <rect x="198" y="132" width="66" height="44" rx="13" fill="#064E3B"/>
+                    <circle cx="216" cy="154" r="9" fill="#10B981"/>
+                    <path d="M212.5 154L215 156.5L220 151.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="230" y="146" width="24" height="5" rx="2.5" fill="#FDE68A"/>
+                    <rect x="230" y="156" width="18" height="4" rx="2" fill="#A7F3D0"/>
+
+                    <path d="M72 68L75 76L83 79L75 82L72 90L69 82L61 79L69 76L72 68Z" fill="#FFFFFF"/>
+                    <path d="M248 64L250.5 70.5L257 73L250.5 75.5L248 82L245.5 75.5L239 73L245.5 70.5L248 64Z" fill="#FEF08A"/>
+                    <circle cx="242" cy="108" r="4" fill="#FFFFFF" fill-opacity="0.7"/>
+
+                    <rect x="98" y="226" width="124" height="24" rx="12" fill="rgba(15,23,42,0.88)"/>
+                    <text x="160" y="242" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-size="11.5" font-weight="800">أدجر • تسوق بثقة</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الخصوصية والشروط -->
+    <div class="adger-modal-backdrop" id="adgerPolicyModal" onclick="if(event.target===this) closeAdgerPolicy()">
+        <div class="adger-modal-box">
+            <button type="button" class="adger-modal-close" onclick="closeAdgerPolicy()">×</button>
+            <h3 id="adgerModalTitle"></h3>
+            <div id="adgerModalBody"></div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق -->
+    <div class="adger-toast" id="adgerToast"></div>
+
+    <script>
+        function syncWaveDividerColor() {
+            const mainEl = document.querySelector('.main-container');
+            const rightEl = document.querySelector('.wave-right-canvas');
+            const wavePath = document.querySelector('.wave-svg-divider path');
+            if (!mainEl || !rightEl || !wavePath) return;
+            const rightBg = getComputedStyle(rightEl).backgroundColor;
+            const mainBg = getComputedStyle(mainEl).backgroundColor;
+            const targetBg = (rightBg && rightBg !== 'rgba(0, 0, 0, 0)' && rightBg !== 'transparent') ? rightBg : mainBg;
+            if (targetBg && getComputedStyle(wavePath).fill !== targetBg) {
+                wavePath.style.fill = targetBg;
+            }
+        }
+        syncWaveDividerColor();
+
+        function updateHeroHijriDate() {
+            const now = new Date();
+            const dayName = new Intl.DateTimeFormat('ar-SA', { weekday: 'long' }).format(now);
+            let hijriStr = '';
+            try {
+                hijriStr = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(now);
+            } catch (e) {
+                hijriStr = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(now);
+            }
+            if (!hijriStr.includes('هـ')) hijriStr += ' هـ';
+            document.getElementById('heroHijriDate').textContent = `${dayName}، ${hijriStr}`;
+        }
+        updateHeroHijriDate();
+        setInterval(updateHeroHijriDate, 60000);
+
+        const texts = [
+            "جودة عالية وأسعار تنافسية",
+            "عروض متجددة وخصومات حصرية",
+            "أنشئ حسابك وتابع طلباتك بسهولة",
+            "تسوّق بأمان والدفع عند الاستلام",
+            "اكتشف أحدث المنتجات في كل الأقسام",
+            "توصيل سريع وتجربة تسوق موثوقة"
+        ];
+
+        const tickerPill = document.getElementById("tickerPill");
+        const viewport = document.getElementById("tickerViewport");
+        const slotA = document.getElementById("tickerSlotA");
+        const slotB = document.getElementById("tickerSlotB");
+        const progressEl = document.getElementById("tickerProgress");
+
+        let currentIndex = 0;
+        let showingA = true;
+        let tickerPaused = false;
+        const INTERVAL_MS = 4600;
+        let autoTickerTimer = null;
+
+        function setInitialViewportWidth() {
+            const activeSlot = showingA ? slotA : slotB;
+            if (viewport && activeSlot) {
+                viewport.style.width = (activeSlot.offsetWidth + 4) + "px";
+            }
+        }
+
+        function restartProgressBar() {
+            if (!progressEl) return;
+            progressEl.style.transition = "none";
+            progressEl.style.transform = "scaleX(0)";
+            void progressEl.offsetWidth;
+            progressEl.style.transition = `transform ${INTERVAL_MS}ms linear`;
+            progressEl.style.transform = "scaleX(1)";
+        }
+
+        function triggerNextPhrase(force = false) {
+            if ((tickerPaused && !force) || !viewport || !slotA || !slotB) return;
+
+            const outgoing = showingA ? slotA : slotB;
+            const incoming = showingA ? slotB : slotA;
+
+            currentIndex = (currentIndex + 1) % texts.length;
+            incoming.style.transition = "none";
+            incoming.textContent = texts[currentIndex];
+            incoming.style.transform = "translateY(24px)";
+            incoming.style.opacity = "0";
+            incoming.style.filter = "blur(4px)";
+
+            const targetWidth = incoming.offsetWidth + 4;
+            viewport.style.width = targetWidth + "px";
+
+            void incoming.offsetWidth;
+
+            const ease = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease";
+            outgoing.style.transition = ease;
+            outgoing.style.transform = "translateY(-24px)";
+            outgoing.style.opacity = "0";
+            outgoing.style.filter = "blur(4px)";
+
+            incoming.style.transition = ease;
+            incoming.style.transform = "translateY(0)";
+            incoming.style.opacity = "1";
+            incoming.style.filter = "blur(0px)";
+
+            if (tickerPill) {
+                tickerPill.classList.remove("is-sheening");
+                void tickerPill.offsetWidth;
+                tickerPill.classList.add("is-sheening");
+            }
+
+            showingA = !showingA;
+            restartProgressBar();
+        }
+
+        function startTickerCycle() {
+            clearInterval(autoTickerTimer);
+            restartProgressBar();
+            autoTickerTimer = setInterval(() => triggerNextPhrase(false), INTERVAL_MS);
+        }
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                setInitialViewportWidth();
+                startTickerCycle();
+            });
+        } else {
+            window.addEventListener("load", () => {
+                setInitialViewportWidth();
+                startTickerCycle();
+            });
+        }
+        setInitialViewportWidth();
+
+        if (tickerPill) {
+            tickerPill.addEventListener("mouseenter", () => {
+                tickerPaused = true;
+                if (progressEl) {
+                    progressEl.style.transition = "none";
+                    progressEl.style.transform = "scaleX(0)";
                 }
-        
-                #changing-text {
-                    display: inline-block; /* لجعل النص يتحرك عموديًا */
-                    font-size: 24px;
-                    font-weight: bold;
-                    transition: transform 1.5s ease-in-out; /* زيادة مدة الانتقال لجعل الحركة أبطأ */
+            });
+            tickerPill.addEventListener("mouseleave", () => {
+                tickerPaused = false;
+                startTickerCycle();
+            });
+            tickerPill.addEventListener("click", () => {
+                triggerNextPhrase(true);
+                startTickerCycle();
+            });
+        }
+
+        function openAdgerPolicy(type) {
+            const modal = document.getElementById('adgerPolicyModal');
+            const title = document.getElementById('adgerModalTitle');
+            const body = document.getElementById('adgerModalBody');
+            if (type === 'privacy') {
+                title.textContent = "سياسة الخصوصية والأمان — أدجر";
+                body.innerHTML = `
+                    <p>• لا تصل معلومات حسابك الشخصية إلى المستخدمين الآخرين أبداً.</p>
+                    <p>• يتم استخدام بياناتك (مثل الاسم، رقم الهاتف، وعنوان التوصيل) فقط لإتمام الطلبات وتوصيلها والتواصل معك بشأنها.</p>
+                    <p>• نلتزم بحفظ بياناتك بسرية تامة وعدم بيعها أو مشاركتها مع أي طرف ثالث غير مخوّل.</p>
+                    <p>• يمكنك مراجعة بيانات حسابك أو تعديلها في أي وقت من صفحة حسابك.</p>
+                    <div class="adger-modal-links">
+                        <a href="about.html" class="adger-modal-link-btn">صفحة السياسات والأحكام</a>
+                    </div>
+                `;
+            } else {
+                title.textContent = "الشروط والأحكام — أدجر";
+                body.innerHTML = `
+                    <p>• يرجى قراءة الشروط والأحكام بعناية قبل استخدام الموقع وإتمام عمليات الشراء.</p>
+                    <p>• جميع الأسعار معروضة بالجنيه المصري وتخضع للمواصفات الموضحة في صفحة كل منتج.</p>
+                    <p>• الدفع متاح نقداً عند الاستلام، ويلتزم العميل بتزويد بيانات توصيل وتواصل صحيحة.</p>
+                    <p>• يحق للعميل طلب الاستبدال أو الاسترجاع وفق الشروط المعتمدة وحالة المنتج الأصلية.</p>
+                    <div class="adger-modal-links">
+                        <a href="about.html" class="adger-modal-link-btn">السياسات والأحكام الكاملة</a>
+                        <a href="return.html" class="adger-modal-link-btn" style="background:#ff4800;">طلب استرجاع</a>
+                    </div>
+                `;
+            }
+            modal.classList.add('open');
+        }
+
+        function closeAdgerPolicy() {
+            document.getElementById('adgerPolicyModal').classList.remove('open');
+        }
+
+        let adgerToastTimer;
+        function showAdgerToast(msg) {
+            const toast = document.getElementById('adgerToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(adgerToastTimer);
+            adgerToastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        window.heroQuickAddCart = function(event, id, name, image, price, category) {
+            event.stopPropagation();
+            event.preventDefault();
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const link = `prod.html?id=${id}`;
+            if (cart.find(item => item.link === link)) {
+                showAdgerToast('المنتج موجود بالفعل في العربة');
+                return;
+            }
+            cart.push({ link, name, image, price, sold: category || 'عام', discount: '' });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            const cartBadge = document.querySelector('.cart-count');
+            if (cartBadge) cartBadge.textContent = cart.length;
+            showAdgerToast(`تمت إضافة "${name}" إلى العربة`);
+        };
+    </script>
+
+    <script type="module">
+        import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.5";
+
+        const supabaseClient = createClient(
+            'https://aagsmtkuygnlgeyboarg.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhZ3NtdGt1eWdubGdleWJvYXJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NDQzNDEsImV4cCI6MjA3MDMyMDM0MX0.rgMrAM3vURYo7bFvy9okiogXEh9wyFwp9Z0yAxBE9SI'
+        );
+
+        function seededRandom(seed) {
+            let t = seed + 0x6D2B79F5;
+            return function() {
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        async function loadThreeDayProducts() {
+            const container = document.getElementById('heroDbProducts');
+            if (!container) return;
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('id, name, category, images, price')
+                    .order('id', { ascending: true });
+
+                if (error) throw error;
+                if (!data || data.length === 0) return;
+
+                const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+                const periodSeed = Math.floor(Date.now() / THREE_DAYS_MS);
+                const rng = seededRandom(periodSeed);
+
+                const items = [...data];
+                for (let i = items.length - 1; i > 0; i--) {
+                    const j = Math.floor(rng() * (i + 1));
+                    [items[i], items[j]] = [items[j], items[i]];
                 }
-            </style>
-        </head>
-        <body>
-         
-            <script>
-                // النصوص التي سيتم تغييرها
-                const texts = [
-                    "خصومات تصل الى 50%",
-                    "أنشأ حسابك",
-                    "تصفح المنتجات ",
-                    "و قم بالشراء"
-                ];
-        
-                let currentIndex = 0; // الفهرس الحالي للنص
-                const textElement = document.getElementById("changing-text"); // العنصر الذي يعرض النص
-        
-                // دالة لتحديث النص كل 7 ثوانٍ
-                function changeText() {
-                    // تحريك النص الحالي إلى الأسفل أولاً
-        
-                    setTimeout(() => {
-                        // تحريك النص الحالي إلى الأعلى
-                        textElement.style.transform = "translateY(-20%)";
-        
-                        setTimeout(() => {
-                            // إعادة النص إلى مكانه الطبيعي وتغيير النص
-                            textElement.style.transform = "translateY(0)";
-                            textElement.textContent = texts[currentIndex];
-                            currentIndex = (currentIndex + 1) % texts.length; // الانتقال إلى النص التالي
-                        }, 1500); // الانتظار لمدة 1.5 ثانية قبل العودة إلى المكان الطبيعي
-                    }, 1500); // الانتظار لمدة 1.5 ثانية قبل التحرك إلى الأعلى
-                }
-        
-                // تغيير النص كل 7 ثوانٍ
-                setInterval(changeText, 7000); // 7000 مللي ثانية = 7 ثوانٍ
-            </script>
-        </body>
-        </html>
 
+                const selected = items.slice(0, 3);
+                container.innerHTML = selected.map(p => {
+                    const img = (p.images && p.images[0]) ? p.images[0] : 'placeholder.jpg';
+                    const safeName = (p.name || 'منتج').replace(/'/g, "\\'");
+                    const safeCat = (p.category || 'عام').replace(/'/g, "\\'");
+                    const priceNum = Number(p.price || 0);
 
+                    return `
+                        <div class="wave-prod-card" onclick="window.location.href='prod.html?id=${p.id}';">
+                            <div class="wave-prod-img">
+                                <img src="${img}" alt="${p.name || ''}" loading="eager">
+                            </div>
+                            <div class="wave-prod-details">
+                                <h3 class="wave-prod-name">${p.name || ''}</h3>
+                                <div class="wave-prod-bottom">
+                                    <span class="wave-prod-price">${priceNum.toFixed(2)} جنيه</span>
+                                    <button
+                                        type="button"
+                                        class="wave-prod-add"
+                                        title="أضف إلى العربة"
+                                        onclick="window.heroQuickAddCart(event, '${p.id}', '${safeName}', '${img}', ${priceNum}, '${safeCat}')"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error('Error loading 3-day products:', err);
+            }
+        }
 
-
-
-
-
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadThreeDayProducts);
+        } else {
+            loadThreeDayProducts();
+        }
+    </script>
+</body>
+</html>
 
 
 
@@ -665,7 +1478,7 @@
             top: -6px;   
             margin-bottom: -22px;
         }
-        @media (min-width: 1569px) {
+        @media (min-width: 1250px) {
             .content {
                 display: none;
             }
@@ -978,113 +1791,117 @@
 
 
 
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مربعات</title>
+    <style>
+        .container114 {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: nowrap; /* منع الانتقال إلى سطر جديد */
+            width: 100%; /* التأكد من أن العرض لا يتجاوز الشاشة */
+        }
+        .box {
+            flex: 1; /* يجعل العناصر تأخذ مساحة متساوية */
+            min-width: 0; /* يسمح بتقلص العناصر */
+            margin: 5px; /* تقليل الهامش قليلاً ليتناسب مع 5 مربعات */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .image-box {
+            width: 16vw; /* حجم الصندوق يعتمد على عرض الشاشة ليتناسب مع 5 مربعات */
+            height: 16vw;
+            max-width: 100px; /* تحديد حجم أقصى للصندوق */
+            max-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer; /* تغيير شكل المؤشر إلى يد عند التمرير */
+        }
+        .box img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 33px;
+        }
+        .write {
+            font-size: 2.8vw; /* حجم الخط يعتمد على عرض الشاشة */
+            font-family: Cairo, sans-serif;
+        }
 
-
-    <!DOCTYPE html>
-    <html lang="ar">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>مربعات</title>
-        <style>
-            .container114 {
-                display: flex;
-                justify-content: space-around;
-                flex-wrap: nowrap; /* منع الانتقال إلى سطر جديد */
-                width: 100%; /* التأكد من أن العرض لا يتجاوز الشاشة */
-            }
+        /* استعلام الوسائط للشاشات الكبيرة */
+        @media (min-width: 600px) {
             .box {
-                flex: 1; /* يجعل العناصر تأخذ مساحة متساوية */
-                min-width: 0; /* يسمح بتقلص العناصر */
                 margin: 10px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
             }
             .image-box {
-                width: 20vw; /* حجم الصندوق يعتمد على عرض الشاشة */
-                height: 20vw;
-                max-width: 100px; /* تحديد حجم أقصى للصندوق */
-                max-height: 100px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                cursor: pointer; /* تغيير شكل المؤشر إلى يد عند التمرير */
-            }
-            .box img {
-                max-width: 100%;
-                max-height: 100%;
-                border-radius: 33px;
+                width: 100px; /* حجم ثابت للشاشات الكبيرة */
+                height: 100px;
             }
             .write {
-                font-size: 3vw; /* حجم الخط يعتمد على عرض الشاشة */
-                font-family: Cairo, sans-serif;
+                font-size: 14px; /* حجم خط ثابت للشاشات الكبيرة */
             }
-    
-            /* استعلام الوسائط للشاشات الكبيرة */
-            @media (min-width: 600px) {
-                .image-box {
-                    width: 100px; /* حجم ثابت للشاشات الكبيرة */
-                    height: 100px;
-                }
-                .write {
-                    font-size: 14px; /* حجم خط ثابت للشاشات الكبيرة */
-                }
+        }
+
+        /* إخفاء المحتوى في الشاشات الأكبر من 1250px */
+        @media (min-width: 1250px) {
+            .container114, .line3 {
+                display: none;
             }
-    
-            /* إخفاء المحتوى في الشاشات الأكبر من 1569px */
-            @media (min-width: 1569px) {
-                .container114, .line3 {
-                    display: none;
-                }
-            }
-    
-            .line3 {
-                width: 100%;
-                height: 8px;
-                background-color: #eeeeee;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container114">
-            <div class="box">
-                <a href="deals.html" class="image-box">
-                    <img src="e1.jpg" alt="عملات">
-                </a>
-                <h3 class="write">صفقة رابحة</h3>
-            </div>
-      
-            <div class="box">
-                <a href="adgerfashion.html" class="image-box">
-                    <img src="e3.jpg" alt="جوائز">
-                </a>
-                <h3 class="write">أدجر أزياء</h3>
-            </div>
-    
-            <div class="box">
-                <a href="adgerlibrary.html" class="image-box">
-                    <img src="e2.jpg" alt="عروض">
-                </a>
-                <h3 class="write">مكتبة أدجر</h3>
-            </div>
-            
-            <div class="box">
-                <a href="categories.html" class="image-box">
-                    <img src="e4.jpg" alt="الفئات">
-                </a>
-                <h3 class="write">الفئات</h3>
-            </div>
+        }
+
+        .line3 {
+            width: 100%;
+            height: 8px;
+            background-color: #eeeeee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container114">
+        <div class="box">
+            <a href="deals.html" class="image-box">
+                <img src="e1.jpg" alt="عملات">
+            </a>
+            <h3 class="write">صفقة رابحة</h3>
         </div>
-    
-        <div class="line3" style="color: #f5f5f5; height: 10px;"></div>
-    </body>
-    </html>
+  
+        <div class="box">
+            <a href="adgerfashion.html" class="image-box">
+                <img src="e3.jpg" alt="جوائز">
+            </a>
+            <h3 class="write">أدجر أزياء</h3>
+        </div>
 
+        <div class="box">
+            <a href="adgerlibrary.html" class="image-box">
+                <img src="e2.jpg" alt="عروض">
+            </a>
+            <h3 class="write">مكتبة أدجر</h3>
+        </div>
+        
+        <div class="box">
+            <a href="categories.html" class="image-box">
+                <img src="e4.jpg" alt="الفئات">
+            </a>
+            <h3 class="write">الفئات</h3>
+        </div>
 
+        <div class="box">
+            <a href="waislamah.html" class="image-box">
+                <img src="waislamah.png" alt="واسلاماه">
+            </a>
+            <h3 class="write">واسلاماه</h3>
+        </div>
+    </div>
 
-
+    <div class="line3" style="color: #f5f5f5; height: 10px;"></div>
+</body>
+</html>
 
 
 
@@ -1632,33 +2449,59 @@
 
 
 
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <!DOCTYPE html>
+<!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>الصفحة الرئيسية</title>
         <style>
+            /* =====================================================================
+               لوحة التحكم بالمسافات (يمكنك تعديل أي رقم هنا وسيتطبق بانتظام)
+               ===================================================================== */
+            :root {
+                /* 1. الحشوة الافتراضية يمين ويسار الشريط العلوي وشريط "الكل" معاً */
+                --bar-edge-space: 25px;
+
+                /* 2. المسافة المتساوية بين كل عنصر وآخر في الشريط العلوي */
+                --header-items-gap: 14px;
+
+                /* 3. المسافة المتساوية بين كل عنصر وآخر في شريط "الكل" */
+                --sub-items-gap: 28px;
+
+                /* 4. المسافة على يمين أول عنصر (الكل) ويسار آخر عنصر (كاميرات) في الهواتف */
+                --mobile-sub-edge-space: 12px;
+            }
+
+            /* شاشات التابلت (769px إلى 1024px - 4 أعمدة في المنتجات) */
+            @media (min-width: 769px) and (max-width: 1024px) {
+                :root {
+                    --bar-edge-space: 25px; /* 20px حشوة .gallery + 5px توسيط البطاقات */
+                }
+            }
+
+            /* الشاشات المتوسطة واللابتوب (1025px إلى 1567px - 5 أعمدة في المنتجات) */
+            @media (min-width: 1025px) and (max-width: 1567px) {
+                :root {
+                    --bar-edge-space: 50px; /* 20px حشوة .gallery + 30px توسيط البطاقات */
+                }
+            }
+
+            /* توسيع المسافة بين عناصر الشريط العلوي بدءاً من 1200px */
+            @media (min-width: 1200px) {
+                :root {
+                    --header-items-gap: 24px; /* مسافة متساوية بين عناصر الشريط العلوي */
+                }
+            }
+
+            /* الشاشات الكبيرة جداً (1568px فأكثر - 5 أعمدة في المنتجات) */
+            @media (min-width: 1568px) {
+                :root {
+                    --bar-edge-space: 70px;   /* 40px حشوة .gallery + 30px توسيط البطاقات */
+                    --header-items-gap: 24px; /* مسافة متساوية بين عناصر الشريط العلوي */
+                }
+            }
+
             /* التنسيق العام */
             body {
                 margin: 0;
@@ -1676,14 +2519,16 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: var(--header-items-gap); /* مسافة متساوية بين المجموعات وصندوق البحث */
                 height: 66px;
                 background-color: white;
-                padding: 0 20px;
+                padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً */
+                box-sizing: border-box;
                 z-index: 1;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);
             }
     
-            /* الشريط الأبيض الثابت أسفل الشريط العلوي */
+            /* الشريط الأبيض الثابت أسفل الشريط العلوي (شريط عناصر الكل) */
             .sub-header {
                 position: fixed;
                 top: 66px;
@@ -1695,7 +2540,9 @@
                 z-index: 999;
                 display: flex;
                 align-items: center;
-                padding: 0 20px;
+                margin: 0 var(--bar-edge-space); /* تطابق تام يميناً ويساراً مع حشوة الشريط العلوي */
+                padding: 0;
+                box-sizing: border-box;
                 overflow-x: auto; /* التمرير الأفقي */
                 scrollbar-width: none; /* إخفاء شريط التمرير في Firefox */
                 -ms-overflow-style: none; /* إخفاء شريط التمرير في IE و Edge */
@@ -1709,12 +2556,15 @@
             /* قائمة العناصر في الشريط الأبيض */
             .sub-header nav {
                 display: flex;
-                gap: 30px;
+                flex-shrink: 0;
+                gap: var(--sub-items-gap); /* مسافة متساوية بين عناصر الكل */
+                margin: 0;
+                padding: 0;
                 position: relative;
                 white-space: nowrap; /* منع النص من الانتقال لسطر جديد */
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
             .sub-header nav a {
@@ -1724,7 +2574,7 @@
                 cursor: pointer;
                 padding: 10px 0; /* إضافة حشو لتحسين المظهر */
             }
-    
+
             /* الخط الرصاصي الرفيع تحت العنصر المحدد */
             .underline {
                 position: absolute;
@@ -1734,18 +2584,12 @@
                 transition: all 0.3s ease;
             }
     
-            /* بقية التنسيقات كما هي */
+            /* صندوق البحث */
             .search-wrapper {
                 flex-grow: 1;
-                margin: 0 10px;
+                margin: 0;
                 position: relative;
             }
-            @media (min-width: 768px) { /* تعديل المارغن فقط للشاشات الأكبر من الهواتف */
-    .search-wrapper {
-        margin-right: 6px;
-        margin-left: 11px;
-    }
-}
     
             #search-box {
                 width: 100%;
@@ -1760,26 +2604,26 @@
             }
     
             #search-button {
-    position: absolute;
-    left: 3px;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: black;
-    color: white;
-    width: 70px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 33px;
-    border: none;
-    cursor: pointer;
-    outline: none; /* إزالة التأثير الأزرق عند التركيز */
-    -webkit-tap-highlight-color: transparent; /* إزالة التأثير الأزرق على الأجهزة التي تستخدم WebKit */
-}
+                position: absolute;
+                left: 3px;
+                top: 50%;
+                transform: translateY(-50%);
+                background-color: black;
+                color: white;
+                width: 70px;
+                height: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 33px;
+                border: none;
+                cursor: pointer;
+                outline: none; /* إزالة التأثير الأزرق عند التركيز */
+                -webkit-tap-highlight-color: transparent; /* إزالة التأثير الأزرق على الأجهزة التي تستخدم WebKit */
+            }
             @media (max-width: 1066px) {
                 #search-button {
-                  width: 49px !important;
+                    width: 49px !important;
                 }
             }
     
@@ -1789,23 +2633,28 @@
                 color: white;
             }
     
+            /* عناصر الجانب الأيمن في الشريط العلوي */
             .right-elements {
                 display: flex;
                 align-items: center;
-                gap: 30px;
+                gap: var(--header-items-gap); /* مسافة متساوية بين عناصر اليمين */
             }
     
             .right-elements span {
                 font-size: 16px;
                 color: #333;
             }
+
+            .element-to-hide {
+                margin: 0;
+            }
     
             .user-icon {
                 cursor: pointer;
                 display: flex;
                 align-items: center;
-                gap: 10px;
-                margin-left: 20px;
+                gap: 10px; /* المسافة بين نص الترحيب وأيقونة الحساب */
+                margin: 0;
                 justify-content: center;
             }
     
@@ -1829,14 +2678,22 @@
                 color: #333;
             }
     
+            /* عناصر الجانب الأيسر في الشريط العلوي */
             .left-elements {
                 display: flex;
                 align-items: center;
-                gap: 30px;
+                gap: var(--header-items-gap); /* مسافة متساوية بين عناصر اليسار */
             }
     
             .menu-icon, .cart-icon, .message-button {
                 cursor: pointer;
+                display: flex;
+                align-items: center;
+                margin: 0;
+            }
+
+            .message-button {
+                gap: 5px; /* المسافة بين أيقونة الرسالة وكلمة مراسلة */
             }
     
             .menu-icon svg, .cart-icon svg, .message-button svg {
@@ -1848,8 +2705,8 @@
             .cart-icon {
                 position: relative;
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
             .cart-count {
@@ -1861,31 +2718,6 @@
                 font-size: 12px;
                 padding: 2px 6px;
                 border-radius: 50%;
-            }
-    
-            /* إخفاء العنصر على الهواتف */
-            @media only screen and (max-width: 767px) {
-                .cart-icon {
-                    margin-left: -10px;
-                    margin-right: -14px !important;
-                }
-            }
-            @media only screen and (max-width: 499px) {
-                .cart-icon {
-                margin-right: -12px;
-                }
-            }
-            @media only screen and (max-width: 767px) {
-                .cart-icon {
-                    margin-left: -13px;
-                    margin-right: -8px;
-                }
-            }
-            @media only screen and (max-width: 499px) {
-                .cart-icon {
-                    margin-left: -18.4px;
-                    margin-right: -13.4px;
-                }
             }
     
             /* تعديلات النافذة الجانبية */
@@ -1905,21 +2737,13 @@
             }
     
             @keyframes slideIn {
-                from {
-                    left: -250px;
-                }
-                to {
-                    left: 0;
-                }
+                from { left: -250px; }
+                to { left: 0; }
             }
     
             @keyframes slideOut {
-                from {
-                    left: 0;
-                }
-                to {
-                    left: -250px;
-                }
+                from { left: 0; }
+                to { left: -250px; }
             }
     
             .menu-popup.active {
@@ -1932,22 +2756,21 @@
             }
     
             .menu-popup .back-arrow {
-    cursor: pointer;
-    margin-bottom: 20px;
-    -webkit-tap-highlight-color: transparent; /* إزالة تأثير التظليل */
-}
+                cursor: pointer;
+                margin-bottom: 20px;
+                -webkit-tap-highlight-color: transparent; /* إزالة تأثير التظليل */
+            }
 
-.menu-popup .back-arrow:focus {
-    outline: none; /* منع ظهور التحديد عند التركيز */
-}
+            .menu-popup .back-arrow:focus {
+                outline: none; /* منع ظهور التحديد عند التركيز */
+            }
 
-.menu-popup .back-arrow svg {
-    width: 24px;
-    height: 24px;
-    color: #333;
-    pointer-events: none; /* يمنع التأثير على الـ SVG */
-}
-
+            .menu-popup .back-arrow svg {
+                width: 24px;
+                height: 24px;
+                color: #333;
+                pointer-events: none; /* يمنع التأثير على الـ SVG */
+            }
     
             .menu-popup p {
                 font-size: 18px;
@@ -1956,57 +2779,28 @@
             }
     
             .menu-icon {
-                margin-left: 10px;
                 user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none;
-            }
-    
-            /* إخفاء العنصر على الهواتف */
-            @media only screen and (max-width: 767px) {
-                .menu-icon {
-                    margin-left: -6px;
-                    margin-right: -5px;
-                }
-            }
-     @media only screen and (max-width: 499px) {
-                .menu-icon {
-                    margin-left: -6px;
-                    margin-right: -1px;
-                }
-            }
-
-
-            @media only screen and (min-width: 767px) {
-                .menu-icon {
-                 margin-right: -6px;
-                }
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none;
             }
     
             .adger {
-    font-family: Arial, sans-serif;
-    font-size: 27px;
-    margin-left: 10px;
-    font-weight: bold;
-    background: linear-gradient(to right, #f37420, #ffc4c4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    cursor: pointer;
-    user-select: none; /* منع تحديد النص */
-    -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
-    outline: none; /* إزالة أي إطار تحديد عند التركيز */
-}
-    
-            @media (max-width: 767px) {
-                .adger {
-                    font-size: 24px;
-                    margin-right: -10px !important;
-                }
+                font-family: Arial, sans-serif;
+                font-size: 27px;
+                margin: 0;
+                font-weight: bold;
+                background: linear-gradient(to right, #f37420, #ffc4c4);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                cursor: pointer;
+                user-select: none; /* منع تحديد النص */
+                -webkit-tap-highlight-color: transparent; /* إزالة التحديد الأزرق في جوجل كروم */
+                outline: none; /* إزالة أي إطار تحديد عند التركيز */
             }
     
-            @media (min-width: 767px) {
+            @media (max-width: 768px) {
                 .adger {
-                    margin-left: 10px;
+                    font-size: 24px;
                 }
             }
     
@@ -2015,36 +2809,67 @@
                 justify-content: center;
                 align-items: center;
                 text-align: center;
+                margin: 0;
             }
     
             .country-code {
                 display: inline-flex;
                 align-items: center;
+                gap: 5px; /* المسافة داخل كتلة البلد والعلم */
                 font-size: 18px;
+                margin: 0;
             }
     
             .flag {
                 width: 24px;
                 height: 16px;
-                margin-left: 8px;
+                margin: 0;
             }
     
-            /* تعديلات للهواتف */
-            @media only screen and (max-width: 767px) {
+            /* =====================================================================
+               إعدادات الهواتف والشاشات ذات المنتجين (768px فأقل - تختفي عناصر البلد واللغة والحساب)
+               ===================================================================== */
+            @media only screen and (max-width: 768px) {
+                /* المسافة المتساوية بين عناصر الشريط العلوي على الهواتف */
+                :root {
+                    --header-items-gap: 14px;
+                    --sub-items-gap: 22px;
+                }
+
+                /* حشوة الشريط العلوي في الشاشات ذات المنتجين 10 بيكسل يميناً ويساراً */
+                .header {
+                    padding-left: 10px;
+                    padding-right: 10px;
+                }
+
+                /* الخلفية السفلية لعناصر الكل بدون أي حشوة يميناً أو يساراً */
+                .sub-header {
+                    margin-left: 0;
+                    margin-right: 0;
+                    padding-left: 0;
+                    padding-right: 0;
+                }
+
+                /* مسافة متساوية على يمين أول عنصر (الكل) وعلى يسار آخر عنصر (كاميرات) */
+                .sub-header nav {
+                    padding-left: var(--mobile-sub-edge-space);
+                    padding-right: var(--mobile-sub-edge-space);
+                }
+
                 .search-wrapper {
-                    width: 100%; /* Let the search bar take full width on mobile */
+                    width: 100%;
                     max-width: none;
-                    margin: 0; /* Reset margin for mobile */
+                    margin: 0;
                 }
     
                 #search-box {
-                    padding: 10px 12px 10px 45px; /* Adjust padding for mobile, if needed */
-                    font-size: 14px; /* Smaller font size for mobile */
+                    padding: 10px 12px 10px 45px;
+                    font-size: 14px;
                 }
     
                 #search-button {
                     left: 3px;
-                    width: 45px; /* Smaller button for mobile */
+                    width: 45px;
                     height: 32px;
                 }
             }
@@ -2059,24 +2884,17 @@
                     .adger-container {
                       display: flex;
                       align-items: center;
+                      margin: 0;
                     }
             
-                    
                     /* Set cursor for both SVG and text within the container */
                     .adger-container svg, .adger-container h2 {
                       cursor: pointer;
                     }
                     
-                    /* Differentiate click areas */
+                    /* إزالة أي هامش إضافي لضمان تساوي المسافات */
                     .adger-container h2 {
-                      margin-left: 5px; /* To ensure space from the arrow */
-                    }
-
-                    @media only screen and (max-width: 767px) {
-                        .adger-container h2 {
-                            margin-left: 9px;
-                            margin-right: -7px;
-                        }
+                      margin: 0;
                     }
                 </style>
                 
@@ -2085,8 +2903,8 @@
                 </div>
                 
                 <style>
-                    /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    /* إخفاء العنصر عندما يكون السطر منتجين أو أقل (768px فأقل) */
+                    @media only screen and (max-width: 768px) {
                         .element-to-hide {
                             display: none;
                         }
@@ -2096,8 +2914,8 @@
                     اللغة / <span style="color: red;">ع</span>
                 </div>
                 <style>
-                    /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    /* إخفاء العنصر عندما يكون السطر منتجين أو أقل (768px فأقل) */
+                    @media only screen and (max-width: 768px) {
                         .user-icon {
                             display: none;
                         }
@@ -2144,8 +2962,9 @@
             <!-- العناصر على اليسار -->
             <div class="left-elements">
                 <style>
-                    /* إخفاء العنصر على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    /* إخفاء العنصر وحاويته عندما يكون السطر منتجين أو أقل (768px فأقل) */
+                    @media only screen and (max-width: 768px) {
+                        .container22,
                         .hide-on-mobile {
                             display: none;
                         }
@@ -2154,30 +2973,26 @@
                     /* منع النص من الانقسام */
                     .country-code {
                         white-space: nowrap;
+                        margin: 0;
                     }
     
                     .flag {
                         width: 20px;
                         height: auto;
-                        margin-left: 5px;
-                    }
-    
-                    /* إضافة مسافة بين العنصر والزر */
-                    .country-code {
-                        margin-right: 2px;
+                        margin: 0;
                     }
                 </style>
                 <div class="container22">
                     <div class="country-code hide-on-mobile">
                         <span>البلد / </span>
-                        <span style="color: #000000; width: 44px;">مصر</span>
+                        <span style="color: #000000;">مصر</span>
                         <img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Flag_of_Egypt.svg" alt="علم مصر">
                     </div>
                 </div>
                 
                 <style>
-                    /* إخفاء زر المراسلة على الهواتف */
-                    @media only screen and (max-width: 767px) {
+                    /* إخفاء زر المراسلة عندما يكون السطر منتجين أو أقل (768px فأقل) */
+                    @media only screen and (max-width: 768px) {
                         .message-button {
                             display: none;
                         }
@@ -2494,7 +3309,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Example Page</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         /* التنسيقات العامة */
         body {
@@ -2505,7 +3320,7 @@
             direction: rtl;
         }
 
-        /* الخلفية العلوية */
+        /* الخلفية العلوية البيضاء فوق الشريط العلوي */
         .top-background {
             position: fixed;
             top: 0;
@@ -2513,13 +3328,8 @@
             right: 0;
             height: 12px;
             background-color: white;
+            box-sizing: border-box;
             z-index: 1000;
-        }
-        @media (min-width: 1569px) { /* للشاشات الكبيرة */
-            .top-background {
-                padding-left: 70px; /* الحشوة للشاشات الكبيرة */
-                padding-right: 70px; /* الحشوة للشاشات الكبيرة */
-            }
         }
         @media (max-width: 768px) { /* للهواتف */
             .top-background {
@@ -2527,7 +3337,7 @@
             }
         }
 
-        /* الشريط العلوي الثابت */
+        /* الشريط العلوي الثابت - متطابق مع متغيرات المسافات بالترتيب */
         .header {
             position: fixed;
             top: 12px;
@@ -2536,24 +3346,32 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: var(--header-items-gap); /* مسافة متساوية بين كل عناصر الشريط العلوي */
             height: 66px;
             background-color: white;
-            padding: 0 20px; /* الحشوة الأصلية للهواتف */
+            padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً مع شريط الكل */
+            box-sizing: border-box;
             z-index: 1;
         }
-        @media (min-width: 1569px) { /* للشاشات الكبيرة */
-            .header {
-                padding-left: 70px; /* الحشوة للشاشات الكبيرة */
-                padding-right: 70px; /* الحشوة للشاشات الكبيرة */
-            }
-        }
-        @media (max-width: 768px) { /* للهواتف */
+        @media (max-width: 768px) { /* تثبيت الارتفاع في الشاشات الصغيرة */
             .header {
                 top: 1px;
             }
         }
 
-        /* الشريط الأبيض الثابت أسفل الشريط العلوي */
+        /* الخلفية البيضاء الكاملة خلف شريط عناصر الكل */
+        .sub-header-background {
+            position: fixed;
+            top: 74px;
+            left: 0;
+            right: 0;
+            height: 51px;
+            background-color: white;
+            box-sizing: border-box;
+            z-index: 998; /* أقل من z-index الـ sub-header */
+        }
+
+        /* الشريط الأبيض الثابت أسفل الشريط العلوي (عناصر الكل) */
         .sub-header {
             position: fixed;
             top: 74px;
@@ -2565,36 +3383,22 @@
             z-index: 999;
             display: flex;
             align-items: center;
-            padding: 0 20px; /* الحشوة الأصلية للهواتف */
+            margin: 0 var(--bar-edge-space); /* حشوة متطابقة تماماً مع .header يميناً ويساراً في الشاشات الكبيرة والمتوسطة */
+            padding: 0;
+            box-sizing: border-box;
             overflow-x: auto;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
-        /* الخلفية البيضاء الجديدة بنفس مواصفات sub-header */
-        .sub-header-background {
-            position: fixed;
-            top: 74px;
-            left: 0;
-            right: 0;
-            height: 51px;
-            background-color: white;
-            z-index: 998; /* أقل من z-index الـ sub-header */
-        }
-        @media (min-width: 1569px) { /* للشاشات الكبيرة */
+        @media (min-width: 1569px) { /* تباعد سفلي إضافي للشاشات الكبيرة */
             .sub-header {
-                padding-left: 7px; /* الحشوة للشاشات الكبيرة */
-                padding-right: 1px; /* الحشوة للشاشات الكبيرة */
-                margin-left: 84px;
-                margin-right: 73px;
-                padding-bottom: 12px;
+                padding: 0 0 12px 0;
             }
             .sub-header-background {
-                padding-left: 70px;
-                padding-right: 70px;
                 padding-bottom: 12px;
             }
         }
-        @media (max-width: 768px) { /* للهواتف */
+        @media (max-width: 768px) { /* ارتفاع شريط الكل وخلفيته في الهواتف */
             .sub-header {
                 top: 56px;
             }
@@ -2607,20 +3411,12 @@
         }
         .sub-header nav {
             display: flex;
-            gap: 30px;
+            flex-shrink: 0;
+            gap: var(--sub-items-gap); /* مسافة متساوية تماماً بين عناصر الكل */
+            margin: 0;
+            padding: 0;
             position: relative;
             white-space: nowrap;
-        }
-        @media (max-width: 499px) {
-            .sub-header nav {
-                gap: 22px;
-                margin-right: -9px;
-            }
-        }
-        @media (max-width: 769px) {
-            .sub-header nav {
-                margin-right: -9px;
-            }
         }
         .sub-header nav a {
             text-decoration: none;
@@ -2635,6 +3431,27 @@
             height: 2px;
             background-color: #000000;
             transition: all 0.3s ease;
+        }
+
+        /* إعادة ضبط الهواتف هنا أيضاً لضمان عدم وجود أي تعارض في الترتيب */
+        @media only screen and (max-width: 768px) {
+            /* حشوة الشريط العلوي 15px يميناً ويساراً */
+            .header {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            /* إلغاء حشوة خلفية عناصر الكل بالكامل */
+            .sub-header {
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            /* مسافة متساوية على يمين أول عنصر (الكل) ويسار آخر عنصر (كاميرات) */
+            .sub-header nav {
+                padding-left: var(--mobile-sub-edge-space);
+                padding-right: var(--mobile-sub-edge-space);
+            }
         }
         
         /* --- تعديلات النافذة الجانبية من الكود المحفوظ --- */
@@ -2748,7 +3565,7 @@
             background-color: #f1f1f1a9;
             border-radius: 30.2px;
         }
-        @media only screen and (max-width: 767px) {
+        @media only screen and (max-width: 768px) {
             .image-wrapper  {
                 background-color: #f3f3f39c;
             }
@@ -2895,26 +3712,71 @@
             display: none;
         }
 
+        /* تنسيق السعر الجديد: الرقم الأساسي في سطره، و .00 وجنيه أسفله قليلاً على نفس المسافة وبخط Cairo */
         .container {
             display: flex;
-            align-items: center;
-            gap: 5px;
+            align-items: baseline;
+            gap: 3px;
             width: 100%;
-            margin-top: -7px;
+            margin-top: -5px;
+            margin-bottom: 3px;
+            font-family: 'Cairo', sans-serif;
+        }
+        @media (min-width: 769px) {
+    .container {
+        margin-bottom: 10px;
+    }
+}
+
+        .container .number {
+            font-family: 'Cairo', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .container .price-dec {
+            font-family: 'Cairo', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #666666;
+            direction: ltr;
+            unicode-bidi: isolate;
+            position: relative;
+            top: 4px;
+            line-height: 1;
+        }
+
+        .container .letter {
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            position: relative;
+            top: 4px;
+            margin-right: 1px;
+            line-height: 1;
         }
 
         @media (max-width: 1268px) {
             .container {
-                margin-top: -7px;
+                margin-top: -5px;
+                gap: 2px;
             }
             .zero {
                 font-size: 20px !important;
             }
-            .number {
-                font-size: 16px !important;
+            .container .number {
+                font-size: 17px !important;
             }
-            .letter {
-                font-size: 14px !important;
+            .container .price-dec {
+                font-size: 11px !important;
+                top: 3px !important;
+            }
+            .container .letter {
+                font-size: 12.5px !important;
+                top: 3px !important;
             }
         }
 
@@ -3103,6 +3965,8 @@
             يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.
         </p>
     </div>
+
+    
 <script type="module">
       import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.5";
         const supabase = createClient(
@@ -3332,6 +4196,7 @@
             const endIndex = Math.min(startIndex + count, filteredProducts.length);
             for (let i = startIndex; i < endIndex; i++) {
                 const product = filteredProducts[i];
+                const [intPrice, decPrice] = product.price.toFixed(2).split('.');
                 const productDiv = document.createElement('div');
                 productDiv.className = 'image-container product';
                 productDiv.setAttribute('data-name', product.search_keywords || product.dataName || product.name);
@@ -3352,8 +4217,9 @@
                             <h1>${product.name}</h1>
                             <h2 style="font-family: Cairo, sans-serif; color: #ffa600; font-size: 13px; margin-top: -5px;">${product.dataName}</h2>
                             <div class="container">
-                                <div class="number" style="font-size: 20px;">${product.price.toFixed(2)}</div>
-                                <div class="letter" style="margin-right: -4px; font-size: 17px;">EGP</div>
+                                <div class="price-dec">.${decPrice}</div>
+                                <div class="number">${intPrice}</div>
+                                <div class="letter">جنيه</div>
                             </div>
                             <div class="product1212" style="overflow: hidden; height: 20px; position: relative;">
                                 <h3 class="rotating-text1212" data-texts='${JSON.stringify(product.discountTexts)}' style="position: absolute; width: 100%; transition: transform 0.6s ease, opacity 0.6s ease; transform: translateY(0); opacity: 1;">${product.discountTexts[0] || ''}</h3>

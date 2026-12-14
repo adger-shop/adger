@@ -9,22 +9,23 @@
 </head>
 <body>
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>صفحة البحث</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-    <link id="fontLink" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link id="fontLink" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
         body {
-            background-color: white;
+            background-color: #ffffff;
+            color: #111827;
             margin: 0;
             padding: 0;
             font-family: "Tajawal", sans-serif;
-            padding-top: 25px; 
+            padding-top: 25px;
+            -webkit-font-smoothing: antialiased;
         }
         @media (max-width: 499px) {
             body {
@@ -49,13 +50,26 @@
             }
         }
 
+        /* حركة الوميض الانسيابي لعناصر التحميل */
+        @keyframes shimmerSweep {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
         .header-background {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 65px;
-            background-color: white;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
             z-index: 1;
             text-shadow: none;
         }
@@ -74,22 +88,29 @@
 
         .search-container input[type="text"] {
             width: 100%;
-            padding: 10px 12px 10px 110px;
+            padding: 10px 16px 10px 110px;
             font-size: 16px;
-            border: 1px solid #000000;
+            border: 1.5px solid #1f2937;
             border-radius: 51px;
+            background-color: #f9fafb;
             outline: none;
             box-sizing: border-box;
             text-align: right;
             direction: rtl;
-            transition: border-color 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-   @media (max-width: 767px) {
-             .search-container input[type="text"]{
-                   padding: 10px 12px 10px 85px;  
-             }
+        .search-container input[type="text"]:focus {
+            border-color: #000000;
+            background-color: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
 
+        @media (max-width: 767px) {
+            .search-container input[type="text"] {
+                padding: 10px 14px 10px 85px;
+            }
         }
 
         @media (max-width: 499px) {
@@ -105,10 +126,10 @@
 
         .search-container .search-button {
             position: absolute;
-            left: 3px;
+            left: 4px;
             top: 50%;
             transform: translateY(-50%);
-            background-color: black;
+            background-color: #000000;
             color: white;
             width: 73px;
             height: 34px;
@@ -119,6 +140,7 @@
             border: none;
             cursor: pointer;
             outline: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
             -webkit-tap-highlight-color: transparent;
         }
         @media (max-width: 768px) {
@@ -128,7 +150,11 @@
         }
 
         .search-container .search-button:hover {
-            background-color: #333;
+            background-color: #262626;
+        }
+
+        .search-container .search-button:active {
+            transform: translateY(-50%) scale(0.96);
         }
 
         .search-container .search-button svg {
@@ -136,21 +162,21 @@
             height: 20px;
             fill: white;
         }
- 
+
         .search-container .clear-button {
             position: absolute;
-            left: 80px;
+            left: 82px;
             top: 54%;
             transform: translateY(-50%);
             background: none;
             border: none;
             cursor: pointer;
             font-size: 16px;
-            color: #000000;
+            color: #4b5563;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.2s ease-in-out;
+            transition: opacity 0.2s ease-in-out, color 0.2s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -162,7 +188,7 @@
 
         @media (max-width: 768px) {
             .search-container .clear-button {
-                left: 55px;
+                left: 56px;
             }
         }
 
@@ -171,8 +197,8 @@
         }
 
         .search-container .clear-button svg {
-            width: 20px;
-            height: 20px;
+            width: 19px;
+            height: 19px;
         }
 
         .back-button {
@@ -180,15 +206,23 @@
             top: 10px;
             right: 11px;
             background-color: transparent;
-            color: black;
+            color: #111827;
             border: none;
             padding: 10px;
             border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             z-index: 3;
             outline: none;
+            transition: background-color 0.2s ease;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
+        }
+
+        .back-button:hover {
+            background-color: rgba(0, 0, 0, 0.05);
         }
 
         @media (max-width: 499px) {
@@ -198,8 +232,8 @@
         }
 
         .back-button svg {
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
         }
 
         .search-history-header {
@@ -207,12 +241,14 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px;
-            margin-top: 20px;
+            margin-top: 22px;
         }
 
         .search-history-header h2 {
             margin: 0;
             font-size: 18px;
+            font-weight: 700;
+            color: #111827;
             font-family: 'Cairo', sans-serif;
         }
         @media (max-width: 555px) {
@@ -229,8 +265,16 @@
             padding: 0;
             height: 24px;
             width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
             -webkit-tap-highlight-color: transparent;
             outline: none;
+        }
+        .search-history-header .delete-all-button:hover {
+            transform: scale(1.1);
+            opacity: 0.85;
         }
         @media (max-width: 555px) {
             .search-history-header .delete-all-button {
@@ -242,44 +286,43 @@
         .search-history-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 8px;
             padding: 20px;
         }
-        
+
         .empty-history-container {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             width: 100%;
-            color: #555;
+            color: #4b5563;
             text-align: center;
             box-sizing: border-box;
-            /* المسافة المتساوية الجديدة */
             margin: 40px 0;
         }
-        
+
         .empty-history-container svg {
             width: 50px;
             height: 50px;
             margin-bottom: 16px;
-            stroke: #adb5bd;
+            stroke: #9ca3af;
         }
         .empty-history-container span {
             font-size: 18px;
             font-weight: 600;
             margin-bottom: 8px;
+            color: #374151;
             font-family: 'Cairo', sans-serif;
         }
         .empty-history-container .subtitle {
             font-size: 14px;
-            color: #888;
+            color: #6b7280;
         }
 
         @media (max-width: 555px) {
             .empty-history-container {
-                 /* المسافة المتساوية والمقلصة للهواتف */
-                 margin: 25px 0;
+                margin: 25px 0;
             }
             .empty-history-container svg {
                 width: 40px;
@@ -293,17 +336,18 @@
             }
         }
 
-
         .search-item {
-            background-color: #f0f0f0;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
             border-radius: 16px;
-            padding: 10px 15px;
+            padding: 9px 15px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             max-width: 300px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
             -webkit-tap-highlight-color: transparent;
             outline: none;
         }
@@ -314,11 +358,14 @@
         }
 
         .search-item:hover {
-            background-color: #f3f3f3;
+            background-color: #e5e7eb;
+            border-color: #d1d5db;
+            transform: translateY(-1px);
         }
 
         .search-item span {
             font-size: 16px;
+            color: #1f2937;
             flex: 1;
             white-space: nowrap;
             overflow: hidden;
@@ -327,7 +374,7 @@
 
         .search-item small {
             font-size: 12px;
-            color: #888;
+            color: #6b7280;
             flex: 0 0 auto;
             min-width: 60px;
             text-align: left;
@@ -338,15 +385,16 @@
             background: none;
             border: none;
             cursor: pointer;
-            color: #585858;
+            color: #6b7280;
             font-size: 13px;
             padding: 0;
             flex: 0 0 auto;
             margin-left: 5px;
+            transition: color 0.15s ease;
         }
 
         .delete-button:hover {
-            color: #000000;
+            color: #ef4444;
         }
 
         @media (max-width: 499px) {
@@ -354,17 +402,19 @@
                 display: none !important;
             }
         }
-        
+
         .last-search-item {
-            background-color: #0077ff1c;
+            background-color: rgba(0, 119, 255, 0.08);
+            border: 1px solid rgba(0, 119, 255, 0.18);
             border-radius: 16px;
-            padding: 9px 15px;
+            padding: 8px 15px;
             cursor: pointer;
             display: none;
             align-items: center;
             gap: 10px;
             margin: 1px 40px 0 20px;
             max-width: 300px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
             -webkit-tap-highlight-color: transparent;
             outline: none;
         }
@@ -377,23 +427,62 @@
         }
 
         .last-search-item:hover {
-            background-color: #00aeff18;
+            background-color: rgba(0, 119, 255, 0.14);
+            border-color: rgba(0, 119, 255, 0.3);
         }
 
         .last-search-item span {
             font-size: 16px;
+            color: #0369a1;
+            font-weight: 500;
             flex-grow: 1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        
+
+        /* عناصر التحميل الانسيابية */
+        .search-item-skeleton,
+        .discover-item-skeleton {
+            height: 40px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #eef1f5 0%, #e5e9f0 100%);
+            border: 1px solid #e6eaf0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            display: inline-block;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-item-skeleton::after,
+        .discover-item-skeleton::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmerSweep 1.4s infinite ease-in-out;
+        }
+
+        @media (max-width: 555px) {
+            .search-item-skeleton,
+            .discover-item-skeleton {
+                height: 32px;
+            }
+        }
+
         .image-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
             gap: 15px;
-            padding: 15px;
+            padding: 20px 15px;
             margin-top: 20px;
+            border-radius: 24px 24px 0 0;
             position: relative;
             overflow: hidden;
             background-color: #0d1a42;
@@ -404,32 +493,73 @@
             background-repeat: no-repeat;
             background-size: 200% 200%;
             animation: aurora 20s linear infinite;
+            box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.25);
         }
 
         .image-item {
             display: flex;
             align-items: center;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            background-color: #ffffff;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            background-color: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
             padding: 12px;
             -webkit-tap-highlight-color: transparent;
             outline: none;
         }
 
-        .image-item img {
+        .image-thumb {
             width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #eef1f5 0%, #e4e8ef 100%);
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .image-thumb.is-loading::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.85) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmerSweep 1.4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .image-thumb.is-loaded {
+            background: #f3f4f6;
+            box-shadow: none;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
             max-height: 120px;
             object-fit: cover;
             border-radius: 12px;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .image-thumb.is-loaded img {
+            opacity: 1;
         }
 
         .image-item span {
             font-size: 18px;
-            color: #333;
-            font-weight: 600;
+            color: #1f2937;
+            font-weight: 700;
             margin-right: 15px;
             white-space: nowrap;
             overflow: hidden;
@@ -439,34 +569,38 @@
         }
 
         .image-item:hover {
-            transform: scale(1.03);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
         }
 
         @media (max-width: 767px) {
-            .image-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
+            .image-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px 10px; border-radius: 20px 20px 0 0; }
             .image-item { padding: 8px; }
-            .image-item img { width: 80px; max-height: 80px; }
-            .image-item span { font-size: 14px; margin-right: 6px; max-width: 110px; }
+            .image-thumb { width: 80px; height: 80px; }
+            .image-item img { max-height: 80px; }
+            .image-item span { font-size: 14px; margin-right: 8px; max-width: 110px; }
             .search-item small { display: none; }
         }
 
         @media (max-width: 499px) {
-            .image-grid { gap: 10px; padding: 10px; }
+            .image-grid { gap: 10px; padding: 14px 10px; }
             .image-item { padding: 6px; }
-            .image-item img { width: 80px; max-height: 80px; }
-            .image-item span { font-size: 10px; margin-right: 4px; max-width: 120px; }
+            .image-thumb { width: 80px; height: 80px; }
+            .image-item img { max-height: 80px; }
+            .image-item span { font-size: 11px; margin-right: 6px; max-width: 120px; }
         }
 
         @media (min-width: 768px) and (max-width: 1500px) {
             .image-grid { grid-template-columns: repeat(3, 1fr); }
-            .image-item img { width: 100px; max-height: 100px; }
+            .image-thumb { width: 100px; height: 100px; }
+            .image-item img { max-height: 100px; }
             .image-item span { font-size: 16px; max-width: 120px; }
         }
 
         @media (min-width: 1201px) and (max-width: 1800px) {
             .image-grid { grid-template-columns: repeat(4, 1fr); }
-            .image-item img { width: 100px; max-height: 100px; }
+            .image-thumb { width: 100px; height: 100px; }
+            .image-item img { max-height: 100px; }
             .image-item span { font-size: 16px; max-width: 120px; }
         }
 
@@ -481,7 +615,9 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -490,21 +626,20 @@
         .modal-content {
             background-color: white;
             padding: 30px;
-            border-radius: 10px;
+            border-radius: 16px;
             text-align: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
             width: 90%;
             max-width: 400px;
             box-sizing: border-box;
         }
-        
+
         @media (max-width: 767px) {
             .modal-content {
                 width: 85%;
                 padding: 25px 20px;
             }
         }
-
 
         .modal-buttons {
             display: flex;
@@ -514,15 +649,26 @@
         }
 
         .modal-buttons button {
-            padding: 10px 20px;
+            padding: 10px 22px;
             border: none;
-            border-radius: 5px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 15px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: opacity 0.2s ease, transform 0.15s ease;
         }
 
-        #confirm-yes { background-color: #ff0000; color: white; }
-        #confirm-no { background-color: #ccc; color: black; }
+        .modal-buttons button:hover {
+            opacity: 0.9;
+        }
+
+        .modal-buttons button:active {
+            transform: scale(0.97);
+        }
+
+        #confirm-yes { background-color: #ef4444; color: white; }
+        #confirm-no { background-color: #e5e7eb; color: #111827; }
 
         .discover-more-header {
             display: flex;
@@ -532,13 +678,10 @@
             margin-top: -20px;
             margin-bottom: -18px;
         }
-        
-        /* --- START: الإضافة المطلوبة في CSS --- */
-        /* هذه القاعدة تلغي الهامش السالب فقط عندما يكون سجل البحث فارغًا */
+
         .discover-more-header.preceded-by-empty {
             margin-top: 0;
         }
-        /* --- END: نهاية الإضافة --- */
 
         @media (max-width: 555px) {
             .discover-more-header { margin-top: -20px; margin-bottom: -24px; }
@@ -547,6 +690,8 @@
         .discover-more-header h2 {
             margin: 0;
             font-size: 18px;
+            font-weight: 700;
+            color: #111827;
             font-family: 'Cairo', sans-serif;
         }
         @media (max-width: 555px) {
@@ -556,18 +701,20 @@
         .discover-more-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 8px;
             padding: 20px;
         }
 
         .discover-item {
-            background-color: #f0f0f0;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
             border-radius: 16px;
-            padding: 10px 15px;
+            padding: 9px 15px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 10px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
             -webkit-tap-highlight-color: transparent;
             outline: none;
         }
@@ -575,29 +722,34 @@
             .discover-item { padding: 6px 11px; margin-top: 1px; }
         }
 
-        .discover-item:hover { background-color: #f3f3f3; }
-        .discover-item span { font-size: 16px; flex-grow: 1; }
+        .discover-item:hover {
+            background-color: #e5e7eb;
+            border-color: #d1d5db;
+            transform: translateY(-1px);
+        }
+        .discover-item span { font-size: 16px; color: #1f2937; flex-grow: 1; }
         .search-item-with-arrow { display: inline-flex; align-items: center; gap: 10px; }
 
         #show-more-arrow {
-            background-color: #ebebeb;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             border-radius: 12px;
-            padding: 4px 5px;
+            padding: 4px 6px;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: background-color 0.2s ease;
         }
         @media (max-width: 555px) { #show-more-arrow { padding: 4px 5px; } }
-        #show-more-arrow:hover { background-color: #d0d0d0b4; }
-        #show-more-arrow svg { width: 24px; height: 24px; }
-        @media (max-width: 555px) { #show-more-arrow svg { width: 21px; height: 21px; } }
-        
+        #show-more-arrow:hover { background-color: #e5e7eb; }
+        #show-more-arrow svg { width: 22px; height: 22px; }
+        @media (max-width: 555px) { #show-more-arrow svg { width: 20px; height: 20px; } }
+
         .fab {
             position: fixed;
             bottom: 25px;
-            left: 25px; 
+            left: 25px;
             width: 56px;
             height: 56px;
             background-color: #000000;
@@ -606,15 +758,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
             cursor: pointer;
             z-index: 999;
-            transition: transform 0.2s, bottom 0.2s ease-out;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, bottom 0.2s ease-out;
             -webkit-tap-highlight-color: transparent;
         }
-        .fab:hover { transform: scale(1.05); }
+        .fab:hover {
+            transform: scale(1.06);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        }
         .fab svg { width: 24px; height: 24px; }
-        
+
         @media (max-width: 767px) {
             .fab {
                 width: 48px;
@@ -627,13 +782,13 @@
                 height: 20px;
             }
         }
-        
+
         .notes-modal-content {
             background-color: white;
             padding: 25px;
-            border-radius: 12px;
+            border-radius: 16px;
             text-align: right;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
             width: 90%;
             max-width: 500px;
             box-sizing: border-box;
@@ -643,27 +798,32 @@
             margin-top: 0;
             margin-bottom: 15px;
             font-family: 'Cairo', sans-serif;
-            color: #333;
+            color: #111827;
         }
         .notes-modal-content textarea {
             width: 100%;
             height: 150px;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid #d1d5db;
             font-family: 'Tajawal', sans-serif;
             font-size: 16px;
             resize: vertical;
             box-sizing: border-box;
             margin-bottom: 15px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .notes-modal-content textarea:focus {
+            border-color: #000000;
         }
         .notes-modal-content .modal-buttons button {
             background-color: #000000;
             color: white;
         }
         .notes-modal-content .modal-buttons button.cancel {
-            background-color: #ccc;
-            color: black;
+            background-color: #e5e7eb;
+            color: #111827;
         }
     </style>
 </head>
@@ -716,32 +876,37 @@
         <span id="last-search-term"></span>
     </div>
 
-    <div class="search-history-grid" id="search-history"></div>
+    <div class="search-history-grid" id="search-history">
+        <div class="search-item-skeleton" style="width: 135px;"></div>
+        <div class="search-item-skeleton" style="width: 175px;"></div>
+        <div class="search-item-skeleton" style="width: 115px;"></div>
+        <div class="search-item-skeleton" style="width: 155px;"></div>
+    </div>
 
     <div class="discover-more-header">
         <h2>استكشف المزيد</h2>
     </div>
     <div class="discover-more-grid" id="discover-more">
-        <div class="discover-item" onclick="executeSearch('كتاب ابقَ قويًا 365 يومًا في السنة')"><span>كتاب ابقَ قويًا 365 يومًا في السنة</span></div>
-        <div class="discover-item" onclick="executeSearch('حذاء جلد - p30 سكاي مريح')"><span>حذاء جلد - p30 سكاي مريح</span></div>
-        <div class="discover-item" onclick="executeSearch('مج حراري فاخر 500 مل مع كوبين')"><span>مج حراري فاخر 500 مل مع كوبين</span></div>
-        <div class="discover-item" onclick="executeSearch('ايربودز A-16 بلوتوث')"><span>ايربودز A-16 بلوتوث</span></div>
-        <div class="discover-item" onclick="executeSearch('طابعة USB')"><span>طابعة USB</span></div>
+        <div class="discover-item-skeleton" style="width: 190px;"></div>
+        <div class="discover-item-skeleton" style="width: 160px;"></div>
+        <div class="discover-item-skeleton" style="width: 210px;"></div>
+        <div class="discover-item-skeleton" style="width: 150px;"></div>
+        <div class="discover-item-skeleton" style="width: 120px;"></div>
     </div>
 
     <div class="image-grid" id="image-grid">
-        <div class="image-item" data-term="إلكترونيات"><img src="https://i.postimg.cc/MpjL8zcT/2025-04-05-09-45-39-ed15ed17.jpg" alt="إلكترونيات"><span>إلكترونيات</span></div>
-        <div class="image-item" data-term="كمبيوتر"><img src="https://i.postimg.cc/FzRPCv5h/2025-04-05-09-45-39-39aedaee.jpg" alt="كمبيوتر"><span>كمبيوتر</span></div>
-        <div class="image-item" data-term="سماعات"><img src="https://i.postimg.cc/sf6HQM7x/2025-04-05-09-45-39-2be9783b.jpg" alt="سماعات"><span>سماعات</span></div>
-        <div class="image-item" data-term="كتب"><img src="https://i.postimg.cc/wvxF3zBD/2025-04-05-09-45-39-5deb6b6f.jpg" alt="كتب"><span>كتب</span></div>
-        <div class="image-item" data-term="ألعاب"><img src="https://i.postimg.cc/Y0Qpgh25/2025-04-10-07-24-51-b2ba5d7c.jpg" alt="ألعاب"><span>ألعاب</span></div>
-        <div class="image-item" data-term="كاميرات"><img src="https://i.postimg.cc/vBRknX1m/2025-04-10-07-24-45-facc6757.jpg" alt="كاميرات"><span>كاميرات</span></div>
-        <div class="image-item" data-term="ملابس"><img src="https://i.postimg.cc/TYbjd1cZ/2025-04-05-09-45-40-41d5fc86.jpg" alt="ملابس"><span>ملابس</span></div>
-        <div class="image-item" data-term="أحذية"><img src="https://i.postimg.cc/zGZzJw7q/2025-04-10-07-24-37-93a3f62f.jpg" alt="أحذية"><span>أحذية</span></div>
-        <div class="image-item" data-term="أثري"><img src="https://i.postimg.cc/Qdkp7zwm/2025-04-05-09-45-40-48ae9eca.jpg" alt="أثري"><span>أثري</span></div>
-        <div class="image-item" data-term="ساعات"><img src="https://i.postimg.cc/PqX1Q4kj/2025-04-05-09-45-41-8295ff26.jpg" alt="ساعات"><span>ساعات</span></div>
-        <div class="image-item" data-term="إكسسوارات"><img src="https://i.postimg.cc/9fLZ87Wq/2025-04-05-09-45-41-41001644.jpg" alt="إكسسوارات"><span>إكسسوارات</span></div>
-        <div class="image-item" data-term="فن"><img src="https://i.postimg.cc/WzXBtSj1/2025-04-05-09-45-42-b7e6d1c8.jpg" alt="فن"><span>فن</span></div>
+        <div class="image-item" data-term="إلكترونيات"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/MpjL8zcT/2025-04-05-09-45-39-ed15ed17.jpg" alt="إلكترونيات"></div><span>إلكترونيات</span></div>
+        <div class="image-item" data-term="كمبيوتر"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/FzRPCv5h/2025-04-05-09-45-39-39aedaee.jpg" alt="كمبيوتر"></div><span>كمبيوتر</span></div>
+        <div class="image-item" data-term="سماعات"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/sf6HQM7x/2025-04-05-09-45-39-2be9783b.jpg" alt="سماعات"></div><span>سماعات</span></div>
+        <div class="image-item" data-term="كتب"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/wvxF3zBD/2025-04-05-09-45-39-5deb6b6f.jpg" alt="كتب"></div><span>كتب</span></div>
+        <div class="image-item" data-term="ألعاب"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/Y0Qpgh25/2025-04-10-07-24-51-b2ba5d7c.jpg" alt="ألعاب"></div><span>ألعاب</span></div>
+        <div class="image-item" data-term="كاميرات"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/vBRknX1m/2025-04-10-07-24-45-facc6757.jpg" alt="كاميرات"></div><span>كاميرات</span></div>
+        <div class="image-item" data-term="ملابس"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/TYbjd1cZ/2025-04-05-09-45-40-41d5fc86.jpg" alt="ملابس"></div><span>ملابس</span></div>
+        <div class="image-item" data-term="أحذية"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/zGZzJw7q/2025-04-10-07-24-37-93a3f62f.jpg" alt="أحذية"></div><span>أحذية</span></div>
+        <div class="image-item" data-term="أثري"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/Qdkp7zwm/2025-04-05-09-45-40-48ae9eca.jpg" alt="أثري"></div><span>أثري</span></div>
+        <div class="image-item" data-term="ساعات"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/PqX1Q4kj/2025-04-05-09-45-41-8295ff26.jpg" alt="ساعات"></div><span>ساعات</span></div>
+        <div class="image-item" data-term="إكسسوارات"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/9fLZ87Wq/2025-04-05-09-45-41-41001644.jpg" alt="إكسسوارات"></div><span>إكسسوارات</span></div>
+        <div class="image-item" data-term="فن"><div class="image-thumb is-loading"><img src="https://i.postimg.cc/WzXBtSj1/2025-04-05-09-45-42-b7e6d1c8.jpg" alt="فن"></div><span>فن</span></div>
     </div>
 
     <div class="fab" id="fab-button">
@@ -780,12 +945,31 @@
         const closeNotesButton = document.getElementById('close-notes-button');
         const saveNotesButton = document.getElementById('save-notes-button');
         const notesTextarea = document.getElementById('notes-textarea');
-        // --- START: الإضافة المطلوبة في JavaScript ---
         const discoverMoreHeader = document.querySelector('.discover-more-header');
-        // --- END: نهاية الإضافة ---
         
         let isAllHistoryShown = false;
         let isNotesModalActive = false;
+
+        // تهيئة حالة التحميل لصور المنتجات السفلية
+        function initBottomImagesLoading() {
+            document.querySelectorAll('#image-grid .image-thumb').forEach(thumb => {
+                const img = thumb.querySelector('img');
+                if (!img) return;
+                const markLoaded = () => {
+                    thumb.classList.remove('is-loading');
+                    thumb.classList.add('is-loaded');
+                };
+                if (img.complete && img.naturalWidth > 0) {
+                    markLoaded();
+                } else {
+                    img.addEventListener('load', markLoaded, { once: true });
+                    img.addEventListener('error', () => {
+                        thumb.classList.remove('is-loading');
+                    }, { once: true });
+                }
+            });
+        }
+        initBottomImagesLoading();
 
         const adjustNotesModalForKeyboard = () => {
             if (!notesModalContent || !('visualViewport' in window)) return;
@@ -861,6 +1045,7 @@
                 window.location.href = `adger.search.html?search=${encodeURIComponent(term)}`;
             }
         }
+        window.executeSearch = executeSearch;
         
         searchButton.addEventListener('click', () => executeSearch(searchInput.value));
         searchInput.addEventListener('keydown', (event) => {
@@ -913,17 +1098,11 @@
             searchHistoryGrid.innerHTML = '';
             searchHistoryGrid.style.padding = '20px';
             searchHistoryHeader.style.display = 'flex';
-            // --- START: التعديل المطلوب في JavaScript ---
-            // تأكد من إزالة الفئة دائمًا في البداية
             discoverMoreHeader.classList.remove('preceded-by-empty');
-            // --- END: نهاية التعديل ---
 
             if (searchHistory.length === 0) {
                 searchHistoryGrid.style.padding = '0 20px';
-                // --- START: التعديل المطلوب في JavaScript ---
-                // أضف الفئة فقط إذا كان السجل فارغًا
                 discoverMoreHeader.classList.add('preceded-by-empty');
-                // --- END: نهاية التعديل ---
 
                 searchHistoryGrid.innerHTML = `<div class="empty-history-container">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1005,6 +1184,8 @@
             executeSearch(categoryName);
         }
 
+        document.addEventListener('DOMContentLoaded', initializePage);
+
         window.addEventListener('load', () => {
             setTimeout(() => {
                 searchInput.focus();
@@ -1037,6 +1218,105 @@
             window.visualViewport.addEventListener('resize', adjustFabForKeyboard);
         }
         
+    </script>
+
+    <script type="module">
+        import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.5";
+
+        const supabaseClient = createClient(
+            'https://aagsmtkuygnlgeyboarg.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhZ3NtdGt1eWdubGdleWJvYXJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NDQzNDEsImV4cCI6MjA3MDMyMDM0MX0.rgMrAM3vURYo7bFvy9okiogXEh9wyFwp9Z0yAxBE9SI'
+        );
+
+        function seededRandom(seed) {
+            let t = seed + 0x6D2B79F5;
+            return function() {
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        const fallbackTerms = [
+            'كتاب ابقَ قويًا 365 يومًا في السنة',
+            'حذاء جلد - p30 سكاي مريح',
+            'مج حراري فاخر 500 مل مع كوبين',
+            'ايربودز A-16 بلوتوث',
+            'طابعة USB'
+        ];
+
+        function renderDiscoverItems(items) {
+            const container = document.getElementById('discover-more');
+            if (!container) return;
+            container.innerHTML = '';
+            items.forEach(entry => {
+                const isObj = typeof entry === 'object' && entry !== null;
+                const term = isObj ? entry.name : entry;
+                const productId = isObj ? entry.id : null;
+
+                const item = document.createElement('div');
+                item.className = 'discover-item';
+                const span = document.createElement('span');
+                span.textContent = term;
+                item.appendChild(span);
+
+                item.addEventListener('click', () => {
+                    if (productId) {
+                        // فتح صفحة المنتج عند النقر عليه مباشرة
+                        window.location.href = `prod.html?id=${encodeURIComponent(productId)}`;
+                    } else if (typeof window.executeSearch === 'function') {
+                        // في حال كانت مجرد كلمات بحث افتراضية
+                        window.executeSearch(term);
+                    }
+                });
+                container.appendChild(item);
+            });
+        }
+
+        async function loadThreeDayDiscoverProducts() {
+            const container = document.getElementById('discover-more');
+            if (!container) return;
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('id, name')
+                    .order('id', { ascending: true });
+
+                if (error) throw error;
+                if (!data || data.length === 0) {
+                    renderDiscoverItems(fallbackTerms);
+                    return;
+                }
+
+                const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+                const periodSeed = Math.floor(Date.now() / THREE_DAYS_MS);
+                const rng = seededRandom(periodSeed);
+
+                const items = [...data].filter(p => p && p.name && p.name.trim() !== '');
+                for (let i = items.length - 1; i > 0; i--) {
+                    const j = Math.floor(rng() * (i + 1));
+                    [items[i], items[j]] = [items[j], items[i]];
+                }
+
+                // حفظ الـ id مع الاسم للمنتجات القادمة من قاعدة البيانات
+                const selected = items.slice(0, 5).map(p => ({
+                    id: p.id,
+                    name: p.name.trim()
+                }));
+
+                renderDiscoverItems(selected.length > 0 ? selected : fallbackTerms);
+            } catch (err) {
+                console.error('Error loading 3-day discover products:', err);
+                renderDiscoverItems(fallbackTerms);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadThreeDayDiscoverProducts);
+        } else {
+            loadThreeDayDiscoverProducts();
+        }
     </script>
 </body>
 </html>

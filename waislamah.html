@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem('manar_dark') === '1') document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  
   <style>
     :root {
       --bg: #f6f3eb;
@@ -23,9 +29,11 @@
       --border: rgba(11, 70, 55, 0.13);
       --shadow: 0 10px 28px rgba(6, 41, 32, 0.08);
       --radius: 16px;
+      
       --nav-height: 74px;
     }
 
+    html.dark,
     body.dark {
       --bg: #0b1311;
       --surface: #12201c;
@@ -97,10 +105,10 @@
     }
 
     .nav-container {
-      max-width: 1400px;
+      max-width: 1880px;
       margin: 0 auto;
       height: 100%;
-      padding: 0 16px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -146,6 +154,13 @@
     /* أزرار الإجراءات في النافبار وتحسين زر المفضلة */
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     
+@media (min-width: 1001px) {
+  .hijri-pill,
+  .nav-links {
+    margin-inline-end: auto;
+  }
+}
+
     .icon-btn {
       width: 40px; height: 40px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.12); color: #fff;
@@ -155,11 +170,95 @@
     }
     .icon-btn:hover { background: var(--gold); color: #062920; }
 
+    #themeToggle,
+    #themeToggle:hover,
+    #themeToggle:active,
+    #themeToggle:focus,
+    #themeToggle:focus-visible,
+    html.dark #themeToggle,
+    html.dark #themeToggle:hover,
+    html.dark #themeToggle:active,
+    html.dark #themeToggle:focus,
+    html.dark #themeToggle:focus-visible,
+    body.dark #themeToggle,
+    body.dark #themeToggle:hover,
+    body.dark #themeToggle:active,
+    body.dark #themeToggle:focus,
+    body.dark #themeToggle:focus-visible {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      box-shadow: none;
+      outline: none;
+      border: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #themeToggle .theme-moon-svg {
+      width: 1.42em;
+      height: 1.42em;
+      display: block;
+      filter: drop-shadow(0 0 4.5px rgba(255, 232, 130, 0.56));
+    }
+    html.dark #themeToggle .theme-moon-svg,
+    body.dark #themeToggle .theme-moon-svg {
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    }
+    #themeToggle .theme-moon-day {
+      opacity: 1;
+      transition: opacity 0.15s ease;
+    }
+    #themeToggle .theme-moon-night {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    html.dark #themeToggle .theme-moon-day,
+    body.dark #themeToggle .theme-moon-day {
+      opacity: 0;
+    }
+    html.dark #themeToggle .theme-moon-night,
+    body.dark #themeToggle .theme-moon-night {
+      opacity: 1;
+    }
+    #themeToggle .theme-moon-body-day {
+      fill: url(#moonDayGrad);
+    }
+    #themeToggle .theme-moon-mare-day {
+      fill: rgba(176, 120, 16, 0.24);
+    }
+    #themeToggle .theme-moon-rim-day {
+      fill: none;
+      stroke: rgba(255, 253, 235, 0.5);
+      stroke-width: 0.6;
+    }
+    #themeToggle .theme-moon-body-night {
+      fill: url(#moonNightGrad);
+    }
+    #themeToggle .theme-moon-mare-night {
+      fill: rgba(255, 255, 255, 0.08);
+    }
+    #themeToggle .theme-moon-rim-night {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.22);
+      stroke-width: 0.55;
+    }
+
     .fav-nav-btn {
       color: #ff8b8b;
     }
     .fav-nav-btn:hover {
       color: #b31217;
+    }
+    .fav-nav-btn:focus,
+    .fav-nav-btn:focus-visible {
+      outline: none;
+    }
+    .fav-nav-btn.fav-active-nav {
+      background: rgba(255, 255, 255, 0.28);
+      color: #ff7a7a;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+    .fav-nav-btn.fav-active-nav:hover {
+      background: rgba(255, 255, 255, 0.34);
+      color: #ff6b6b;
     }
 
     /* شارة رقم المفضلة المجهزة للشاشات الكبيرة والصغيرة دون أن تنقص */
@@ -186,7 +285,7 @@
     }
 
     .menu-toggle { display: none; }
-    .container { max-width: 1340px; margin: 0 auto; padding: 0 20px; width: 100%; }
+    .container { max-width: 1880px; margin: 0 auto; padding: 0 20px; width: 100%; }
 
     main section[id] {
       scroll-margin-top: var(--nav-height);
@@ -263,7 +362,7 @@
     /* شبكة العلماء والمشايخ الـ 12 */
     .sheikhs-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
       direction: rtl;
       width: 100%;
@@ -274,6 +373,7 @@
       display: flex; flex-direction: column; gap: 10px;
       min-height: 152px;
       width: 100%;
+      min-width: 0;
       transition: border-color 0.2s, box-shadow 0.2s;
       box-shadow: var(--shadow); cursor: pointer;
     }
@@ -282,7 +382,7 @@
       box-shadow: 0 12px 30px rgba(198, 150, 54, 0.18);
     }
     .sheikh-card.active { background: linear-gradient(145deg, var(--surface), var(--gold-soft)); }
-    .sheikh-top { display: flex; align-items: center; gap: 12px; }
+    .sheikh-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .sheikh-avatar {
       width: 48px; height: 48px; border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
@@ -290,7 +390,7 @@
       font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; flex-shrink: 0;
       border: 2px solid var(--gold);
     }
-    .sheikh-name { font-size: 1.02rem; font-weight: 800; }
+    .sheikh-name { font-size: 1.02rem; font-weight: 800; word-break: break-word; }
     .sheikh-role { font-size: 0.77rem; color: var(--text-muted); }
     .sheikh-meta {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
@@ -334,6 +434,7 @@
       font-family: 'Cairo', sans-serif; font-size: 0.9rem; font-weight: 700;
       cursor: pointer; max-width: 100%;
     }
+    html.dark .sheikh-select,
     body.dark .sheikh-select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23edf3f0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     }
@@ -350,16 +451,17 @@
     /* بطاقات الصوتيات */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
       direction: rtl;
     }
     .lecture-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 18px 21px 18px 18px; box-shadow: var(--shadow);
       display: flex; flex-direction: column; gap: 9px;
       transition: border-color 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
       width: 100%;
+      min-width: 0;
     }
     .lecture-card::before {
       content: ""; position: absolute; top: 0; right: 0; width: 5px; height: 100%;
@@ -398,19 +500,31 @@
     /* أزرار الإجراءات في بطاقة الصوت */
     .card-actions {
       margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border);
-      display: flex; align-items: center; gap: 7px;
+      display: flex; align-items: center; gap: 5px;
+      width: 100%;
+      min-width: 0;
     }
     .act-btn {
-      padding: 9px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: background 0.2s, color 0.2s;
+      padding: 8px 6px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: background 0.2s, color 0.2s;
       height: 40px; white-space: nowrap;
+      min-width: 0;
+      max-width: 100%;
     }
-    .act-audio { flex: 1.35; background: var(--primary); color: #fff; }
+    .act-audio {
+      flex: 1.55 1 0%;
+      background: var(--primary); color: #fff;
+      overflow: hidden; text-overflow: ellipsis;
+    }
     .act-audio:hover { background: var(--primary-light); }
-    .act-dl { flex: 1; background: var(--surface-soft); color: var(--text); }
+    .act-dl {
+      flex: 1 1 0%;
+      background: var(--surface-soft); color: var(--text);
+      overflow: hidden; text-overflow: ellipsis;
+    }
     .act-dl:hover { background: var(--gold); color: #062920; }
     .act-icon {
-      width: 40px; height: 40px; flex-shrink: 0;
+      width: 38px; height: 40px; flex-shrink: 0;
       background: var(--surface-soft); color: var(--text);
       font-size: 1.1rem;
     }
@@ -419,7 +533,7 @@
 
     /* مكتبة الكتب */
     .books-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); gap: 20px; }
+    .books-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .book-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
@@ -462,10 +576,9 @@
     .book-title { font-family: 'Amiri', serif; font-size: 1.28rem; font-weight: 700; line-height: 1.35; }
     .book-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
     .book-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
-
     /* القصص الكاملة */
     .stories-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .stories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap: 18px; }
+    .stories-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .story-card {
       background: var(--surface); border: 1px solid var(--border);
       border-top: 4px solid var(--primary); border-radius: 18px; padding: 20px;
@@ -577,7 +690,7 @@
 
     .adhkar-window, .reader-window {
       background: var(--surface); color: var(--text);
-      width: 100%; max-width: 1080px; height: 92dvh;
+      width: 100%; max-width: 1280px; height: 92dvh;
       border-radius: 24px; border: 2px solid var(--gold);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
       display: flex; flex-direction: column; overflow: hidden;
@@ -774,18 +887,6 @@
       transform: translateY(-1px);
     }
 
-    /* زر الفصول المخصص للشاشات الصغيرة */
-    .btn-chapters-highlight {
-      background: linear-gradient(135deg, var(--gold), #b38222) !important;
-      color: #062920 !important;
-      font-weight: 800 !important;
-      box-shadow: 0 2px 8px rgba(198, 150, 54, 0.35) !important;
-    }
-
-    /* زر الفصول يظهر فقط في الشاشات الصغيرة كنص واضح بدون علامة كتاب */
-    #btnToggleChapters { display: none; }
-    #btnToggleChapters .ch-text { display: inline; }
-
     .book-reader-text { font-size: 1.38rem; line-height: 2.05; white-space: pre-line; }
 
     .hadith-entry, .tafsir-entry {
@@ -824,7 +925,7 @@
       padding: 12px 18px; display: none; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.38);
     }
     .player-dock.visible { display: block; }
-    .dock-inner { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1.6fr auto; align-items: center; gap: 14px; }
+    .dock-inner { max-width: 1880px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1.6fr auto; align-items: center; gap: 14px; }
     .dock-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .eq-bars { display: flex; align-items: flex-end; gap: 3px; height: 22px; flex-shrink: 0; }
     .eq-bars span { width: 4px; height: 6px; background: var(--gold); border-radius: 4px; }
@@ -888,6 +989,55 @@
     /* =========================================================================
        التجاوب الكامل على جميع المقاسات والشاشات
        ========================================================================= */
+    /* تكبير الحشوة يمين ويسار الصفحة في الشاشات الكبيرة */
+    @media (min-width: 1001px) {
+      .container { padding: 0 30px; }
+      .player-dock { padding: 12px 30px; }
+    }
+
+    /* تكييف توزيع المحتوى وتناسب عناصره في الشاشات الكبيرة */
+    @media (min-width: 1400px) {
+      .container { padding: 0 44px; }
+      .nav-container { padding: 0 44px; gap: 18px; }
+      .player-dock { padding: 12px 44px; }
+      .hijri-pill { padding: 6px 15px; font-size: 0.86rem; }
+      .nav-links { gap: 6px; }
+      .nav-links a, .nav-links button { padding: 8px 13px; font-size: 0.92rem; }
+
+      .hero { padding: 40px 42px; }
+      .hero-grid { grid-template-columns: 1.35fr 1fr; gap: 38px; }
+      .hero p { max-width: 780px; font-size: 1.05rem; }
+      .ayah-box { padding: 26px 24px; }
+
+      .fiqh-panel { padding: 30px 32px; }
+      .fiqh-grid { grid-template-columns: 1.3fr 1fr; gap: 28px; }
+      .fiqh-points li { font-size: 0.96rem; }
+      .trivia-card { padding: 30px 32px; }
+
+      .reader-layout { grid-template-columns: 320px 1fr; }
+      .reader-page { padding: 30px 42px; }
+      .adhkar-win-body { padding: 24px 28px; }
+      .dock-inner { grid-template-columns: minmax(260px, 1fr) minmax(360px, 1.5fr) auto; gap: 22px; }
+    }
+
+    @media (min-width: 1480px) {
+      .cards-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .books-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1520px) {
+      .sheikhs-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1760px) {
+      .container { padding: 0 56px; }
+      .nav-container { padding: 0 56px; }
+      .player-dock { padding: 12px 56px; }
+      .cards-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .books-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .stories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
     /* ملاءمة الروابط والتاريخ الهجري من 1001 إلى 1380 بكسل مع الحفاظ على الشعار بحجمه الكامل */
     @media (max-width: 1380px) and (min-width: 1001px) {
       .nav-container { padding: 0 10px; gap: 6px; }
@@ -912,7 +1062,9 @@
     }
 
     @media (max-width: 1200px) {
-      .sheikhs-grid, .cards-grid { grid-template-columns: repeat(3, 1fr); }
+      .sheikhs-grid, .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .books-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     /* إزالة عناصر القائمة من الشريط ووضعها في القائمة المنسدلة بدءاً من أقل من 1000 بكسل، مع تقليل المسافة بين التاريخ والشعار */
@@ -942,15 +1094,6 @@
     /* تحويل الفهرس إلى درج جانبي سلس (Drawer) للشاشات الصغيرة */
     @media (max-width: 980px) {
       .hero-grid, .fiqh-grid { grid-template-columns: 1fr; }
-      /* إظهار زر الفصول كنص واضح في الشاشات الصغيرة بدون أيقونة تشبه الكتاب */
-      #btnToggleChapters {
-        display: inline-flex !important;
-        height: 36px;
-        padding: 0 10px;
-        justify-content: center;
-        align-items: center;
-      }
-      #btnToggleChapters .ch-text { display: inline; }
       .dock-inner { grid-template-columns: 1fr; gap: 8px; }
       .dock-right { justify-content: space-between; }
       #volBar { display: none; }
@@ -1004,7 +1147,8 @@
     }
 
     @media (max-width: 780px) {
-      .sheikhs-grid, .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .sheikhs-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .books-grid, .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 720px) {
@@ -1095,31 +1239,52 @@
       .nav-actions { gap: 5px; }
     }
 
-    /* تنظيم أزرار البطاقة على الشاشات 900 بكسل وأقل */
+    /* تنظيم أزرار البطاقة على الشاشات 900 بكسل وأقل: زر الاستماع بجانب التحميل في الصف الأول، والمفضلة في الصف الثاني */
     @media (max-width: 900px) {
       .card-actions {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
         grid-template-rows: auto auto;
-        gap: 10px 6px;
+        gap: 8px 6px;
         align-items: center;
+        width: 100%;
+        min-width: 0;
       }
       .card-actions .act-audio,
       .card-actions .act-dl {
-        height: 40px;
-        padding: 0 8px;
-        font-size: 0.8rem;
+        height: 38px;
+        padding: 0 6px;
+        font-size: 0.78rem;
         width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* إزالة كلمة "الآن" في الشاشات الصغيرة حتى لا ينضغط النص بجانب زر التحميل */
+      .card-actions .act-audio {
+        font-size: 0;
+      }
+      .card-actions .act-audio::before {
+        content: "🎧 استماع";
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: 'Cairo', sans-serif;
+        white-space: nowrap;
+      }
+      .lecture-card.playing .card-actions .act-audio::before {
+        content: "⏸ إيقاف";
       }
       .card-actions .act-icon {
         grid-column: 1 / -1;
-        justify-self: start; /* يبدأ من اليمين في RTL */
-        width: auto;
-        min-width: 148px;
-        height: 40px;
-        padding: 0 14px;
-        font-size: 1.05rem;
-        margin-top: 8px;
+        justify-self: stretch;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 38px;
+        padding: 0 10px;
+        font-size: 1rem;
+        margin-top: 2px;
         background: var(--surface-soft);
         border-radius: 10px;
         display: inline-flex;
@@ -1127,26 +1292,71 @@
         justify-content: center;
         gap: 6px;
         font-weight: 700;
+        overflow: hidden;
       }
       .card-actions .act-icon::after {
         content: "أضف للمفضلة";
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         font-family: 'Cairo', sans-serif;
+        white-space: nowrap;
       }
       .card-actions .act-icon.fav-active {
         background: #fee2e2;
         color: #c81e1e;
       }
       .card-actions .act-icon.fav-active::after {
-        content: "تمت الإضافة ✓";
+        content: "تمت الإضافة";
       }
     }
 
     @media (max-width: 480px) {
-      .sheikhs-grid, .cards-grid { grid-template-columns: 1fr; }
+      .sheikhs-grid, .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .lecture-card {
+        padding: 12px 14px 12px 11px;
+        gap: 7px;
+      }
+      .sheikh-card {
+        padding: 12px;
+        min-height: 132px;
+      }
+      .sheikh-top { gap: 8px; }
+      .sheikh-avatar { width: 38px; height: 38px; font-size: 1.1rem; border-radius: 11px; }
+      .sheikh-name { font-size: 0.88rem; }
+      .sheikh-role { font-size: 0.7rem; }
+      .sheikh-meta { font-size: 0.74rem; padding-top: 8px; }
+      .play-all-btn { padding: 4px 8px; font-size: 0.72rem; }
+      .card-sheikh { font-size: 0.78rem; }
+      .card-title { font-size: 0.9rem; line-height: 1.45; }
+
+      .card-actions {
+        gap: 7px 5px;
+      }
+      .card-actions .act-audio,
+      .card-actions .act-dl {
+        height: 36px;
+        padding: 0 4px;
+      }
+      .card-actions .act-dl {
+        font-size: 0.73rem;
+      }
+      .card-actions .act-audio::before {
+        font-size: 0.73rem;
+      }
+      .card-actions .act-icon {
+        height: 36px;
+        padding: 0 6px;
+        font-size: 0.95rem;
+      }
+      .card-actions .act-icon::after {
+        font-size: 0.73rem;
+      }
+
       :root { --nav-height: 64px; }
-      .container { padding: 0 12px; }
+      .container { padding: 0 10px; }
       .nav-container { padding: 0 8px; gap: 5px; }
       .brand { gap: 5px; }
       .brand-icon { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
@@ -1186,12 +1396,12 @@
         gap: 4px;
       }
       .cat-badge {
-        font-size: 0.72rem;
-        padding: 2px 7px;
+        font-size: 0.68rem;
+        padding: 2px 6px;
         max-width: 60%;
       }
       .dur-badge {
-        font-size: 0.72rem;
+        font-size: 0.68rem;
       }
 
       .toast {
@@ -1252,7 +1462,55 @@
         <button class="icon-btn fav-nav-btn" id="favFilterBtn" title="المفضلة المحفوظة" aria-label="المفضلة">
           ♥ <span class="badge-count" id="favBadge">0</span>
         </button>
-        <button class="icon-btn" id="themeToggle" title="الوضع الليلي / النهاري">🌓</button>
+        <button class="icon-btn" id="themeToggle" title="تفعيل الوضع الليلي" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false">
+          <svg class="theme-moon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <mask id="crescentMoonMask">
+                <rect width="24" height="24" fill="#000" />
+                <circle cx="11.6" cy="12.4" r="9.6" fill="#fff" />
+                <circle cx="16.1" cy="7.9" r="7.4" fill="#000" />
+              </mask>
+              <filter id="moonMareBlur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="0.45" />
+              </filter>
+              <radialGradient id="moonDayGrad" cx="28%" cy="66%" r="76%">
+                <stop offset="0%" stop-color="#fffef2" />
+                <stop offset="44%" stop-color="#ffe57f" />
+                <stop offset="80%" stop-color="#eec042" />
+                <stop offset="100%" stop-color="#c48e18" />
+              </radialGradient>
+              <radialGradient id="moonNightGrad" cx="28%" cy="66%" r="76%">
+                <stop offset="0%" stop-color="#1e2322" />
+                <stop offset="46%" stop-color="#0b0e0d" />
+                <stop offset="100%" stop-color="#020303" />
+              </radialGradient>
+            </defs>
+            <g mask="url(#crescentMoonMask)">
+              <g class="theme-moon-day">
+                <circle class="theme-moon-body-day" cx="11.6" cy="12.4" r="9.6" />
+                <g filter="url(#moonMareBlur)">
+                  <ellipse class="theme-moon-mare-day" cx="6.8" cy="10.4" rx="2.3" ry="1.4" transform="rotate(-24 6.8 10.4)" />
+                  <ellipse class="theme-moon-mare-day" cx="8.4" cy="16.0" rx="2.7" ry="1.6" transform="rotate(22 8.4 16.0)" />
+                  <ellipse class="theme-moon-mare-day" cx="13.2" cy="18.6" rx="2.0" ry="1.15" transform="rotate(8 13.2 18.6)" />
+                  <circle class="theme-moon-mare-day" cx="5.6" cy="13.8" r="1.1" />
+                  <circle class="theme-moon-mare-day" cx="10.8" cy="12.9" r="0.9" />
+                </g>
+                <circle class="theme-moon-rim-day" cx="11.6" cy="12.4" r="9.3" />
+              </g>
+              <g class="theme-moon-night">
+                <circle class="theme-moon-body-night" cx="11.6" cy="12.4" r="9.6" />
+                <g filter="url(#moonMareBlur)">
+                  <ellipse class="theme-moon-mare-night" cx="6.8" cy="10.4" rx="2.3" ry="1.4" transform="rotate(-24 6.8 10.4)" />
+                  <ellipse class="theme-moon-mare-night" cx="8.4" cy="16.0" rx="2.7" ry="1.6" transform="rotate(22 8.4 16.0)" />
+                  <ellipse class="theme-moon-mare-night" cx="13.2" cy="18.6" rx="2.0" ry="1.15" transform="rotate(8 13.2 18.6)" />
+                  <circle class="theme-moon-mare-night" cx="5.6" cy="13.8" r="1.1" />
+                  <circle class="theme-moon-mare-night" cx="10.8" cy="12.9" r="0.9" />
+                </g>
+                <circle class="theme-moon-rim-night" cx="11.6" cy="12.4" r="9.3" />
+              </g>
+            </g>
+          </svg>
+        </button>
         <button class="icon-btn menu-toggle" id="menuToggle" title="القائمة">☰</button>
       </div>
     </div>
@@ -1477,8 +1735,6 @@
           <div id="readerSubtitle" style="font-size:0.8rem; color:#f9dc98;">التصنيف / المؤلف</div>
         </div>
         <div class="reader-actions-row">
-          <!-- زر الفصول البارز المخصص لفتح الفهرس على الجوال والشاشات المختلفة -->
-          <button class="dock-btn btn-chapters-highlight" id="btnToggleChapters" onclick="toggleReaderSidebar()" title="عرض الفهرس"><span class="ch-text">الفصول</span></button>
           <button class="dock-btn" id="modeBtnSepia" onclick="changeReaderMode('sepia')">ورقي 📜</button>
           <button class="dock-btn" id="modeBtnWhite" onclick="changeReaderMode('white')">أبيض ☀️</button>
           <button class="dock-btn" id="modeBtnNight" onclick="changeReaderMode('night')">ليلي 🌙</button>
@@ -1549,6 +1805,8 @@
   <div class="toast" id="toast"></div>
 </body>
 </html>
+
+
 
 <script>
   let savedPageScrollY = 0;
@@ -1947,6 +2205,12 @@
       if (changed) {
         verifiedDurations[item.mp3] = realStr;
         try {
+          const dKeys = Object.keys(verifiedDurations);
+          if (dKeys.length > 1200) {
+            for (let di = 0; di < dKeys.length - 1200; di++) {
+              delete verifiedDurations[dKeys[di]];
+            }
+          }
           localStorage.setItem('manar_verified_durs_v1', JSON.stringify(verifiedDurations));
         } catch (e) {}
         document.querySelectorAll(`.dur-badge[data-dur-id="${item.id}"]`).forEach(el => {
@@ -1999,9 +2263,7 @@
           item._durProbeDone = true;
           item._durQueued = false;
           if (secs && isFinite(secs) && secs > 0) {
-            if (syncVerifiedDuration(item, secs)) {
-              needsResortAfterProbe = true;
-            }
+            syncVerifiedDuration(item, secs);
           }
           activeDurationProbes--;
           runNextDurationProbe();
@@ -2013,130 +2275,793 @@
         tmpAudio.src = item.mp3;
       }
 
-      if (activeDurationProbes === 0 && durationProbeQueue.length === 0 && needsResortAfterProbe) {
+      if (activeDurationProbes === 0 && durationProbeQueue.length === 0) {
         needsResortAfterProbe = false;
-        renderLectures();
       }
     }
 
+  function isGenericOrNumericTitle(str) {
+      if (!str) return true;
+      const s = str.replace(/\.mp3$/i, '').replace(/[_:\-–—()\[\]{}]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!s) return true;
+      if (/^[\d٠-٩\s.]+$/.test(s)) return true;
+      if (/^(track|audio|lesson|part|tape|cd|disc|dars|mp3|file|khutba|lecture|الخطبه|الخطبة|خطبه|خطبة|محاضره|محاضرة|المحاضره|المحاضرة|الشريط|الدرس|شريط|درس|مقطع|المقطع|ملف|الملف|رقم|ماده|مادة|الماده|المادة|حلقه|حلقة|الحلقه|الحلقة|جزء|الجزء)?(\s*(رقم|no|num|#))?\s*[\d٠-٩]+$/i.test(s)) return true;
+      return false;
+    }
+
+    function hasArabicLetters(str) {
+      return /[\u0600-\u06FF]/.test(str || '');
+    }
+
+    function cleanFilePart(str) {
+      return String(str || '')
+        .replace(/\.(mp3|rm|ram|ra|wma|ogg|wav|m4a|aac|flac)$/i, '')
+        .replace(/^y2mate\.com\s*-\s*/i, '')
+        .replace(/[_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function stripLeadingTrackNumbers(str) {
+      const s = String(str || '').trim();
+      if (!s) return s;
+      const re = /^(?:[\d٠-٩]{1,8}(?:[\s._\-–—/]+[\d٠-٩]{1,8})+\s*[-–—.):/\s]*|(?:0[\d٠-٩]+|[\d٠-٩]+\s*[-–—.):/]+)\s*)+/;
+      const dashIdx = s.indexOf('—');
+      if (dashIdx !== -1) {
+        const beforeDash = s.slice(0, dashIdx + 1).trim();
+        const afterDash = s.slice(dashIdx + 1).trim();
+        const cleanedAfter = afterDash.replace(re, '').trim();
+        if (cleanedAfter && !isGenericOrNumericTitle(cleanedAfter) && /[a-zA-Z\u0600-\u06FF]/.test(cleanedAfter)) {
+          return `${beforeDash} ${cleanedAfter}`;
+        }
+      }
+      const cleaned = s.replace(re, '').trim();
+      if (cleaned && !isGenericOrNumericTitle(cleaned) && /[a-zA-Z\u0600-\u06FF]/.test(cleaned)) {
+        return cleaned;
+      }
+      return s;
+    }
+
     function cleanTitle(rawName, prefix) {
-      let name = rawName.split('/').pop().replace(/\.mp3$/i, '');
-      name = name.replace(/^y2mate\.com\s*-\s*/i, '').replace(/_/g, ' ').trim();
+      const name = stripLeadingTrackNumbers(cleanFilePart(String(rawName || '').split('/').pop()));
       if (prefix && !name.includes(prefix.replace('—', '').trim())) {
         return `${prefix}${name}`;
       }
       return name;
     }
 
+    function buildAudioTitle(f, col, metaTitle) {
+      const pathParts = String(f.name || '').split('/').filter(Boolean);
+      const filePart = cleanFilePart(pathParts.pop() || '');
+      const folderPart = pathParts.length ? cleanFilePart(pathParts[pathParts.length - 1]) : '';
+      const rawTagTitle = cleanFilePart(f.title || '');
+      const originalPart = cleanFilePart(String(f.original || '').split('/').pop());
+      const albumPart = cleanFilePart(f.album || '');
+
+      const candidates = [rawTagTitle, filePart, originalPart, folderPart, albumPart];
+      let chosen = '';
+
+      for (const c of candidates) {
+        if (c && !isGenericOrNumericTitle(c) && hasArabicLetters(c)) {
+          chosen = c;
+          break;
+        }
+      }
+      if (!chosen) {
+        for (const c of candidates) {
+          if (c && !isGenericOrNumericTitle(c)) {
+            chosen = c;
+            break;
+          }
+        }
+      }
+
+      const numLabel = filePart || rawTagTitle || '';
+      if (!chosen) {
+        if (folderPart && !isGenericOrNumericTitle(folderPart)) {
+          chosen = numLabel ? `${folderPart} — ${numLabel}` : folderPart;
+        } else {
+          chosen = numLabel;
+        }
+      } else if (numLabel && isGenericOrNumericTitle(numLabel) && chosen === folderPart) {
+        chosen = `${folderPart} — ${numLabel}`;
+      }
+
+      chosen = stripLeadingTrackNumbers(chosen);
+
+      const cleanPrefix = String(col.prefix || '').trim();
+      const prefixCore = cleanPrefix.replace(/—/g, '').trim();
+      if (cleanPrefix && !chosen.includes(prefixCore)) {
+        return `${cleanPrefix}${chosen}`;
+      }
+
+      if (isGenericOrNumericTitle(chosen)) {
+        const seriesName = cleanFilePart(metaTitle || '');
+        if (seriesName && hasArabicLetters(seriesName) && !isGenericOrNumericTitle(seriesName)) {
+          return chosen ? `${seriesName} — ${chosen}` : seriesName;
+        }
+        return chosen ? `${col.defaultTopic} (${col.sheikh}) — ${chosen}` : `${col.defaultTopic} — ${col.sheikh}`;
+      }
+
+      return chosen || filePart || rawTagTitle || col.id;
+    }
+
+    function hashAudioUrl(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return 'a_' + (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36);
+    }
+
     const seenUrls = new Set(lectures.map(l => l.mp3));
     const syncedCollections = new Set();
+    const unavailableCollections = new Set();
+    const inFlightCollections = new Map();
+    const collectionById = new Map(archiveCollections.map(c => [c.id, c]));
     let catalogReady = false;
+    let syncInProgress = false;
+    let autoResumeTimer = null;
+    let autoResumeAttempt = 0;
+    let liveUiRefreshTimer = null;
+    let dbPromise = null;
+    let pendingSavesPromise = Promise.resolve();
 
     function openCatalogDb() {
-      return new Promise((resolve) => {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve) => {
         if (!window.indexedDB) return resolve(null);
+        let settled = false;
+        const finish = (val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => {
+          dbPromise = null;
+          finish(null);
+        }, 2500);
         try {
-          const req = indexedDB.open('manar_islam_store', 2);
+          const req = indexedDB.open('manar_islam_store', 3);
           req.onupgradeneeded = (e) => {
-            if (!e.target.result.objectStoreNames.contains('catalog')) {
-              e.target.result.createObjectStore('catalog');
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('catalog')) {
+              db.createObjectStore('catalog');
+            }
+            if (!db.objectStoreNames.contains('collections')) {
+              db.createObjectStore('collections', { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains('favorites')) {
+              db.createObjectStore('favorites', { keyPath: 'id' });
             }
           };
-          req.onsuccess = (e) => resolve(e.target.result);
-          req.onerror = () => resolve(null);
-        } catch (e) { resolve(null); }
+          req.onsuccess = (e) => {
+            const db = e.target.result;
+            db.onversionchange = () => {
+              try { db.close(); } catch (err) {}
+              dbPromise = null;
+            };
+            finish(db);
+          };
+          req.onblocked = () => {
+            dbPromise = null;
+            finish(null);
+          };
+          req.onerror = () => {
+            dbPromise = null;
+            finish(null);
+          };
+        } catch (e) {
+          dbPromise = null;
+          finish(null);
+        }
+      });
+      return dbPromise;
+    }
+
+    function putCollectionRecord(colId, status, items) {
+      pendingSavesPromise = pendingSavesPromise.then(async () => {
+        const db = await openCatalogDb();
+        if (!db) return;
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction('collections', 'readwrite');
+            tx.objectStore('collections').put({
+              id: colId,
+              ts: Date.now(),
+              status: status || 'done',
+              items: Array.isArray(items) ? items : []
+            });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+            tx.onabort = () => resolve();
+          } catch (e) {
+            resolve();
+          }
+        });
+      });
+      return pendingSavesPromise;
+    }
+
+    async function readAllCollectionRecords(db) {
+      if (!db || !db.objectStoreNames.contains('collections')) return [];
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('collections', 'readonly');
+          const req = tx.objectStore('collections').getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+    }
+
+    async function readLegacyFavoritesFromCatalogDb(db) {
+      if (!db || !db.objectStoreNames.contains('favorites')) return [];
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('favorites', 'readonly');
+          const req = tx.objectStore('favorites').getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+    }
+
+    async function deleteLegacyFavoriteFromCatalogDb(id, mp3) {
+      const db = await openCatalogDb();
+      if (!db || !db.objectStoreNames.contains('favorites')) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('favorites', 'readwrite');
+          const store = tx.objectStore('favorites');
+          if (id) store.delete(id);
+          const getReq = store.getAll();
+          getReq.onsuccess = () => {
+            const all = Array.isArray(getReq.result) ? getReq.result : [];
+            all.forEach(row => {
+              if (!row || !row.id) return;
+              if ((id && row.id === id) || (mp3 && row.mp3 === mp3)) {
+                store.delete(row.id);
+              }
+            });
+          };
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+          tx.onabort = () => resolve();
+        } catch (e) { resolve(); }
       });
     }
 
     async function readCatalogCache() {
       const db = await openCatalogDb();
-      if (db) {
-        const val = await new Promise((resolve) => {
+      const collectionRows = await readAllCollectionRecords(db);
+
+      let legacyItems = [];
+      let legacySyncedIds = [];
+      let isMigrated = false;
+
+      if (db && db.objectStoreNames.contains('catalog')) {
+        const readKey = (k) => new Promise((resolve) => {
           try {
             const tx = db.transaction('catalog', 'readonly');
-            const getReq = tx.objectStore('catalog').get('audio_v7');
+            const getReq = tx.objectStore('catalog').get(k);
             getReq.onsuccess = () => resolve(getReq.result || null);
             getReq.onerror = () => resolve(null);
           } catch (e) { resolve(null); }
         });
-        if (val && Array.isArray(val.items) && val.items.length > 100 && (Date.now() - val.ts < 30 * 24 * 3600 * 1000)) {
-          return val.items;
+
+        const val = await readKey('audio_v13');
+        if (val && Array.isArray(val.items) && val.items.length > 0) {
+          legacyItems = val.items;
+          legacySyncedIds = Array.isArray(val.syncedIds) ? val.syncedIds : [];
+        } else {
+          const oldVal = (await readKey('audio_v12')) ||
+                         (await readKey('audio_v11')) ||
+                         (await readKey('audio_v10')) ||
+                         (await readKey('audio_v9')) ||
+                         (await readKey('audio_v8')) ||
+                         (await readKey('audio_v7'));
+          if (oldVal && Array.isArray(oldVal.items) && oldVal.items.length > 0) {
+            legacyItems = oldVal.items;
+            isMigrated = true;
+          }
         }
       }
 
-      try {
-        const raw = localStorage.getItem('manar_audio_catalog_v7');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.items) && parsed.items.length > 100) return parsed.items;
-        }
-      } catch (e) {}
-      return null;
+      if (!legacyItems.length) {
+        try {
+          const rawV13 = localStorage.getItem('manar_audio_catalog_v13');
+          const raw = rawV13 ||
+                      localStorage.getItem('manar_audio_catalog_v12') ||
+                      localStorage.getItem('manar_audio_catalog_v11') ||
+                      localStorage.getItem('manar_audio_catalog_v10') ||
+                      localStorage.getItem('manar_audio_catalog_v9') ||
+                      localStorage.getItem('manar_audio_catalog_v8') ||
+                      localStorage.getItem('manar_audio_catalog_v7');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+              legacyItems = parsed.items;
+              legacySyncedIds = (rawV13 && Array.isArray(parsed.syncedIds)) ? parsed.syncedIds : [];
+              isMigrated = !rawV13;
+            }
+          }
+        } catch (e) {}
+      }
+
+      return {
+        collectionRows,
+        items: legacyItems,
+        syncedIds: legacySyncedIds,
+        isMigrated
+      };
     }
 
     async function writeCatalogCache() {
-      const compact = lectures
-        .filter(l => !String(l.id).startsWith('v'))
-        .map(l => [l.sheikhId, l.sheikh, l.title, l.topic, l.duration, l.mp3]);
-      const payload = { ts: Date.now(), items: compact };
-
-      const db = await openCatalogDb();
-      if (db) {
-        try {
-          const tx = db.transaction('catalog', 'readwrite');
-          tx.objectStore('catalog').put(payload, 'audio_v7');
-        } catch (e) {}
-      }
-      try {
-        localStorage.setItem('manar_audio_catalog_v7', JSON.stringify(payload));
-      } catch (e) {}
+      await pendingSavesPromise;
     }
 
-    async function fetchCollectionMetadata(col) {
-      if (syncedCollections.has(col.id)) return;
-      syncedCollections.add(col.id);
+    function addCompactRowToLectures(row, needsRefresh = false) {
+      const [sheikhId, sheikh, title, topic, duration, mp3] = row;
+      if (!mp3) return;
+      const stableId = hashAudioUrl(mp3);
+      if (seenUrls.has(mp3)) {
+        const existingIdx = lectures.findIndex(l => l.mp3 === mp3);
+        const existing = existingIdx !== -1 ? lectures[existingIdx] : null;
+        if (existing) {
+          if (existing._isFavFallback) {
+            // إزالة النسخة الاحتياطية المؤقتة من أول القائمة وإرجاع المادة لموقعها الأصلي في مجموعتها
+            lectures.splice(existingIdx, 1);
+          } else {
+            if (!String(existing.id).startsWith('v')) existing.id = stableId;
+            if (existing._needsRefresh && title) {
+              existing.title = stripLeadingTrackNumbers(title);
+              delete existing._needsRefresh;
+            }
+            return;
+          }
+        } else {
+          return;
+        }
+      }
+      seenUrls.add(mp3);
+      const verified = verifiedDurations[mp3];
+      lectures.push({
+        id: stableId,
+        sheikhId,
+        sheikh,
+        title: stripLeadingTrackNumbers(title),
+        topic,
+        duration: verified || formatDuration(duration),
+        _durVerified: Boolean(verified),
+        _needsRefresh: Boolean(needsRefresh),
+        mp3
+      });
+    }
+
+    function ingestCollectionFiles(col, colMetaTitle, files) {
+      const compactRows = [];
+      (files || []).forEach((f) => {
+        if (!f || !f.name) return;
+        const encodedPath = f.name.split('/').map(encodeURIComponent).join('/');
+        const url = `https://archive.org/download/${col.id}/${encodedPath}`;
+        const displayTitle = buildAudioTitle(f, col, colMetaTitle);
+        const stableId = hashAudioUrl(url);
+        const detectedTopic = detectTopic(displayTitle, col.defaultTopic);
+        const verified = verifiedDurations[url];
+        const finalDur = verified || formatDuration(f.length);
+
+        compactRows.push([col.sheikhId, col.sheikh, displayTitle, detectedTopic, finalDur, url, stableId]);
+
+        if (seenUrls.has(url)) {
+          const existingIdx = lectures.findIndex(l => l.mp3 === url);
+          const existing = existingIdx !== -1 ? lectures[existingIdx] : null;
+          if (existing) {
+            if (existing._isFavFallback) {
+              lectures.splice(existingIdx, 1);
+            } else {
+              if (!String(existing.id).startsWith('v')) existing.id = stableId;
+              if (existing._needsRefresh || !isGenericOrNumericTitle(displayTitle)) {
+                existing.title = displayTitle;
+                existing.topic = detectedTopic;
+                delete existing._needsRefresh;
+              }
+              return;
+            }
+          } else {
+            return;
+          }
+        }
+        seenUrls.add(url);
+        lectures.push({
+          id: stableId,
+          sheikhId: col.sheikhId,
+          sheikh: col.sheikh,
+          title: displayTitle,
+          topic: detectedTopic,
+          duration: finalDur,
+          _durVerified: Boolean(verified),
+          mp3: url
+        });
+      });
+      return compactRows;
+    }
+
+    async function fetchCollectionMetadata(col, retries = 2, timeoutMs = 15000) {
+      if (syncedCollections.has(col.id)) return true;
+      if (inFlightCollections.has(col.id)) return inFlightCollections.get(col.id);
+
+      const task = (async () => {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const res = await fetch(`https://archive.org/metadata/${col.id}`, { signal: controller.signal });
+            clearTimeout(timer);
+
+            if (!res.ok) {
+              if (res.status === 404 || res.status === 410) {
+                unavailableCollections.add(col.id);
+                syncedCollections.add(col.id);
+                await putCollectionRecord(col.id, 'notfound', []);
+                return true;
+              }
+              if (attempt < retries) {
+                const waitMs = res.status === 429 ? 2500 * (attempt + 1) : 900 * (attempt + 1);
+                await new Promise(r => setTimeout(r, waitMs));
+                continue;
+              }
+              return false;
+            }
+
+            const meta = await res.json();
+            if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
+              if (attempt < retries) {
+                await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
+                continue;
+              }
+              return false;
+            }
+
+            if (Object.keys(meta).length === 0) {
+              unavailableCollections.add(col.id);
+              syncedCollections.add(col.id);
+              await putCollectionRecord(col.id, 'notfound', []);
+              return true;
+            }
+
+            if (meta.is_dark) {
+              unavailableCollections.add(col.id);
+              syncedCollections.add(col.id);
+              await putCollectionRecord(col.id, 'dark', []);
+              return true;
+            }
+
+            if (!meta.metadata) {
+              if (attempt < retries) {
+                await new Promise(r => setTimeout(r, 1100 * (attempt + 1)));
+                continue;
+              }
+              return false;
+            }
+
+            if (!Array.isArray(meta.files)) {
+              syncedCollections.add(col.id);
+              await putCollectionRecord(col.id, 'empty', []);
+              return true;
+            }
+
+            const colMetaTitle = Array.isArray(meta.metadata.title) ? meta.metadata.title[0] : (meta.metadata.title || '');
+            const mp3Files = meta.files.filter(f => {
+              if (!f.name || !f.name.toLowerCase().endsWith('.mp3')) return false;
+              if (f.private === 'true' || f.private === true) return false;
+              if (f.name.includes('_64kb') || f.name.startsWith('64kb/')) return false;
+              return true;
+            });
+
+            const rows = ingestCollectionFiles(col, colMetaTitle, mp3Files);
+            syncedCollections.add(col.id);
+            unavailableCollections.delete(col.id);
+            await putCollectionRecord(col.id, rows.length ? 'done' : 'empty', rows);
+            return true;
+          } catch (e) {
+            clearTimeout(timer);
+            if (attempt < retries) {
+              await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
+            }
+          }
+        }
+        return false;
+      })();
+
+      inFlightCollections.set(col.id, task);
       try {
-        const res = await fetch(`https://archive.org/metadata/${col.id}`);
-        if (!res.ok) return;
-        const meta = await res.json();
-        if (meta.is_dark) return;
-        const files = Array.isArray(meta.files) ? meta.files : [];
+        return await task;
+      } finally {
+        inFlightCollections.delete(col.id);
+      }
+    }
 
-        const mp3Files = files.filter(f => {
-          if (!f.name || !f.name.toLowerCase().endsWith('.mp3')) return false;
-          if (f.private === 'true' || f.private === true) return false;
-          if (f.name.includes('_64kb') || f.name.startsWith('64kb/')) return false;
-          return true;
+    function archiveFetchWorkerEntry() {
+      self.onmessage = async function (e) {
+        const msg = e.data || {};
+        if (msg.type !== 'start') return;
+        const cols = Array.isArray(msg.collections) ? msg.collections : [];
+        const concurrency = Math.max(1, Number(msg.concurrency) || 10);
+        const timeoutMs = Math.max(4000, Number(msg.timeoutMs) || 12000);
+        const retries = Math.max(0, Number(msg.retries) || 1);
+
+        let cursor = 0;
+
+        async function fetchSingle(col) {
+          for (let attempt = 0; attempt <= retries; attempt++) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+              const res = await fetch(`https://archive.org/metadata/${col.id}`, { signal: controller.signal });
+              clearTimeout(timer);
+
+              if (!res.ok) {
+                if (res.status === 404 || res.status === 410) {
+                  return { colId: col.id, ok: true, status: 'notfound', colMetaTitle: '', files: [] };
+                }
+                if (attempt < retries) {
+                  const waitMs = res.status === 429 ? 2500 * (attempt + 1) : 700 * (attempt + 1);
+                  await new Promise(r => setTimeout(r, waitMs));
+                  continue;
+                }
+                return { colId: col.id, ok: false, status: 'http_' + res.status };
+              }
+
+              const meta = await res.json();
+              if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
+                if (attempt < retries) {
+                  await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+                  continue;
+                }
+                return { colId: col.id, ok: false, status: 'bad_json' };
+              }
+
+              if (Object.keys(meta).length === 0) {
+                return { colId: col.id, ok: true, status: 'notfound', colMetaTitle: '', files: [] };
+              }
+
+              if (meta.is_dark) {
+                return { colId: col.id, ok: true, status: 'dark', colMetaTitle: '', files: [] };
+              }
+
+              if (!meta.metadata) {
+                if (attempt < retries) {
+                  await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
+                  continue;
+                }
+                return { colId: col.id, ok: false, status: 'invalid_meta' };
+              }
+
+              if (!Array.isArray(meta.files)) {
+                return { colId: col.id, ok: true, status: 'empty', colMetaTitle: '', files: [] };
+              }
+
+              const colMetaTitle = Array.isArray(meta.metadata.title) ? meta.metadata.title[0] : (meta.metadata.title || '');
+              const files = [];
+              for (let k = 0; k < meta.files.length; k++) {
+                const f = meta.files[k];
+                if (!f || !f.name) continue;
+                const lower = f.name.toLowerCase();
+                if (!lower.endsWith('.mp3')) continue;
+                if (f.private === 'true' || f.private === true) continue;
+                if (f.name.indexOf('_64kb') !== -1 || f.name.indexOf('64kb/') === 0) continue;
+                files.push({
+                  name: f.name,
+                  title: f.title || '',
+                  original: f.original || '',
+                  album: f.album || '',
+                  length: f.length || ''
+                });
+              }
+
+              return {
+                colId: col.id,
+                ok: true,
+                status: files.length ? 'done' : 'empty',
+                colMetaTitle,
+                files
+              };
+            } catch (err) {
+              clearTimeout(timer);
+              if (attempt < retries) {
+                await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
+              }
+            }
+          }
+          return { colId: col.id, ok: false, status: 'network_error' };
+        }
+
+        async function runWorkerFiber() {
+          while (cursor < cols.length) {
+            const idx = cursor++;
+            const col = cols[idx];
+            if (!col) break;
+            const result = await fetchSingle(col);
+            self.postMessage({ type: 'item', result });
+          }
+        }
+
+        const fiberCount = Math.min(concurrency, cols.length || 1);
+        const fibers = [];
+        for (let w = 0; w < fiberCount; w++) fibers.push(runWorkerFiber());
+        await Promise.all(fibers);
+        self.postMessage({ type: 'done' });
+      };
+    }
+
+    function updateSyncBannerProgress() {
+      const statusEl = document.getElementById('syncStatus');
+      if (!statusEl) return;
+      const totalCols = archiveCollections.length;
+      const doneCols = syncedCollections.size;
+      const remaining = totalCols - doneCols;
+      const pct = totalCols > 0 ? Math.min(100, Math.round((doneCols / totalCols) * 100)) : 100;
+
+      if (remaining <= 0) {
+        statusEl.innerHTML = `✅ المكتبة السلفية مكتملة وجاهزة: <strong>${lectures.length}</strong> مادة صوتية للتحميل والاستماع الفوري`;
+      } else if (syncInProgress) {
+        statusEl.innerHTML = `⏳ جاري تحميل وفهرسة المكتبة: <strong>${doneCols} / ${totalCols}</strong> مجموعة (${pct}٪) — <strong>${lectures.length}</strong> مادة صوتية جاهزة الآن (يُحفظ التقدم تلقائياً حتى عند إغلاق الموقع)`;
+      } else {
+        statusEl.innerHTML = `🔄 تم حفظ <strong>${lectures.length}</strong> مادة صوتية (${doneCols} / ${totalCols} مجموعة — ${pct}٪) — جاري استكمال <strong>${remaining}</strong> مجموعة تلقائياً... <button class="chip" style="margin-inline-start:8px; padding:3px 10px; font-size:0.78rem;" onclick="retryMissingCollections()">↻ استكمال فوري</button>`;
+      }
+    }
+
+    function scheduleLiveUiRefresh() {
+      if (liveUiRefreshTimer) return;
+      liveUiRefreshTimer = setTimeout(() => {
+        liveUiRefreshTimer = null;
+        catalogReady = true;
+        if (typeof syncFavoriteSnapshotsFromLectures === 'function') {
+          syncFavoriteSnapshotsFromLectures();
+        }
+        updateSheikhCountersOnly();
+        renderLectures();
+        updateSyncBannerProgress();
+      }, 280);
+    }
+
+    function runCollectionsViaWorkerOrFallback(cols, { concurrency = 10, timeoutMs = 12000, retries = 1 } = {}) {
+      if (!cols.length) return Promise.resolve();
+
+      const handleWorkerResult = (result) => {
+        if (!result || !result.colId) return;
+        const col = collectionById.get(result.colId);
+        if (!col) return;
+        if (result.ok) {
+          if (syncedCollections.has(col.id)) return;
+          const rows = ingestCollectionFiles(col, result.colMetaTitle, result.files);
+          syncedCollections.add(col.id);
+          if (result.status === 'notfound' || result.status === 'dark') {
+            unavailableCollections.add(col.id);
+          } else {
+            unavailableCollections.delete(col.id);
+          }
+          putCollectionRecord(col.id, result.status, rows);
+          catalogReady = true;
+          scheduleLiveUiRefresh();
+        }
+      };
+
+      return new Promise((resolve) => {
+        let settled = false;
+        let worker = null;
+        let blobUrl = null;
+        const cleanup = () => {
+          if (worker) { try { worker.terminate(); } catch (e) {} worker = null; }
+          if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} blobUrl = null; }
+        };
+
+        try {
+          if (typeof Worker === 'function' && typeof Blob === 'function') {
+            const src = `(${archiveFetchWorkerEntry.toString()})();`;
+            blobUrl = URL.createObjectURL(new Blob([src], { type: 'application/javascript' }));
+            worker = new Worker(blobUrl);
+
+            worker.onmessage = (e) => {
+              const data = e.data || {};
+              if (data.type === 'item') {
+                handleWorkerResult(data.result);
+              } else if (data.type === 'done' && !settled) {
+                settled = true;
+                cleanup();
+                resolve();
+              }
+            };
+
+            worker.onerror = async () => {
+              if (settled) return;
+              settled = true;
+              cleanup();
+              await runCollectionsOnMainThread(cols.filter(c => !syncedCollections.has(c.id)), { concurrency, timeoutMs, retries });
+              resolve();
+            };
+
+            worker.postMessage({
+              type: 'start',
+              collections: cols.map(c => ({ id: c.id })),
+              concurrency,
+              timeoutMs,
+              retries
+            });
+            return;
+          }
+        } catch (err) {
+          cleanup();
+        }
+
+        runCollectionsOnMainThread(cols, { concurrency, timeoutMs, retries }).then(() => {
+          if (!settled) {
+            settled = true;
+            resolve();
+          }
         });
+      });
+    }
 
-        mp3Files.forEach((f, idx) => {
-          const encodedPath = f.name.split('/').map(encodeURIComponent).join('/');
-          const url = `https://archive.org/download/${col.id}/${encodedPath}`;
-          if (seenUrls.has(url)) return;
-          seenUrls.add(url);
+    async function runCollectionsOnMainThread(cols, { concurrency = 10, timeoutMs = 12000, retries = 1 } = {}) {
+      let cursor = 0;
+      async function fiber() {
+        while (cursor < cols.length) {
+          const col = cols[cursor++];
+          if (!col || syncedCollections.has(col.id)) continue;
+          const ok = await fetchCollectionMetadata(col, retries, timeoutMs);
+          if (ok) {
+            catalogReady = true;
+            scheduleLiveUiRefresh();
+          }
+        }
+      }
+      const fibers = [];
+      const count = Math.min(concurrency, cols.length || 1);
+      for (let i = 0; i < count; i++) fibers.push(fiber());
+      await Promise.all(fibers);
+    }
 
-          const displayTitle = cleanTitle(f.title || f.name, col.prefix);
-          const verified = verifiedDurations[url];
-          lectures.push({
-            id: `${col.id}_${idx}`,
-            sheikhId: col.sheikhId,
-            sheikh: col.sheikh,
-            title: displayTitle,
-            topic: detectTopic(displayTitle, col.defaultTopic),
-            duration: verified || formatDuration(f.length),
-            _durVerified: Boolean(verified),
-            mp3: url
-          });
-        });
-      } catch (e) {}
+    function scheduleAutoResumeTimer() {
+      if (autoResumeTimer) clearTimeout(autoResumeTimer);
+      const remaining = archiveCollections.filter(c => !syncedCollections.has(c.id));
+      if (!remaining.length) {
+        autoResumeAttempt = 0;
+        return;
+      }
+      if (navigator.onLine === false) return;
+      const delays = [4000, 10000, 20000, 35000, 50000];
+      const waitMs = delays[Math.min(autoResumeAttempt, delays.length - 1)];
+      autoResumeAttempt++;
+      autoResumeTimer = setTimeout(() => {
+        autoResumeTimer = null;
+        if (!syncInProgress && archiveCollections.some(c => !syncedCollections.has(c.id))) {
+          retryMissingCollections();
+        }
+      }, waitMs);
     }
 
     async function fetchSheikhPriority(sheikhId) {
       const cols = archiveCollections.filter(c => c.sheikhId === sheikhId && !syncedCollections.has(c.id));
       if (!cols.length) return;
-      await Promise.allSettled(cols.map(c => fetchCollectionMetadata(c)));
+      await Promise.allSettled(cols.map(c => fetchCollectionMetadata(c, 2, 16000)));
+      await pendingSavesPromise;
+      if (typeof syncFavoriteSnapshotsFromLectures === 'function') syncFavoriteSnapshotsFromLectures();
+      catalogReady = true;
       renderLectures();
       updateSheikhCountersOnly();
+      updateSyncBannerProgress();
     }
 
     function updateSheikhCountersOnly() {
@@ -2164,49 +3089,127 @@
       }
     }
 
-    async function syncArchiveCollectionsSilently() {
-      const statusEl = document.getElementById('syncStatus');
+    async function retryMissingCollections() {
+      if (syncInProgress) return;
+      const remaining = archiveCollections.filter(col => !syncedCollections.has(col.id));
+      if (!remaining.length) {
+        updateSyncBannerProgress();
+        return;
+      }
 
-      const cachedItems = await readCatalogCache();
-      if (cachedItems) {
-        cachedItems.forEach((row, idx) => {
-          const [sheikhId, sheikh, title, topic, duration, mp3] = row;
-          if (!seenUrls.has(mp3)) {
-            seenUrls.add(mp3);
-            const verified = verifiedDurations[mp3];
-            lectures.push({
-              id: `c_${idx}`,
-              sheikhId,
-              sheikh,
-              title,
-              topic,
-              duration: verified || formatDuration(duration),
-              _durVerified: Boolean(verified),
-              mp3
-            });
-          }
-        });
+      syncInProgress = true;
+      updateSyncBannerProgress();
+      await runCollectionsViaWorkerOrFallback(remaining, { concurrency: 6, timeoutMs: 22000, retries: 2 });
+      await pendingSavesPromise;
+      syncInProgress = false;
+
+      if (typeof syncFavoriteSnapshotsFromLectures === 'function') syncFavoriteSnapshotsFromLectures();
+      catalogReady = true;
+      updateSheikhCountersOnly();
+      renderLectures();
+      renderFiqhContent();
+      updateSyncBannerProgress();
+
+      const stillLeft = archiveCollections.filter(col => !syncedCollections.has(col.id));
+      if (stillLeft.length > 0) {
+        scheduleAutoResumeTimer();
+      }
+    }
+
+    async function syncArchiveCollectionsSilently() {
+      const db = await openCatalogDb();
+      const [cached, legacyFavs] = await Promise.all([
+        readCatalogCache(),
+        readLegacyFavoritesFromCatalogDb(db)
+      ]);
+
+      if (cached) {
+        if (Array.isArray(cached.collectionRows) && cached.collectionRows.length > 0) {
+          const rowByColId = new Map();
+          cached.collectionRows.forEach((rec) => {
+            if (rec && rec.id) rowByColId.set(rec.id, rec);
+          });
+          const loadedColIds = new Set();
+          const loadColRecord = (rec) => {
+            if (!rec || !rec.id || loadedColIds.has(rec.id)) return;
+            loadedColIds.add(rec.id);
+            syncedCollections.add(rec.id);
+            if (rec.status === 'notfound' || rec.status === 'dark') {
+              unavailableCollections.add(rec.id);
+            }
+            if (Array.isArray(rec.items)) {
+              rec.items.forEach(row => addCompactRowToLectures(row, false));
+            }
+          };
+          archiveCollections.forEach(col => {
+            const rec = rowByColId.get(col.id);
+            if (rec) loadColRecord(rec);
+          });
+          cached.collectionRows.forEach(loadColRecord);
+        }
+
+        if (Array.isArray(cached.items) && cached.items.length > 0) {
+          cached.items.forEach(row => addCompactRowToLectures(row, cached.isMigrated));
+        }
+        if (Array.isArray(cached.syncedIds)) {
+          cached.syncedIds.forEach(id => syncedCollections.add(id));
+        }
+      }
+
+      if (Array.isArray(legacyFavs) && legacyFavs.length && typeof restoreFavoritesFromStorage === 'function') {
+        restoreFavoritesFromStorage(legacyFavs);
+      }
+      if (typeof syncFavoriteSnapshotsFromLectures === 'function') syncFavoriteSnapshotsFromLectures();
+
+      catalogReady = true;
+      updateSheikhCountersOnly();
+      renderLectures();
+      renderFiqhContent();
+      updateSyncBannerProgress();
+
+      const missingCols = archiveCollections.filter(col => !syncedCollections.has(col.id));
+      if (missingCols.length > 0) {
+        syncInProgress = true;
+        updateSyncBannerProgress();
+
+        // المرحلة الأولى السريعة: ١٠ مسارات متوازية بدون انتظار دفعات بطيئة
+        await runCollectionsViaWorkerOrFallback(missingCols, { concurrency: 10, timeoutMs: 11000, retries: 1 });
+        await pendingSavesPromise;
+
+        // المرحلة الثانية للمتبقي البطيء أو الذي تأخر من الخادم
+        const stillMissing = archiveCollections.filter(col => !syncedCollections.has(col.id));
+        if (stillMissing.length > 0 && navigator.onLine !== false) {
+          await new Promise(r => setTimeout(r, 1200));
+          await runCollectionsViaWorkerOrFallback(stillMissing, { concurrency: 5, timeoutMs: 24000, retries: 2 });
+          await pendingSavesPromise;
+        }
+        syncInProgress = false;
+
+        if (typeof syncFavoriteSnapshotsFromLectures === 'function') syncFavoriteSnapshotsFromLectures();
         catalogReady = true;
         updateSheikhCountersOnly();
         renderLectures();
         renderFiqhContent();
-        statusEl.innerHTML = `✅ المكتبة السلفية مكتملة وجاهزة: <strong>${lectures.length}</strong> مادة صوتية للتحميل والاستماع الفوري`;
-        return;
+        updateSyncBannerProgress();
       }
 
-      for (let i = 0; i < archiveCollections.length; i += 12) {
-        const batch = archiveCollections.slice(i, i + 12);
-        await Promise.allSettled(batch.map(col => fetchCollectionMetadata(col)));
+      if (archiveCollections.some(col => !syncedCollections.has(col.id))) {
+        scheduleAutoResumeTimer();
       }
-
-      catalogReady = true;
-      await writeCatalogCache();
-      updateSheikhCountersOnly();
-      renderLectures();
-      renderFiqhContent();
-      statusEl.innerHTML = `✅ المكتبة السلفية مكتملة وجاهزة: <strong>${lectures.length}</strong> مادة صوتية للتحميل والاستماع الفوري`;
     }
 
+    window.addEventListener('online', () => {
+      if (!syncInProgress && archiveCollections.some(c => !syncedCollections.has(c.id))) {
+        autoResumeAttempt = 0;
+        retryMissingCollections();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !syncInProgress && navigator.onLine !== false && archiveCollections.some(c => !syncedCollections.has(c.id))) {
+        retryMissingCollections();
+      }
+    });
     // ٦. بيانات سور القرآن الكريم وبيانات الكتب
     const SURAH_NAMES = [
       "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
@@ -3079,8 +4082,639 @@
     let selectedTopic = 'all';
     let searchQuery = '';
     let showFavOnly = false;
-    let visibleCount = 12;
-    let favorites = JSON.parse(localStorage.getItem('manar_favs_v16') || '[]');
+    let hasExpandedMore = false;
+    let visibleCount = getInitialVisibleCount();
+
+    // =========================================================================
+    // محرك المفضلة الجذري الموحد (إصدار مستقر وموحد دون تضارب أو سباق تحميل)
+    // =========================================================================
+    let favDbPromise = null;
+    let favDbQueue = Promise.resolve();
+    let favDbLoaded = false;
+    let favSyncInitialized = false;
+    const FAV_CACHE_NAME = 'manar_favorites_backup_v1';
+    const FAV_CACHE_REQ = '/__manar_favorites_backup_v1__.json';
+
+    function safeFavStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (e) {
+        try {
+          ['7', '8', '9', '10', '11', '12', '13'].forEach(ver => {
+            localStorage.removeItem('manar_audio_catalog_v' + ver);
+          });
+          localStorage.setItem(key, value);
+          return true;
+        } catch (err2) {
+          try {
+            localStorage.removeItem('manar_verified_durs_v1');
+            localStorage.setItem(key, value);
+            return true;
+          } catch (err3) {
+            return false;
+          }
+        }
+      }
+    }
+
+    function readRemovedFavsMap() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('manar_favs_removed_v1') || '{}');
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+        const now = Date.now();
+        const cleaned = {};
+        Object.keys(raw).forEach(k => {
+          const ts = Number(raw[k]) || 0;
+          if (ts > 0 && (now - ts) < 30 * 86400000) cleaned[k] = ts;
+        });
+        return cleaned;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeRemovedFavsMap(map) {
+      safeFavStorageSet('manar_favs_removed_v1', JSON.stringify(map || {}));
+    }
+
+    function isRecordDeleted(rec, removedMap) {
+      if (!rec) return false;
+      const recTime = Number(rec.savedAt) || 0;
+      const urlId = rec.mp3 ? hashAudioUrl(rec.mp3) : '';
+      const delTime = Math.max(
+        rec.id ? (removedMap[rec.id] || 0) : 0,
+        urlId ? (removedMap[urlId] || 0) : 0,
+        rec.mp3 ? (removedMap[rec.mp3] || 0) : 0
+      );
+      return delTime > 0 && delTime >= recTime;
+    }
+
+    function openFavoritesDb() {
+      if (favDbPromise) return favDbPromise;
+      favDbPromise = new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        let settled = false;
+        const finish = (val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => {
+          favDbPromise = null;
+          finish(null);
+        }, 2500);
+        try {
+          const req = indexedDB.open('manar_favorites_db', 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('favorites')) {
+              db.createObjectStore('favorites', { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = (e) => {
+            const db = e.target.result;
+            db.onversionchange = () => {
+              try { db.close(); } catch (err) {}
+              favDbPromise = null;
+            };
+            finish(db);
+          };
+          req.onblocked = () => {
+            favDbPromise = null;
+            finish(null);
+          };
+          req.onerror = () => {
+            favDbPromise = null;
+            finish(null);
+          };
+        } catch (e) {
+          favDbPromise = null;
+          finish(null);
+        }
+      });
+      return favDbPromise;
+    }
+
+    function enqueueFavDbTask(taskFn) {
+      favDbQueue = favDbQueue.then(taskFn).catch(() => {});
+      return favDbQueue;
+    }
+
+    function readFavoritesFromPrimaryDb() {
+      return openFavoritesDb().then((fdb) => {
+        if (!fdb || !fdb.objectStoreNames.contains('favorites')) return [];
+        return new Promise((resolve) => {
+          try {
+            const tx = fdb.transaction('favorites', 'readonly');
+            const req = tx.objectStore('favorites').getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve([]);
+          } catch (e) { resolve([]); }
+        });
+      });
+    }
+
+    function saveFavoriteRecordToDb(snapshot) {
+      if (!snapshot || (!snapshot.mp3 && !snapshot.id)) return Promise.resolve();
+      const canonicalKey = snapshot.mp3 || snapshot.id;
+      const record = {
+        key: canonicalKey,
+        id: snapshot.id || hashAudioUrl(snapshot.mp3),
+        sheikhId: snapshot.sheikhId || 'binbaz',
+        sheikh: snapshot.sheikh || 'الشيخ',
+        title: snapshot.title || 'مادة صوتية محفوظة',
+        topic: snapshot.topic || 'العقيدة والتوحيد',
+        duration: snapshot.duration || '',
+        mp3: snapshot.mp3 || '',
+        savedAt: snapshot.savedAt || Date.now()
+      };
+      return enqueueFavDbTask(() => {
+        return openFavoritesDb().then((fdb) => {
+          if (!fdb || !fdb.objectStoreNames.contains('favorites')) return;
+          return new Promise((resolve) => {
+            try {
+              const tx = fdb.transaction('favorites', 'readwrite');
+              tx.objectStore('favorites').put(record);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+              tx.onabort = () => resolve();
+            } catch (e) { resolve(); }
+          });
+        });
+      });
+    }
+
+    function deleteFavoriteRecordFromDb(id, mp3) {
+      const urlId = mp3 ? hashAudioUrl(mp3) : '';
+      return enqueueFavDbTask(() => {
+        return Promise.all([
+          openFavoritesDb().then((fdb) => {
+            if (!fdb || !fdb.objectStoreNames.contains('favorites')) return;
+            return new Promise((resolve) => {
+              try {
+                const tx = fdb.transaction('favorites', 'readwrite');
+                const store = tx.objectStore('favorites');
+                if (mp3) store.delete(mp3);
+                if (id) store.delete(id);
+                if (urlId) store.delete(urlId);
+                const getReq = store.getAll();
+                getReq.onsuccess = () => {
+                  const all = Array.isArray(getReq.result) ? getReq.result : [];
+                  all.forEach(row => {
+                    if (!row) return;
+                    if ((id && row.id === id) || (urlId && row.id === urlId) || (mp3 && row.mp3 === mp3)) {
+                      store.delete(row.key || row.id);
+                    }
+                  });
+                };
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => resolve();
+                tx.onabort = () => resolve();
+              } catch (e) { resolve(); }
+            });
+          }),
+          deleteLegacyFavoriteFromCatalogDb(id, mp3)
+        ]);
+      });
+    }
+
+    async function saveFavoritesToCacheApi(itemsList) {
+      try {
+        if (typeof caches === 'undefined' || !window.isSecureContext) return;
+        const cache = await caches.open(FAV_CACHE_NAME);
+        const payload = JSON.stringify({ items: itemsList, ts: Date.now() });
+        await cache.put(FAV_CACHE_REQ, new Response(payload, {
+          headers: { 'Content-Type': 'application/json;charset=utf-8' }
+        }));
+      } catch (e) {}
+    }
+
+    async function readFavoritesFromCacheApi() {
+      try {
+        if (typeof caches === 'undefined' || !window.isSecureContext) return [];
+        const cache = await caches.open(FAV_CACHE_NAME);
+        const resp = await cache.match(FAV_CACHE_REQ);
+        if (!resp) return [];
+        const parsed = await resp.json();
+        return Array.isArray(parsed && parsed.items) ? parsed.items : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    let favorites = [];
+    try {
+      const rawFavIds = JSON.parse(localStorage.getItem('manar_favs_v16') || '[]');
+      if (Array.isArray(rawFavIds)) {
+        const seenFavIds = new Set();
+        rawFavIds.forEach(fid => {
+          if (typeof fid === 'string' && fid && !seenFavIds.has(fid)) {
+            seenFavIds.add(fid);
+            favorites.push(fid);
+          }
+        });
+      }
+    } catch (e) { favorites = []; }
+
+    let favoriteSnapshots = {};
+    try {
+      const savedList = JSON.parse(localStorage.getItem('manar_favs_items_v1') || '[]');
+      if (Array.isArray(savedList)) {
+        savedList.forEach(item => {
+          if (item && (item.id || item.mp3)) {
+            const cKey = item.mp3 || item.id;
+            favoriteSnapshots[cKey] = {
+              id: item.id || hashAudioUrl(item.mp3),
+              sheikhId: item.sheikhId || 'binbaz',
+              sheikh: item.sheikh || 'الشيخ',
+              title: item.title || 'مادة صوتية محفوظة',
+              topic: item.topic || 'العقيدة والتوحيد',
+              duration: item.duration || '',
+              mp3: item.mp3 || '',
+              savedAt: Number(item.savedAt) || Date.now()
+            };
+          }
+        });
+      }
+    } catch (e) { favoriteSnapshots = {}; }
+
+    const favoriteIdSet = new Set();
+    const favoriteUrlSet = new Set();
+    const favoriteByIdMap = new Map();
+
+    function rebuildFavoriteLookups() {
+      favoriteIdSet.clear();
+      favoriteUrlSet.clear();
+      favoriteByIdMap.clear();
+      favorites.forEach(id => { if (id) favoriteIdSet.add(id); });
+      Object.keys(favoriteSnapshots).forEach(k => {
+        const snap = favoriteSnapshots[k];
+        if (!snap) return;
+        if (snap.id) {
+          favoriteIdSet.add(snap.id);
+          favoriteByIdMap.set(snap.id, snap);
+        }
+        if (snap.mp3) {
+          favoriteUrlSet.add(snap.mp3);
+          const urlId = hashAudioUrl(snap.mp3);
+          favoriteIdSet.add(urlId);
+          if (!favoriteByIdMap.has(urlId)) favoriteByIdMap.set(urlId, snap);
+        }
+      });
+    }
+
+    function persistFavoritesToLocalStorage() {
+      rebuildFavoriteLookups();
+      const dedupedMap = {};
+      Object.keys(favoriteSnapshots).forEach(k => {
+        const s = favoriteSnapshots[k];
+        if (!s || (!s.id && !s.mp3)) return;
+        const canonical = s.mp3 || s.id;
+        dedupedMap[canonical] = {
+          id: s.id || hashAudioUrl(s.mp3),
+          sheikhId: s.sheikhId || 'binbaz',
+          sheikh: s.sheikh || 'الشيخ',
+          title: s.title || 'مادة صوتية محفوظة',
+          topic: s.topic || 'العقيدة والتوحيد',
+          duration: s.duration || '',
+          mp3: s.mp3 || '',
+          savedAt: s.savedAt || Date.now()
+        };
+      });
+      favoriteSnapshots = dedupedMap;
+
+      const uniqueFavIds = [];
+      const seenIdSet = new Set();
+      favorites.forEach(fid => {
+        if (fid && !seenIdSet.has(fid)) {
+          seenIdSet.add(fid);
+          uniqueFavIds.push(fid);
+        }
+      });
+      favorites = uniqueFavIds;
+
+      const itemsList = Object.keys(dedupedMap).map(k => dedupedMap[k]);
+      safeFavStorageSet('manar_favs_items_v1', JSON.stringify(itemsList));
+      safeFavStorageSet('manar_favs_v16', JSON.stringify(favorites));
+      saveFavoritesToCacheApi(itemsList);
+    }
+
+    function buildFavoriteSnapshot(item) {
+      return {
+        id: item.id,
+        sheikhId: item.sheikhId,
+        sheikh: item.sheikh,
+        title: item.title,
+        topic: item.topic,
+        duration: item.duration,
+        mp3: item.mp3,
+        savedAt: Date.now()
+      };
+    }
+
+    function isFavorited(item) {
+      if (!item) return false;
+      return favoriteIdSet.has(item.id) || (Boolean(item.mp3) && favoriteUrlSet.has(item.mp3));
+    }
+
+    function syncVisibleFavButtons() {
+      document.querySelectorAll('#cardsGrid .act-icon[data-fav-id]').forEach(btn => {
+        const bid = btn.getAttribute('data-fav-id');
+        const bItem = lectures.find(l => l.id === bid) || favoriteByIdMap.get(bid) || favoriteSnapshots[bid];
+        const favState = bItem ? isFavorited(bItem) : favoriteIdSet.has(bid);
+        btn.classList.toggle('fav-active', favState);
+        btn.setAttribute('aria-pressed', favState ? 'true' : 'false');
+        btn.title = favState ? 'إزالة من المفضلة' : 'أضف للمفضلة';
+      });
+    }
+
+    function restoreFavoritesFromStorage(dbFavRecords = []) {
+      let changed = false;
+      let materializedNew = false;
+      const removedMap = readRemovedFavsMap();
+
+      if (Array.isArray(dbFavRecords)) {
+        dbFavRecords.forEach(rec => {
+          if (!rec || (!rec.id && !rec.mp3)) return;
+          if (isRecordDeleted(rec, removedMap)) {
+            deleteFavoriteRecordFromDb(rec.id, rec.mp3);
+            return;
+          }
+
+          const cKey = rec.mp3 || rec.id;
+          const recId = rec.id || hashAudioUrl(rec.mp3);
+          const existingSnap = favoriteSnapshots[cKey] || (rec.id ? favoriteByIdMap.get(rec.id) : null);
+
+          if (!existingSnap) {
+            const normalizedSnap = {
+              id: recId,
+              sheikhId: rec.sheikhId || 'binbaz',
+              sheikh: rec.sheikh || 'الشيخ',
+              title: rec.title || 'مادة صوتية محفوظة',
+              topic: rec.topic || 'العقيدة والتوحيد',
+              duration: rec.duration || '',
+              mp3: rec.mp3 || '',
+              savedAt: Number(rec.savedAt) || Date.now()
+            };
+            favoriteSnapshots[cKey] = normalizedSnap;
+            if (!rec.savedAt) saveFavoriteRecordToDb(normalizedSnap);
+            changed = true;
+          }
+          if (favorites.indexOf(recId) === -1) {
+            favorites.push(recId);
+            changed = true;
+          }
+        });
+      }
+
+      Object.keys(favoriteSnapshots).forEach(sk => {
+        const snap = favoriteSnapshots[sk];
+        if (!snap || !snap.mp3) return;
+        if (isRecordDeleted(snap, removedMap)) {
+          delete favoriteSnapshots[sk];
+          changed = true;
+          return;
+        }
+        let existing = lectures.find(l => l.mp3 === snap.mp3 || (snap.id && l.id === snap.id));
+        if (!existing) {
+          const stableId = snap.id || hashAudioUrl(snap.mp3);
+          const verified = verifiedDurations[snap.mp3];
+          existing = {
+            id: stableId,
+            sheikhId: snap.sheikhId || 'binbaz',
+            sheikh: snap.sheikh || 'الشيخ',
+            title: stripLeadingTrackNumbers(snap.title || 'مادة صوتية محفوظة'),
+            topic: snap.topic || 'العقيدة والتوحيد',
+            duration: verified || formatDuration(snap.duration),
+            _durVerified: Boolean(verified),
+            _isFavFallback: true,
+            mp3: snap.mp3
+          };
+          lectures.push(existing);
+          seenUrls.add(snap.mp3);
+          materializedNew = true;
+        }
+        if (existing) {
+          if (existing.id && favorites.indexOf(existing.id) === -1) {
+            favorites.push(existing.id);
+            changed = true;
+          }
+          if (snap.id && snap.id !== existing.id && favorites.indexOf(snap.id) === -1) {
+            favorites.push(snap.id);
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) {
+        persistFavoritesToLocalStorage();
+      } else {
+        rebuildFavoriteLookups();
+      }
+      updateFavBadge();
+      syncVisibleFavButtons();
+
+      if ((materializedNew || changed || (Array.isArray(dbFavRecords) && dbFavRecords.length > 0)) && typeof showFavOnly !== 'undefined' && showFavOnly && typeof renderLectures === 'function') {
+        renderLectures();
+      }
+    }
+
+    function syncFavoriteSnapshotsFromLectures() {
+      let changed = false;
+      const favIdsSnapshot = favorites.slice();
+      favIdsSnapshot.forEach(fid => {
+        const snapById = favoriteByIdMap.get(fid) || favoriteSnapshots[fid];
+        const match = lectures.find(l => l.id === fid || (snapById && snapById.mp3 && l.mp3 === snapById.mp3));
+        if (match && match.mp3) {
+          const cKey = match.mp3 || match.id;
+          const existingSnap = favoriteSnapshots[cKey];
+          if (!existingSnap || !existingSnap.mp3) {
+            const snap = buildFavoriteSnapshot(match);
+            favoriteSnapshots[cKey] = snap;
+            saveFavoriteRecordToDb(snap);
+            changed = true;
+          }
+          if (match.id && favorites.indexOf(match.id) === -1) {
+            favorites.push(match.id);
+            changed = true;
+          }
+        }
+      });
+      if (changed) {
+        persistFavoritesToLocalStorage();
+        if (typeof showFavOnly !== 'undefined' && showFavOnly && typeof renderLectures === 'function') {
+          renderLectures();
+        }
+      } else {
+        rebuildFavoriteLookups();
+      }
+      updateFavBadge();
+      syncVisibleFavButtons();
+    }
+
+    function toggleFav(id) {
+      let targetItem = lectures.find(l => l.id === id) || favoriteByIdMap.get(id) || favoriteSnapshots[id];
+      if (!targetItem) {
+        Object.keys(favoriteSnapshots).some(k => {
+          if (favoriteSnapshots[k] && favoriteSnapshots[k].id === id) {
+            targetItem = favoriteSnapshots[k];
+            return true;
+          }
+          return false;
+        });
+      }
+      const targetUrl = targetItem && targetItem.mp3 ? targetItem.mp3 : '';
+      const stableUrlId = targetUrl ? hashAudioUrl(targetUrl) : '';
+      const alreadyFav = targetItem ? isFavorited(targetItem) : (favorites.indexOf(id) !== -1 || favoriteIdSet.has(id));
+      const removedMap = readRemovedFavsMap();
+
+      if (alreadyFav) {
+        favorites = favorites.filter(f => {
+          if (f === id || (stableUrlId && f === stableUrlId)) return false;
+          if (targetUrl) {
+            const fSnap = favoriteByIdMap.get(f) || favoriteSnapshots[f];
+            if (fSnap && fSnap.mp3 === targetUrl) return false;
+            const lec = lectures.find(l => l.id === f);
+            if (lec && lec.mp3 === targetUrl) return false;
+          }
+          return true;
+        });
+        delete favoriteSnapshots[id];
+        if (targetUrl) {
+          delete favoriteSnapshots[targetUrl];
+          Object.keys(favoriteSnapshots).forEach(k => {
+            const s = favoriteSnapshots[k];
+            if (s && (s.mp3 === targetUrl || s.id === id || (stableUrlId && s.id === stableUrlId))) {
+              delete favoriteSnapshots[k];
+            }
+          });
+        }
+        const nowTs = Date.now();
+        if (id) removedMap[id] = nowTs;
+        if (stableUrlId) removedMap[stableUrlId] = nowTs;
+        if (targetUrl) removedMap[targetUrl] = nowTs;
+        writeRemovedFavsMap(removedMap);
+        deleteFavoriteRecordFromDb(id, targetUrl);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        if (favorites.indexOf(id) === -1) favorites.push(id);
+        if (id) delete removedMap[id];
+        if (stableUrlId) delete removedMap[stableUrlId];
+        if (targetUrl) delete removedMap[targetUrl];
+        writeRemovedFavsMap(removedMap);
+
+        if (targetItem) {
+          const snap = buildFavoriteSnapshot(targetItem);
+          const cKey = snap.mp3 || snap.id;
+          favoriteSnapshots[cKey] = snap;
+          saveFavoriteRecordToDb(snap);
+        }
+        showToast('تمت الإضافة إلى المفضلة ♥');
+      }
+
+      persistFavoritesToLocalStorage();
+      updateFavBadge();
+
+      const nowFav = !alreadyFav;
+      document.querySelectorAll('#cardsGrid .act-icon[data-fav-id]').forEach(btn => {
+        const bid = btn.getAttribute('data-fav-id');
+        const bItem = lectures.find(l => l.id === bid) || favoriteByIdMap.get(bid) || favoriteSnapshots[bid];
+        const matches = bid === id || (stableUrlId && bid === stableUrlId) || (targetUrl && bItem && bItem.mp3 === targetUrl);
+        if (matches) {
+          btn.classList.toggle('fav-active', nowFav);
+          btn.setAttribute('aria-pressed', nowFav ? 'true' : 'false');
+          btn.title = nowFav ? 'إزالة من المفضلة' : 'أضف للمفضلة';
+        }
+      });
+
+      if (showFavOnly && !nowFav) {
+        renderLectures();
+      }
+    }
+
+    function updateFavBadge() {
+      const badge = document.getElementById('favBadge');
+      if (!badge) return;
+      const uniqueKeys = new Set();
+      for (let i = 0; i < lectures.length; i++) {
+        const item = lectures[i];
+        if (isFavorited(item)) {
+          uniqueKeys.add(item.mp3 || item.id);
+        }
+      }
+      Object.keys(favoriteSnapshots).forEach(k => {
+        const s = favoriteSnapshots[k];
+        if (s && (s.mp3 || s.id)) uniqueKeys.add(s.mp3 || s.id);
+      });
+      favorites.forEach(fid => {
+        const snap = favoriteByIdMap.get(fid) || favoriteSnapshots[fid];
+        const lec = lectures.find(l => l.id === fid);
+        const key = (snap && snap.mp3) || (lec && lec.mp3) || fid;
+        if (key) uniqueKeys.add(key);
+      });
+      badge.textContent = uniqueKeys.size;
+    }
+
+    function initUnifiedFavoritesEngine() {
+      if (favSyncInitialized) return;
+      favSyncInitialized = true;
+
+      restoreFavoritesFromStorage([]);
+      syncFavoriteSnapshotsFromLectures();
+
+      Object.keys(favoriteSnapshots).forEach(k => {
+        const snap = favoriteSnapshots[k];
+        if (snap && snap.mp3) saveFavoriteRecordToDb(snap);
+      });
+
+      Promise.all([
+        readFavoritesFromPrimaryDb(),
+        readFavoritesFromCacheApi()
+      ]).then(([primaryRecs, cacheRecs]) => {
+        favDbLoaded = true;
+        const merged = (primaryRecs || []).concat(cacheRecs || []);
+        if (merged.length) {
+          restoreFavoritesFromStorage(merged);
+          syncFavoriteSnapshotsFromLectures();
+        } else if (typeof showFavOnly !== 'undefined' && showFavOnly && typeof renderLectures === 'function') {
+          renderLectures();
+        }
+      });
+
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === 'manar_favs_v16' || ev.key === 'manar_favs_items_v1' || ev.key === 'manar_favs_removed_v1') {
+          try {
+            const rawIds = JSON.parse(localStorage.getItem('manar_favs_v16') || '[]');
+            favorites = Array.isArray(rawIds) ? rawIds.filter(Boolean) : [];
+          } catch (e) { favorites = []; }
+          try {
+            favoriteSnapshots = {};
+            const list = JSON.parse(localStorage.getItem('manar_favs_items_v1') || '[]');
+            if (Array.isArray(list)) {
+              list.forEach(it => {
+                if (it && (it.id || it.mp3)) favoriteSnapshots[it.mp3 || it.id] = it;
+              });
+            }
+          } catch (e) { favoriteSnapshots = {}; }
+          restoreFavoritesFromStorage([]);
+          syncFavoriteSnapshotsFromLectures();
+          if (typeof renderLectures === 'function' && showFavOnly) renderLectures();
+        }
+      });
+
+      window.addEventListener('pageshow', (ev) => {
+        if (ev.persisted) {
+          restoreFavoritesFromStorage([]);
+          syncFavoriteSnapshotsFromLectures();
+          if (typeof renderLectures === 'function' && showFavOnly) renderLectures();
+        }
+      });
+    }
+
+    rebuildFavoriteLookups();
+
     let currentQueue = [...lectures];
     let currentIndex = -1;
     let playbackSpeeds = [
@@ -3155,6 +4789,9 @@
       const dropdown = document.getElementById('sheikhDropdown');
       if (dropdown) dropdown.value = selectedSheikh;
 
+      const favNav = document.getElementById('favFilterBtn');
+      if (favNav) favNav.classList.toggle('fav-active-nav', showFavOnly);
+
       sheikhs.forEach(s => {
         const card = document.getElementById(`sheikhCard_${s.id}`);
         if (card) card.classList.toggle('active', selectedSheikh === s.id);
@@ -3176,7 +4813,8 @@
         showFavOnly = false;
       }
 
-      visibleCount = 12;
+      hasExpandedMore = false;
+      visibleCount = getInitialVisibleCount();
       syncSheikhActiveClasses();
       renderLectures();
 
@@ -3187,6 +4825,19 @@
       if (selectedSheikh !== 'all') {
         await fetchSheikhPriority(selectedSheikh);
       }
+    }
+
+    function expandSearchAcrossAllFilters() {
+      selectedSheikh = 'all';
+      selectedTopic = 'all';
+      showFavOnly = false;
+      hasExpandedMore = false;
+      visibleCount = Math.max(24, getInitialVisibleCount());
+      document.querySelectorAll('#topicChips .chip').forEach(c => c.classList.remove('active'));
+      const allTopicChip = document.querySelector('#topicChips .chip[data-topic="all"]');
+      if (allTopicChip) allTopicChip.classList.add('active');
+      syncSheikhActiveClasses();
+      renderLectures();
     }
 
     async function playSheikhQueue(sheikhId) {
@@ -3229,8 +4880,11 @@
       const regular = [];
       const shortUnder10 = [];
       for (const item of list) {
-        const secs = parseDurationSeconds(item.duration);
-        if (secs !== null && secs < 600) {
+        if (item._sessionShort === undefined) {
+          const secs = parseDurationSeconds(item.duration);
+          item._sessionShort = (secs !== null && secs < 600);
+        }
+        if (item._sessionShort) {
           shortUnder10.push(item);
         } else {
           regular.push(item);
@@ -3239,19 +4893,73 @@
       return regular.concat(shortUnder10);
     }
 
+    const sheikhSearchAliases = {
+      binbaz: 'ابن باز بن باز الامام ابن باز عبدالعزيز بن باز',
+      albani: 'الالباني ناصر الدين الالباني المحدث الالباني',
+      othaymeen: 'ابن عثيمين بن عثيمين العثيمين محمد بن صالح العثيمين',
+      fawzan: 'الفوزان صالح الفوزان صالح بن فوزان',
+      luhaidan: 'اللحيدان صالح اللحيدان',
+      alalsheikh: 'ال الشيخ الالشيخ المفتي عبدالعزيز ال الشيخ',
+      tarefe: 'الطريفي عبدالعزيز الطريفي',
+      khamis: 'عثمان الخميس الدكتور عثمان الخميس',
+      rashed: 'خالد الراشد خالد بن محمد الراشد',
+      arifi: 'العريفي محمد العريفي الدكتور محمد العريفي',
+      yaqoub: 'يعقوب محمد يعقوب محمد حسين يعقوب',
+      hassan: 'حسان محمد حسان الدكتور محمد حسان'
+    };
+
+    function normalizeAr(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[_—–\-.,،؛:!؟«»"'()\[\]{}/\\|]+/g, ' ')
+        .replace(/(^|\s)عبد\s+(ال[\u0600-\u06FF]+|الله)/g, '$1عبد$2')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getLectureSearchHaystack(item) {
+      if (item._searchHaystack && item._searchTitleVer === item.title) {
+        return item._searchHaystack;
+      }
+      let urlHint = '';
+      if (item.mp3) {
+        try {
+          const tail = item.mp3.split('/').slice(-2).join(' ').replace(/\.mp3$/i, '');
+          urlHint = decodeURIComponent(tail);
+        } catch (e) {}
+      }
+      const alias = sheikhSearchAliases[item.sheikhId] || '';
+      const base = normalizeAr(`${item.title} ${item.sheikh} ${item.topic} ${alias} ${urlHint}`);
+      const bnVariant = base.replace(/(^|\s)ابن\s+/g, '$1بن ');
+      const ibnVariant = base.replace(/(^|\s)بن\s+/g, '$1ابن ');
+      item._searchTitleVer = item.title;
+      item._searchHaystack = `${base} ${bnVariant} ${ibnVariant}`;
+      return item._searchHaystack;
+    }
+
     function getFilteredLectures() {
+      const q = normalizeAr(searchQuery);
+      const qWords = q ? q.split(' ').filter(Boolean) : [];
       const filtered = lectures.filter(item => {
-        if (showFavOnly && !favorites.includes(item.id)) return false;
+        if (showFavOnly && !isFavorited(item)) return false;
         if (selectedSheikh !== 'all' && item.sheikhId !== selectedSheikh) return false;
         if (selectedTopic !== 'all' && item.topic !== selectedTopic) return false;
-        if (searchQuery.trim() !== '') {
-          const q = searchQuery.trim().toLowerCase();
-          return item.title.toLowerCase().includes(q) || item.sheikh.toLowerCase().includes(q) || item.topic.toLowerCase().includes(q);
+        if (qWords.length > 0) {
+          const haystack = getLectureSearchHaystack(item);
+          return qWords.every(w => haystack.includes(w));
         }
         return true;
       });
 
-      const ordered = (selectedSheikh === 'all' && !showFavOnly && !searchQuery.trim())
+      const ordered = (selectedSheikh === 'all' && !showFavOnly && q === '')
         ? interleaveBySheikh(filtered)
         : filtered;
 
@@ -3259,11 +4967,33 @@
     }
 
     function getCurrentCardsColumns() {
+      const grid = document.getElementById('cardsGrid');
+      if (grid) {
+        const colsStr = getComputedStyle(grid).gridTemplateColumns;
+        if (colsStr && colsStr !== 'none') {
+          const count = colsStr.trim().split(/\s+/).length;
+          if (count >= 1) return count;
+        }
+      }
       const w = window.innerWidth;
-      if (w <= 480) return 1;
       if (w <= 780) return 2;
       if (w <= 1200) return 3;
-      return 4;
+      if (w < 1480) return 4;
+      if (w < 1760) return 5;
+      return 6;
+    }
+
+    function getLoadMoreRowsCount(cols) {
+      // الشاشات الأصغر (2 أو 3 أعمدة): تجلب 3 صفوف في الدفعة
+      // الشاشات الكبيرة (4 أعمدة فأكثر): تجلب صفاً زيادة (4 صفوف في الدفعة)
+      return cols >= 4 ? 4 : 3;
+    }
+
+    function getInitialVisibleCount() {
+      const cols = getCurrentCardsColumns();
+      // في الشاشات الكبيرة (4 أعمدة فأكثر) يبدأ بـ 3 صفوف كاملة
+      // وفي الشاشات الأصغر (2 أو 3 أعمدة) يظل 12 بطاقة
+      return cols >= 4 ? cols * 3 : 12;
     }
 
     function renderLectures() {
@@ -3291,17 +5021,38 @@
           : `${sheikhLabel} — عرض ${slice.length} مادة جاهزة وجاري حصر الفهرس الكامل...`);
 
       if (slice.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:var(--surface); border-radius:16px;">لا توجد نتائج مطابقة.</div>`;
+        const hasScopedFilter = selectedSheikh !== 'all' || selectedTopic !== 'all' || showFavOnly;
+        const hasQuery = normalizeAr(searchQuery).length > 0;
+        const stillLoading = syncInProgress || archiveCollections.some(c => !syncedCollections.has(c.id));
+        let emptyHtml = `<div style="grid-column:1/-1; text-align:center; padding:40px 20px; background:var(--surface); border-radius:16px; border:1px solid var(--border);">`;
+        if (showFavOnly && !hasQuery) {
+          if (!favDbLoaded) {
+            emptyHtml += `<div style="font-size:1.05rem; font-weight:700; margin-bottom:10px;">⏳ جاري استعادة المفضلة المحفوظة...</div><div style="color:var(--text-muted); font-size:0.9rem;">يرجى الانتظار لحظة حتى تكتمل استعادة قائمتك المحفوظة.</div>`;
+          } else if (favorites.length > 0 && stillLoading) {
+            emptyHtml += `<div style="font-size:1.05rem; font-weight:700; margin-bottom:10px;">⏳ جاري تحميل بعض الصوتيات المحفوظة في المفضلة...</div><div style="color:var(--text-muted); font-size:0.9rem;">ستظهر تلقائياً فور اكتمال جلب مجموعتها.</div>`;
+          } else {
+            emptyHtml += `<div style="font-size:1.05rem; font-weight:700; margin-bottom:10px;">لا توجد مواد محفوظة في المفضلة حالياً.</div><div style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">اضغط على رمز ♥ في أي بطاقة صوتية لإضافتها وحفظها بشكل دائم هنا.</div><button class="chip active" onclick="expandSearchAcrossAllFilters()">عرض جميع الصوتيات</button>`;
+          }
+        } else if (hasQuery && hasScopedFilter) {
+          emptyHtml += `<div style="font-size:1.05rem; font-weight:700; margin-bottom:10px;">لم يتم العثور على نتائج داخل الفلتر المحدد حالياً.</div><button class="btn-gold" style="margin-top:6px;" onclick="expandSearchAcrossAllFilters()">🔍 توسيع البحث ليشمل جميع العلماء والأقسام</button>`;
+        } else {
+          emptyHtml += `<div style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">لا توجد نتائج مطابقة لبحثك حالياً.</div>`;
+          if (stillLoading) {
+            emptyHtml += `<div style="color:var(--text-muted); font-size:0.88rem;">⏳ جاري استكمال تحميل بقية المواد الصوتية في الخلفية وستظهر النتائج تلقائياً فور توفرها...</div>`;
+          }
+        }
+        emptyHtml += `</div>`;
+        grid.innerHTML = emptyHtml;
         document.getElementById('loadMoreBtn').style.display = 'none';
         return;
       }
 
-   grid.innerHTML = slice.map(item => {
-        const isFav = favorites.includes(item.id);
+      grid.innerHTML = slice.map(item => {
+        const isFav = isFavorited(item);
         const isPlaying = item.id === currentPlayingId;
         const cleanDur = formatDuration(item.duration);
         return `
-          <article class="lecture-card ${isPlaying ? 'playing' : ''}">
+          <article class="lecture-card ${isPlaying ? 'playing' : ''}" data-lecture-id="${item.id}">
             <div class="card-top-row">
               <span class="cat-badge" title="${item.topic}">${item.topic}</span>
               <span class="dur-badge" data-dur-id="${item.id}">⏱ ${cleanDur}</span>
@@ -3311,7 +5062,7 @@
             <div class="card-actions">
               <button class="act-btn act-audio" onclick="playLecture('${item.id}')">${isPlaying ? '🔊 قيد التشغيل' : '🎧 استماع الآن'}</button>
               <button class="act-btn act-dl" onclick="downloadAudioFile('${item.id}', this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل</button>
-              <button class="act-btn act-icon ${isFav ? 'fav-active' : ''}" title="أضف للمفضلة" onclick="toggleFav('${item.id}')">♥</button>
+              <button class="act-btn act-icon ${isFav ? 'fav-active' : ''}" data-fav-id="${item.id}" aria-pressed="${isFav ? 'true' : 'false'}" title="${isFav ? 'إزالة من المفضلة' : 'أضف للمفضلة'}" onclick="toggleFav('${item.id}')">♥</button>
             </div>
           </article>
         `;
@@ -3321,8 +5072,28 @@
       scheduleVisibleDurationProbes(slice);
     }
 
-    function loadMore() {
-      visibleCount += 12;
+    function syncPlayingCardStates() {
+      const currentPlayingId = currentQueue[currentIndex]?.id || '';
+      document.querySelectorAll('#cardsGrid .lecture-card[data-lecture-id]').forEach(card => {
+        const cid = card.getAttribute('data-lecture-id');
+        const isPlaying = Boolean(currentPlayingId) && cid === currentPlayingId;
+        card.classList.toggle('playing', isPlaying);
+        const playBtn = card.querySelector('.act-audio');
+        if (playBtn) {
+          playBtn.textContent = isPlaying ? '🔊 قيد التشغيل' : '🎧 استماع الآن';
+        }
+      });
+    }
+
+   function loadMore() {
+      const cols = getCurrentCardsColumns();
+      const filteredLen = getFilteredLectures().length;
+      const currentShown = (filteredLen >= cols && visibleCount < filteredLen)
+        ? (Math.floor(Math.min(visibleCount, filteredLen) / cols) * cols || cols)
+        : Math.min(visibleCount, filteredLen);
+
+      hasExpandedMore = true;
+      visibleCount = currentShown + getInitialVisibleCount();
       renderLectures();
     }
 
@@ -3424,7 +5195,7 @@
         document.getElementById('playPauseBtn').textContent = '▶';
         document.getElementById('eqBars').classList.remove('animating');
       });
-      renderLectures();
+      syncPlayingCardStates();
     }
 
     function togglePlayPause() {
@@ -3466,7 +5237,7 @@
       document.getElementById('playPauseBtn').textContent = '▶';
       document.getElementById('playerDock').classList.remove('visible');
       currentIndex = -1;
-      renderLectures();
+      syncPlayingCardStates();
     }
 
    audioEl.addEventListener('playing', () => {
@@ -3545,8 +5316,7 @@
         }
       }
     }
-
-    audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
+audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
     audioEl.addEventListener('durationchange', handleActualAudioDuration);
 
     audioEl.addEventListener('ended', () => {
@@ -3560,6 +5330,127 @@
       showToast('تعذر الاتصال بهذا الملف الصوتي — جرب المقطع التالي');
     });
 
+    // منع إطفاء الشاشة أثناء تشغيل الصوت (في الاستضافة والملف المحلي ونافذة تأمل الطبيعة وملء الشاشة)
+    let screenWakeLock = null;
+    let wakeLockPending = false;
+    let noSleepVideo = null;
+    let noSleepCtx = null;
+    let noSleepTimer = null;
+
+    function startNoSleepVideo() {
+      try {
+        if (!noSleepVideo) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 2;
+          canvas.height = 2;
+          noSleepCtx = canvas.getContext('2d');
+          if (noSleepCtx) {
+            noSleepCtx.fillStyle = '#000000';
+            noSleepCtx.fillRect(0, 0, 2, 2);
+          }
+
+          const capture = canvas.captureStream || canvas.mozCaptureStream;
+          if (typeof capture !== 'function') return;
+          const stream = capture.call(canvas, 1);
+
+          noSleepVideo = document.createElement('video');
+          noSleepVideo.muted = true;
+          noSleepVideo.loop = true;
+          noSleepVideo.playsInline = true;
+          noSleepVideo.setAttribute('playsinline', '');
+          noSleepVideo.setAttribute('muted', '');
+          noSleepVideo.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.001;pointer-events:none;z-index:9999;';
+          noSleepVideo.srcObject = stream;
+          (document.fullscreenElement || document.body).appendChild(noSleepVideo);
+        }
+
+        if (!noSleepTimer) {
+          noSleepTimer = setInterval(() => {
+            if (noSleepCtx && noSleepVideo && !noSleepVideo.paused) {
+              noSleepCtx.fillStyle = (Date.now() % 2 === 0) ? '#000000' : '#010101';
+              noSleepCtx.fillRect(0, 0, 1, 1);
+            }
+          }, 10000);
+        }
+
+        if (noSleepVideo.paused) {
+          const p = noSleepVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function stopNoSleepVideo() {
+      if (noSleepTimer) {
+        clearInterval(noSleepTimer);
+        noSleepTimer = null;
+      }
+      if (noSleepVideo) {
+        try { noSleepVideo.pause(); } catch (e) {}
+      }
+    }
+
+    async function keepScreenAwake() {
+      if (audioEl.paused || audioEl.ended) return;
+
+      if (window.isSecureContext && 'wakeLock' in navigator) {
+        if (screenWakeLock !== null || wakeLockPending) return;
+        wakeLockPending = true;
+        try {
+          const lock = await navigator.wakeLock.request('screen');
+          if (audioEl.paused || audioEl.ended) {
+            await lock.release();
+            screenWakeLock = null;
+          } else {
+            screenWakeLock = lock;
+            screenWakeLock.addEventListener('release', () => {
+              screenWakeLock = null;
+            });
+            stopNoSleepVideo();
+          }
+        } catch (err) {
+          screenWakeLock = null;
+          if (!audioEl.paused && !audioEl.ended) startNoSleepVideo();
+        } finally {
+          wakeLockPending = false;
+        }
+      } else {
+        startNoSleepVideo();
+      }
+    }
+
+    async function releaseScreenAwake() {
+      stopNoSleepVideo();
+      if (screenWakeLock !== null) {
+        try {
+          await screenWakeLock.release();
+        } catch (err) {}
+        screenWakeLock = null;
+      }
+    }
+
+    audioEl.addEventListener('play', keepScreenAwake);
+    audioEl.addEventListener('playing', keepScreenAwake);
+    audioEl.addEventListener('pause', releaseScreenAwake);
+    audioEl.addEventListener('ended', releaseScreenAwake);
+    audioEl.addEventListener('error', releaseScreenAwake);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !audioEl.paused && !audioEl.ended) {
+        keepScreenAwake();
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (noSleepVideo) {
+        const host = document.fullscreenElement || document.body;
+        if (noSleepVideo.parentNode !== host) host.appendChild(noSleepVideo);
+      }
+      if (!audioEl.paused && !audioEl.ended) {
+        keepScreenAwake();
+      }
+    });
+
     document.getElementById('seekBar').addEventListener('input', (e) => {
       if (audioEl.duration && isFinite(audioEl.duration)) {
         audioEl.currentTime = (e.target.value / 100) * audioEl.duration;
@@ -3570,23 +5461,7 @@
       audioEl.volume = Number(e.target.value);
     });
 
-    // المفضلة
-    function toggleFav(id) {
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(f => f !== id);
-        showToast('تمت الإزالة من المفضلة');
-      } else {
-        favorites.push(id);
-        showToast('تمت الإضافة إلى المفضلة ♥');
-      }
-      localStorage.setItem('manar_favs_v16', JSON.stringify(favorites));
-      updateFavBadge();
-      renderLectures();
-    }
-
-    function updateFavBadge() {
-      document.getElementById('favBadge').textContent = favorites.length;
-    }
+    // المفضلة مُدارة عبر محرك المفضلة الجذري الموحد أعلاه
 
  // =========================================================================
     // مكتبة الكتب والقصص
@@ -3616,6 +5491,26 @@
         </article>
       `).join('');
     }
+function shortenBookButtons() {
+  if (window.innerWidth <= 780) {
+    document.querySelectorAll('.book-btns button, .book-btns a').forEach(btn => {
+      let t = btn.textContent;
+      if (t.includes('كاملة') || t.includes('مصورة')) {
+        btn.textContent = t.replace('كاملة', '').replace('نسخة مصورة', 'مصوّر').trim();
+      }
+    });
+  }
+}
+
+// تشغيل الفحص عند تحميل الصفحة وعند تغيير مقاس الشاشة
+window.addEventListener('DOMContentLoaded', shortenBookButtons);
+window.addEventListener('resize', shortenBookButtons);
+
+// مراقبة شبكة الكتب تلقائياً عند تغيير الفلاتر أو الأقسام
+const booksGridObserver = document.getElementById('booksGrid');
+if (booksGridObserver) {
+  new MutationObserver(shortenBookButtons).observe(booksGridObserver, { childList: true, subtree: true });
+}
 
     document.getElementById('booksCatTabs').addEventListener('click', (e) => {
       if (!e.target.classList.contains('chip')) return;
@@ -5183,7 +7078,8 @@
     // المستمعون للأحداث
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value;
-      visibleCount = 12;
+      hasExpandedMore = false;
+      visibleCount = searchQuery.trim() ? Math.max(24, getInitialVisibleCount()) : getInitialVisibleCount();
       renderLectures();
     });
 
@@ -5193,7 +7089,9 @@
       e.target.classList.add('active');
       selectedTopic = e.target.dataset.topic;
       showFavOnly = false;
-      visibleCount = 12;
+      hasExpandedMore = false;
+      visibleCount = getInitialVisibleCount();
+      syncSheikhActiveClasses();
       renderLectures();
     });
 
@@ -5201,22 +7099,37 @@
       selectSheikh('all', false);
     });
 
-  document.getElementById('favFilterBtn').addEventListener('click', () => {
+    document.getElementById('favFilterBtn').addEventListener('click', () => {
       showFavOnly = !showFavOnly;
       selectedSheikh = 'all';
       selectedTopic = 'all';
       searchQuery = '';
-      visibleCount = 12;
-      document.getElementById('searchInput').value = '';
+      const sInput = document.getElementById('searchInput');
+      if (sInput) sInput.value = '';
+      hasExpandedMore = false;
+      visibleCount = showFavOnly ? Math.max(100, getInitialVisibleCount()) : getInitialVisibleCount();
       document.querySelectorAll('#topicChips .chip').forEach(c => c.classList.remove('active'));
-      document.querySelector('#topicChips .chip[data-topic="all"]').classList.add('active');
+      const allChip = document.querySelector('#topicChips .chip[data-topic="all"]');
+      if (allChip) allChip.classList.add('active');
+      syncFavoriteSnapshotsFromLectures();
       syncSheikhActiveClasses();
       renderLectures();
       document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
     });
+    function syncThemeToggleState() {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      const isDark = document.body.classList.contains('dark') || document.documentElement.classList.contains('dark');
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.title = isDark ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي';
+    }
+
     document.getElementById('themeToggle').addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-      localStorage.setItem('manar_dark', document.body.classList.contains('dark') ? '1' : '0');
+      const nextDark = !document.body.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', nextDark);
+      document.body.classList.toggle('dark', nextDark);
+      try { localStorage.setItem('manar_dark', nextDark ? '1' : '0'); } catch (e) {}
+      syncThemeToggleState();
     });
 
   document.getElementById('menuToggle').addEventListener('click', () => {
@@ -5239,14 +7152,28 @@
       readerPageEl.addEventListener('scroll', handleReaderPageScroll, { passive: true });
     }
 
+    let lastGridCols = getCurrentCardsColumns();
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(renderLectures, 120);
+      resizeTimer = setTimeout(() => {
+        const nextCols = getCurrentCardsColumns();
+        if (nextCols !== lastGridCols) {
+          lastGridCols = nextCols;
+          if (!hasExpandedMore && !searchQuery.trim() && !showFavOnly) {
+            visibleCount = getInitialVisibleCount();
+          }
+          renderLectures();
+        }
+      }, 120);
     });
 
     // التشغيل الأولي للمنصة
-    if (localStorage.getItem('manar_dark') === '1') document.body.classList.add('dark');
+    const savedDark = (() => { try { return localStorage.getItem('manar_dark') === '1'; } catch (e) { return false; } })();
+    document.documentElement.classList.toggle('dark', savedDark);
+    document.body.classList.toggle('dark', savedDark);
+    syncThemeToggleState();
+    initUnifiedFavoritesEngine();
     updateHijriDate();
     renderSheikhsOnce();
     renderLectures();
@@ -6444,4 +8371,5 @@
 </script>
 <!-- ========================================================================= -->
 <!-- نهاية كود مشهد التأمل المرئي الواقعي الفائق                                 -->
-<!-- ========================================================================= -->
+</body>
+</html>

@@ -1523,8 +1523,8 @@
         <div>
           <span class="hero-tag" id="mobileHijriTag">🌙 بسم الله الرحمن الرحيم</span>
           <h1>الموسوعة الإسلامية السلفية الشاملة</h1>
-          <p>
-            آلاف الدروس والخطب الصوتية المباشرة لكبار أئمة السلفية ومشايخ أهل السنة (ابن باز، الألباني، ابن عثيمين، صالح الفوزان، صالح اللحيدان، عبد العزيز بن عبد الله آل الشيخ، عبد العزيز الطريفي، عثمان الخميس، خالد الراشد، العريفي، يعقوب، وحسان)، مع ٢٤ كتاباً كاملاً و٣٢ قصة كاملة.
+        <p>
+            آلاف الدروس والخطب الصوتية المباشرة لكبار أئمة السلفية ومشايخ أهل السنة (ابن باز، الألباني، ابن عثيمين، صالح الفوزان، صالح اللحيدان، عبد العزيز بن عبد الله آل الشيخ، عبد العزيز الطريفي، عثمان الخميس، خالد الراشد، العريفي، محمد حسين يعقوب، محمد حسان)، مع ٢٤ كتاباً كاملاً و٣٢ قصة كاملة.
           </p>
           <div class="hero-btns">
             <button class="btn-gold" onclick="playRandomSermon()">🎧 تشغيل مادة صوتية عشوائية</button>
@@ -4945,7 +4945,30 @@
       return item._searchHaystack;
     }
 
-    function getFilteredLectures() {
+ const _colOrderMap = new Map(archiveCollections.map((c, idx) => [c.id, idx]));
+    let lastPinnedViewKey = '';
+    let pinnedKeysList = [];
+    let pinnedKeySet = new Set();
+
+    function getLectureColOrder(item) {
+      if (item._colOrder !== undefined) return item._colOrder;
+      if (String(item.id).startsWith('v')) {
+        item._colOrder = -1;
+        item._fileOrder = parseInt(String(item.id).slice(1), 10) || 0;
+        return -1;
+      }
+      let colOrder = 99999;
+      if (item.mp3) {
+        const m = item.mp3.match(/\/download\/([^/]+)\//);
+        if (m && _colOrderMap.has(m[1])) {
+          colOrder = _colOrderMap.get(m[1]);
+        }
+      }
+      item._colOrder = colOrder;
+      return colOrder;
+    }
+
+   function getFilteredLectures() {
       const q = normalizeAr(searchQuery);
       const qWords = q ? q.split(' ').filter(Boolean) : [];
       const filtered = lectures.filter(item => {
@@ -4959,11 +4982,58 @@
         return true;
       });
 
-      const ordered = (selectedSheikh === 'all' && !showFavOnly && q === '')
+      filtered.sort((a, b) => {
+        const ca = getLectureColOrder(a);
+        const cb = getLectureColOrder(b);
+        if (ca !== cb) return ca - cb;
+        if (ca === -1) return (a._fileOrder || 0) - (b._fileOrder || 0);
+        const ua = a.mp3 || '';
+        const ub = b.mp3 || '';
+        return ua < ub ? -1 : (ua > ub ? 1 : 0);
+      });
+
+      const interleaved = (selectedSheikh === 'all' && !showFavOnly && q === '')
         ? interleaveBySheikh(filtered)
         : filtered;
 
-      return pushShortLecturesBottom(ordered);
+      const ordered = pushShortLecturesBottom(interleaved);
+
+      const viewKey = `${selectedSheikh}|${selectedTopic}|${q}|${showFavOnly ? 1 : 0}`;
+      if (viewKey !== lastPinnedViewKey) {
+        lastPinnedViewKey = viewKey;
+        pinnedKeysList = [];
+        pinnedKeySet.clear();
+      }
+
+      if (!catalogReady || !pinnedKeysList.length) {
+        return ordered;
+      }
+
+      const byKey = new Map();
+      for (const item of ordered) {
+        const k = item.mp3 || item.id;
+        if (!byKey.has(k)) byKey.set(k, item);
+      }
+
+      const pinnedItems = [];
+      const placedKeys = new Set();
+      for (const k of pinnedKeysList) {
+        const item = byKey.get(k);
+        if (item) {
+          pinnedItems.push(item);
+          placedKeys.add(k);
+        }
+      }
+
+      const remainingItems = [];
+      for (const item of ordered) {
+        const k = item.mp3 || item.id;
+        if (!placedKeys.has(k)) {
+          remainingItems.push(item);
+        }
+      }
+
+      return pinnedItems.concat(remainingItems);
     }
 
     function getCurrentCardsColumns() {
@@ -5007,6 +5077,17 @@
       }
 
       const slice = filtered.slice(0, displayCount);
+
+      if (catalogReady) {
+        for (const item of slice) {
+          const k = item.mp3 || item.id;
+          if (k && !pinnedKeySet.has(k)) {
+            pinnedKeySet.add(k);
+            pinnedKeysList.push(k);
+          }
+        }
+      }
+
       const grid = document.getElementById('cardsGrid');
       const currentPlayingId = currentQueue[currentIndex]?.id;
 
@@ -5389,7 +5470,6 @@ audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
         try { noSleepVideo.pause(); } catch (e) {}
       }
     }
-
     async function keepScreenAwake() {
       if (audioEl.paused || audioEl.ended) return;
 
@@ -7210,8 +7290,6 @@ if (booksGridObserver) {
 
 
 
-
-
 <!-- ========================================================================= -->
 <!-- كود مشهد التأمل المرئي الواقعي الفائق (خفيف تماماً + مزامنة كاملة)         -->
 <!-- ========================================================================= -->
@@ -7354,7 +7432,10 @@ if (booksGridObserver) {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 14px 18px;
+    width: 100%;
+    padding: 12px clamp(10px, 1.6vw, 22px);
+    padding-left: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-left));
+    padding-right: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-right));
     background: linear-gradient(180deg, rgba(1, 4, 8, 0.9) 0%, rgba(1, 4, 8, 0.35) 75%, transparent 100%);
   }
 
@@ -7363,7 +7444,7 @@ if (booksGridObserver) {
     align-items: center;
     gap: 8px;
     overflow-x: auto;
-    padding: 6px 4px;
+    padding: 6px 2px;
     flex: 1;
     min-width: 0;
     -webkit-overflow-scrolling: touch;
@@ -7426,7 +7507,10 @@ if (booksGridObserver) {
     position: relative;
     z-index: 20;
     margin-top: auto;
-    padding: 16px 22px 20px;
+    width: 100%;
+    padding: 14px clamp(10px, 1.6vw, 22px) 18px;
+    padding-left: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-left));
+    padding-right: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-right));
     background: linear-gradient(0deg, rgba(2, 6, 12, 0.95) 0%, rgba(2, 6, 12, 0.72) 75%, transparent 100%);
     display: flex;
     flex-direction: column;
@@ -7435,9 +7519,9 @@ if (booksGridObserver) {
   }
 
   .relax-dock-content {
-    max-width: 900px;
+    max-width: 100%;
     width: 100%;
-    margin: 0 auto;
+    margin: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -7447,7 +7531,7 @@ if (booksGridObserver) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 10px;
     flex-wrap: wrap;
   }
 
@@ -7472,7 +7556,8 @@ if (booksGridObserver) {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 10px;
+    flex-shrink: 0;
   }
 
   .relax-play-btn {
@@ -7509,19 +7594,20 @@ if (booksGridObserver) {
   }
 
   @media (max-width: 720px) {
-    .relax-top-bar { padding: 10px 12px; gap: 8px; }
+    .relax-top-bar { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
     .scene-pill { padding: 7px 13px; font-size: 0.78rem; }
     .relax-circle-btn { width: 34px; height: 34px; font-size: 0.95rem; }
-    .relax-bottom-dock { padding: 12px 14px 16px; }
+    .relax-bottom-dock { padding-top: 12px; padding-bottom: 16px; }
+    .relax-controls-row { gap: 8px; }
     .relax-titles h4 { font-size: 1.15rem; }
     .relax-play-btn { width: 44px; height: 44px; font-size: 1.1rem; }
   }
 
   @media (max-height: 480px) {
-    .relax-top-bar { padding: 6px 12px; }
+    .relax-top-bar { padding-top: 6px; padding-bottom: 6px; }
     .scene-pill { padding: 5px 12px; font-size: 0.74rem; }
     .relax-circle-btn { width: 32px; height: 32px; font-size: 0.9rem; }
-    .relax-bottom-dock { padding: 8px 14px 10px; gap: 6px; }
+    .relax-bottom-dock { padding-top: 8px; padding-bottom: 10px; gap: 6px; }
     .relax-dock-content { gap: 6px; }
     .relax-titles h4 { font-size: 1.05rem; }
     .relax-play-btn { width: 38px; height: 38px; font-size: 1rem; }

@@ -366,7 +366,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-    <style>
+   <style>
         body {
             margin: 0;
             padding: 0;
@@ -375,7 +375,7 @@
 
         /* ================= الحاوية الرئيسية بعرض الشاشة وارتفاع 350 بكسل ================= */
         .main-container {
-            --right-bg: #f7f7f7;
+            --right-bg: #f3f3f3;
             margin-top: 137px;
             margin-bottom: -94px;
             width: 100%;
@@ -471,7 +471,8 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            min-width: 0;
         }
 
         .wave-headline {
@@ -479,6 +480,8 @@
             font-size: 21px;
             font-weight: 900;
             color: #0f172a;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .wave-headline span {
@@ -488,6 +491,7 @@
         .wave-ticker-pill {
             position: relative;
             height: 34px;
+            min-height: 34px;
             display: inline-flex;
             align-items: center;
             gap: 9px;
@@ -498,6 +502,9 @@
             overflow: hidden;
             cursor: pointer;
             user-select: none;
+            flex: 0 1 auto;
+            min-width: 0;
+            max-width: 100%;
             transition: border-color 0.25s ease, background 0.25s ease;
         }
 
@@ -541,15 +548,20 @@
 
         .wave-ticker-viewport {
             position: relative;
+            display: inline-grid;
+            align-items: center;
+            justify-items: start;
             height: 28px;
+            min-width: 0;
+            max-width: 100%;
             overflow: hidden;
             transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .ticker-item {
-            position: absolute;
-            top: 0;
-            right: 0;
+            grid-area: 1 / 1;
+            position: relative;
+            width: max-content;
             height: 28px;
             display: inline-flex;
             align-items: center;
@@ -590,6 +602,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            min-width: 0;
             cursor: pointer;
             transition: background-color 0.2s ease, border-color 0.2s ease;
             overflow: hidden;
@@ -642,12 +655,15 @@
             margin: 0;
             font-size: 13.5px;
             font-weight: 800;
+            font-family: 'Cairo', sans-serif;
             color: #0f172a;
             line-height: 1.4;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            text-overflow: ellipsis;
+            overflow-wrap: anywhere;
         }
 
         .wave-prod-bottom {
@@ -795,8 +811,17 @@
             .wave-right-canvas {
                 padding: 20px 26px 20px 12px;
             }
+            .wave-title-row {
+                gap: 10px;
+            }
             .wave-headline {
                 font-size: 19px;
+            }
+            .wave-ticker-pill {
+                padding: 0 13px;
+            }
+            .ticker-item {
+                font-size: 12.5px;
             }
             .wave-prod-img {
                 width: 84px;
@@ -1171,6 +1196,7 @@
             "توصيل سريع وتجربة تسوق موثوقة"
         ];
 
+        const mainContainerEl = document.querySelector(".main-container");
         const tickerPill = document.getElementById("tickerPill");
         const viewport = document.getElementById("tickerViewport");
         const slotA = document.getElementById("tickerSlotA");
@@ -1182,25 +1208,57 @@
         let tickerPaused = false;
         const INTERVAL_MS = 4600;
         let autoTickerTimer = null;
+        let wasContainerVisible = false;
 
-        function setInitialViewportWidth() {
+        function isMainContainerVisible() {
+            return Boolean(mainContainerEl && getComputedStyle(mainContainerEl).display !== "none");
+        }
+
+        function measureSlotWidth(slotEl) {
+            if (!slotEl || !isMainContainerVisible()) return 0;
+            const rectWidth = slotEl.getBoundingClientRect().width;
+            return rectWidth > 0 ? Math.ceil(rectWidth) + 4 : 0;
+        }
+
+        function setInitialViewportWidth(immediate = true) {
             const activeSlot = showingA ? slotA : slotB;
-            if (viewport && activeSlot) {
-                viewport.style.width = (activeSlot.offsetWidth + 4) + "px";
+            if (!viewport || !activeSlot) return;
+            if (!isMainContainerVisible()) {
+                viewport.style.width = "";
+                return;
+            }
+            const targetWidth = measureSlotWidth(activeSlot);
+            if (targetWidth <= 0) return;
+
+            const currentWidth = parseFloat(viewport.style.width || "0");
+            if (Math.abs(currentWidth - targetWidth) < 1) return;
+
+            if (immediate) {
+                const prevTransition = viewport.style.transition;
+                viewport.style.transition = "none";
+                viewport.style.width = targetWidth + "px";
+                void viewport.offsetWidth;
+                viewport.style.transition = prevTransition;
+            } else {
+                viewport.style.width = targetWidth + "px";
             }
         }
 
         function restartProgressBar() {
-            if (!progressEl) return;
+            if (!progressEl || !isMainContainerVisible()) return;
             progressEl.style.transition = "none";
             progressEl.style.transform = "scaleX(0)";
-            void progressEl.offsetWidth;
-            progressEl.style.transition = `transform ${INTERVAL_MS}ms linear`;
-            progressEl.style.transform = "scaleX(1)";
+            void progressEl.getBoundingClientRect();
+            requestAnimationFrame(() => {
+                if (!progressEl || tickerPaused || !isMainContainerVisible()) return;
+                progressEl.style.transition = `transform ${INTERVAL_MS}ms linear`;
+                progressEl.style.transform = "scaleX(1)";
+            });
         }
 
         function triggerNextPhrase(force = false) {
             if ((tickerPaused && !force) || !viewport || !slotA || !slotB) return;
+            if (!isMainContainerVisible() && !force) return;
 
             const outgoing = showingA ? slotA : slotB;
             const incoming = showingA ? slotB : slotA;
@@ -1212,8 +1270,14 @@
             incoming.style.opacity = "0";
             incoming.style.filter = "blur(4px)";
 
-            const targetWidth = incoming.offsetWidth + 4;
-            viewport.style.width = targetWidth + "px";
+            if (isMainContainerVisible()) {
+                const targetWidth = measureSlotWidth(incoming);
+                if (targetWidth > 0) {
+                    viewport.style.width = targetWidth + "px";
+                }
+            } else {
+                viewport.style.width = "";
+            }
 
             void incoming.offsetWidth;
 
@@ -1240,22 +1304,60 @@
 
         function startTickerCycle() {
             clearInterval(autoTickerTimer);
+            if (!isMainContainerVisible()) return;
             restartProgressBar();
             autoTickerTimer = setInterval(() => triggerNextPhrase(false), INTERVAL_MS);
         }
 
+        let tickerResizeRaf = 0;
+        function scheduleTickerWidthSync() {
+            if (tickerResizeRaf) cancelAnimationFrame(tickerResizeRaf);
+            tickerResizeRaf = requestAnimationFrame(() => {
+                const nowVisible = isMainContainerVisible();
+                if (!nowVisible) {
+                    wasContainerVisible = false;
+                    clearInterval(autoTickerTimer);
+                    if (viewport) viewport.style.width = "";
+                    return;
+                }
+
+                setInitialViewportWidth(true);
+
+                if (!wasContainerVisible) {
+                    wasContainerVisible = true;
+                    if (!tickerPill || !tickerPill.matches(":hover")) {
+                        tickerPaused = false;
+                    }
+                    if (!tickerPaused) {
+                        startTickerCycle();
+                    }
+                }
+            });
+        }
+
+        window.addEventListener("resize", scheduleTickerWidthSync);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener("resize", scheduleTickerWidthSync);
+        }
+        if (typeof ResizeObserver !== "undefined" && mainContainerEl) {
+            new ResizeObserver(scheduleTickerWidthSync).observe(mainContainerEl);
+        }
+
+        wasContainerVisible = isMainContainerVisible();
+        setInitialViewportWidth(true);
+        if (wasContainerVisible) {
+            startTickerCycle();
+        }
+
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(() => {
-                setInitialViewportWidth();
-                startTickerCycle();
+                setInitialViewportWidth(true);
             });
         } else {
             window.addEventListener("load", () => {
-                setInitialViewportWidth();
-                startTickerCycle();
+                setInitialViewportWidth(true);
             });
         }
-        setInitialViewportWidth();
 
         if (tickerPill) {
             tickerPill.addEventListener("mouseenter", () => {
@@ -1380,16 +1482,17 @@
                 container.innerHTML = selected.map(p => {
                     const img = (p.images && p.images[0]) ? p.images[0] : 'placeholder.jpg';
                     const safeName = (p.name || 'منتج').replace(/'/g, "\\'");
+                    const safeAttrName = (p.name || '').replace(/"/g, '&quot;');
                     const safeCat = (p.category || 'عام').replace(/'/g, "\\'");
                     const priceNum = Number(p.price || 0);
 
                     return `
                         <div class="wave-prod-card" onclick="window.location.href='prod.html?id=${p.id}';">
                             <div class="wave-prod-img">
-                                <img src="${img}" alt="${p.name || ''}" loading="eager">
+                                <img src="${img}" alt="${safeAttrName}" loading="eager">
                             </div>
                             <div class="wave-prod-details">
-                                <h3 class="wave-prod-name">${p.name || ''}</h3>
+                                <h3 class="wave-prod-name" title="${safeAttrName}">${p.name || ''}</h3>
                                 <div class="wave-prod-bottom">
                                     <span class="wave-prod-price">${priceNum.toFixed(2)} جنيه</span>
                                     <button
@@ -1420,7 +1523,6 @@
     </script>
 </body>
 </html>
-
 
 
 
@@ -3302,7 +3404,6 @@
 <h1 class="almohtoya" style="font-family: 'Cairo', sans-serif; color: #464646; font-size: 16px; text-align: center;">
     *اَلـــمـــحـــتـــوى*
 </h1>
-
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -3351,7 +3452,7 @@
             background-color: white;
             padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً مع شريط الكل */
             box-sizing: border-box;
-            z-index: 1;
+            z-index: 997;
         }
         @media (max-width: 768px) { /* تثبيت الارتفاع في الشاشات الصغيرة */
             .header {
@@ -3387,6 +3488,7 @@
             padding: 0;
             box-sizing: border-box;
             overflow-x: auto;
+            overflow-y: hidden;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
@@ -3892,24 +3994,24 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 12H5M12 19l-7-7 7-7"></path>
             </svg>
-        </div>
+       </div>
         <p onclick="window.location.href='account.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
             <span style="pointer-events: none;">حسابي</span>
-        </p>
-        <p onclick="window.location.href='about.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
-            <span style="pointer-events: none;">سياسات وأحكام</span>
-        </p>
-        <p onclick="window.location.href='return.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
-            <span style="pointer-events: none;">طلب استرجاع</span>
         </p>
         <p onclick="window.location.href='wishlist.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
             <span style="pointer-events: none;">مفضلتي</span>
         </p>
-        <p onclick="window.location.href='adgerlibrary.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
-            <span style="pointer-events: none;">مكتبة أدجر</span>
+        <p onclick="window.location.href='categories.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
+            <span style="pointer-events: none;">الفئات</span>
         </p>
         <p onclick="window.location.href='adgerfashion.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
             <span style="pointer-events: none;">أزياء أدجر</span>
+        </p>
+        <p onclick="window.location.href='adgerlibrary.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
+            <span style="pointer-events: none;">مكتبة أدجر</span>
+        </p>
+        <p onclick="window.location.href='digitalproducts.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
+            <span style="pointer-events: none;">أنشئ تصميمك & أدجر</span>
         </p>
         <p onclick="window.location.href='deals.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
             <span style="pointer-events: none;">صفقة رابحة</span>
@@ -3920,14 +4022,25 @@
         <p onclick="window.location.href='companies.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
             <span style="pointer-events: none;">شركات عالمية</span>
         </p>
-        <p onclick="window.location.href='categories.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
-            <span style="pointer-events: none;">الفئات</span>
-        </p>
-        <p onclick="window.location.href='digitalproducts.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
-            <span style="pointer-events: none;">أنشئ تصميمك & أدجر</span>
-        </p>
-            <p onclick="window.location.href='waislamah.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
+        <p onclick="window.location.href='waislamah.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
             <span style="pointer-events: none;">وا إسلاماه</span>
+        </p>
+        <p onclick="window.location.href='uploders.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black; display: inline-flex; align-items: center; gap: 8px;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
+            <span style="pointer-events: none;">رفع منتج</span>
+            <span style="pointer-events: none; display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; border: 1.5px solid #d4af37; background: linear-gradient(135deg, #fffdf5 0%, #f9efd0 100%); box-shadow: 0 2px 6px rgba(212, 175, 55, 0.28); color: #8a6d1a; font-size: 11px; font-weight: 700; line-height: 1.4;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>أضف الآن</span>
+            </span>
+        </p>
+        <p onclick="window.location.href='return.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
+            <span style="pointer-events: none;">طلب استرجاع</span>
+        </p>
+        <p onclick="window.location.href='about.html'" style="font-family: Cairo, sans-serif; user-select: none; cursor: pointer; -webkit-tap-highlight-color: transparent; color: black;" onmouseover="this.style.color='#888'" onmouseout="this.style.color='black'" ontouchstart="this.style.color='#888'" ontouchend="setTimeout(() => this.style.color='black', 300)">
+            <span style="pointer-events: none;">سياسات وأحكام</span>
         </p>
     </div>
     
@@ -4306,16 +4419,21 @@
             return false;
         }
 
+        function updateUnderlinePosition() {
+            const activeItem = document.querySelector('.sub-header nav a.active');
+            const underline = document.querySelector('.underline');
+            if (activeItem && underline) {
+                underline.style.width = `${activeItem.offsetWidth}px`;
+                underline.style.left = `${activeItem.offsetLeft}px`;
+            }
+        }
+
         window.selectItem = function(item, element) {
             window.scrollTo(0, 0);
             fetchAndFilterProducts(item);
             document.querySelectorAll('.sub-header nav a').forEach(i => i.classList.remove('active'));
             element.classList.add('active');
-            const underline = document.querySelector('.underline');
-            const itemRect = element.getBoundingClientRect();
-            const navRect = element.parentElement.getBoundingClientRect();
-            underline.style.width = `${itemRect.width}px`;
-            underline.style.left = `${itemRect.left - navRect.left}px`;
+            updateUnderlinePosition();
             element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         }
 
@@ -4337,14 +4455,22 @@
 
         function setupDefaultCategory() {
             const defaultItem = document.querySelector('.sub-header nav a');
-            const underline = document.querySelector('.underline');
-            if (defaultItem && underline) {
-                const itemRect = defaultItem.getBoundingClientRect();
-                const navRect = defaultItem.parentElement.getBoundingClientRect();
+            if (defaultItem) {
                 defaultItem.classList.add('active');
-                underline.style.width = `${itemRect.width}px`;
-                underline.style.left = `${itemRect.left - navRect.left}px`;
+                updateUnderlinePosition();
             }
+        }
+
+        window.addEventListener('resize', updateUnderlinePosition);
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(updateUnderlinePosition);
+        }
+
+        const subNav = document.querySelector('.sub-header nav');
+        if (window.ResizeObserver && subNav) {
+            const navObserver = new ResizeObserver(updateUnderlinePosition);
+            navObserver.observe(subNav);
         }
         
         async function initializeApp() {
@@ -4369,6 +4495,8 @@
         window.onload = initializeApp;
 
     </script>
+</body>
+</html>
 
 
 

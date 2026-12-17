@@ -346,7 +346,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            max-width: 300px;
+            max-width: min(300px, 100%);
+            box-sizing: border-box;
             transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
             -webkit-tap-highlight-color: transparent;
             outline: none;
@@ -367,6 +368,7 @@
             font-size: 16px;
             color: #1f2937;
             flex: 1;
+            min-width: 0;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -413,7 +415,8 @@
             align-items: center;
             gap: 10px;
             margin: 1px 40px 0 20px;
-            max-width: 300px;
+            max-width: min(300px, calc(100% - 60px));
+            box-sizing: border-box;
             transition: background-color 0.2s ease, border-color 0.2s ease;
             -webkit-tap-highlight-color: transparent;
             outline: none;
@@ -435,7 +438,8 @@
             font-size: 16px;
             color: #0369a1;
             font-weight: 500;
-            flex-grow: 1;
+            flex: 1;
+            min-width: 0;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -714,6 +718,8 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
+            max-width: min(300px, 100%);
+            box-sizing: border-box;
             transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
             -webkit-tap-highlight-color: transparent;
             outline: none;
@@ -727,8 +733,17 @@
             border-color: #d1d5db;
             transform: translateY(-1px);
         }
-        .discover-item span { font-size: 16px; color: #1f2937; flex-grow: 1; }
-        .search-item-with-arrow { display: inline-flex; align-items: center; gap: 10px; }
+        .discover-item span {
+            font-size: 16px;
+            color: #1f2937;
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .search-item-with-arrow { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; }
+        .search-item-with-arrow .search-item { min-width: 0; }
 
         #show-more-arrow {
             background-color: #f3f4f6;
@@ -1085,8 +1100,8 @@
         function displayLastSearchTerm() {
             const lastTerm = localStorage.getItem('lastSearchTerm');
             if (lastTerm) {
-                const displayTerm = (lastTerm.length > 26) ? lastTerm.slice(0, 26) + '...' : lastTerm;
-                lastSearchTerm.textContent = displayTerm;
+                lastSearchTerm.textContent = lastTerm;
+                lastSearchItem.title = lastTerm;
                 lastSearchItem.style.display = 'inline-flex';
             } else {
                 lastSearchItem.style.display = 'none';
@@ -1123,13 +1138,26 @@
             itemsToShow.forEach((entry, index) => {
                 const searchItem = document.createElement('div');
                 searchItem.className = 'search-item';
-                const displayTerm = (entry.term.length > 26) ? entry.term.slice(0, 26) + '...' : entry.term;
-                searchItem.innerHTML = `<span>${displayTerm}</span><small>${entry.date}</small><button class="delete-button">✖</button>`;
+                searchItem.title = entry.term;
+
+                const termSpan = document.createElement('span');
+                termSpan.textContent = entry.term;
+
+                const dateSmall = document.createElement('small');
+                dateSmall.textContent = entry.date;
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-button';
+                deleteBtn.textContent = '✖';
+
+                searchItem.appendChild(termSpan);
+                searchItem.appendChild(dateSmall);
+                searchItem.appendChild(deleteBtn);
 
                 searchItem.addEventListener('click', (e) => {
                     if (e.target.className !== 'delete-button') executeSearch(entry.term);
                 });
-                searchItem.querySelector('.delete-button').addEventListener('click', (e) => {
+                deleteBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     removeSearchTermFromHistory(entry.term);
                 });
@@ -1256,6 +1284,7 @@
 
                 const item = document.createElement('div');
                 item.className = 'discover-item';
+                item.title = term;
                 const span = document.createElement('span');
                 span.textContent = term;
                 item.appendChild(span);

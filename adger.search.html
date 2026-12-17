@@ -937,8 +937,7 @@
           </head>
           <body>
 
-
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
@@ -986,7 +985,7 @@
             background-color: white;
             padding: 0 var(--bar-edge-space);
             box-sizing: border-box;
-            z-index: 1;
+            z-index: 997;
         }
         @media (max-width: 768px) {
             .header {
@@ -1010,6 +1009,7 @@
             padding-left: 20px; 
             padding-right: 80px;
             overflow-x: auto;
+            overflow-y: hidden;
             scrollbar-width: none;
             -ms-overflow-style: none;
             box-sizing: border-box;
@@ -1684,11 +1684,17 @@
 
         function loadProducts(startIndex, count) { const gallery = document.getElementById('gallery'); const endIndex = Math.min(startIndex + count, filteredProducts.length); for (let i = startIndex; i < endIndex; i++) { const product = filteredProducts[i]; const [intPrice, decPrice] = product.price.toFixed(2).split('.'); const productDiv = document.createElement('div'); productDiv.className = 'image-container product'; productDiv.setAttribute('data-name', product.search_keywords || product.dataName || product.name); productDiv.setAttribute('data-id', product.id); productDiv.innerHTML = `<div class="image-frame"><a href="${product.link}"><div class="image-wrapper"><img data-src="${product.image}" alt="${product.name}" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAE9gH8dP5TLgAAAABJRU5ErkJggg=="><div class="add-to-cart" onclick="event.preventDefault(); event.stopPropagation(); window.addToCart(this, '${product.id}', '${product.name.replace(/'/g, "\\'")}', '${product.image}', ${product.price}, '${product.dataName.replace(/'/g, "\\'")}', '${(product.discountTexts[0] || '').replace(/'/g, "\\'")}');"><svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6"/></svg></div></div></a><div class="text-under"><h1>${product.name}</h1><h2 style="font-family: Cairo, sans-serif; color: #ffa600; font-size: 13px; margin-top: -5px;">${product.dataName}</h2><div class="container"><div class="price-dec">.${decPrice}</div><div class="number">${intPrice}</div><div class="letter">جنيه</div></div><div class="product1212"><h3 class="rotating-text1212" data-texts='${JSON.stringify(product.discountTexts)}'>${product.discountTexts[0] || ''}</h3></div></div></div>`; gallery.appendChild(productDiv); } loadedItems = endIndex; document.querySelectorAll("img[data-src]:not(.loaded)").forEach(img => observer.observe(img)); startRotatingText(".rotating-text1212:not(.rotating)"); isLoading = false; }
         window.addToCart = function (element, productId, name, image, price, sold, discount) { let cart = JSON.parse(localStorage.getItem('cart')) || []; const productLink = `prod.html?id=${productId}`; if (cart.find(item => item.link === productLink)) { alert('المنتج موجود بالفعل في العربة'); return; } cart.push({ link: productLink, name, image, price, sold, discount: discount || '' }); localStorage.setItem('cart', JSON.stringify(cart)); updateCartCount(); }
-        function updateCategoryUI(element) { if (!element) return; document.querySelectorAll('.sub-header nav a').forEach(i => i.classList.remove('active')); element.classList.add('active'); const underline = document.querySelector('.underline'); const itemRect = element.getBoundingClientRect(); const navRect = element.parentElement.getBoundingClientRect(); underline.style.width = `${itemRect.width}px`; underline.style.left = `${itemRect.left - navRect.left}px`; }
+        function updateUnderlinePosition() { const activeItem = document.querySelector('.sub-header nav a.active'); const underline = document.querySelector('.underline'); if (activeItem && underline) { underline.style.width = `${activeItem.offsetWidth}px`; underline.style.left = `${activeItem.offsetLeft}px`; } }
+        function updateCategoryUI(element) { if (!element) return; document.querySelectorAll('.sub-header nav a').forEach(i => i.classList.remove('active')); element.classList.add('active'); updateUnderlinePosition(); }
         window.selectItem = function(item, element) { fetchAndFilterProducts(item); updateCategoryUI(element); element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); window.scrollTo(0, 0); }
         const observer = new IntersectionObserver((entries, observer) => { entries.forEach(entry => { if (entry.isIntersecting) { const img = entry.target; img.src = img.dataset.src; img.onload = () => img.classList.add('loaded'); observer.unobserve(img); } }); }, { rootMargin: "0px 0px 200px 0px" });
         function startRotatingText(selector) { document.querySelectorAll(selector).forEach(element => { element.classList.add('rotating'); let intervalId = element.getAttribute('data-interval-id'); if (intervalId) clearInterval(parseInt(intervalId)); const texts = JSON.parse(element.getAttribute("data-texts")); if (!texts || texts.length < 2) return; let currentIndex = 0; const newIntervalId = setInterval(() => { element.style.transition = "opacity 0.5s, transform 0.5s"; element.style.opacity = "0"; element.style.transform = "translateY(20px)"; setTimeout(() => { currentIndex = (currentIndex + 1) % texts.length; element.textContent = texts[currentIndex]; element.style.opacity = "1"; element.style.transform = "translateY(0)"; }, 500); }, 5000); element.setAttribute('data-interval-id', newIntervalId); }); }
         
+        window.addEventListener('resize', updateUnderlinePosition);
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(updateUnderlinePosition); }
+        const subNav = document.querySelector('.sub-header nav');
+        if (window.ResizeObserver && subNav) { const navObserver = new ResizeObserver(updateUnderlinePosition); navObserver.observe(subNav); }
+
         async function initializeApp() { updateWelcomeMessage(); updateCartCount(); await fetchAllProductsFromSupabase(); if (allSupabaseProducts.length > 0) { const searchTerm = getSearchTermFromURL(); const navLinks = Array.from(document.querySelectorAll('.sub-header nav a')); let elementToActivate = navLinks.find(link => link.textContent.trim() === searchTerm) || navLinks[0]; updateCategoryUI(elementToActivate); fetchAndFilterProducts(searchTerm || 'الكل'); } }
         document.addEventListener('scroll', function () { if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1800 && loadedItems < filteredProducts.length && !isLoading) { isLoading = true; loadProducts(loadedItems, itemsPerLoad); } });
         window.addEventListener('storage', (event) => { if (event.key === 'username') updateWelcomeMessage(); if (event.key === 'cart') updateCartCount(); });

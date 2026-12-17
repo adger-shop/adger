@@ -2457,6 +2457,38 @@
         toggleLoading(false);
       }
     });
+
+    function syncLoginOnReturn() {
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      const isAppVisible = dom.topBar.style.display === 'flex';
+
+      if (isLoggedIn && !isAppVisible) {
+        // تم تسجيل الدخول في صفحة الحساب ثم العودة لهذه الصفحة
+        dom.loginGate.style.opacity = '0';
+        dom.loginGate.style.display = 'none';
+        checkUserLogin();
+      } else if (!isLoggedIn && isAppVisible) {
+        // تم تسجيل الخروج في صفحة الحساب ثم العودة لهذه الصفحة
+        dom.topBar.style.display = 'none';
+        dom.containerWrapper.style.display = 'none';
+        dom.containerWrapper.style.opacity = '0';
+        showLoginGate();
+      }
+    }
+
+    // يعمل عند الرجوع للصفحة بزر Back (bfcache)
+    window.addEventListener('pageshow', syncLoginOnReturn);
+    // يعمل عند العودة للنافذة أو التبويب
+    window.addEventListener('focus', syncLoginOnReturn);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncLoginOnReturn();
+    });
+    // يعمل إذا تم التسجيل في تبويب آخر
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'isLoggedIn' || e.key === 'username' || e.key === 'deliveryInfo') {
+        syncLoginOnReturn();
+      }
+    });
   </script>
 </body>
 </html>

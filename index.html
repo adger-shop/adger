@@ -2604,18 +2604,37 @@
                 }
             }
 
-            /* التنسيق العام */
+          /* التنسيق العام */
             body {
                 margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                direction: rtl;
                 font-family: Arial, sans-serif;
                 background-color: #ffffff;
-                padding-top: 114px; /* تعديل الحشو الأعلى ليشمل الرأس والشريط الفرعي */
+            }
+
+            /* الخلفية العلوية البيضاء فوق الشريط العلوي */
+            .top-background {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 12px;
+                background-color: white;
+                box-sizing: border-box;
+                z-index: 1000;
+            }
+            @media (max-width: 768px) { /* للهواتف */
+                .top-background {
+                    height: 1px;
+                }
             }
     
             /* الشريط العلوي الثابت */
             .header {
                 position: fixed;
-                top: 0;
+                top: 12px;
                 left: 0;
                 right: 0;
                 display: flex;
@@ -2626,17 +2645,34 @@
                 background-color: white;
                 padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً */
                 box-sizing: border-box;
-                z-index: 1;
+                z-index: 997;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);
+            }
+            @media (max-width: 768px) { /* تثبيت الارتفاع في الشاشات الصغيرة */
+                .header {
+                    top: 1px;
+                }
+            }
+
+            /* الخلفية البيضاء الكاملة خلف شريط عناصر الكل */
+            .sub-header-background {
+                position: fixed;
+                top: 74px;
+                left: 0;
+                right: 0;
+                height: 51px;
+                background-color: white;
+                box-sizing: border-box;
+                z-index: 998; /* أقل من z-index الـ sub-header */
             }
     
             /* الشريط الأبيض الثابت أسفل الشريط العلوي (شريط عناصر الكل) */
             .sub-header {
                 position: fixed;
-                top: 66px;
+                top: 74px;
                 left: 0;
                 right: 0;
-                height: 48px;
+                height: 51px;
                 background-color: white;
                 text-shadow: none;
                 z-index: 999;
@@ -2646,8 +2682,25 @@
                 padding: 0;
                 box-sizing: border-box;
                 overflow-x: auto; /* التمرير الأفقي */
+                overflow-y: hidden;
                 scrollbar-width: none; /* إخفاء شريط التمرير في Firefox */
                 -ms-overflow-style: none; /* إخفاء شريط التمرير في IE و Edge */
+            }
+            @media (min-width: 1569px) { /* تباعد سفلي إضافي للشاشات الكبيرة */
+                .sub-header {
+                    padding: 0 0 12px 0;
+                }
+                .sub-header-background {
+                    padding-bottom: 12px;
+                }
+            }
+            @media (max-width: 768px) { /* ارتفاع شريط الكل وخلفيته في الهواتف */
+                .sub-header {
+                    top: 56px;
+                }
+                .sub-header-background {
+                    top: 56px;
+                }
             }
     
             /* إخفاء شريط التمرير في WebKit (Chrome, Safari) */
@@ -2938,10 +2991,10 @@
                     --sub-items-gap: 22px;
                 }
 
-                /* حشوة الشريط العلوي في الشاشات ذات المنتجين 10 بيكسل يميناً ويساراً */
+                /* حشوة الشريط العلوي 15px يميناً ويساراً */
                 .header {
-                    padding-left: 10px;
-                    padding-right: 10px;
+                    padding-left: 15px;
+                    padding-right: 15px;
                 }
 
                 /* الخلفية السفلية لعناصر الكل بدون أي حشوة يميناً أو يساراً */

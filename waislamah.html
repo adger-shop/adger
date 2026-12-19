@@ -934,6 +934,10 @@
     .eq-bars.animating span:nth-child(3) { animation-delay: 0.45s; }
     .eq-bars.animating span:nth-child(4) { animation-delay: 0.15s; }
     @keyframes eq { from { height: 5px; } to { height: 22px; } }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
 
     .dock-center { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .dock-transport { display: flex; align-items: center; justify-content: center; gap: 10px; }
@@ -1436,7 +1440,7 @@
   <!-- الشريط العلوي الثابت -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="#" class="brand" onclick="event.preventDefault(); window.location.reload();" title="إعادة تحميل الموقع">
+      <a href="#" class="brand" onclick="event.preventDefault(); goToCleanHome();" title="الصفحة الرئيسية — إعادة تحميل">
         <div class="brand-icon">۞</div>
         <div>
           <span class="brand-title">وا إسلاماه</span>
@@ -1797,6 +1801,7 @@
       <div class="dock-right">
         <input type="range" id="volBar" min="0" max="1" step="0.05" value="1" title="مستوى الصوت" style="width:76px; accent-color:var(--gold);" />
         <button id="dockDownloadBtn" class="dock-btn" onclick="downloadCurrentTrack(this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -3px; margin-inline-end: 5px;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل الصوت</button>
+        <button class="dock-btn" id="dockShareBtn" onclick="shareCurrentLecture()" title="مشاركة الخطبة">🔗 مشاركة</button>
         <button class="dock-btn" onclick="closeDock()">✕</button>
       </div>
     </div>
@@ -5335,7 +5340,7 @@
             <div class="card-sheikh">🎙️ ${item.sheikh}</div>
             <h3 class="card-title">${item.title}</h3>
             <div class="card-actions">
-              <button class="act-btn act-audio" onclick="playLecture('${item.id}')">${isPlaying ? '🔊 قيد التشغيل' : '🎧 استماع الآن'}</button>
+              <button class="act-btn act-audio" onclick="handleCardAudioClick('${item.id}')">${isPlaying ? '🔊 قيد التشغيل' : '🎧 استماع الآن'}</button>
               <button class="act-btn act-dl" onclick="downloadAudioFile('${item.id}', this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل</button>
               <button class="act-btn act-icon ${isFav ? 'fav-active' : ''}" data-fav-id="${item.id}" aria-pressed="${isFav ? 'true' : 'false'}" title="${isFav ? 'إزالة من المفضلة' : 'أضف للمفضلة'}" onclick="toggleFav('${item.id}')">♥</button>
             </div>
@@ -5350,14 +5355,19 @@
     }
 
     function syncPlayingCardStates() {
-      const currentPlayingId = currentQueue[currentIndex]?.id || '';
+      const currentId = (typeof currentQueue !== 'undefined' && currentIndex >= 0 && currentQueue[currentIndex])
+        ? currentQueue[currentIndex].id
+        : '';
+      const isActuallyPlaying = Boolean(currentId) && audioEl && !audioEl.paused && audioEl.src;
+
       document.querySelectorAll('#cardsGrid .lecture-card[data-lecture-id]').forEach(card => {
         const cid = card.getAttribute('data-lecture-id');
-        const isPlaying = Boolean(currentPlayingId) && cid === currentPlayingId;
-        card.classList.toggle('playing', isPlaying);
+        const isSelected = Boolean(currentId) && cid === currentId;
+        // يبقى التحديد طالما الخطبة مفتوحة في المشغل السفلي، حتى لو كانت متوقفة
+        card.classList.toggle('playing', isSelected);
         const playBtn = card.querySelector('.act-audio');
         if (playBtn) {
-          playBtn.textContent = isPlaying ? '🔊 قيد التشغيل' : '🎧 استماع الآن';
+          playBtn.textContent = (isSelected && isActuallyPlaying) ? '⏸ إيقاف' : '🎧 استماع الآن';
         }
       });
     }
@@ -5440,6 +5450,9 @@
 
     // المشغل الصوتي
     function playLecture(id, keepQueue = false) {
+      const wasShared = isSharedLectureLoad;
+      clearSharedPulse();
+      if (wasShared) isSharedLectureLoad = true; // أعد التفعيل إذا كانت هذه الخطبة المشاركة
       const item = lectures.find(l => l.id === id);
       if (!item) return;
 
@@ -5462,8 +5475,20 @@
       document.getElementById('durTime').textContent = '00:00';
 
       document.getElementById('dockTitle').textContent = item.title;
-      document.getElementById('dockSheikh').textContent = `${item.sheikh} — جاري تجهيز الصوت...`;
+      document.getElementById('dockSheikh').textContent = item.sheikh;
       document.getElementById('playerDock').classList.add('visible');
+
+      // تحديث الرابط ليحتوي على معرف الخطبة الحالية (دون إعادة تحميل الصفحة)
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('sermon', id);
+        history.replaceState(null, '', url.toString());
+      } catch (e) {}
+
+      // إظهار حالة التجهيز كما الأصل أثناء تحميل الصوت
+      const sheikhEl = document.getElementById('dockSheikh');
+      sheikhEl.textContent = `${item.sheikh} — جاري تجهيز الصوت...`;
+      document.getElementById('eqBars').classList.add('loading');
 
       audioEl.src = item.mp3;
       audioEl.load();
@@ -5471,6 +5496,7 @@
       audioEl.play().catch(() => {
         document.getElementById('playPauseBtn').textContent = '▶';
         document.getElementById('eqBars').classList.remove('animating');
+        // نُبقي «جاري تجهيز» حتى يبدأ التشغيل فعلياً أو يُستأنف
       });
       syncPlayingCardStates();
     }
@@ -5479,6 +5505,29 @@
       if (!audioEl.src) return;
       if (audioEl.paused) audioEl.play();
       else audioEl.pause();
+    }
+
+    // التعامل مع زر الاستماع في البطاقة: إيقاف إذا كانت قيد التشغيل، وإلا تشغيل
+    function handleCardAudioClick(id) {
+      const currentItem = (typeof currentQueue !== 'undefined' && currentIndex >= 0) ? currentQueue[currentIndex] : null;
+      if (currentItem && currentItem.id === id && audioEl.src) {
+        if (!audioEl.paused) {
+          // قيد التشغيل → أوقف
+          audioEl.pause();
+          document.getElementById('playPauseBtn').textContent = '▶';
+          document.getElementById('eqBars').classList.remove('animating', 'loading');
+          const sheikhEl = document.getElementById('dockSheikh');
+          if (sheikhEl) sheikhEl.textContent = currentItem.sheikh;
+          syncPlayingCardStates();
+          return;
+        } else {
+          // متوقفة → استأنف من نفس الموضع
+          audioEl.play().catch(() => {});
+          return;
+        }
+      }
+      // خطبة مختلفة أو لا شيء مشغّل → ابدأها
+      playLecture(id);
     }
 
     function playNext() {
@@ -5515,6 +5564,12 @@
       document.getElementById('playerDock').classList.remove('visible');
       currentIndex = -1;
       syncPlayingCardStates();
+      // إزالة معرف الخطبة من الرابط عند إغلاق المشغل
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('sermon');
+        history.replaceState(null, '', url.toString());
+      } catch (e) {}
     }
 
    audioEl.addEventListener('playing', () => {
@@ -5523,6 +5578,21 @@
       document.getElementById('playPauseBtn').textContent = '⏸';
       document.getElementById('eqBars').classList.remove('loading');
       document.getElementById('eqBars').classList.add('animating');
+      syncPlayingCardStates();
+    });
+
+    // إزالة «جاري تجهيز» فور جاهزية الصوت (حتى لو لم يبدأ التشغيل بعد)
+    audioEl.addEventListener('canplay', () => {
+      const item = currentQueue[currentIndex];
+      if (item) {
+        document.getElementById('dockSheikh').textContent = item.sheikh;
+      }
+      document.getElementById('eqBars').classList.remove('loading');
+      // فور انتهاء التجهيز أظهر تأثير زر التشغيل إذا كانت الخطبة مشاركة ولم تُشغَّل بعد
+      if (isSharedLectureLoad && audioEl.paused) {
+        showSharedPulse();
+        showToast('🎧 الخطبة جاهزة — اضغط زر التشغيل ▶ للبدء');
+      }
     });
 
     audioEl.addEventListener('loadstart', () => {
@@ -5560,6 +5630,9 @@
     audioEl.addEventListener('pause', () => {
       document.getElementById('playPauseBtn').textContent = '▶';
       document.getElementById('eqBars').classList.remove('animating', 'loading');
+      const item = currentQueue[currentIndex];
+      if (item) document.getElementById('dockSheikh').textContent = item.sheikh;
+      syncPlayingCardStates();
     });
 
     // تحديث أوقات الصوت في المشغل بدقة ونظافة تامة
@@ -7444,6 +7517,113 @@ if (booksGridObserver) {
       }, 120);
     });
 
+    // العودة للصفحة الأصلية النظيفة (بدون معلمات الخطبة المشاركة)
+    function goToCleanHome() {
+      const clean = window.location.origin + window.location.pathname;
+      window.location.href = clean;
+    }
+
+    // مشاركة الخطبة الحالية عبر نسخ الرابط
+    function shareCurrentLecture() {
+      if (typeof currentIndex === 'undefined' || currentIndex < 0 || !currentQueue || !currentQueue[currentIndex]) {
+        showToast('اختر خطبة أولاً للمشاركة');
+        return;
+      }
+      const item = currentQueue[currentIndex];
+      const url = new URL(window.location.href);
+      url.searchParams.set('sermon', item.id);
+      const shareUrl = url.toString();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast('✅ تم نسخ رابط الخطبة — شاركها ليُفتح الصوت مباشرة عند الضغط');
+        }).catch(() => {
+          fallbackCopy(shareUrl);
+        });
+      } else {
+        fallbackCopy(shareUrl);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ تم نسخ رابط الخطبة');
+      } catch (e) {
+        prompt('انسخ هذا الرابط يدوياً:', text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // فتح الخطبة تلقائياً إذا كان الرابط يحتوي على معرفها
+    let sharedPulseActive = false;
+    let isSharedLectureLoad = false;
+
+    function clearSharedPulse() {
+      const playBtn = document.getElementById('playPauseBtn');
+      if (playBtn) {
+        playBtn.style.animation = '';
+        playBtn.style.boxShadow = '';
+      }
+      sharedPulseActive = false;
+      isSharedLectureLoad = false;
+    }
+
+    function showSharedPulse() {
+      if (sharedPulseActive) return;
+      const playBtn = document.getElementById('playPauseBtn');
+      if (!playBtn) return;
+      sharedPulseActive = true;
+      playBtn.style.animation = 'pulse 1.2s ease-in-out infinite';
+      playBtn.style.boxShadow = '0 0 0 4px rgba(198,150,54,0.5)';
+      const clearOnce = () => {
+        clearSharedPulse();
+        playBtn.removeEventListener('click', clearOnce);
+      };
+      playBtn.addEventListener('click', clearOnce);
+    }
+
+    function handleSharedLecture() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const sermonId = params.get('sermon');
+        if (!sermonId) return;
+
+        const tryPlay = () => {
+          if (typeof lectures === 'undefined' || !Array.isArray(lectures)) return false;
+          const item = lectures.find(l => l.id === sermonId);
+          if (item) {
+            isSharedLectureLoad = true;
+            playLecture(sermonId);
+            // التأثير سيظهر فور انتهاء التجهيز عبر حدث canplay
+            return true;
+          }
+          return false;
+        };
+
+        if (!tryPlay()) {
+          let attempts = 0;
+          const interval = setInterval(() => {
+            attempts++;
+            if (tryPlay() || attempts >= 30) {
+              clearInterval(interval);
+              if (attempts >= 30 && !lectures.find(l => l.id === sermonId)) {
+                showToast('لم يُعثر على الخطبة بعد — قد تكون قيد التحميل أو غير متوفرة');
+              }
+            }
+          }, 800);
+        }
+      } catch (e) {
+        console.warn('Shared lecture handler error', e);
+      }
+    }
+
     // التشغيل الأولي للمنصة
     const savedDark = (() => { try { return localStorage.getItem('manar_dark') === '1'; } catch (e) { return false; } })();
     document.documentElement.classList.toggle('dark', savedDark);
@@ -7465,6 +7645,8 @@ if (booksGridObserver) {
     document.getElementById('statSheikhs').textContent = sheikhs.length;
     resolveAllBookMetadata();
     syncArchiveCollectionsSilently();
+    // محاولة فتح الخطبة المشاركة إن وُجدت في الرابط
+    setTimeout(handleSharedLecture, 600);
   </script>
 
 
@@ -7514,6 +7696,11 @@ if (booksGridObserver) {
   }
   #playerDock .dock-right #dockDownloadBtn {
     order: 2 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  #playerDock .dock-right #dockShareBtn {
+    order: 3 !important;
     margin: 0 !important;
     flex-shrink: 0 !important;
   }

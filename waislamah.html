@@ -5610,7 +5610,6 @@
           internalPauseTimer = null;
         }
         if (isSharedLectureLoad) userStartedSharedPlay = true;
-        isCurrentLecturePaused = false;
         hasPlaybackAdvanced = false;
         playbackBaselineTime = audioEl.currentTime || 0;
         if (!hasAudioPrepared && audioEl.readyState < 3) {
@@ -5668,7 +5667,6 @@
           audioEl.pause();
           setPlayerBtnState(document.getElementById('playPauseBtn'), false);
           syncIdleEqUI();
-          syncPlayingCardStates();
           return;
         } else {
           if (isActivelyLoadingForPlayback() || (isAudioPreparing && audioEl.readyState < 3)) {
@@ -5684,7 +5682,6 @@
             internalPauseTimer = null;
           }
           if (isSharedLectureLoad) userStartedSharedPlay = true;
-          isCurrentLecturePaused = false;
           hasPlaybackAdvanced = false;
           playbackBaselineTime = audioEl.currentTime || 0;
           if (!hasAudioPrepared && audioEl.readyState < 3) {
@@ -5868,6 +5865,7 @@
       if (isSoundActuallyPlayingNow()) {
         stopPlaybackAdvanceWatcher();
         isAudioPreparing = false;
+        isCurrentLecturePaused = false;
         hasAudioPrepared = true;
         if (sheikhEl && item) sheikhEl.textContent = item.sheikh;
         const playBtn = document.getElementById('playPauseBtn');
@@ -5913,7 +5911,6 @@
    audioEl.addEventListener('play', () => {
       if (!audioEl.getAttribute('src') || currentIndex === -1 || activeAudioSeq !== sharedLoadSeq) return;
       if (isSharedLectureLoad) userStartedSharedPlay = true;
-      isCurrentLecturePaused = false;
       hasPlaybackAdvanced = false;
       playbackBaselineTime = audioEl.currentTime || 0;
       if (!hasAudioPrepared && audioEl.readyState < 3) {

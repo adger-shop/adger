@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title> وا إسلاماه | المكتبة السلفية الصوتية والمقروءة الشاملة</title>
+  <meta name="description" content="المكتبة السلفية الصوتية والمقروءة الشاملة" />
+  <meta property="og:title" content="وا إسلاماه | المكتبة السلفية الصوتية والمقروءة الشاملة" />
+  <meta property="og:description" content="المكتبة السلفية الصوتية والمقروءة الشاملة" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="waislamah.png" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -919,13 +924,13 @@
 
     /* المشغل الصوتي */
     .player-dock {
-      position: fixed; bottom: 0; right: 0; left: 0;
+      position: fixed; bottom: 0; right: 0; left: 0; width: 100%; max-width: 100vw; box-sizing: border-box;
       background: rgba(8, 39, 31, 0.98); backdrop-filter: blur(14px);
       color: #fff; border-top: 2px solid var(--gold); z-index: 1200;
       padding: 12px 18px; display: none; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.38);
     }
     .player-dock.visible { display: block; }
-    .dock-inner { max-width: 1880px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1.6fr auto; align-items: center; gap: 14px; }
+    .dock-inner { width: 100%; max-width: 1880px; min-width: 0; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 12px; }
     .dock-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .eq-bars { display: flex; align-items: flex-end; gap: 3px; height: 22px; flex-shrink: 0; }
     .eq-bars span { width: 4px; height: 6px; background: var(--gold); border-radius: 4px; }
@@ -953,7 +958,34 @@
     .dock-btn:hover { background: var(--gold); color: #062920; }
     .seek-row { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: #d6e4df; }
     .seek-row input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; min-width: 60px; }
-    .dock-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dock-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+    #playerDock .dock-right #btnRelaxScene { order: 1; margin: 0; flex-shrink: 0; }
+    #playerDock .dock-right #dockDownloadBtn { order: 2; margin: 0; flex-shrink: 0; }
+    #playerDock .dock-right #dockShareBtn { order: 3; margin: 0; flex-shrink: 0; }
+    #playerDock.dock-is-rtl .dock-right .relax-existing-close-btn { order: 99; margin-right: auto; margin-left: 0; flex-shrink: 0; }
+    .btn-relax-launch {
+      background: linear-gradient(135deg, #105543, #c69636);
+      color: #fff; font-weight: 800;
+      border: 1px solid rgba(255, 216, 130, 0.5);
+      box-shadow: 0 0 12px rgba(198, 150, 54, 0.35);
+      margin: 0; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    @media (max-width: 1200px) and (min-width: 981px) {
+      .player-dock { padding: 10px 14px; }
+      .dock-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; gap: 8px; }
+      #playerDock .dock-right { gap: 5px; }
+      #playerDock .dock-right .dock-btn { padding: 5px 8px; font-size: 0.76rem; }
+      #volBar { width: 58px !important; }
+    }
+    @media (max-width: 720px) {
+      .player-dock { padding: 10px 10px; }
+      #playerDock .dock-right { gap: 5px; width: 100%; }
+      .btn-relax-launch { padding: 4px 7px; font-size: 0.67rem; line-height: 1.1; min-height: 27px; height: 27px; border-radius: 14px; }
+      #playerDock .dock-right .dock-btn:not(.btn-relax-launch):not(.relax-existing-close-btn),
+      #playerDock .dock-right #dockDownloadBtn { padding: 4px 6px; min-width: 27px; height: 27px; font-size: 0.7rem; line-height: 1.1; }
+      #playerDock .relax-existing-close-btn { min-width: 27px; height: 27px; padding: 0 6px; font-size: 0.78rem; }
+    }
 
     /* شعار الإشعار المنبثق المحسّن بوضوح النص وتناسب الحجم */
     .toast {
@@ -1434,6 +1466,7 @@
       0%, 100% { transform: translateY(0); opacity: 0.65; }
       50% { transform: translateY(-4px); opacity: 1; }
     }
+    #playerDock:not(.visible) .eq-bars span { animation: none !important; }
   </style>
 </head>
 <body>
@@ -1601,7 +1634,7 @@
       <div class="cards-grid" id="cardsGrid"></div>
 
       <div class="load-more-wrap">
-        <button class="btn-gold" id="loadMoreBtn" onclick="loadMore()">عرض المزيد من الصوتيات <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <button class="btn-gold" id="loadMoreBtn" onclick="loadMore()" style="display:none;">عرض المزيد من الصوتيات <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
       </div>
     </section>
 
@@ -1773,7 +1806,7 @@
   </div>
 
   <!-- شريط المشغل الصوتي السفلي -->
-  <div class="player-dock" id="playerDock">
+  <div class="player-dock dock-dir-checked dock-is-rtl" id="playerDock">
     <audio id="mainAudio" preload="auto"></audio>
     <div class="dock-inner">
       <div class="dock-info">
@@ -1798,18 +1831,18 @@
         </div>
       </div>
 
-      <div class="dock-right">
+      <div class="dock-right has-existing-close">
         <input type="range" id="volBar" min="0" max="1" step="0.05" value="1" title="مستوى الصوت" style="width:76px; accent-color:var(--gold);" />
+        <button id="btnRelaxScene" class="dock-btn btn-relax-launch" title="عرض مشهد تأمل سينمائي حي" onclick="if(typeof openRelaxScene==='function') openRelaxScene()">🌿 تأمل الطبيعة</button>
         <button id="dockDownloadBtn" class="dock-btn" onclick="downloadCurrentTrack(this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -3px; margin-inline-end: 5px;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل الصوت</button>
         <button class="dock-btn" id="dockShareBtn" onclick="shareCurrentLecture()" title="مشاركة الخطبة">🔗 مشاركة</button>
-        <button class="dock-btn" onclick="closeDock()">✕</button>
+        <button class="dock-btn relax-existing-close-btn" onclick="closeDock()">✕</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
-</body>
-</html>
+  <div id="root" style="display:none;"></div>
 
 
 
@@ -5348,7 +5381,7 @@
         `;
       }).join('');
 
-      document.getElementById('loadMoreBtn').style.display = displayCount < filtered.length ? 'inline-flex' : 'none';
+      document.getElementById('loadMoreBtn').style.display = (catalogReady && displayCount < filtered.length) ? 'inline-flex' : 'none';
       scheduleVisibleDurationProbes(slice);
       // تحديث الفلاتر إذا تغيرت المواد المتاحة
       if (typeof updateTopicChips === 'function') updateTopicChips();
@@ -5449,12 +5482,15 @@
     }
 
     // المشغل الصوتي
-    function playLecture(id, keepQueue = false) {
-      const wasShared = isSharedLectureLoad;
-      clearSharedPulse();
-      if (wasShared) isSharedLectureLoad = true; // أعد التفعيل إذا كانت هذه الخطبة المشاركة
+    function playLecture(id, keepQueue = false, isSharedCall = false) {
       const item = lectures.find(l => l.id === id);
       if (!item) return;
+      sharedLoadSeq++;
+      const mySeq = sharedLoadSeq;
+      activeAudioSeq = mySeq;
+      clearSharedPulse();
+      if (isSharedCall) isSharedLectureLoad = true;
+      userStartedSharedPlay = false;
 
       if (!keepQueue) {
         const filtered = getFilteredLectures();
@@ -5467,7 +5503,23 @@
       }
 
       // تصفير شريط الصوت وإظهار مثلث التشغيل ▶ طالما لم يعمل الصوت فعلياً
+      hasAudioPrepared = false;
+      isAudioPreparing = true;
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = 0;
+      stopPlaybackAdvanceWatcher();
+      if (internalPauseTimer) {
+        clearTimeout(internalPauseTimer);
+        internalPauseTimer = null;
+      }
+      internalPauseIgnore = !audioEl.paused;
       audioEl.pause();
+      if (internalPauseIgnore) {
+        internalPauseTimer = setTimeout(() => {
+          if (sharedLoadSeq === mySeq) internalPauseIgnore = false;
+          internalPauseTimer = null;
+        }, 300);
+      }
       document.getElementById('playPauseBtn').textContent = '▶';
       document.getElementById('eqBars').classList.remove('animating');
       document.getElementById('seekBar').value = 0;
@@ -5485,44 +5537,134 @@
         history.replaceState(null, '', url.toString());
       } catch (e) {}
 
-      // إظهار حالة التجهيز كما الأصل أثناء تحميل الصوت
-      const sheikhEl = document.getElementById('dockSheikh');
-      sheikhEl.textContent = `${item.sheikh} — جاري تجهيز الصوت...`;
-      document.getElementById('eqBars').classList.add('loading');
-
       audioEl.src = item.mp3;
       audioEl.load();
+      keepAudioPreparingUI();
       audioEl.playbackRate = playbackSpeeds[speedIdx].val;
-      audioEl.play().catch(() => {
-        document.getElementById('playPauseBtn').textContent = '▶';
-        document.getElementById('eqBars').classList.remove('animating');
-        // نُبقي «جاري تجهيز» حتى يبدأ التشغيل فعلياً أو يُستأنف
-      });
+      if (!isSharedCall) {
+        audioEl.play().catch((err) => {
+          if (mySeq !== sharedLoadSeq) return;
+          if (err && err.name === 'AbortError') return;
+          document.getElementById('playPauseBtn').textContent = '▶';
+          document.getElementById('eqBars').classList.remove('animating');
+          if (!isAudioPreparing || currentIndex === -1 || !audioEl.getAttribute('src')) {
+            syncIdleEqUI();
+            return;
+          }
+          if (audioEl.readyState >= 3) {
+            finishAudioPreparing(false);
+          } else {
+            keepAudioPreparingUI();
+          }
+        });
+      }
       syncPlayingCardStates();
     }
 
     function togglePlayPause() {
-      if (!audioEl.src) return;
-      if (audioEl.paused) audioEl.play();
-      else audioEl.pause();
+      const playBtn = document.getElementById('playPauseBtn');
+      const showsClosed = audioEl.paused || (playBtn && playBtn.textContent.trim() === '▶');
+      // طالما يتم استدعاء الصوت فعلياً وزر المشغل الرئيسي يظهر مغلقاً (▶) لا يحدث أي تغيير عند النقر عليه
+      if (isAudioPreparing && audioEl.readyState < 3 && showsClosed) return;
+      if (!audioEl.getAttribute('src') || currentIndex === -1) return;
+      if (audioEl.paused) {
+        if (sharedPulseActive || !isAudioPreparing) {
+          clearSharedPulse();
+        }
+        const mySeq = sharedLoadSeq;
+        internalPauseIgnore = false;
+        if (internalPauseTimer) {
+          clearTimeout(internalPauseTimer);
+          internalPauseTimer = null;
+        }
+        if (isSharedLectureLoad) userStartedSharedPlay = true;
+        hasPlaybackAdvanced = false;
+        playbackBaselineTime = audioEl.currentTime || 0;
+        if (!hasAudioPrepared && audioEl.readyState < 3) {
+          isAudioPreparing = true;
+          keepAudioPreparingUI();
+        } else {
+          syncPlaybackEqState();
+        }
+        audioEl.play().catch((err) => {
+          if (mySeq !== sharedLoadSeq) return;
+          if (err && err.name === 'AbortError') return;
+          if (!hasAudioPrepared && audioEl.readyState < 3 && err && err.name === 'NotAllowedError') {
+            isAudioPreparing = true;
+            keepAudioPreparingUI();
+            return;
+          }
+          isAudioPreparing = false;
+          hasPlaybackAdvanced = false;
+          stopPlaybackAdvanceWatcher();
+          syncIdleEqUI();
+        });
+      } else {
+        isAudioPreparing = false;
+        hasPlaybackAdvanced = false;
+        stopPlaybackAdvanceWatcher();
+        internalPauseIgnore = false;
+        if (internalPauseTimer) {
+          clearTimeout(internalPauseTimer);
+          internalPauseTimer = null;
+        }
+        clearSharedPulse();
+        audioEl.pause();
+        syncIdleEqUI();
+        syncPlayingCardStates();
+      }
     }
 
     // التعامل مع زر الاستماع في البطاقة: إيقاف إذا كانت قيد التشغيل، وإلا تشغيل
     function handleCardAudioClick(id) {
       const currentItem = (typeof currentQueue !== 'undefined' && currentIndex >= 0) ? currentQueue[currentIndex] : null;
-      if (currentItem && currentItem.id === id && audioEl.src) {
+      if (currentItem && currentItem.id === id && audioEl.getAttribute('src')) {
         if (!audioEl.paused) {
           // قيد التشغيل → أوقف
+          isAudioPreparing = false;
+          hasPlaybackAdvanced = false;
+          stopPlaybackAdvanceWatcher();
+          internalPauseIgnore = false;
+          if (internalPauseTimer) {
+            clearTimeout(internalPauseTimer);
+            internalPauseTimer = null;
+          }
+          clearSharedPulse();
           audioEl.pause();
           document.getElementById('playPauseBtn').textContent = '▶';
-          document.getElementById('eqBars').classList.remove('animating', 'loading');
-          const sheikhEl = document.getElementById('dockSheikh');
-          if (sheikhEl) sheikhEl.textContent = currentItem.sheikh;
+          syncIdleEqUI();
           syncPlayingCardStates();
           return;
         } else {
           // متوقفة → استأنف من نفس الموضع
-          audioEl.play().catch(() => {});
+          const mySeq = sharedLoadSeq;
+          internalPauseIgnore = false;
+          if (internalPauseTimer) {
+            clearTimeout(internalPauseTimer);
+            internalPauseTimer = null;
+          }
+          if (isSharedLectureLoad) userStartedSharedPlay = true;
+          hasPlaybackAdvanced = false;
+          playbackBaselineTime = audioEl.currentTime || 0;
+          if (!hasAudioPrepared && audioEl.readyState < 3) {
+            isAudioPreparing = true;
+            keepAudioPreparingUI();
+          } else {
+            syncPlaybackEqState();
+          }
+          audioEl.play().catch((err) => {
+            if (mySeq !== sharedLoadSeq) return;
+            if (err && err.name === 'AbortError') return;
+            if (!hasAudioPrepared && audioEl.readyState < 3 && err && err.name === 'NotAllowedError') {
+              isAudioPreparing = true;
+              keepAudioPreparingUI();
+              return;
+            }
+            isAudioPreparing = false;
+            hasPlaybackAdvanced = false;
+            stopPlaybackAdvanceWatcher();
+            syncIdleEqUI();
+          });
           return;
         }
       }
@@ -5556,13 +5698,35 @@
     }
 
    function closeDock() {
+      sharedLoadSeq++;
+      activeAudioSeq = sharedLoadSeq;
+      hasAudioPrepared = false;
+      isAudioPreparing = false;
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = 0;
+      stopPlaybackAdvanceWatcher();
+      internalPauseIgnore = false;
+      userStartedSharedPlay = false;
+      if (internalPauseTimer) {
+        clearTimeout(internalPauseTimer);
+        internalPauseTimer = null;
+      }
+      currentIndex = -1;
+      clearSharedPulse();
+      const eq = document.getElementById('eqBars');
+      if (eq) eq.classList.remove('animating', 'loading');
       audioEl.pause();
       audioEl.removeAttribute('src');
       audioEl.load();
-      document.getElementById('eqBars').classList.remove('animating', 'loading');
+      syncIdleEqUI();
+      if (eq) eq.classList.remove('animating', 'loading');
       document.getElementById('playPauseBtn').textContent = '▶';
+      document.getElementById('dockTitle').textContent = 'اختر خطبة للاستماع';
+      document.getElementById('dockSheikh').textContent = 'منار الإسلام';
+      document.getElementById('seekBar').value = 0;
+      document.getElementById('curTime').textContent = '00:00';
+      document.getElementById('durTime').textContent = '00:00';
       document.getElementById('playerDock').classList.remove('visible');
-      currentIndex = -1;
       syncPlayingCardStates();
       // إزالة معرف الخطبة من الرابط عند إغلاق المشغل
       try {
@@ -5572,66 +5736,264 @@
       } catch (e) {}
     }
 
-   audioEl.addEventListener('playing', () => {
-      const item = currentQueue[currentIndex];
-      if (item) document.getElementById('dockSheikh').textContent = item.sheikh;
-      document.getElementById('playPauseBtn').textContent = '⏸';
-      document.getElementById('eqBars').classList.remove('loading');
-      document.getElementById('eqBars').classList.add('animating');
-      syncPlayingCardStates();
-    });
-
-    // إزالة «جاري تجهيز» فور جاهزية الصوت (حتى لو لم يبدأ التشغيل بعد)
-    audioEl.addEventListener('canplay', () => {
-      const item = currentQueue[currentIndex];
-      if (item) {
-        document.getElementById('dockSheikh').textContent = item.sheikh;
+   function stopPlaybackAdvanceWatcher() {
+      if (playbackAdvanceTimer) {
+        clearInterval(playbackAdvanceTimer);
+        playbackAdvanceTimer = null;
       }
-      document.getElementById('eqBars').classList.remove('loading');
-      // فور انتهاء التجهيز أظهر تأثير زر التشغيل إذا كانت الخطبة مشاركة ولم تُشغَّل بعد
-      if (isSharedLectureLoad && audioEl.paused) {
+    }
+
+   function isSoundActuallyPlayingNow() {
+      const hasSrc = !!audioEl.getAttribute('src') && currentIndex !== -1;
+      if (!hasSrc) return false;
+      if (audioEl.paused || audioEl.ended || audioEl.seeking) return false;
+      if (audioEl.readyState < 3) return false;
+      if (!hasPlaybackAdvanced && audioEl.currentTime > playbackBaselineTime) {
+        hasPlaybackAdvanced = true;
+      }
+      return hasPlaybackAdvanced;
+    }
+
+   function startPlaybackAdvanceWatcher() {
+      if (playbackAdvanceTimer) return;
+      playbackAdvanceTimer = setInterval(() => {
+        if (!audioEl.getAttribute('src') || currentIndex === -1 || audioEl.paused || audioEl.ended) {
+          stopPlaybackAdvanceWatcher();
+          return;
+        }
+        if (isSoundActuallyPlayingNow()) {
+          stopPlaybackAdvanceWatcher();
+          syncPlaybackEqState();
+        }
+      }, 50);
+    }
+
+   function isActivelyLoadingForPlayback() {
+      const hasSrc = !!audioEl.getAttribute('src') && currentIndex !== -1;
+      if (!hasSrc) return false;
+      // إذا كانت الخطبة قد جُهِّزت بالفعل فلا تظهر «جاري تجهيز الصوت..» عند التمرير في الشريط
+      if (hasAudioPrepared) return false;
+      if (isAudioPreparing) {
+        return audioEl.readyState < 3;
+      }
+      // لا تظهر «جاري تجهيز الصوت..» وحركة التحميل إلا إذا كانت الخطبة تعمل وتنتظر التخزين المؤقت فعلياً قبل جاهزيتها
+      if (!audioEl.paused && !audioEl.ended) {
+        return audioEl.readyState < 3;
+      }
+      return false;
+    }
+
+   function syncIdleEqUI() {
+      stopPlaybackAdvanceWatcher();
+      const eq = document.getElementById('eqBars');
+      if (eq) eq.classList.remove('animating', 'loading');
+      const item = currentQueue[currentIndex];
+      const sheikhEl = document.getElementById('dockSheikh');
+      if (sheikhEl && item) {
+        sheikhEl.textContent = item.sheikh;
+      }
+    }
+
+   function syncPlaybackEqState() {
+      const eq = document.getElementById('eqBars');
+      const item = currentQueue[currentIndex];
+      const sheikhEl = document.getElementById('dockSheikh');
+      const hasSrc = !!audioEl.getAttribute('src') && currentIndex !== -1;
+      if (!hasSrc) {
+        stopPlaybackAdvanceWatcher();
+        if (eq) eq.classList.remove('animating', 'loading');
+        return;
+      }
+      if (isActivelyLoadingForPlayback()) {
+        if (eq) {
+          eq.classList.remove('animating');
+          eq.classList.add('loading');
+        }
+        if (sheikhEl) {
+          sheikhEl.textContent = item ? `${item.sheikh} — جاري تجهيز الصوت..` : 'جاري تجهيز الصوت..';
+        }
+        if (!audioEl.paused && !audioEl.ended) startPlaybackAdvanceWatcher();
+        return;
+      }
+      if (audioEl.paused || audioEl.ended) {
+        stopPlaybackAdvanceWatcher();
+        if (eq) eq.classList.remove('animating', 'loading');
+        if (sheikhEl && item) sheikhEl.textContent = item.sheikh;
+        return;
+      }
+      if (isSoundActuallyPlayingNow()) {
+        stopPlaybackAdvanceWatcher();
+        isAudioPreparing = false;
+        hasAudioPrepared = true;
+        if (sheikhEl && item) sheikhEl.textContent = item.sheikh;
+        const playBtn = document.getElementById('playPauseBtn');
+        if (playBtn) playBtn.textContent = '⏸';
+        if (eq) {
+          eq.classList.remove('loading');
+          eq.classList.add('animating');
+        }
+        return;
+      }
+      // طالما الصوت لم يظهر فعلياً بعد (تحميل/تخزين مؤقت/تمرير قبل صدور الصوت) تبقى الحركة القديمة الهادئة للتحميل فقط ولا تعمل موجات الصوت
+      if (sheikhEl && item) sheikhEl.textContent = item.sheikh;
+      if (eq) {
+        eq.classList.remove('animating');
+        eq.classList.add('loading');
+      }
+      startPlaybackAdvanceWatcher();
+    }
+
+   function keepAudioPreparingUI() {
+      syncPlaybackEqState();
+    }
+
+   function finishAudioPreparing(triggerSharedPulse = false) {
+      if (sharedSuspendTimer) {
+        clearTimeout(sharedSuspendTimer);
+        sharedSuspendTimer = null;
+      }
+      // لا يُغلق نص «جاري تجهيز الصوت..» أو حركة التحميل إلا عند جاهزية الخطبة فعلياً للتشغيل
+      if (!audioEl.getAttribute('src') || currentIndex === -1) return;
+      if (activeAudioSeq !== sharedLoadSeq) return;
+      if (!hasAudioPrepared && (audioEl.seeking || audioEl.readyState < 3)) return;
+      const wasPreparing = isAudioPreparing;
+      isAudioPreparing = false;
+      hasAudioPrepared = true;
+      syncPlaybackEqState();
+      if (wasPreparing && triggerSharedPulse && isSharedLectureLoad && audioEl.paused) {
         showSharedPulse();
         showToast('🎧 الخطبة جاهزة — اضغط زر التشغيل ▶ للبدء');
       }
+    }
+
+   audioEl.addEventListener('play', () => {
+      if (!audioEl.getAttribute('src') || currentIndex === -1 || activeAudioSeq !== sharedLoadSeq) return;
+      if (isSharedLectureLoad) userStartedSharedPlay = true;
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = audioEl.currentTime || 0;
+      if (!hasAudioPrepared && audioEl.readyState < 3) {
+        isAudioPreparing = true;
+      }
+      syncPlaybackEqState();
+    });
+
+   audioEl.addEventListener('playing', () => {
+      if (!audioEl.getAttribute('src') || currentIndex === -1 || activeAudioSeq !== sharedLoadSeq) return;
+      if (sharedSuspendTimer) {
+        clearTimeout(sharedSuspendTimer);
+        sharedSuspendTimer = null;
+      }
+      if (internalPauseTimer) {
+        clearTimeout(internalPauseTimer);
+        internalPauseTimer = null;
+      }
+      internalPauseIgnore = false;
+      if (audioEl.paused || audioEl.ended) {
+        hasPlaybackAdvanced = false;
+        syncIdleEqUI();
+        return;
+      }
+      if (audioEl.readyState >= 3 && !audioEl.seeking) {
+        isAudioPreparing = false;
+        hasAudioPrepared = true;
+        clearSharedPulse();
+        document.getElementById('playPauseBtn').textContent = '⏸';
+        syncPlayingCardStates();
+      }
+      syncPlaybackEqState();
+    });
+
+    // إزالة «جاري تجهيز الصوت..» وحركة التحميل فقط عند جاهزية الصوت وبدء ظهوره فعلياً، وإظهار التركيز حول زر التشغيل للروابط المشاركة
+    audioEl.addEventListener('canplay', () => {
+      finishAudioPreparing(true);
+    });
+    audioEl.addEventListener('canplaythrough', () => {
+      finishAudioPreparing(true);
+    });
+
+    audioEl.addEventListener('progress', () => {
+      if (sharedSuspendTimer) {
+        clearTimeout(sharedSuspendTimer);
+        sharedSuspendTimer = null;
+      }
+      syncPlaybackEqState();
+    });
+
+    audioEl.addEventListener('suspend', () => {
+      syncPlaybackEqState();
     });
 
     audioEl.addEventListener('loadstart', () => {
-      document.getElementById('eqBars').classList.remove('animating');
-      document.getElementById('eqBars').classList.add('loading');
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = audioEl.currentTime || 0;
+      syncPlaybackEqState();
     });
 
     audioEl.addEventListener('waiting', () => {
-      document.getElementById('eqBars').classList.remove('animating');
-      document.getElementById('eqBars').classList.add('loading');
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = audioEl.currentTime || 0;
+      syncPlaybackEqState();
     });
 
     audioEl.addEventListener('stalled', () => {
-      if (audioEl.paused) {
-        document.getElementById('eqBars').classList.remove('animating', 'loading');
-      } else if (audioEl.readyState < 3) {
-        document.getElementById('eqBars').classList.remove('animating');
-        document.getElementById('eqBars').classList.add('loading');
-      }
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = audioEl.currentTime || 0;
+      syncPlaybackEqState();
     });
 
     audioEl.addEventListener('seeking', () => {
-      if (audioEl.paused) {
-        document.getElementById('eqBars').classList.remove('animating', 'loading');
-      } else if (audioEl.readyState < 3) {
-        document.getElementById('eqBars').classList.remove('animating');
-        document.getElementById('eqBars').classList.add('loading');
+      if (!audioEl.getAttribute('src') || currentIndex === -1 || activeAudioSeq !== sharedLoadSeq) return;
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = audioEl.currentTime || 0;
+      syncPlaybackEqState();
+    });
+
+    audioEl.addEventListener('seeked', () => {
+      if (!audioEl.getAttribute('src') || currentIndex === -1 || activeAudioSeq !== sharedLoadSeq) return;
+      if (audioEl.readyState < 3 || audioEl.currentTime <= playbackBaselineTime) {
+        hasPlaybackAdvanced = false;
+        playbackBaselineTime = audioEl.currentTime || 0;
       }
+      if (!hasAudioPrepared && !isActivelyLoadingForPlayback() && audioEl.readyState >= 3 && !audioEl.seeking) {
+        finishAudioPreparing(true);
+        return;
+      }
+      syncPlaybackEqState();
     });
 
     audioEl.addEventListener('emptied', () => {
-      document.getElementById('eqBars').classList.remove('animating', 'loading');
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = 0;
+      syncPlaybackEqState();
+    });
+
+    audioEl.addEventListener('abort', () => {
+      hasPlaybackAdvanced = false;
+      syncPlaybackEqState();
     });
 
     audioEl.addEventListener('pause', () => {
+      hasPlaybackAdvanced = false;
+      stopPlaybackAdvanceWatcher();
       document.getElementById('playPauseBtn').textContent = '▶';
-      document.getElementById('eqBars').classList.remove('animating', 'loading');
-      const item = currentQueue[currentIndex];
-      if (item) document.getElementById('dockSheikh').textContent = item.sheikh;
+      document.getElementById('eqBars').classList.remove('animating');
+      if (internalPauseIgnore) {
+        internalPauseIgnore = false;
+        if (internalPauseTimer) {
+          clearTimeout(internalPauseTimer);
+          internalPauseTimer = null;
+        }
+        syncPlaybackEqState();
+        syncPlayingCardStates();
+        return;
+      }
+      if (isSharedLectureLoad && isAudioPreparing && !userStartedSharedPlay && currentIndex !== -1 && audioEl.getAttribute('src')) {
+        syncPlaybackEqState();
+        syncPlayingCardStates();
+        return;
+      }
+      isAudioPreparing = false;
+      syncIdleEqUI();
       syncPlayingCardStates();
     });
 
@@ -5645,16 +6007,7 @@
         seek.value = 0;
       }
       document.getElementById('curTime').textContent = formatTime(audioEl.currentTime);
-
-      if (audioEl.paused || audioEl.ended) {
-        document.getElementById('eqBars').classList.remove('animating', 'loading');
-      } else if (audioEl.readyState < 3) {
-        document.getElementById('eqBars').classList.remove('animating');
-        document.getElementById('eqBars').classList.add('loading');
-      } else if (audioEl.currentTime > 0) {
-        document.getElementById('eqBars').classList.remove('loading');
-        document.getElementById('eqBars').classList.add('animating');
-      }
+      syncPlaybackEqState();
     });
 
     function handleActualAudioDuration() {
@@ -5670,13 +6023,32 @@ audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
     audioEl.addEventListener('durationchange', handleActualAudioDuration);
 
     audioEl.addEventListener('ended', () => {
+      hasAudioPrepared = false;
+      isAudioPreparing = false;
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = 0;
+      stopPlaybackAdvanceWatcher();
+      internalPauseIgnore = false;
+      if (internalPauseTimer) {
+        clearTimeout(internalPauseTimer);
+        internalPauseTimer = null;
+      }
       document.getElementById('eqBars').classList.remove('animating', 'loading');
     });
     audioEl.addEventListener('ended', playNext);
    audioEl.addEventListener('error', () => {
+      if (!audioEl.getAttribute('src') || currentIndex === -1 || activeAudioSeq !== sharedLoadSeq) return;
+      if (!audioEl.error) return;
+      hasAudioPrepared = false;
+      isAudioPreparing = false;
+      hasPlaybackAdvanced = false;
+      playbackBaselineTime = 0;
+      stopPlaybackAdvanceWatcher();
+      clearSharedPulse();
       document.getElementById('playPauseBtn').textContent = '▶';
       document.getElementById('eqBars').classList.remove('animating', 'loading');
-      if (!audioEl.getAttribute('src') || currentIndex === -1) return;
+      const item = currentQueue[currentIndex];
+      if (item) document.getElementById('dockSheikh').textContent = item.sheikh;
       showToast('تعذر الاتصال بهذا الملف الصوتي — جرب المقطع التالي');
     });
 
@@ -7564,12 +7936,32 @@ if (booksGridObserver) {
     // فتح الخطبة تلقائياً إذا كان الرابط يحتوي على معرفها
     let sharedPulseActive = false;
     let isSharedLectureLoad = false;
+    let isAudioPreparing = false;
+    let hasAudioPrepared = false;
+    let hasPlaybackAdvanced = false;
+    let playbackBaselineTime = 0;
+    let playbackAdvanceTimer = null;
+    let internalPauseIgnore = false;
+    let internalPauseTimer = null;
+    let userStartedSharedPlay = false;
+    let sharedPulseClickHandler = null;
+    let sharedSuspendTimer = null;
+    let sharedLoadSeq = 0;
+    let activeAudioSeq = 0;
 
     function clearSharedPulse() {
+      if (sharedSuspendTimer) {
+        clearTimeout(sharedSuspendTimer);
+        sharedSuspendTimer = null;
+      }
       const playBtn = document.getElementById('playPauseBtn');
       if (playBtn) {
         playBtn.style.animation = '';
         playBtn.style.boxShadow = '';
+        if (sharedPulseClickHandler) {
+          playBtn.removeEventListener('click', sharedPulseClickHandler);
+          sharedPulseClickHandler = null;
+        }
       }
       sharedPulseActive = false;
       isSharedLectureLoad = false;
@@ -7582,11 +7974,10 @@ if (booksGridObserver) {
       sharedPulseActive = true;
       playBtn.style.animation = 'pulse 1.2s ease-in-out infinite';
       playBtn.style.boxShadow = '0 0 0 4px rgba(198,150,54,0.5)';
-      const clearOnce = () => {
+      sharedPulseClickHandler = () => {
         clearSharedPulse();
-        playBtn.removeEventListener('click', clearOnce);
       };
-      playBtn.addEventListener('click', clearOnce);
+      playBtn.addEventListener('click', sharedPulseClickHandler);
     }
 
     function handleSharedLecture() {
@@ -7599,25 +7990,39 @@ if (booksGridObserver) {
           if (typeof lectures === 'undefined' || !Array.isArray(lectures)) return false;
           const item = lectures.find(l => l.id === sermonId);
           if (item) {
-            isSharedLectureLoad = true;
-            playLecture(sermonId);
-            // التأثير سيظهر فور انتهاء التجهيز عبر حدث canplay
+            playLecture(sermonId, false, true);
+            // يظهر التركيز حول زر التشغيل فور انتهاء تجهيز الصوت عبر canplay
             return true;
           }
           return false;
         };
 
         if (!tryPlay()) {
-          let attempts = 0;
+          // ننتظر حتى يتوفر عنصر الخطبة في الفهرس ليظهر المشغل مباشرة باسم الخطبة والشيخ وحالة التجهيز كما كان
+          let idleAfterSync = 0;
+          const mySeq = sharedLoadSeq;
           const interval = setInterval(() => {
-            attempts++;
-            if (tryPlay() || attempts >= 30) {
+            if (mySeq !== sharedLoadSeq) {
               clearInterval(interval);
-              if (attempts >= 30 && !lectures.find(l => l.id === sermonId)) {
-                showToast('لم يُعثر على الخطبة بعد — قد تكون قيد التحميل أو غير متوفرة');
-              }
+              return;
             }
-          }, 800);
+            if (tryPlay()) {
+              clearInterval(interval);
+              return;
+            }
+            const stillSyncing = (typeof syncInProgress !== 'undefined' && syncInProgress)
+              || (typeof catalogReady !== 'undefined' && !catalogReady)
+              || (typeof archiveCollections !== 'undefined' && typeof syncedCollections !== 'undefined' && archiveCollections.some(c => !syncedCollections.has(c.id)));
+            if (stillSyncing) {
+              idleAfterSync = 0;
+              return;
+            }
+            idleAfterSync++;
+            if (idleAfterSync >= 20 && mySeq === sharedLoadSeq && !lectures.find(l => l.id === sermonId)) {
+              clearInterval(interval);
+              showToast('لم يُعثر على الخطبة بعد — قد تكون غير متوفرة');
+            }
+          }, 250);
         }
       } catch (e) {
         console.warn('Shared lecture handler error', e);
@@ -7632,7 +8037,17 @@ if (booksGridObserver) {
     initUnifiedFavoritesEngine();
     updateHijriDate();
     renderSheikhsOnce();
-    renderLectures();
+    // لا نعرض الصوتيات المبدئية، ننتظر تحميل الفهرس الحقيقي أولاً
+    const cardsGrid = document.getElementById('cardsGrid');
+    if (cardsGrid) {
+      cardsGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 20px; background:var(--surface); border-radius:16px; border:1px solid var(--border);">
+        <div style="font-size:1.15rem; font-weight:800; margin-bottom:10px; color:var(--primary);">⏳ جاري تحميل المكتبة الصوتية...</div>
+        <div style="color:var(--text-muted); font-size:0.92rem;">يرجى الانتظار لحظة حتى تكتمل تهيئة الفهرس الكامل</div>
+      </div>`;
+    }
+    document.getElementById('resultsCounter').textContent = 'جاري تحميل الفهرس الصوتي الكامل...';
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    if (loadMoreBtn) loadMoreBtn.style.display = 'none';
     renderBooks();
     renderStories();
     renderFiqhTabs();
@@ -7645,8 +8060,8 @@ if (booksGridObserver) {
     document.getElementById('statSheikhs').textContent = sheikhs.length;
     resolveAllBookMetadata();
     syncArchiveCollectionsSilently();
-    // محاولة فتح الخطبة المشاركة إن وُجدت في الرابط
-    setTimeout(handleSharedLecture, 600);
+    // محاولة فتح الخطبة المشاركة إن وُجدت في الرابط فوراً
+    handleSharedLecture();
   </script>
 
 
@@ -7677,9 +8092,11 @@ if (booksGridObserver) {
   #playerDock .dock-right {
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
     gap: 6px !important;
-    flex-shrink: 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 
   #playerDock.dock-is-rtl .dock-right {
@@ -7757,10 +8174,13 @@ if (booksGridObserver) {
       margin: 0 !important;
     }
 
+    #playerDock .dock-right {
+      gap: 5px !important;
+    }
     .btn-relax-launch {
       margin: 0 !important;
-      padding: 4px 8px !important;
-      font-size: 0.68rem !important;
+      padding: 4px 7px !important;
+      font-size: 0.67rem !important;
       line-height: 1.1 !important;
       min-height: 27px !important;
       height: 27px !important;
@@ -7769,10 +8189,10 @@ if (booksGridObserver) {
     #playerDock .dock-right .dock-btn:not(.btn-relax-launch):not(.relax-existing-close-btn),
     #playerDock .dock-right #dockDownloadBtn {
       margin: 0 !important;
-      padding: 4px 7px !important;
+      padding: 4px 6px !important;
       min-width: 27px !important;
       height: 27px !important;
-      font-size: 0.74rem !important;
+      font-size: 0.7rem !important;
       line-height: 1.1 !important;
     }
     #playerDock .relax-existing-close-btn {
@@ -8043,6 +8463,8 @@ if (booksGridObserver) {
     // 1. حقن زر التأمل بجوار زر التحميل وتحديد زر X الموجود مسبقاً مرة واحدة بدون إجهاد للمتصفح
     let dockReady = false;
     let initAttempts = 0;
+    let audioBound = false;
+    let titleObserver = null;
 
     function injectDockEnhancements() {
       const playerDock = document.getElementById('playerDock');
@@ -8103,7 +8525,13 @@ if (booksGridObserver) {
       return dockReady;
     }
 
+    injectDockEnhancements();
+    bindAudioSync();
     const checkTimer = setInterval(() => {
+      if (dockReady && audioBound) {
+        clearInterval(checkTimer);
+        return;
+      }
       initAttempts++;
       injectDockEnhancements();
       bindAudioSync();
@@ -8164,8 +8592,6 @@ if (booksGridObserver) {
     };
 
     // 3. مزامنة كاملة للصوت والعنوان واسم الشيخ (تعمل فقط والنافذة مفتوحة)
-    let audioBound = false;
-    let titleObserver = null;
 
     function syncSceneAudioInfo() {
       const audio = document.getElementById('mainAudio');
@@ -8840,5 +9266,6 @@ if (booksGridObserver) {
 </script>
 <!-- ========================================================================= -->
 <!-- نهاية كود مشهد التأمل المرئي الواقعي الفائق                                 -->
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

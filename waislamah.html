@@ -4935,10 +4935,16 @@
     const CARD_AUDIO_PREPARING_HTML = '<span>جاري التجهيز</span>';
     const CARD_AUDIO_PAUSED_HTML = '<span>تم الإيقاف</span>';
     let isCurrentLecturePaused = false;
+    function isDockShowingPreparingText() {
+      const dock = document.getElementById('playerDock');
+      const sheikhEl = document.getElementById('dockSheikh');
+      if (!dock || !dock.classList.contains('visible') || !sheikhEl) return false;
+      return (sheikhEl.textContent || '').includes('جاري تجهيز الصوت');
+    }
     function getCardAudioBtnHtml(isSelected) {
       if (!isSelected) return CARD_AUDIO_IDLE_HTML;
       if (isMainPlayerShowingPlaying()) return CARD_AUDIO_PLAYING_HTML;
-      if (typeof isActivelyLoadingForPlayback === 'function' && isActivelyLoadingForPlayback()) {
+      if (typeof isActivelyLoadingForPlayback === 'function' && isActivelyLoadingForPlayback() && isDockShowingPreparingText()) {
         return CARD_AUDIO_PREPARING_HTML;
       }
       if (isCurrentLecturePaused) return CARD_AUDIO_PAUSED_HTML;
@@ -5878,6 +5884,7 @@
       }
       // طالما الصوت لم يظهر فعلياً بعد (تحميل/تخزين مؤقت/تمرير قبل صدور الصوت) تبقى الحركة القديمة الهادئة للتحميل فقط ولا تعمل موجات الصوت
       if (sheikhEl && item) sheikhEl.textContent = item.sheikh;
+      syncPlayingCardStates();
       if (eq) {
         eq.classList.remove('animating');
         eq.classList.add('loading');
@@ -6093,11 +6100,11 @@ audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
       playbackBaselineTime = 0;
       stopPlaybackAdvanceWatcher();
       clearSharedPulse();
+      const item = currentQueue[currentIndex];
+      if (item) document.getElementById('dockSheikh').textContent = item.sheikh;
       setPlayerBtnState(document.getElementById('playPauseBtn'), false);
       syncPlayingCardStates();
       document.getElementById('eqBars').classList.remove('animating', 'loading');
-      const item = currentQueue[currentIndex];
-      if (item) document.getElementById('dockSheikh').textContent = item.sheikh;
       showToast('تعذر الاتصال بهذا الملف الصوتي — جرب المقطع التالي');
     });
 

@@ -4939,8 +4939,26 @@
       const dock = document.getElementById('playerDock');
       const sheikhEl = document.getElementById('dockSheikh');
       if (!dock || !dock.classList.contains('visible') || !sheikhEl) return false;
+      if (typeof getComputedStyle === 'function' && getComputedStyle(dock).display === 'none') return false;
       return (sheikhEl.textContent || '').includes('جاري تجهيز الصوت');
     }
+    (function initDockPreparingObserver() {
+      if (typeof MutationObserver !== 'function') return;
+      const dock = document.getElementById('playerDock');
+      const sheikhEl = document.getElementById('dockSheikh');
+      if (!dock && !sheikhEl) return;
+      let lastPreparing = isDockShowingPreparingText();
+      const onDockMutate = () => {
+        const curPreparing = isDockShowingPreparingText();
+        if (curPreparing !== lastPreparing) {
+          lastPreparing = curPreparing;
+          if (typeof syncPlayingCardStates === 'function') syncPlayingCardStates();
+        }
+      };
+      const obs = new MutationObserver(onDockMutate);
+      if (dock) obs.observe(dock, { attributes: true, attributeFilter: ['class', 'style'] });
+      if (sheikhEl) obs.observe(sheikhEl, { childList: true, characterData: true, subtree: true });
+    })();
     function getCardAudioBtnHtml(isSelected) {
       if (!isSelected) return CARD_AUDIO_IDLE_HTML;
       if (isMainPlayerShowingPlaying()) return CARD_AUDIO_PLAYING_HTML;
@@ -5675,7 +5693,7 @@
           syncIdleEqUI();
           return;
         } else {
-          if (isActivelyLoadingForPlayback() || (isAudioPreparing && audioEl.readyState < 3)) {
+          if ((isActivelyLoadingForPlayback() || (isAudioPreparing && audioEl.readyState < 3)) && isDockShowingPreparingText()) {
             if (isSharedLectureLoad) userStartedSharedPlay = true;
             syncPlayingCardStates();
             return;
@@ -5837,6 +5855,7 @@
       if (sheikhEl && item) {
         sheikhEl.textContent = item.sheikh;
       }
+      if (typeof syncPlayingCardStates === 'function') syncPlayingCardStates();
     }
 
    function syncPlaybackEqState() {
@@ -5876,6 +5895,7 @@
         if (sheikhEl && item) sheikhEl.textContent = item.sheikh;
         const playBtn = document.getElementById('playPauseBtn');
         if (playBtn) setPlayerBtnState(playBtn, true);
+        syncPlayingCardStates();
         if (eq) {
           eq.classList.remove('loading');
           eq.classList.add('animating');

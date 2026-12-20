@@ -4933,12 +4933,15 @@
     const CARD_AUDIO_IDLE_HTML = '🎧 <span>استماع<span class="audio-now-word"> الآن</span></span>';
     const CARD_AUDIO_PLAYING_HTML = '<span>قيد التشغيل</span>';
     const CARD_AUDIO_PREPARING_HTML = '<span>جاري التجهيز</span>';
+    const CARD_AUDIO_PAUSED_HTML = '<span>تم الإيقاف</span>';
+    let isCurrentLecturePaused = false;
     function getCardAudioBtnHtml(isSelected) {
       if (!isSelected) return CARD_AUDIO_IDLE_HTML;
       if (isMainPlayerShowingPlaying()) return CARD_AUDIO_PLAYING_HTML;
       if (typeof isActivelyLoadingForPlayback === 'function' && isActivelyLoadingForPlayback()) {
         return CARD_AUDIO_PREPARING_HTML;
       }
+      if (isCurrentLecturePaused) return CARD_AUDIO_PAUSED_HTML;
       return CARD_AUDIO_IDLE_HTML;
     }
     function isMainPlayerShowingPlaying() {
@@ -5533,6 +5536,7 @@
       // تصفير شريط الصوت وإظهار مثلث التشغيل ▶ طالما لم يعمل الصوت فعلياً
       hasAudioPrepared = false;
       isAudioPreparing = true;
+      isCurrentLecturePaused = false;
       hasPlaybackAdvanced = false;
       playbackBaselineTime = 0;
       stopPlaybackAdvanceWatcher();
@@ -5606,6 +5610,7 @@
           internalPauseTimer = null;
         }
         if (isSharedLectureLoad) userStartedSharedPlay = true;
+        isCurrentLecturePaused = false;
         hasPlaybackAdvanced = false;
         playbackBaselineTime = audioEl.currentTime || 0;
         if (!hasAudioPrepared && audioEl.readyState < 3) {
@@ -5629,6 +5634,7 @@
         });
       } else {
         isAudioPreparing = false;
+        isCurrentLecturePaused = true;
         hasPlaybackAdvanced = false;
         stopPlaybackAdvanceWatcher();
         internalPauseIgnore = false;
@@ -5643,13 +5649,26 @@
       }
     }
 
-    // التعامل مع زر الاستماع في البطاقة: إغلاق المشغل وإلغاء التركيز إذا كانت قيد التشغيل، وإلا تشغيل
+    // التعامل مع زر الاستماع في البطاقة: إيقاف مؤقت أو استئناف لنفس الخطبة دون إغلاق المشغل، وإلا تشغيل
     function handleCardAudioClick(id) {
       const currentItem = (typeof currentQueue !== 'undefined' && currentIndex >= 0) ? currentQueue[currentIndex] : null;
       if (currentItem && currentItem.id === id && audioEl.getAttribute('src')) {
         if (isMainPlayerShowingPlaying()) {
-          // قيد التشغيل → إلغاء فتح الصوت وإغلاق المشغل والتركيز على البطاقة
-          closeDock();
+          // قيد التشغيل → إيقاف مؤقت للصوت فقط مع بقاء المشغل والتركيز على البطاقة
+          isAudioPreparing = false;
+          isCurrentLecturePaused = true;
+          hasPlaybackAdvanced = false;
+          stopPlaybackAdvanceWatcher();
+          internalPauseIgnore = false;
+          if (internalPauseTimer) {
+            clearTimeout(internalPauseTimer);
+            internalPauseTimer = null;
+          }
+          clearSharedPulse();
+          audioEl.pause();
+          setPlayerBtnState(document.getElementById('playPauseBtn'), false);
+          syncIdleEqUI();
+          syncPlayingCardStates();
           return;
         } else {
           if (isActivelyLoadingForPlayback() || (isAudioPreparing && audioEl.readyState < 3)) {
@@ -5665,6 +5684,7 @@
             internalPauseTimer = null;
           }
           if (isSharedLectureLoad) userStartedSharedPlay = true;
+          isCurrentLecturePaused = false;
           hasPlaybackAdvanced = false;
           playbackBaselineTime = audioEl.currentTime || 0;
           if (!hasAudioPrepared && audioEl.readyState < 3) {
@@ -5723,6 +5743,7 @@
       activeAudioSeq = sharedLoadSeq;
       hasAudioPrepared = false;
       isAudioPreparing = false;
+      isCurrentLecturePaused = false;
       hasPlaybackAdvanced = false;
       playbackBaselineTime = 0;
       stopPlaybackAdvanceWatcher();
@@ -5892,6 +5913,7 @@
    audioEl.addEventListener('play', () => {
       if (!audioEl.getAttribute('src') || currentIndex === -1 || activeAudioSeq !== sharedLoadSeq) return;
       if (isSharedLectureLoad) userStartedSharedPlay = true;
+      isCurrentLecturePaused = false;
       hasPlaybackAdvanced = false;
       playbackBaselineTime = audioEl.currentTime || 0;
       if (!hasAudioPrepared && audioEl.readyState < 3) {
@@ -5918,6 +5940,7 @@
       }
       if (audioEl.readyState >= 3 && !audioEl.seeking) {
         isAudioPreparing = false;
+        isCurrentLecturePaused = false;
         hasAudioPrepared = true;
         clearSharedPulse();
         setPlayerBtnState(document.getElementById('playPauseBtn'), true);
@@ -6016,6 +6039,9 @@
         return;
       }
       isAudioPreparing = false;
+      if (currentIndex !== -1 && audioEl.getAttribute('src') && !audioEl.ended) {
+        isCurrentLecturePaused = true;
+      }
       syncIdleEqUI();
       syncPlayingCardStates();
     });
@@ -6048,6 +6074,7 @@ audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
     audioEl.addEventListener('ended', () => {
       hasAudioPrepared = false;
       isAudioPreparing = false;
+      isCurrentLecturePaused = false;
       hasPlaybackAdvanced = false;
       playbackBaselineTime = 0;
       stopPlaybackAdvanceWatcher();
@@ -6064,6 +6091,7 @@ audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
       if (!audioEl.error) return;
       hasAudioPrepared = false;
       isAudioPreparing = false;
+      isCurrentLecturePaused = false;
       hasPlaybackAdvanced = false;
       playbackBaselineTime = 0;
       stopPlaybackAdvanceWatcher();

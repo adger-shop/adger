@@ -950,6 +950,12 @@
       width: 40px; height: 40px; border-radius: 50%; background: var(--gold);
       color: #062920; font-size: 1.02rem; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
     }
+    .player-glyph {
+      width: 1.05em; height: 1.05em; display: block; pointer-events: none;
+    }
+    .card-pause-glyph {
+      width: 0.95em; height: 0.95em; display: inline-block; flex-shrink: 0; pointer-events: none;
+    }
     .dock-btn {
       background: rgba(255, 255, 255, 0.12); color: #fff;
       padding: 6px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
@@ -1298,18 +1304,8 @@
         text-overflow: ellipsis;
       }
       /* إزالة كلمة "الآن" في الشاشات الصغيرة حتى لا ينضغط النص بجانب زر التحميل */
-      .card-actions .act-audio {
-        font-size: 0;
-      }
-      .card-actions .act-audio::before {
-        content: "🎧 استماع";
-        font-size: 0.78rem;
-        font-weight: 700;
-        font-family: 'Cairo', sans-serif;
-        white-space: nowrap;
-      }
-      .lecture-card.playing .card-actions .act-audio::before {
-        content: "⏸ إيقاف";
+      .card-actions .act-audio .audio-now-word {
+        display: none;
       }
       .card-actions .act-icon {
         grid-column: 1 / -1;
@@ -1379,7 +1375,7 @@
       .card-actions .act-dl {
         font-size: 0.73rem;
       }
-      .card-actions .act-audio::before {
+      .card-actions .act-audio {
         font-size: 0.73rem;
       }
       .card-actions .act-icon {
@@ -1820,7 +1816,7 @@
       <div class="dock-center">
         <div class="dock-transport">
           <button class="dock-btn" onclick="playPrev()" title="السابق">⏮</button>
-          <button class="play-circle" id="playPauseBtn" onclick="togglePlayPause()">▶</button>
+          <button class="play-circle" id="playPauseBtn" data-state="play" aria-label="تشغيل" onclick="togglePlayPause()"><svg class="player-glyph player-glyph-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" fill="currentColor"/></svg></button>
           <button class="dock-btn" onclick="playNext()" title="التالي">⏭</button>
           <button class="dock-btn" id="speedBtn" onclick="cycleSpeed()" title="سرعة الصوت">١×</button>
         </div>
@@ -4935,6 +4931,32 @@
 
     let isManualChapterScroll = false;
     const audioEl = document.getElementById('mainAudio');
+    const PLAYER_PLAY_SVG = '<svg class="player-glyph player-glyph-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" fill="currentColor"/></svg>';
+    const PLAYER_PAUSE_SVG = '<svg class="player-glyph player-glyph-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2" fill="currentColor"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2" fill="currentColor"/></svg>';
+    const CARD_PAUSE_SVG = '<svg class="card-pause-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2" fill="currentColor"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2" fill="currentColor"/></svg>';
+    const CARD_AUDIO_IDLE_HTML = '🎧 <span>استماع<span class="audio-now-word"> الآن</span></span>';
+    const CARD_AUDIO_PLAYING_HTML = CARD_PAUSE_SVG + '<span>إيقاف</span>';
+    function isMainPlayerShowingPlaying() {
+      const mainBtn = document.getElementById('playPauseBtn');
+      return Boolean(mainBtn && mainBtn.dataset.state === 'pause');
+    }
+    window.isMainPlayerShowingPlaying = isMainPlayerShowingPlaying;
+    function setPlayerBtnState(btn, isPlaying) {
+      if (!btn) return;
+      const nextState = isPlaying ? 'pause' : 'play';
+      const changed = btn.dataset.state !== nextState || !btn.querySelector('svg.player-glyph');
+      if (changed) {
+        btn.dataset.state = nextState;
+        btn.setAttribute('aria-label', isPlaying ? 'إيقاف مؤقت' : 'تشغيل');
+        btn.innerHTML = isPlaying ? PLAYER_PAUSE_SVG : PLAYER_PLAY_SVG;
+      }
+      if (btn.id === 'playPauseBtn') {
+        const relaxBtn = document.getElementById('relaxPlayPauseBtn');
+        if (relaxBtn) setPlayerBtnState(relaxBtn, isPlaying);
+        if (changed && typeof syncPlayingCardStates === 'function') syncPlayingCardStates();
+      }
+    }
+    window.setPlayerBtnState = setPlayerBtnState;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -5373,7 +5395,7 @@
             <div class="card-sheikh">🎙️ ${item.sheikh}</div>
             <h3 class="card-title">${item.title}</h3>
             <div class="card-actions">
-              <button class="act-btn act-audio" onclick="handleCardAudioClick('${item.id}')">${isPlaying ? '🔊 قيد التشغيل' : '🎧 استماع الآن'}</button>
+              <button class="act-btn act-audio" onclick="handleCardAudioClick('${item.id}')">${(isPlaying && isMainPlayerShowingPlaying()) ? CARD_AUDIO_PLAYING_HTML : CARD_AUDIO_IDLE_HTML}</button>
               <button class="act-btn act-dl" onclick="downloadAudioFile('${item.id}', this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل</button>
               <button class="act-btn act-icon ${isFav ? 'fav-active' : ''}" data-fav-id="${item.id}" aria-pressed="${isFav ? 'true' : 'false'}" title="${isFav ? 'إزالة من المفضلة' : 'أضف للمفضلة'}" onclick="toggleFav('${item.id}')">♥</button>
             </div>
@@ -5391,7 +5413,7 @@
       const currentId = (typeof currentQueue !== 'undefined' && currentIndex >= 0 && currentQueue[currentIndex])
         ? currentQueue[currentIndex].id
         : '';
-      const isActuallyPlaying = Boolean(currentId) && audioEl && !audioEl.paused && audioEl.src;
+      const isActuallyPlaying = Boolean(currentId) && isMainPlayerShowingPlaying();
 
       document.querySelectorAll('#cardsGrid .lecture-card[data-lecture-id]').forEach(card => {
         const cid = card.getAttribute('data-lecture-id');
@@ -5400,7 +5422,8 @@
         card.classList.toggle('playing', isSelected);
         const playBtn = card.querySelector('.act-audio');
         if (playBtn) {
-          playBtn.textContent = (isSelected && isActuallyPlaying) ? '⏸ إيقاف' : '🎧 استماع الآن';
+          const nextHtml = (isSelected && isActuallyPlaying) ? CARD_AUDIO_PLAYING_HTML : CARD_AUDIO_IDLE_HTML;
+          if (playBtn.innerHTML !== nextHtml) playBtn.innerHTML = nextHtml;
         }
       });
     }
@@ -5520,7 +5543,7 @@
           internalPauseTimer = null;
         }, 300);
       }
-      document.getElementById('playPauseBtn').textContent = '▶';
+      setPlayerBtnState(document.getElementById('playPauseBtn'), false);
       document.getElementById('eqBars').classList.remove('animating');
       document.getElementById('seekBar').value = 0;
       document.getElementById('curTime').textContent = '00:00';
@@ -5545,7 +5568,7 @@
         audioEl.play().catch((err) => {
           if (mySeq !== sharedLoadSeq) return;
           if (err && err.name === 'AbortError') return;
-          document.getElementById('playPauseBtn').textContent = '▶';
+          setPlayerBtnState(document.getElementById('playPauseBtn'), false);
           document.getElementById('eqBars').classList.remove('animating');
           if (!isAudioPreparing || currentIndex === -1 || !audioEl.getAttribute('src')) {
             syncIdleEqUI();
@@ -5563,7 +5586,7 @@
 
     function togglePlayPause() {
       const playBtn = document.getElementById('playPauseBtn');
-      const showsClosed = audioEl.paused || (playBtn && playBtn.textContent.trim() === '▶');
+      const showsClosed = audioEl.paused || (playBtn && playBtn.dataset.state === 'play');
       // طالما يتم استدعاء الصوت فعلياً وزر المشغل الرئيسي يظهر مغلقاً (▶) لا يحدث أي تغيير عند النقر عليه
       if (isAudioPreparing && audioEl.readyState < 3 && showsClosed) return;
       if (!audioEl.getAttribute('src') || currentIndex === -1) return;
@@ -5619,7 +5642,7 @@
     function handleCardAudioClick(id) {
       const currentItem = (typeof currentQueue !== 'undefined' && currentIndex >= 0) ? currentQueue[currentIndex] : null;
       if (currentItem && currentItem.id === id && audioEl.getAttribute('src')) {
-        if (!audioEl.paused) {
+        if (isMainPlayerShowingPlaying()) {
           // قيد التشغيل → أوقف
           isAudioPreparing = false;
           hasPlaybackAdvanced = false;
@@ -5631,7 +5654,7 @@
           }
           clearSharedPulse();
           audioEl.pause();
-          document.getElementById('playPauseBtn').textContent = '▶';
+          setPlayerBtnState(document.getElementById('playPauseBtn'), false);
           syncIdleEqUI();
           syncPlayingCardStates();
           return;
@@ -5720,7 +5743,7 @@
       audioEl.load();
       syncIdleEqUI();
       if (eq) eq.classList.remove('animating', 'loading');
-      document.getElementById('playPauseBtn').textContent = '▶';
+      setPlayerBtnState(document.getElementById('playPauseBtn'), false);
       document.getElementById('dockTitle').textContent = 'اختر خطبة للاستماع';
       document.getElementById('dockSheikh').textContent = 'منار الإسلام';
       document.getElementById('seekBar').value = 0;
@@ -5827,7 +5850,7 @@
         hasAudioPrepared = true;
         if (sheikhEl && item) sheikhEl.textContent = item.sheikh;
         const playBtn = document.getElementById('playPauseBtn');
-        if (playBtn) playBtn.textContent = '⏸';
+        if (playBtn) setPlayerBtnState(playBtn, true);
         if (eq) {
           eq.classList.remove('loading');
           eq.classList.add('animating');
@@ -5897,7 +5920,7 @@
         isAudioPreparing = false;
         hasAudioPrepared = true;
         clearSharedPulse();
-        document.getElementById('playPauseBtn').textContent = '⏸';
+        setPlayerBtnState(document.getElementById('playPauseBtn'), true);
         syncPlayingCardStates();
       }
       syncPlaybackEqState();
@@ -5975,7 +5998,7 @@
     audioEl.addEventListener('pause', () => {
       hasPlaybackAdvanced = false;
       stopPlaybackAdvanceWatcher();
-      document.getElementById('playPauseBtn').textContent = '▶';
+      setPlayerBtnState(document.getElementById('playPauseBtn'), false);
       document.getElementById('eqBars').classList.remove('animating');
       if (internalPauseIgnore) {
         internalPauseIgnore = false;
@@ -6045,7 +6068,7 @@ audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
       playbackBaselineTime = 0;
       stopPlaybackAdvanceWatcher();
       clearSharedPulse();
-      document.getElementById('playPauseBtn').textContent = '▶';
+      setPlayerBtnState(document.getElementById('playPauseBtn'), false);
       document.getElementById('eqBars').classList.remove('animating', 'loading');
       const item = currentQueue[currentIndex];
       if (item) document.getElementById('dockSheikh').textContent = item.sheikh;
@@ -8444,7 +8467,7 @@ if (booksGridObserver) {
         </div>
         <div class="relax-controls-row">
           <button class="dock-btn" onclick="window._relaxStepAudio('prev')" title="السابق">⏮</button>
-          <button class="relax-play-btn" id="relaxPlayPauseBtn" onclick="if(typeof togglePlayPause==='function') togglePlayPause()">▶</button>
+          <button class="relax-play-btn" id="relaxPlayPauseBtn" data-state="play" aria-label="تشغيل" onclick="if(typeof togglePlayPause==='function') togglePlayPause()"><svg class="player-glyph player-glyph-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" fill="currentColor"/></svg></button>
           <button class="dock-btn" onclick="window._relaxStepAudio('next')" title="التالي">⏭</button>
         </div>
       </div>
@@ -8608,7 +8631,7 @@ if (booksGridObserver) {
       if (dSheikh && rSheikh) rSheikh.textContent = dSheikh.textContent;
 
       if (audio) {
-        if (playBtn) playBtn.textContent = audio.paused ? '▶' : '⏸';
+        if (playBtn && typeof window.setPlayerBtnState === 'function') window.setPlayerBtnState(playBtn, typeof window.isMainPlayerShowingPlaying === 'function' ? window.isMainPlayerShowingPlaying() : !audio.paused);
         if (typeof formatTime === 'function') {
           if (curEl) curEl.textContent = formatTime(audio.currentTime || 0);
           if (durEl) {
@@ -8683,7 +8706,7 @@ if (booksGridObserver) {
         if (seekEl && isFinite(mainAudio.duration) && mainAudio.duration > 0) {
           seekEl.value = (mainAudio.currentTime / mainAudio.duration) * 100;
         }
-        if (playBtn) playBtn.textContent = mainAudio.paused ? '▶' : '⏸';
+        if (playBtn && typeof window.setPlayerBtnState === 'function') window.setPlayerBtnState(playBtn, typeof window.isMainPlayerShowingPlaying === 'function' ? window.isMainPlayerShowingPlaying() : !mainAudio.paused);
       });
 
       if (relaxSeek) {

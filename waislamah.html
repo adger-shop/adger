@@ -54,8 +54,17 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
 
   /* قفل التمرير التام في الصفحة الرئيسية مع تثبيت موضع الخلفية تماماً */
     html.modal-open {
@@ -82,6 +91,7 @@
       background-size: 26px 26px;
       overflow-x: clip;
       overflow-anchor: none;
+      -webkit-tap-highlight-color: transparent;
       transition: background-color 0.3s ease, color 0.3s ease, padding-bottom 0.25s ease;
     }
 
@@ -93,8 +103,9 @@
       font-family: 'Amiri', serif;
     }
 
-    a { text-decoration: none; color: inherit; }
-    button { font-family: 'Cairo', sans-serif; cursor: pointer; border: none; outline: none; }
+    a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+    button { font-family: 'Cairo', sans-serif; cursor: pointer; border: none; outline: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+    *:focus, *:focus-visible { outline: none; }
 
     /* الشريط العلوي الثابت المتجاوب */
     .navbar {
@@ -927,11 +938,11 @@
       position: fixed; bottom: 0; right: 0; left: 0; width: 100%; max-width: 100vw; box-sizing: border-box;
       background: rgba(8, 39, 31, 0.98); backdrop-filter: blur(14px);
       color: #fff; border-top: 2px solid var(--gold); z-index: 1200;
-      padding: 12px 18px; display: none; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.38);
+      padding: 12px 14px; display: none; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.38);
     }
     .player-dock.visible { display: block; }
-    .dock-inner { width: 100%; max-width: 1880px; min-width: 0; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 12px; }
-    .dock-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .dock-inner { width: 100%; max-width: 100%; min-width: 0; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 12px; }
+    .dock-info { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; overflow: hidden; }
     .eq-bars { display: flex; align-items: flex-end; gap: 3px; height: 22px; flex-shrink: 0; }
     .eq-bars span { width: 4px; height: 6px; background: var(--gold); border-radius: 4px; }
     .eq-bars.animating span { animation: eq 0.85s infinite ease-in-out alternate; }
@@ -959,24 +970,13 @@
       white-space: nowrap; transition: background 0.2s, color 0.2s, transform 0.2s;
     }
     .dock-btn:hover { background: var(--gold); color: #062920; }
-    .seek-row { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: #d6e4df; }
+    .seek-row { display: flex; align-items: center; gap: 8px; padding: 0 6px; font-size: 0.76rem; color: #d6e4df; }
+    #curTime, #durTime { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; flex-shrink: 0; }
     .seek-row input[type="range"] { flex: 1; accent-color: var(--gold); cursor: pointer; min-width: 60px; }
-    .dock-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
-    #playerDock .dock-right #btnRelaxScene { order: 1; margin: 0; flex-shrink: 0; }
-    #playerDock .dock-right #dockDownloadBtn { order: 2; margin: 0; flex-shrink: 0; }
-    #playerDock .dock-right #dockShareBtn { order: 3; margin: 0; flex-shrink: 0; }
-    #playerDock.dock-is-rtl .dock-right .relax-existing-close-btn { order: 99; margin-right: auto; margin-left: 0; flex-shrink: 0; }
-    .btn-relax-launch {
-      background: linear-gradient(135deg, #105543, #c69636);
-      color: #fff; font-weight: 800;
-      border: 1px solid rgba(255, 216, 130, 0.5);
-      box-shadow: 0 0 12px rgba(198, 150, 54, 0.35);
-      margin: 0; white-space: nowrap; flex-shrink: 0;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+    .dock-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
     @media (max-width: 1200px) and (min-width: 981px) {
       .player-dock { padding: 10px 14px; }
-      .dock-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; gap: 8px; }
+      .dock-inner { grid-template-columns: fit-content(30%) minmax(0, 1fr) auto; gap: 8px; }
       #playerDock .dock-right { gap: 5px; }
       #playerDock .dock-right .dock-btn { padding: 5px 8px; font-size: 0.76rem; }
       #volBar { width: 58px !important; }
@@ -984,10 +984,7 @@
     @media (max-width: 720px) {
       .player-dock { padding: 10px 10px; }
       #playerDock .dock-right { gap: 5px; width: 100%; }
-      .btn-relax-launch { padding: 4px 7px; font-size: 0.67rem; line-height: 1.1; min-height: 27px; height: 27px; border-radius: 14px; }
-      #playerDock .dock-right .dock-btn:not(.btn-relax-launch):not(.relax-existing-close-btn),
-      #playerDock .dock-right #dockDownloadBtn { padding: 4px 6px; min-width: 27px; height: 27px; font-size: 0.7rem; line-height: 1.1; }
-      #playerDock .relax-existing-close-btn { min-width: 27px; height: 27px; padding: 0 6px; font-size: 0.78rem; }
+      #playerDock .dock-right .dock-btn { padding: 4px 8px; min-width: 28px; height: 28px; font-size: 0.72rem; line-height: 1.1; }
     }
 
     /* شعار الإشعار المنبثق المحسّن بوضوح النص وتناسب الحجم */
@@ -1028,17 +1025,24 @@
     /* =========================================================================
        التجاوب الكامل على جميع المقاسات والشاشات
        ========================================================================= */
-    /* تكبير الحشوة يمين ويسار الصفحة في الشاشات الكبيرة */
+    /* تكبير الحشوة يمين ويسار الصفحة في الشاشات الكبيرة مع إبقاء حشوة المشغل وشريط التمرير صغيرة ومتساوية */
     @media (min-width: 1001px) {
       .container { padding: 0 30px; }
-      .player-dock { padding: 12px 30px; }
+      .player-dock { padding: 12px 14px; }
+      .dock-inner { max-width: 100%; grid-template-columns: fit-content(32%) minmax(360px, 1fr) auto; gap: 8px; }
+      .dock-center { padding: 0; }
+      .seek-row { padding: 0; gap: 6px; }
+      #curTime, #durTime { min-width: 38px; }
+      #playerDock .dock-right { gap: 5px; }
+      #playerDock .dock-right .dock-btn { padding: 5px 8px; font-size: 0.78rem; }
+      #volBar { width: 58px !important; }
     }
 
     /* تكييف توزيع المحتوى وتناسب عناصره في الشاشات الكبيرة */
     @media (min-width: 1400px) {
       .container { padding: 0 44px; }
       .nav-container { padding: 0 44px; gap: 18px; }
-      .player-dock { padding: 12px 44px; }
+      .player-dock { padding: 12px 14px; }
       .hijri-pill { padding: 6px 15px; font-size: 0.86rem; }
       .nav-links { gap: 6px; }
       .nav-links a, .nav-links button { padding: 8px 13px; font-size: 0.92rem; }
@@ -1056,7 +1060,10 @@
       .reader-layout { grid-template-columns: 320px 1fr; }
       .reader-page { padding: 30px 42px; }
       .adhkar-win-body { padding: 24px 28px; }
-      .dock-inner { grid-template-columns: minmax(260px, 1fr) minmax(360px, 1.5fr) auto; gap: 22px; }
+      .dock-inner { max-width: 100%; grid-template-columns: fit-content(34%) minmax(480px, 1fr) auto; gap: 8px; }
+      #playerDock .dock-right { gap: 6px; }
+      #playerDock .dock-right .dock-btn { padding: 6px 12px; font-size: 0.82rem; }
+      #volBar { width: 76px !important; }
     }
 
     @media (min-width: 1480px) {
@@ -1071,7 +1078,8 @@
     @media (min-width: 1760px) {
       .container { padding: 0 56px; }
       .nav-container { padding: 0 56px; }
-      .player-dock { padding: 12px 56px; }
+      .player-dock { padding: 12px 14px; }
+      .dock-inner { max-width: 100%; grid-template-columns: fit-content(36%) minmax(600px, 1fr) auto; gap: 8px; }
       .cards-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .books-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .stories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1134,7 +1142,8 @@
     @media (max-width: 980px) {
       .hero-grid, .fiqh-grid { grid-template-columns: 1fr; }
       .dock-inner { grid-template-columns: 1fr; gap: 8px; }
-      .dock-right { justify-content: space-between; }
+      #playerDock .dock-right { justify-content: flex-start; gap: 6px; width: 100%; }
+      #playerDock .dock-right > button:last-child { margin-inline-start: auto; flex-shrink: 0; }
       #volBar { display: none; }
       body:has(.player-dock.visible) { padding-bottom: 132px; }
 
@@ -1799,14 +1808,14 @@
   </div>
 
   <!-- شريط المشغل الصوتي السفلي -->
-  <div class="player-dock dock-dir-checked dock-is-rtl" id="playerDock">
+  <div class="player-dock" id="playerDock">
     <audio id="mainAudio" preload="auto"></audio>
     <div class="dock-inner">
       <div class="dock-info">
         <div class="eq-bars" id="eqBars"><span></span><span></span><span></span><span></span></div>
-        <div style="min-width:0;">
+        <div style="flex:1; min-width:0; overflow:hidden;">
           <div id="dockTitle" style="font-weight:800; font-size:0.93rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">اختر خطبة للاستماع</div>
-          <div id="dockSheikh" style="font-size:0.78rem; color:#f5d588;">منار الإسلام</div>
+          <div id="dockSheikh" style="font-size:0.78rem; color:#f5d588; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">منار الإسلام</div>
         </div>
       </div>
 
@@ -1824,12 +1833,11 @@
         </div>
       </div>
 
-      <div class="dock-right has-existing-close">
+      <div class="dock-right">
         <input type="range" id="volBar" min="0" max="1" step="0.05" value="1" title="مستوى الصوت" style="width:76px; accent-color:var(--gold);" />
-        <button id="btnRelaxScene" class="dock-btn btn-relax-launch" title="عرض مشهد تأمل سينمائي حي" onclick="if(typeof openRelaxScene==='function') openRelaxScene()">🌿 تأمل الطبيعة</button>
         <button id="dockDownloadBtn" class="dock-btn" onclick="downloadCurrentTrack(this)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -3px; margin-inline-end: 5px;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"></path></svg>تحميل الصوت</button>
         <button class="dock-btn" id="dockShareBtn" onclick="shareCurrentLecture()" title="مشاركة الخطبة">🔗 مشاركة</button>
-        <button class="dock-btn relax-existing-close-btn" onclick="closeDock()">✕</button>
+        <button class="dock-btn" onclick="closeDock()">✕</button>
       </div>
     </div>
   </div>
@@ -4983,8 +4991,6 @@
         btn.innerHTML = isPlaying ? PLAYER_PAUSE_SVG : PLAYER_PLAY_SVG;
       }
       if (btn.id === 'playPauseBtn') {
-        const relaxBtn = document.getElementById('relaxPlayPauseBtn');
-        if (relaxBtn) setPlayerBtnState(relaxBtn, isPlaying);
         if (changed && typeof syncPlayingCardStates === 'function') syncPlayingCardStates();
       }
     }
@@ -6128,7 +6134,7 @@ audioEl.addEventListener('loadedmetadata', handleActualAudioDuration);
       showToast('تعذر الاتصال بهذا الملف الصوتي — جرب المقطع التالي');
     });
 
-    // منع إطفاء الشاشة أثناء تشغيل الصوت (في الاستضافة والملف المحلي ونافذة تأمل الطبيعة وملء الشاشة)
+    // منع إطفاء الشاشة أثناء تشغيل الصوت (في الاستضافة والملف المحلي وملء الشاشة)
     let screenWakeLock = null;
     let wakeLockPending = false;
     let noSleepVideo = null;
@@ -8139,1010 +8145,6 @@ if (booksGridObserver) {
     // محاولة فتح الخطبة المشاركة إن وُجدت في الرابط فوراً
     handleSharedLecture();
   </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- ========================================================================= -->
-<!-- كود مشهد التأمل المرئي الواقعي الفائق (خفيف تماماً + مزامنة كاملة)         -->
-<!-- ========================================================================= -->
-
-<style>
-  /* ضبط موضع زر الطبيعة في مشغل الصوت وتقليص المسافة مع زر التحميل على جميع الشاشات */
-  #playerDock .dock-right {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 6px !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  #playerDock.dock-is-rtl .dock-right {
-    justify-content: flex-start !important;
-  }
-  #playerDock.dock-is-ltr .dock-right {
-    justify-content: flex-end !important;
-  }
-
-  #playerDock .dock-right #btnRelaxScene {
-    order: 1 !important;
-    margin: 0 !important;
-    flex-shrink: 0 !important;
-  }
-  #playerDock .dock-right #dockDownloadBtn {
-    order: 2 !important;
-    margin: 0 !important;
-    flex-shrink: 0 !important;
-  }
-  #playerDock .dock-right #dockShareBtn {
-    order: 3 !important;
-    margin: 0 !important;
-    flex-shrink: 0 !important;
-  }
-
-  #playerDock.dock-is-rtl .dock-right .relax-existing-close-btn {
-    order: 99 !important;
-    margin-right: auto !important;
-    margin-left: 0 !important;
-  }
-  #playerDock.dock-is-ltr .dock-right .relax-existing-close-btn {
-    order: -1 !important;
-    margin-right: auto !important;
-    margin-left: 0 !important;
-  }
-
-  .btn-relax-launch {
-    background: linear-gradient(135deg, #105543, #c69636) !important;
-    color: #fff !important;
-    font-weight: 800 !important;
-    border: 1px solid rgba(255, 216, 130, 0.5) !important;
-    box-shadow: 0 0 12px rgba(198, 150, 54, 0.35) !important;
-    margin: 0 !important;
-    white-space: nowrap !important;
-    transition: transform 0.2s, box-shadow 0.2s !important;
-    flex-shrink: 0 !important;
-  }
-  .btn-relax-launch:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 18px rgba(198, 150, 54, 0.6) !important;
-  }
-
-  /* تحسينات الهواتف:
-     - زر التأمل وزر التحميل صغيران بمسافة صغيرة على يمين الخلفية
-     - زر X الفعلي الموجود مسبقاً يبقى بالأسفل في أقصى يسار الخلفية */
-  @media (max-width: 720px) {
-    #playerDock .dock-right.has-existing-close {
-      width: 100% !important;
-    }
-
-    #playerDock .dock-right:not(.has-existing-close) {
-      width: auto !important;
-      margin-left: auto !important;
-      margin-right: 0 !important;
-    }
-    #playerDock.has-direct-close {
-      padding-left: 42px !important;
-    }
-    #playerDock.has-direct-close .relax-existing-close-btn {
-      position: absolute !important;
-      left: 10px !important;
-      bottom: 10px !important;
-      top: auto !important;
-      right: auto !important;
-      margin: 0 !important;
-    }
-
-    #playerDock .dock-right {
-      gap: 5px !important;
-    }
-    .btn-relax-launch {
-      margin: 0 !important;
-      padding: 4px 7px !important;
-      font-size: 0.67rem !important;
-      line-height: 1.1 !important;
-      min-height: 27px !important;
-      height: 27px !important;
-      border-radius: 14px !important;
-    }
-    #playerDock .dock-right .dock-btn:not(.btn-relax-launch):not(.relax-existing-close-btn),
-    #playerDock .dock-right #dockDownloadBtn {
-      margin: 0 !important;
-      padding: 4px 6px !important;
-      min-width: 27px !important;
-      height: 27px !important;
-      font-size: 0.7rem !important;
-      line-height: 1.1 !important;
-    }
-    #playerDock .relax-existing-close-btn {
-      min-width: 27px !important;
-      height: 27px !important;
-      padding: 0 7px !important;
-      font-size: 0.78rem !important;
-    }
-  }
-
-  /* الحاوية الكلية للمشهد: مخفية تماماً خارج شجرة الرسم عند الإغلاق */
-  #relaxSceneModal {
-    position: fixed;
-    inset: 0;
-    z-index: 2800;
-    background: #010408;
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
-  #relaxSceneModal.active {
-    display: flex;
-  }
-
-  #relaxVideoStage {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    overflow: hidden;
-    background: linear-gradient(180deg, #1b2242 0%, #7d4528 52%, #2c1e16 100%);
-    pointer-events: none;
-  }
-
-  .relax-bg-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-select: none;
-    opacity: 0;
-    transition: opacity 0.45s ease;
-    transform: translateZ(0);
-  }
-  .relax-bg-video.is-ready {
-    opacity: 1;
-  }
-  .relax-bg-video::-webkit-media-controls,
-  .relax-bg-video::-webkit-media-controls-enclosure,
-  .relax-bg-video::-webkit-media-controls-panel,
-  .relax-bg-video::-webkit-media-controls-play-button,
-  .relax-bg-video::-webkit-media-controls-start-playback-button {
-    display: none !important;
-    -webkit-appearance: none !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
-  .relax-video-scrim {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgba(1, 4, 8, 0.34) 0%,
-      rgba(1, 4, 8, 0.0) 26%,
-      rgba(1, 4, 8, 0.0) 68%,
-      rgba(1, 4, 8, 0.5) 100%
-    );
-  }
-
-  .relax-video-notice {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: rgba(255, 245, 224, 0.92);
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.92rem;
-    font-weight: 700;
-    text-align: center;
-    padding: 8px 16px;
-    border-radius: 12px;
-    background: rgba(5, 10, 18, 0.48);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    max-width: 86vw;
-  }
-  .relax-video-notice.visible {
-    opacity: 1;
-  }
-
-  /* الشريط العلوي واختيار المناظر */
-  .relax-top-bar {
-    position: relative;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    padding: 12px clamp(10px, 1.6vw, 22px);
-    padding-left: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-left));
-    padding-right: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-right));
-    background: linear-gradient(180deg, rgba(1, 4, 8, 0.9) 0%, rgba(1, 4, 8, 0.35) 75%, transparent 100%);
-  }
-
-  .relax-scene-pills {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 6px 2px;
-    flex: 1;
-    min-width: 0;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-  }
-  .relax-scene-pills::-webkit-scrollbar { display: none; }
-
-  .scene-pill {
-    background: rgba(15, 23, 36, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
-    white-space: nowrap;
-    font-family: 'Cairo', sans-serif;
-    flex-shrink: 0;
-  }
-  .scene-pill:hover,
-  .scene-pill.active {
-    background: linear-gradient(135deg, #c69636, #9f7521);
-    color: #062920;
-    border-color: #ffd882;
-    box-shadow: 0 4px 16px rgba(198, 150, 54, 0.5);
-    transform: translateY(-1px);
-  }
-
-  .relax-top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .relax-circle-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(15, 23, 36, 0.68);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 1.05rem;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .relax-circle-btn:hover {
-    background: #c69636;
-    color: #062920;
-    transform: scale(1.08);
-  }
-
-  /* المشغل السفلي العائم */
-  .relax-bottom-dock {
-    position: relative;
-    z-index: 20;
-    margin-top: auto;
-    width: 100%;
-    padding: 14px clamp(10px, 1.6vw, 22px) 18px;
-    padding-left: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-left));
-    padding-right: max(clamp(10px, 1.6vw, 22px), env(safe-area-inset-right));
-    background: linear-gradient(0deg, rgba(2, 6, 12, 0.95) 0%, rgba(2, 6, 12, 0.72) 75%, transparent 100%);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border-top: 1px solid rgba(198, 150, 54, 0.35);
-  }
-
-  .relax-dock-content {
-    max-width: 100%;
-    width: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .relax-info-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .relax-titles { min-width: 0; flex: 1; }
-  .relax-titles h4 {
-    font-family: 'Amiri', serif;
-    font-size: 1.35rem;
-    color: #fff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 2px;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-  }
-  .relax-titles span {
-    font-size: 0.85rem;
-    color: #ffd882;
-    font-weight: 700;
-  }
-
-  .relax-controls-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .relax-play-btn {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #c69636, #ab7e20);
-    color: #062920;
-    font-size: 1.3rem;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 6px 20px rgba(198, 150, 54, 0.45);
-    cursor: pointer;
-    transition: transform 0.2s;
-    border: none;
-  }
-  .relax-play-btn:hover { transform: scale(1.08); }
-
-  .relax-seek-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.82rem;
-    color: #edf3f0;
-    font-weight: 700;
-  }
-  .relax-seek-row input[type="range"] {
-    flex: 1;
-    accent-color: #c69636;
-    height: 6px;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-  @media (max-width: 720px) {
-    .relax-top-bar { padding-top: 10px; padding-bottom: 10px; gap: 8px; }
-    .scene-pill { padding: 7px 13px; font-size: 0.78rem; }
-    .relax-circle-btn { width: 34px; height: 34px; font-size: 0.95rem; }
-    .relax-bottom-dock { padding-top: 12px; padding-bottom: 16px; }
-    .relax-controls-row { gap: 8px; }
-    .relax-titles h4 { font-size: 1.15rem; }
-    .relax-play-btn { width: 44px; height: 44px; font-size: 1.1rem; }
-  }
-
-  @media (max-height: 480px) {
-    .relax-top-bar { padding-top: 6px; padding-bottom: 6px; }
-    .scene-pill { padding: 5px 12px; font-size: 0.74rem; }
-    .relax-circle-btn { width: 32px; height: 32px; font-size: 0.9rem; }
-    .relax-bottom-dock { padding-top: 8px; padding-bottom: 10px; gap: 6px; }
-    .relax-dock-content { gap: 6px; }
-    .relax-titles h4 { font-size: 1.05rem; }
-    .relax-play-btn { width: 38px; height: 38px; font-size: 1rem; }
-  }
-</style>
-
-<!-- عناصر واجهة المشهد -->
-<div id="relaxSceneModal" aria-hidden="true">
-  <div id="relaxVideoStage" aria-hidden="true">
-    <video
-      id="relaxBgVideo"
-      class="relax-bg-video"
-      autoplay
-      loop
-      muted
-      playsinline
-      webkit-playsinline
-      preload="metadata"
-      disablepictureinpicture
-      disableremoteplayback
-      controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
-      tabindex="-1"
-      aria-hidden="true"
-    ></video>
-    <div class="relax-video-scrim"></div>
-    <div id="relaxVideoNotice" class="relax-video-notice" aria-live="polite"></div>
-  </div>
-
-  <!-- الشريط العلوي لاختيار المناظر -->
-  <div class="relax-top-bar">
-    <div class="relax-scene-pills" id="relaxScenePillsContainer">
-      <button class="scene-pill active" onclick="switchRelaxScene(0)">🌊 بحر وشمس عند الغروب</button>
-      <button class="scene-pill" onclick="switchRelaxScene(1)">🏜️ كثبان الصحراء</button>
-      <button class="scene-pill" onclick="switchRelaxScene(2)">☁️ قمم الجبال وبحر السحاب</button>
-    </div>
-    <div class="relax-top-actions">
-      <button class="relax-circle-btn" onclick="toggleSceneFullscreen()" title="ملء الشاشة">⛶</button>
-      <button class="relax-circle-btn" onclick="closeRelaxScene()" title="الرجوع للصفحة">✕</button>
-    </div>
-  </div>
-
-  <!-- شريط التحكم الصوتي -->
-  <div class="relax-bottom-dock">
-    <div class="relax-dock-content">
-      <div class="relax-info-row">
-        <div class="relax-titles">
-          <h4 id="relaxDockTitle">اختر خطبة للاستماع</h4>
-          <span id="relaxDockSheikh">وا إسلاماه</span>
-        </div>
-        <div class="relax-controls-row">
-          <button class="dock-btn" onclick="window._relaxStepAudio('prev')" title="السابق">⏮</button>
-          <button class="relax-play-btn" id="relaxPlayPauseBtn" data-state="play" aria-label="تشغيل" onclick="if(typeof togglePlayPause==='function') togglePlayPause()"><svg class="player-glyph player-glyph-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" fill="currentColor"/></svg></button>
-          <button class="dock-btn" onclick="window._relaxStepAudio('next')" title="التالي">⏭</button>
-        </div>
-      </div>
-
-      <div class="relax-seek-row">
-        <span id="relaxCurTime">00:00</span>
-        <input type="range" id="relaxSeekBar" min="0" max="100" value="0" />
-        <span id="relaxDurTime">00:00</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-  (function() {
-    // 1. حقن زر التأمل بجوار زر التحميل وتحديد زر X الموجود مسبقاً مرة واحدة بدون إجهاد للمتصفح
-    let dockReady = false;
-    let initAttempts = 0;
-    let audioBound = false;
-    let titleObserver = null;
-
-    function injectDockEnhancements() {
-      const playerDock = document.getElementById('playerDock');
-      if (!playerDock) return false;
-
-      const dockRight = playerDock.querySelector('.dock-right');
-
-      if (!playerDock.classList.contains('dock-dir-checked')) {
-        const isRTL = getComputedStyle(dockRight || playerDock).direction === 'rtl';
-        playerDock.classList.add('dock-dir-checked', isRTL ? 'dock-is-rtl' : 'dock-is-ltr');
-      }
-
-      if (dockRight && !document.getElementById('btnRelaxScene')) {
-        const btn = document.createElement('button');
-        btn.id = 'btnRelaxScene';
-        btn.className = 'dock-btn btn-relax-launch';
-        btn.title = 'عرض مشهد تأمل سينمائي حي';
-        btn.innerHTML = '🌿 تأمل الطبيعة';
-        btn.onclick = openRelaxScene;
-        const dlBtn = document.getElementById('dockDownloadBtn');
-        if (dlBtn && dlBtn.parentNode === dockRight) {
-          dockRight.insertBefore(btn, dlBtn);
-        } else if (dlBtn) {
-          dockRight.prepend(btn);
-          dockRight.insertBefore(dlBtn, btn.nextSibling);
-        } else {
-          dockRight.prepend(btn);
-        }
-      }
-
-      if (!playerDock.querySelector('.relax-existing-close-btn')) {
-        const candidates = playerDock.querySelectorAll('button, a');
-        for (const el of candidates) {
-          if (el.id === 'btnRelaxScene' || el.id === 'dockDownloadBtn') continue;
-          if (el.closest('.dock-center')) continue;
-          const txt = (el.textContent || '').trim();
-          const title = (el.getAttribute('title') || el.getAttribute('aria-label') || '').toLowerCase();
-          const cls = (el.className || '').toLowerCase();
-          const id = (el.id || '').toLowerCase();
-          const oncl = (el.getAttribute('onclick') || '').toLowerCase();
-          const isClose =
-            txt === '✕' || txt === '×' || txt === '✖' || txt.toLowerCase() === 'x' ||
-            cls.includes('close') || id.includes('close') || oncl.includes('close') || oncl.includes('hide') ||
-            title.includes('إغلاق') || title.includes('اخفاء') || title.includes('close') || title.includes('hide');
-          if (isClose) {
-            el.classList.add('relax-existing-close-btn');
-            if (dockRight && dockRight.contains(el)) {
-              dockRight.classList.add('has-existing-close');
-            } else {
-              playerDock.classList.add('has-direct-close');
-            }
-            break;
-          }
-        }
-      }
-
-      dockReady = !!document.getElementById('btnRelaxScene');
-      return dockReady;
-    }
-
-    injectDockEnhancements();
-    bindAudioSync();
-    const checkTimer = setInterval(() => {
-      if (dockReady && audioBound) {
-        clearInterval(checkTimer);
-        return;
-      }
-      initAttempts++;
-      injectDockEnhancements();
-      bindAudioSync();
-      if ((dockReady && audioBound) || initAttempts > 25) {
-        clearInterval(checkTimer);
-      }
-    }, 350);
-
-    // 2. التمرير الذكي للشريط العلوي (متماثل تماماً يميناً ويساراً)
-    window.switchRelaxScene = function(idx) {
-      const targetIdx = Math.max(0, Math.min(RELAX_SCENES.length - 1, Number(idx) || 0));
-      const changed = targetIdx !== relaxSceneIndex;
-      relaxSceneIndex = targetIdx;
-      const pillsContainer = document.getElementById('relaxScenePillsContainer');
-      const pills = Array.from(document.querySelectorAll('#relaxScenePillsContainer .scene-pill'));
-
-      pills.forEach((btn, i) => btn.classList.toggle('active', i === targetIdx));
-
-      if (relaxActive && (changed || !currentLoadedUrl)) {
-        loadRelaxVideoScene(targetIdx, 0);
-      }
-
-      const btn = pills[targetIdx];
-      if (!btn || !pillsContainer) return;
-
-      const cRect = pillsContainer.getBoundingClientRect();
-      const bRect = btn.getBoundingClientRect();
-      const nextBtn = pills[idx + 1] || null;
-      const prevBtn = pills[idx - 1] || null;
-      const isRTL = getComputedStyle(pillsContainer).direction === 'rtl';
-      const pad = 16;
-      let deltaX = 0;
-
-      const rightSibling = isRTL ? prevBtn : nextBtn;
-      const leftSibling = isRTL ? nextBtn : prevBtn;
-
-      const clippedLeft = bRect.left < cRect.left + pad;
-      const clippedRight = bRect.right > cRect.right - pad;
-      const leftSiblingHidden = leftSibling && leftSibling.getBoundingClientRect().left < cRect.left + pad;
-      const rightSiblingHidden = rightSibling && rightSibling.getBoundingClientRect().right > cRect.right - pad;
-
-      const inLeftHalf = bRect.left < cRect.left + cRect.width * 0.42;
-      const inRightHalf = bRect.right > cRect.right - cRect.width * 0.42;
-
-      if (clippedLeft || (leftSiblingHidden && inLeftHalf && !clippedRight)) {
-        const targetLeft = leftSibling
-          ? leftSibling.getBoundingClientRect().left - pad
-          : bRect.left - pad;
-        const needed = targetLeft - cRect.left;
-        const safeLimit = bRect.right - (cRect.right - pad);
-        deltaX = Math.max(needed, safeLimit);
-      } else if (clippedRight || (rightSiblingHidden && inRightHalf && !clippedLeft)) {
-        const targetRight = rightSibling
-          ? rightSibling.getBoundingClientRect().right + pad
-          : bRect.right + pad;
-        const needed = targetRight - cRect.right;
-        const safeLimit = bRect.left - (cRect.left + pad);
-        deltaX = Math.min(needed, safeLimit);
-      }
-
-      if (Math.abs(deltaX) > 2) {
-        pillsContainer.scrollBy({ left: deltaX, behavior: 'smooth' });
-      }
-    };
-
-    // 3. مزامنة كاملة للصوت والعنوان واسم الشيخ (تعمل فقط والنافذة مفتوحة)
-
-    function syncSceneAudioInfo() {
-      const audio = document.getElementById('mainAudio');
-      const dTitle = document.getElementById('dockTitle');
-      const dSheikh = document.getElementById('dockSheikh');
-      const rTitle = document.getElementById('relaxDockTitle');
-      const rSheikh = document.getElementById('relaxDockSheikh');
-      const curEl = document.getElementById('relaxCurTime');
-      const durEl = document.getElementById('relaxDurTime');
-      const seekEl = document.getElementById('relaxSeekBar');
-      const playBtn = document.getElementById('relaxPlayPauseBtn');
-
-      if (dTitle && rTitle) rTitle.textContent = dTitle.textContent;
-      if (dSheikh && rSheikh) rSheikh.textContent = dSheikh.textContent;
-
-      if (audio) {
-        if (playBtn && typeof window.setPlayerBtnState === 'function') window.setPlayerBtnState(playBtn, typeof window.isMainPlayerShowingPlaying === 'function' ? window.isMainPlayerShowingPlaying() : !audio.paused);
-        if (typeof formatTime === 'function') {
-          if (curEl) curEl.textContent = formatTime(audio.currentTime || 0);
-          if (durEl) {
-            durEl.textContent = (audio.duration && isFinite(audio.duration))
-              ? formatTime(audio.duration)
-              : '00:00';
-          }
-        }
-        if (seekEl) {
-          seekEl.value = (audio.duration && isFinite(audio.duration) && audio.duration > 0)
-            ? (audio.currentTime / audio.duration) * 100
-            : 0;
-        }
-      }
-    }
-
-    window._relaxStepAudio = function(dir) {
-      if (dir === 'prev' && typeof playPrev === 'function') playPrev();
-      if (dir === 'next' && typeof playNext === 'function') playNext();
-      syncSceneAudioInfo();
-      setTimeout(() => { if (relaxActive) syncSceneAudioInfo(); }, 50);
-      setTimeout(() => { if (relaxActive) syncSceneAudioInfo(); }, 200);
-    };
-
-    function startTitleObserver() {
-      stopTitleObserver();
-      const dTitle = document.getElementById('dockTitle');
-      const dSheikh = document.getElementById('dockSheikh');
-      if ((!dTitle && !dSheikh) || typeof MutationObserver !== 'function') return;
-
-      titleObserver = new MutationObserver(() => {
-        if (relaxActive) syncSceneAudioInfo();
-      });
-      const opts = { childList: true, characterData: true, subtree: true };
-      if (dTitle) titleObserver.observe(dTitle, opts);
-      if (dSheikh) titleObserver.observe(dSheikh, opts);
-    }
-
-    function stopTitleObserver() {
-      if (titleObserver) {
-        titleObserver.disconnect();
-        titleObserver = null;
-      }
-    }
-
-    function bindAudioSync() {
-      if (audioBound) return;
-      const mainAudio = document.getElementById('mainAudio');
-      const relaxSeek = document.getElementById('relaxSeekBar');
-      if (!mainAudio) return;
-      audioBound = true;
-
-      const onMetaOrTrackChange = () => { if (relaxActive) syncSceneAudioInfo(); };
-      mainAudio.addEventListener('loadstart', onMetaOrTrackChange);
-      mainAudio.addEventListener('loadedmetadata', onMetaOrTrackChange);
-      mainAudio.addEventListener('durationchange', onMetaOrTrackChange);
-      mainAudio.addEventListener('play', onMetaOrTrackChange);
-      mainAudio.addEventListener('playing', onMetaOrTrackChange);
-      mainAudio.addEventListener('pause', onMetaOrTrackChange);
-      mainAudio.addEventListener('ended', onMetaOrTrackChange);
-      mainAudio.addEventListener('timeupdate', () => {
-        if (!relaxActive) return;
-        const curEl = document.getElementById('relaxCurTime');
-        const durEl = document.getElementById('relaxDurTime');
-        const seekEl = document.getElementById('relaxSeekBar');
-        const playBtn = document.getElementById('relaxPlayPauseBtn');
-
-        if (typeof formatTime === 'function') {
-          if (curEl) curEl.textContent = formatTime(mainAudio.currentTime || 0);
-          if (durEl && isFinite(mainAudio.duration)) durEl.textContent = formatTime(mainAudio.duration);
-        }
-        if (seekEl && isFinite(mainAudio.duration) && mainAudio.duration > 0) {
-          seekEl.value = (mainAudio.currentTime / mainAudio.duration) * 100;
-        }
-        if (playBtn && typeof window.setPlayerBtnState === 'function') window.setPlayerBtnState(playBtn, typeof window.isMainPlayerShowingPlaying === 'function' ? window.isMainPlayerShowingPlaying() : !mainAudio.paused);
-      });
-
-      if (relaxSeek) {
-        relaxSeek.addEventListener('input', (e) => {
-          if (mainAudio.duration && isFinite(mainAudio.duration)) {
-            mainAudio.currentTime = (e.target.value / 100) * mainAudio.duration;
-          }
-        });
-      }
-    }
-
-    // 4. مشغل فيديو طبيعي خلفي فائق السلاسة بدون أي أزرار (فك ترميز عتادي من المتصفح + تحرير كامل للموارد عند الإغلاق)
-    const RELAX_SCENES = [
-      {
-        // بحر وشمس عند الغروب
-        gradient: 'linear-gradient(180deg, #1b2242 0%, #7d4528 52%, #2c1e16 100%)',
-        poster: 'https://assets.mixkit.co/videos/21744/21744-thumb-720-0.jpg',
-        urls: [
-          'https://assets.mixkit.co/videos/21744/21744-720.mp4',
-          'https://assets.mixkit.co/videos/22254/22254-720.mp4'
-        ]
-      },
-      {
-        // كثبان الصحراء
-        gradient: 'linear-gradient(180deg, #4b6d85 0%, #c8914b 58%, #5b3b1e 100%)',
-        poster: 'https://assets.mixkit.co/videos/4149/4149-thumb-720-0.jpg',
-        urls: [
-          'https://assets.mixkit.co/videos/4149/4149-720.mp4',
-          'https://assets.mixkit.co/videos/4149/4149-360.mp4'
-        ]
-      },
-      {
-        // قمم الجبال وبحر السحاب
-        gradient: 'linear-gradient(180deg, #253b54 0%, #647b91 52%, #1d2633 100%)',
-        poster: 'https://assets.mixkit.co/videos/48482/48482-thumb-720-0.jpg',
-        urls: [
-          'https://assets.mixkit.co/videos/48482/48482-720.mp4',
-          'https://assets.mixkit.co/videos/19472/19472-720.mp4'
-        ]
-      }
-    ];
-
-    let relaxActive = false;
-    let relaxSceneIndex = 0;
-    let videoListenersBound = false;
-    let videoLoadToken = 0;
-    let activeAttempt = 0;
-    let currentLoadedUrl = '';
-    let loadingNoticeTimer = null;
-    let videoHandlers = null;
-
-    function clearLoadingNoticeTimer() {
-      if (loadingNoticeTimer) {
-        clearTimeout(loadingNoticeTimer);
-        loadingNoticeTimer = null;
-      }
-    }
-
-    function setVideoNotice(text) {
-      const notice = document.getElementById('relaxVideoNotice');
-      if (!notice) return;
-      if (text) {
-        notice.textContent = text;
-        notice.classList.add('visible');
-      } else {
-        notice.classList.remove('visible');
-        notice.textContent = '';
-      }
-    }
-
-    function enforceSilentButtonlessVideo(video) {
-      if (!video) return;
-      video.controls = false;
-      video.removeAttribute('controls');
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.setAttribute('muted', '');
-      video.setAttribute('loop', '');
-      video.setAttribute('playsinline', '');
-      video.setAttribute('webkit-playsinline', '');
-      video.setAttribute('autoplay', '');
-    }
-
-    function safePlayRelaxVideo(video) {
-      if (!video || !relaxActive || document.hidden) return;
-      enforceSilentButtonlessVideo(video);
-      const p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {});
-      }
-    }
-
-    function scheduleLoadingNotice() {
-      clearLoadingNoticeTimer();
-      loadingNoticeTimer = setTimeout(() => {
-        if (relaxActive) setVideoNotice('جاري تحميل المشهد...');
-      }, 450);
-    }
-
-    function loadRelaxVideoScene(idx, attempt) {
-      const video = document.getElementById('relaxBgVideo');
-      const stage = document.getElementById('relaxVideoStage');
-      const scene = RELAX_SCENES[idx] || RELAX_SCENES[0];
-      if (!video || !scene) return;
-
-      const tryIndex = Math.max(0, Number(attempt) || 0);
-      const url = scene.urls[tryIndex];
-      if (!url) {
-        clearLoadingNoticeTimer();
-        setVideoNotice('تعذر تحميل الفيديو حالياً — يمكنك الاستمرار بالاستماع');
-        return;
-      }
-
-      const token = ++videoLoadToken;
-      activeAttempt = tryIndex;
-      currentLoadedUrl = url;
-
-      if (stage) stage.style.backgroundImage = scene.gradient;
-      enforceSilentButtonlessVideo(video);
-
-      if (tryIndex === 0) {
-        video.classList.remove('is-ready');
-        if (scene.poster) {
-          video.setAttribute('poster', scene.poster);
-        } else {
-          video.removeAttribute('poster');
-        }
-      }
-
-      scheduleLoadingNotice();
-      video.src = url;
-      video.load();
-      if (videoLoadToken === token) {
-        safePlayRelaxVideo(video);
-      }
-    }
-
-    function onRelaxVisibilityChange() {
-      const video = document.getElementById('relaxBgVideo');
-      if (!relaxActive || !video) return;
-      if (document.hidden) {
-        clearLoadingNoticeTimer();
-        video.pause();
-      } else {
-        safePlayRelaxVideo(video);
-      }
-    }
-
-    function bindVideoEvents() {
-      if (videoListenersBound) return;
-      const video = document.getElementById('relaxBgVideo');
-      if (!video) return;
-      videoListenersBound = true;
-
-      const markReady = () => {
-        if (!relaxActive) return;
-        clearLoadingNoticeTimer();
-        setVideoNotice('');
-        video.classList.add('is-ready');
-      };
-
-      const onCanPlay = () => {
-        if (!relaxActive) return;
-        markReady();
-        if (video.paused && !document.hidden) safePlayRelaxVideo(video);
-      };
-
-      const onPlaying = () => markReady();
-
-      const onWaiting = () => {
-        if (!relaxActive || document.hidden) return;
-        if (!video.classList.contains('is-ready')) scheduleLoadingNotice();
-      };
-
-      const onError = () => {
-        if (!relaxActive) return;
-        const scene = RELAX_SCENES[relaxSceneIndex];
-        if (!scene) return;
-        const nextAttempt = activeAttempt + 1;
-        if (nextAttempt < scene.urls.length) {
-          loadRelaxVideoScene(relaxSceneIndex, nextAttempt);
-        } else {
-          clearLoadingNoticeTimer();
-          setVideoNotice('تعذر تحميل الفيديو حالياً — يمكنك الاستمرار بالاستماع');
-        }
-      };
-
-      const onContextMenu = (e) => { e.preventDefault(); };
-
-      videoHandlers = { markReady, onCanPlay, onPlaying, onWaiting, onError, onContextMenu };
-      video.addEventListener('canplay', onCanPlay);
-      video.addEventListener('playing', onPlaying);
-      video.addEventListener('waiting', onWaiting);
-      video.addEventListener('error', onError);
-      video.addEventListener('contextmenu', onContextMenu);
-      document.addEventListener('visibilitychange', onRelaxVisibilityChange);
-    }
-
-    function unbindVideoEventsAndRelease() {
-      clearLoadingNoticeTimer();
-      setVideoNotice('');
-      videoLoadToken++;
-      currentLoadedUrl = '';
-      activeAttempt = 0;
-
-      const video = document.getElementById('relaxBgVideo');
-      if (video) {
-        if (videoHandlers) {
-          video.removeEventListener('canplay', videoHandlers.onCanPlay);
-          video.removeEventListener('playing', videoHandlers.onPlaying);
-          video.removeEventListener('waiting', videoHandlers.onWaiting);
-          video.removeEventListener('error', videoHandlers.onError);
-          video.removeEventListener('contextmenu', videoHandlers.onContextMenu);
-        }
-        video.classList.remove('is-ready');
-        try { video.pause(); } catch (_) {}
-        video.removeAttribute('src');
-        video.removeAttribute('poster');
-        try { video.load(); } catch (_) {}
-      }
-      if (videoListenersBound) {
-        document.removeEventListener('visibilitychange', onRelaxVisibilityChange);
-        videoListenersBound = false;
-      }
-      videoHandlers = null;
-    }
-
-    // 5. فتح وإغلاق النافذة مع حفظ واستعادة حالة الصفحة وتحرير الموارد كلياً
-    let savedHtmlOverflow = null;
-    let savedBodyOverflow = null;
-
-    window.openRelaxScene = function() {
-      const modal = document.getElementById('relaxSceneModal');
-      if (!modal) return;
-
-      if (savedHtmlOverflow === null) {
-        savedHtmlOverflow = document.documentElement.style.overflow;
-        savedBodyOverflow = document.body.style.overflow;
-      }
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-
-      modal.setAttribute('aria-hidden', 'false');
-      modal.classList.add('active');
-      relaxActive = true;
-      syncSceneAudioInfo();
-      startTitleObserver();
-
-      bindVideoEvents();
-      loadRelaxVideoScene(relaxSceneIndex, 0);
-    };
-
-    window.closeRelaxScene = function() {
-      const modal = document.getElementById('relaxSceneModal');
-      if (!modal) return;
-
-      relaxActive = false;
-      stopTitleObserver();
-
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      }
-
-      // إيقاف الفيديو وتحرير الشبكة وفك الترميز بالكامل عند الإغلاق
-      unbindVideoEventsAndRelease();
-
-      const anyOtherModal = document.querySelectorAll('.modal-backdrop.open').length > 0;
-      if (!anyOtherModal) {
-        document.documentElement.style.overflow = savedHtmlOverflow !== null ? savedHtmlOverflow : '';
-        document.body.style.overflow = savedBodyOverflow !== null ? savedBodyOverflow : '';
-      }
-      savedHtmlOverflow = null;
-      savedBodyOverflow = null;
-    };
-
-    window.toggleSceneFullscreen = function() {
-      const modal = document.getElementById('relaxSceneModal');
-      if (!document.fullscreenElement) {
-        if (modal.requestFullscreen) modal.requestFullscreen();
-      } else {
-        if (document.exitFullscreen) document.exitFullscreen();
-      }
-    };
-  })();
-</script>
-<!-- ========================================================================= -->
-<!-- نهاية كود مشهد التأمل المرئي بالفيديو                                      -->
-<script type="module" src="/src/main.tsx"></script>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

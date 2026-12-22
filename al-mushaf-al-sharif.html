@@ -3230,55 +3230,6 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
-    /* Subtle Illuminated Download/Install Banner inside Mushaf view */
-    .pwa-install-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 13px 18px;
-      margin-bottom: 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(200, 162, 82, 0.52);
-      background:
-        radial-gradient(ellipse at 12% 50%, rgba(212, 175, 106, 0.16), transparent 60%),
-        linear-gradient(135deg, var(--surface-elevated) 0%, var(--surface) 100%);
-      box-shadow: var(--shadow-sm);
-    }
-    .pwa-install-banner-info {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-      flex: 1 1 240px;
-    }
-    .pwa-install-banner-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(200, 162, 82, 0.65);
-      flex-shrink: 0;
-      object-fit: cover;
-      box-shadow: 0 4px 12px rgba(14, 59, 37, 0.22);
-    }
-    .pwa-install-banner-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-    .pwa-install-banner-sub {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-    .pwa-install-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
     .btn-install-gold {
       display: inline-flex;
       align-items: center;
@@ -3802,10 +3753,6 @@
         border: none;
         padding: max(16px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
       }
-      .app-shell.mushaf-fullbleed #view-mushaf .pwa-install-banner {
-        margin-left: max(14px, env(safe-area-inset-left, 0px));
-        margin-right: max(14px, env(safe-area-inset-right, 0px));
-      }
     }
     @media (max-width: 900px) {
       .offline-status-banner {
@@ -3813,11 +3760,6 @@
       }
     }
     @media (max-width: 768px) {
-      .app-shell.mushaf-fullbleed #view-mushaf .pwa-install-banner {
-        margin-left: max(12px, env(safe-area-inset-left, 0px));
-        margin-right: max(12px, env(safe-area-inset-right, 0px));
-      }
-      .pwa-install-banner { padding: 12px 14px; }
       .install-benefits { gap: 6px; }
       .install-benefit-card { font-size: 11px; padding: 9px 5px; }
     }
@@ -3903,25 +3845,6 @@
           <button type="button" class="btn btn-sm btn-primary" id="quickReciteFromCurrentBtn">تسميع هذه السورة بالصوت</button>
         </div>
       </div>
-
-      <div class="pwa-install-banner hidden" id="pwaInstallBanner" role="region" aria-label="تثبيت تطبيق المصحف الشريف">
-        <div class="pwa-install-banner-info">
-          <img src="al-mushaf-al-sharif.png" alt="أيقونة المصحف الشريف" class="pwa-install-banner-icon" width="48" height="48" />
-          <div style="min-width:0;">
-            <div class="pwa-install-banner-title">ثبّت تطبيق المصحف الشريف على جهازك</div>
-            <div class="pwa-install-banner-sub">ينزل بأيقونته في قائمة التطبيقات والشاشة الرئيسية ويفتح بملء الشاشة كتطبيق مستقل.</div>
-          </div>
-        </div>
-        <div class="pwa-install-banner-actions" style="flex-wrap:wrap;">
-          <button type="button" class="btn-install-gold" id="pwaBannerInstallBtn">
-            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 7v7"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span>تثبيت التطبيق</span>
-          </button>
-          <button type="button" class="btn btn-sm" id="pwaBannerGuideBtn" style="min-height:40px;">طريقة التثبيت</button>
-          <button type="button" class="btn-icon" id="pwaBannerCloseBtn" aria-label="إخفاء الشريط" title="إخفاء" style="width:36px; height:36px; min-height:36px;">✕</button>
-        </div>
-      </div>
-
       <div class="reader-layout">
         <!-- Sidebar: Surahs / Juz / Page -->
         <aside class="sidebar-panel" id="mushafSidebar" aria-label="فهرس السور والأجزاء">
@@ -12502,7 +12425,6 @@
 
     // ==================== PWA APP INSTALL CONTROLLER ====================
     (function initPwaController() {
-      const INSTALL_BANNER_DISMISSED_KEY = 'mushaf_install_banner_dismissed_v1';
       const APP_INSTALLED_KEY = 'mushaf_app_installed_v1';
       let deferredInstallPrompt = null;
 
@@ -12526,10 +12448,6 @@
 
       let selectedInstallOs = detectPlatformOS();
 
-      const bannerEl = document.getElementById('pwaInstallBanner');
-      const bannerInstallBtn = document.getElementById('pwaBannerInstallBtn');
-      const bannerGuideBtn = document.getElementById('pwaBannerGuideBtn');
-      const bannerCloseBtn = document.getElementById('pwaBannerCloseBtn');
       const khatmahInstallBtn = document.getElementById('khatmahInstallAppBtn');
       const settingsInstallBtn = document.getElementById('settingsInstallAppBtn');
       const settingsInstallHint = document.getElementById('settingsInstallHint');
@@ -12630,11 +12548,6 @@
             settingsInstallHint.style.fontWeight = '400';
           }
         }
-
-        if (bannerEl) {
-          const dismissed = localStorage.getItem(INSTALL_BANNER_DISMISSED_KEY) === '1';
-          bannerEl.classList.toggle('hidden', installed || dismissed);
-        }
       }
 
       function openInstallModal(opts = {}) {
@@ -12664,7 +12577,6 @@
             const choice = await deferredInstallPrompt.userChoice;
             if (choice && choice.outcome === 'accepted') {
               deferredInstallPrompt = null;
-              localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
               localStorage.setItem(APP_INSTALLED_KEY, '1');
               showToast('تم بدء تثبيت تطبيق المصحف الشريف على جهازك');
               updateInstallUI();
@@ -12688,7 +12600,6 @@
 
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
-        localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
         localStorage.setItem(APP_INSTALLED_KEY, '1');
         updateInstallUI();
         closeInstallModal();
@@ -12705,8 +12616,6 @@
       });
 
       // Wire buttons — strictly trigger real standalone app installation
-      bannerInstallBtn?.addEventListener('click', triggerNativeInstallOrGuide);
-      bannerGuideBtn?.addEventListener('click', openInstallModal);
       khatmahInstallBtn?.addEventListener('click', triggerNativeInstallOrGuide);
       settingsInstallBtn?.addEventListener('click', () => {
         triggerNativeInstallOrGuide();
@@ -12718,18 +12627,12 @@
           const choice = await deferredInstallPrompt.userChoice;
           if (choice && choice.outcome === 'accepted') {
             deferredInstallPrompt = null;
-            localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
             localStorage.setItem(APP_INSTALLED_KEY, '1');
             updateInstallUI();
             closeInstallModal();
             showToast('تم تثبيت التطبيق على جهازك!');
           }
         } catch (_) {}
-      });
-
-      bannerCloseBtn?.addEventListener('click', () => {
-        localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
-        bannerEl?.classList.add('hidden');
       });
 
       document.getElementById('closeInstallModalBtn')?.addEventListener('click', closeInstallModal);

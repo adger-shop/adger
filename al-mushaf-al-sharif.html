@@ -985,6 +985,9 @@
       color: var(--ink-muted);
     }
     .r-ayah-listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-family: var(--ui-font);
       font-size: 11.5px;
       font-weight: 600;
@@ -1386,6 +1389,9 @@
       display: flex;
       align-items: stretch;
       justify-content: flex-start;
+    }
+    .overlay#installAppModalOverlay {
+      z-index: 105;
     }
     .drawer-panel {
       width: min(380px, 92vw);
@@ -3293,9 +3299,30 @@
     }
 
     /* Store-Style Install App Sheet */
-    .install-modal-box {
-      max-width: 500px;
+    .overlay#installAppModalOverlay {
+      z-index: 105;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .modal-box.install-modal-box {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      margin: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
       padding: 20px 20px 18px;
+    }
+    .btn-offline-done:disabled {
+      opacity: 0.92;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      cursor: default;
     }
     .install-store-header {
       display: flex;
@@ -3381,41 +3408,7 @@
       line-height: 1.55;
       color: var(--ink);
     }
-    .install-apk-details {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-elevated);
-      padding: 10px 13px;
-      margin-bottom: 14px;
-    }
-    .install-apk-details summary {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .install-apk-details summary::-webkit-details-marker { display: none; }
-    .install-apk-details summary::after {
-      content: '▾';
-      font-size: 12px;
-      color: var(--ink-muted);
-      transition: transform 0.2s ease;
-    }
-    .install-apk-details[open] summary::after {
-      transform: rotate(180deg);
-    }
-    .install-apk-details p {
-      margin: 8px 0 0;
-      font-size: 12px;
-      line-height: 1.65;
-      color: var(--ink-secondary);
-    }
-    .install-apk-details a {
+    .install-iframe-notice a {
       color: var(--accent);
       font-weight: 600;
       text-decoration: underline;
@@ -3507,6 +3500,265 @@
       color: var(--accent);
       font-weight: 700;
     }
+    .offline-mgr-tabs {
+      margin: 10px 0 9px;
+      width: 100%;
+    }
+    .offline-mgr-tabs button {
+      flex: 1;
+      font-size: 12px;
+      padding: 6px 8px;
+      white-space: nowrap;
+    }
+    .offline-mgr-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .offline-mgr-panel.hidden {
+      display: none !important;
+    }
+    .offline-pack-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .offline-pack-row:hover {
+      border-color: var(--border-strong);
+    }
+    .offline-pack-row.is-saved {
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+      background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+    }
+    .offline-pack-row.is-saved input[type="checkbox"] {
+      cursor: default;
+    }
+    .offline-pack-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .offline-pack-left input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .offline-pack-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .offline-pack-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      display: block;
+    }
+    .offline-pack-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      display: block;
+      margin-top: 1px;
+    }
+    .offline-pack-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .offline-badge-done {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+    .offline-badge-partial {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--warning);
+      background: rgba(180, 83, 9, 0.1);
+      border: 1px solid rgba(180, 83, 9, 0.3);
+      border-radius: 999px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .offline-del-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .offline-del-btn:hover {
+      color: #B91C1C;
+      border-color: rgba(185, 28, 28, 0.45);
+      background: rgba(185, 28, 28, 0.06);
+    }
+    .offline-mgr-scroll {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-inline-end: 2px;
+    }
+    .offline-builtin-note {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .offline-builtin-note strong {
+      color: var(--accent);
+    }
+    .offline-quick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .offline-scope-box {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .offline-scope-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .offline-scope-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .offline-scope-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--mushaf-bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .offline-scope-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .offline-range-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .offline-range-row input[type="number"] {
+      width: 68px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--mushaf-bg);
+      color: var(--ink);
+      font-size: 12px;
+      text-align: center;
+    }
+    .offline-mgr-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .offline-mgr-footer .btn-primary {
+      flex: 1;
+      min-width: 170px;
+    }
+    .offline-saved-wrap {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+    .offline-saved-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .offline-saved-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .offline-saved-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 7px;
+    }
+    .offline-saved-chip button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .offline-saved-chip button:hover {
+      color: #B91C1C;
+    }
+    .offline-search-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .offline-audio-hint {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
     .offline-status-banner {
       position: fixed;
       bottom: calc(var(--player-h) + 14px);
@@ -3533,6 +3785,23 @@
     }
 
     @media (max-width: 1024px) {
+      .overlay#installAppModalOverlay {
+        padding: 0 !important;
+        align-items: stretch;
+        justify-content: stretch;
+      }
+      .modal-box.install-modal-box {
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+        border: none;
+        padding: max(16px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+      }
       .app-shell.mushaf-fullbleed #view-mushaf .pwa-install-banner {
         margin-left: max(14px, env(safe-area-inset-left, 0px));
         margin-right: max(14px, env(safe-area-inset-right, 0px));
@@ -3951,6 +4220,7 @@
               <span>تثبيت التطبيق</span>
             </button>
             <button type="button" class="btn btn-primary" id="downloadOfflineBtn">تنزيل المصحف كاملاً</button>
+            <button type="button" class="btn" id="openOfflineManagerBtn">اختيار التفاسير والقراء</button>
             <button type="button" class="btn" id="exportDataBtn">تصدير بياناتي (JSON)</button>
             <button type="button" class="btn" id="importDataBtn">استيراد بيانات</button>
             <input type="file" id="importDataInput" accept=".json,application/json" class="hidden" />
@@ -4080,7 +4350,7 @@
 
     <div class="audio-controls">
       <button type="button" class="btn-icon" id="audioPrevBtn" title="الآية السابقة" aria-label="الآية السابقة"><svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
-      <button type="button" class="btn-icon active" id="audioPlayPauseBtn" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">⏸</button>
+      <button type="button" class="btn-icon active" id="audioPlayPauseBtn" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
       <button type="button" class="btn-icon" id="audioNextBtn" title="الآية التالية" aria-label="الآية التالية"><svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
     </div>
 
@@ -4433,6 +4703,95 @@
         ✓ التطبيق مثبّت ويعمل بالفعل على جهازك بوضع التطبيق المستقل.
       </div>
 
+      <div class="install-offline-box" id="installOfflineBox">
+        <div class="install-offline-head">
+          <span class="install-offline-title">التشغيل بدون إنترنت</span>
+          <span class="offline-badge-done hidden" id="installOfflineSummaryBadge">جاهز بدون إنترنت</span>
+        </div>
+        <div class="install-status-text" id="installOfflineStatusText">اختر ما تريد حفظه على جهازك للعمل بدون إنترنت: المصحف، التجويد، أي تفسير أو أكثر، وأي شيخ معين.</div>
+
+        <div class="segmented offline-mgr-tabs" role="tablist" aria-label="أقسام التحميل بدون إنترنت">
+          <button type="button" class="active" data-offline-tab="core">الأساسي</button>
+          <button type="button" data-offline-tab="tafsirs">التفاسير والترجمات</button>
+          <button type="button" data-offline-tab="audio">القراء (الصوت)</button>
+        </div>
+
+        <div class="offline-mgr-panel" id="offlineTabCore">
+          <label class="offline-pack-row" id="offlineRowQuran">
+            <span class="offline-pack-left">
+              <input type="checkbox" id="offlinePickQuran" checked />
+              <span class="offline-pack-info">
+                <span class="offline-pack-name">نص المصحف الكامل (114 سورة)</span>
+                <span class="offline-pack-meta">للقراءة والبحث والتسميع بدون إنترنت</span>
+              </span>
+            </span>
+            <span class="offline-pack-actions" id="offlineStatusQuran"></span>
+          </label>
+
+          <label class="offline-pack-row" id="offlineRowTajweed">
+            <span class="offline-pack-left">
+              <input type="checkbox" id="offlinePickTajweed" />
+              <span class="offline-pack-info">
+                <span class="offline-pack-name">ألوان وقواعد التجويد (114 سورة)</span>
+                <span class="offline-pack-meta">إظهار أحكام التجويد الملونة بدون إنترنت</span>
+              </span>
+            </span>
+            <span class="offline-pack-actions" id="offlineStatusTajweed"></span>
+          </label>
+
+          <div class="offline-builtin-note">
+            <strong>مضمّن تلقائياً بدون إنترنت:</strong> الأذكار والأدعية، المسبحة الإلكترونية، أسماء الله الحسنى، الموضوعات القرآنية، آيات السجدة، وموسوعة الإعجاز مدمجة داخل التطبيق وتعمل مباشرة بعد التثبيت. اتجاه القبلة يُحسب محلياً؛ مواقيت الصلاة اليومية فقط تحتاج اتصالاً بالإنترنت.
+          </div>
+        </div>
+
+        <div class="offline-mgr-panel hidden" id="offlineTabTafsirs">
+          <div class="offline-quick-row">
+            <span style="font-size:11.5px; color:var(--ink-secondary);">اختر تفسيراً واحداً أو أكثر لحفظها على جهازك:</span>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="offline-del-btn" id="offlineSelectMuyassarOnlyBtn">الميسر فقط</button>
+              <button type="button" class="offline-del-btn" id="offlineClearTafsirPickBtn">إلغاء التحديد</button>
+            </div>
+          </div>
+          <div class="offline-mgr-scroll" id="offlineTafsirList"></div>
+        </div>
+
+        <div class="offline-mgr-panel hidden" id="offlineTabAudio">
+          <div class="offline-scope-box">
+            <div class="offline-scope-title">نطاق السور المطلوب تحميلها للقارئ المختار:</div>
+            <div class="offline-scope-pills" id="offlineAudioScopePills">
+              <button type="button" class="offline-scope-btn active" data-audio-scope="juz30">جزء عمّ (78–114)</button>
+              <button type="button" class="offline-scope-btn" data-audio-scope="popular">سور مختارة</button>
+              <button type="button" class="offline-scope-btn" data-audio-scope="range">نطاق مخصص</button>
+              <button type="button" class="offline-scope-btn" data-audio-scope="all">المصحف كاملاً (1–114)</button>
+            </div>
+            <div class="offline-range-row hidden" id="offlineAudioRangeRow">
+              <label for="offlineAudioFrom">من سورة</label>
+              <input type="number" id="offlineAudioFrom" min="1" max="114" value="1" />
+              <label for="offlineAudioTo">إلى سورة</label>
+              <input type="number" id="offlineAudioTo" min="1" max="114" value="10" />
+            </div>
+            <div class="offline-audio-hint" id="offlineAudioScopeHint">سيُحمّل 37 سورة (من النبأ إلى الناس). حجم الصوت يختلف حسب القارئ وعدد السور.</div>
+          </div>
+          <input type="search" class="offline-search-input" id="offlineReciterSearch" placeholder="ابحث عن شيخ أو قارئ..." aria-label="بحث في قائمة القراء للتحميل بدون إنترنت" />
+          <div class="offline-mgr-scroll" id="offlineReciterList"></div>
+        </div>
+
+        <div class="offline-mgr-footer">
+          <button type="button" class="btn btn-sm btn-primary" id="installOfflineDownloadBtn">تنزيل المحدد بدون إنترنت</button>
+          <button type="button" class="btn btn-sm hidden" id="installOfflineCancelBtn">إلغاء</button>
+        </div>
+
+        <div id="installOfflineProgressWrap" class="hidden" style="margin-top:8px;">
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="installOfflineProgressBar"></div></div>
+          <div id="installOfflineProgressText" style="font-size:12px; color:var(--ink-muted);"></div>
+        </div>
+
+        <div class="offline-saved-wrap hidden" id="installOfflineSavedWrap">
+          <div class="offline-saved-title">المحفوظ حالياً على جهازك للعمل بدون إنترنت:</div>
+          <div class="offline-saved-list" id="installOfflineSavedList"></div>
+        </div>
+      </div>
+
       <div class="segmented" style="width:100%; margin-bottom:4px;" role="tablist" aria-label="اختر نوع جهازك">
         <button type="button" data-install-os="android" style="flex:1;">أندرويد</button>
         <button type="button" data-install-os="ios" style="flex:1;">آيفون / آيباد</button>
@@ -4440,11 +4799,6 @@
       </div>
 
       <ol class="install-steps-list" id="installStepsList"></ol>
-
-      <details class="install-apk-details">
-        <summary>هل تريد ملف APK للتثبيت المباشر على أندرويد أو النشر على Google Play؟</summary>
-        <p>لا يمكن للمتصفحات تنزيل وتثبيت ملف <code>.apk</code> أو <code>.ipa</code> تلقائياً لأسباب أمنية. هذا التطبيق مُجهَّز بالكامل بملف Manifest وأيقونات maskable وService Worker، لذا يمكنك تحويل رابطه المنشور إلى حزمة <strong>APK / AAB</strong> حقيقية جاهزة للتثبيت خلال دقائق عبر <a href="https://www.pwabuilder.com/" target="_blank" rel="noopener">PWABuilder.com</a>.</p>
-      </details>
 
       <div style="display:flex; justify-content:flex-end;">
         <button type="button" class="btn" id="closeInstallModalBottomBtn">إغلاق</button>
@@ -4698,6 +5052,21 @@
       });
     }
 
+    async function idbDelete(key) {
+      const db = await openDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch { resolve(); }
+      });
+    }
+
+    const AUDIO_CACHE_NAME = 'mushaf-audio-offline-v1';
+
     // ==================== PERSISTENT STATE ====================
     const STORAGE_KEY = 'mushaf_state_v2';
     const defaultState = {
@@ -4718,7 +5087,8 @@
       khatmah: { days: 30, completedJuz: [], startedAt: Date.now() },
       reciteHistory: [], // { surah, from, to, accuracy, errors, correct, total, date }
       tasbeeh: { count: 0, total: 0, target: 33, phrase: 'سبحان الله' },
-      offlineReady: false
+      offlineReady: false,
+      offlinePacks: { quran: false, tajweed: false, tafsirs: [], audio: {} }
     };
 
     const TAFSIR_EDITIONS = {
@@ -4741,6 +5111,30 @@
       'ar.baghawi': 'ar-tafsir-al-baghawi'
     };
 
+    function normalizeOfflinePacks(raw, legacyReady) {
+      const p = raw && typeof raw === 'object' ? raw : {};
+      const tafsirs = Array.isArray(p.tafsirs)
+        ? Array.from(new Set(p.tafsirs.filter(k => TAFSIR_EDITIONS[k])))
+        : [];
+      const audio = {};
+      if (p.audio && typeof p.audio === 'object') {
+        Object.keys(p.audio).forEach(recId => {
+          if (!RECITERS.some(r => r.id === recId)) return;
+          const arr = Array.isArray(p.audio[recId])
+            ? Array.from(new Set(p.audio[recId].map(Number).filter(n => n >= 1 && n <= 114))).sort((a, b) => a - b)
+            : [];
+          if (arr.length) audio[recId] = arr;
+        });
+      }
+      const quran = Boolean(p.quran || legacyReady);
+      return {
+        quran,
+        tajweed: Boolean(p.tajweed),
+        tafsirs,
+        audio
+      };
+    }
+
     function sanitizeState(s) {
       if (!RECITERS.some(r => r.id === s.reciterId)) {
         s.reciterId = 'Husary_128kbps';
@@ -4751,8 +5145,12 @@
       if (s.tafsirEdition !== 'none' && !TAFSIR_EDITIONS[s.tafsirEdition]) {
         s.tafsirEdition = 'ar.muyassar';
       }
+      s.offlinePacks = normalizeOfflinePacks(s.offlinePacks, s.offlineReady);
       if (window.__EMBEDDED_QURAN__) {
         s.offlineReady = true;
+        s.offlinePacks.quran = true;
+      } else {
+        s.offlineReady = Boolean(s.offlinePacks.quran);
       }
       return s;
     }
@@ -6141,15 +6539,16 @@
 
     // Overlay Sidebar Drawer helpers (so index opens over current reading position without jumping)
     function closeAllModals(exceptId = '') {
+      const keepSet = new Set(Array.isArray(exceptId) ? exceptId : (exceptId ? [exceptId] : []));
       const modalIds = ['tafsirModalOverlay', 'tajweedModalOverlay', 'miracleModalOverlay', 'noteModalOverlay', 'shareModalOverlay', 'settingsOverlay', 'installAppModalOverlay'];
       modalIds.forEach(id => {
-        if (id !== exceptId) document.getElementById(id)?.classList.add('hidden');
+        if (!keepSet.has(id)) document.getElementById(id)?.classList.add('hidden');
       });
-      if (exceptId !== 'mushafSidebar') {
+      if (!keepSet.has('mushafSidebar')) {
         document.getElementById('mushafSidebar')?.classList.remove('open-drawer', 'open-mobile');
         document.getElementById('sidebarBackdrop')?.classList.add('hidden');
       }
-      if (exceptId !== 'settingsOverlay' && typeof closeSettingsReciterPicker === 'function') {
+      if (!keepSet.has('settingsOverlay') && typeof closeSettingsReciterPicker === 'function') {
         closeSettingsReciterPicker();
         closeFontPicker('quran');
         closeFontPicker('ui');
@@ -6355,11 +6754,21 @@
       if (!ctx) return Promise.reject(new Error('No AudioContext'));
 
       const url = getAyahUrlForReciter(rec, surah, ayah);
-      const p = fetch(url, { mode: 'cors' })
-        .then(res => {
-          if (!res.ok) throw new Error('Audio fetch failed');
-          return res.arrayBuffer();
-        })
+      const loadArrayBuffer = async () => {
+        if ('caches' in window) {
+          try {
+            const cache = await caches.open(AUDIO_CACHE_NAME);
+            const hit = await cache.match(url);
+            if (hit && hit.type !== 'opaque' && hit.ok) {
+              return await hit.arrayBuffer();
+            }
+          } catch {}
+        }
+        const res = await fetch(url, { mode: 'cors' });
+        if (!res.ok) throw new Error('Audio fetch failed');
+        return await res.arrayBuffer();
+      };
+      const p = loadArrayBuffer()
         .then(ab => ctx.decodeAudioData(ab))
         .then(decoded => {
           const entry = trimBufferSilence(decoded);
@@ -6455,6 +6864,10 @@
       waScheduledItems = [];
       try { deckA.pause(); } catch {}
       try { deckB.pause(); } catch {}
+      if (activeHtmlBlobUrl) {
+        try { URL.revokeObjectURL(activeHtmlBlobUrl); } catch {}
+        activeHtmlBlobUrl = null;
+      }
     }
 
     function startWaTickLoop(token) {
@@ -6654,11 +7067,29 @@
       try { deckB.load(); } catch {}
     }
 
-    function playViaHtmlAudio(info, surah, ayah, token, reusePreloaded = false) {
+    let activeHtmlBlobUrl = null;
+    async function playViaHtmlAudio(info, surah, ayah, token, reusePreloaded = false) {
       activeEngine = 'html';
       if (!reusePreloaded) {
-        deckA.src = info.url;
         preloadedNextKey = '';
+        let targetSrc = info.url;
+        if ('caches' in window && info.url && /^https?:/i.test(info.url)) {
+          try {
+            const cache = await caches.open(AUDIO_CACHE_NAME);
+            const hit = await cache.match(info.url);
+            if (token !== playbackToken) return;
+            if (hit && hit.type !== 'opaque' && hit.ok) {
+              const blob = await hit.blob();
+              if (token !== playbackToken) return;
+              if (activeHtmlBlobUrl) {
+                try { URL.revokeObjectURL(activeHtmlBlobUrl); } catch {}
+              }
+              activeHtmlBlobUrl = URL.createObjectURL(blob);
+              targetSrc = activeHtmlBlobUrl;
+            }
+          } catch {}
+        }
+        deckA.src = targetSrc;
       }
       deckA.playbackRate = 1;
       deckA.volume = masterVolume;
@@ -6808,6 +7239,18 @@
       return { url: `${rec.base}${pad3(surah)}${pad3(ayah)}.mp3`, mode: 'ayah', rec, usedFallbackAyahReciter };
     }
 
+    const SVG_ICON_PLAY = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const SVG_ICON_PAUSE = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+    const SVG_ICON_SPEAKER_XS = '<svg class="ico" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const SVG_ICON_PAUSE_XS = '<svg class="ico" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+    const SVG_ICON_LOCK_XS = '<svg class="ico" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+    const RECITE_LISTEN_LABELS = {
+      listen: `${SVG_ICON_SPEAKER_XS}<span>اسمع الشيخ</span>`,
+      locked: `${SVG_ICON_LOCK_XS}<span>مخفية — سمّع أولاً</span>`,
+      reveal: `${SVG_ICON_SPEAKER_XS}<span>إظهار وسماع الآية</span>`,
+      playing: `${SVG_ICON_PAUSE_XS}<span>إيقاف الشيخ</span>`
+    };
+
     function updateAudioBarUI() {
       const bar = document.getElementById('audioPlayerBar');
       bar.classList.toggle('hidden', !audioState.active);
@@ -6822,7 +7265,8 @@
         : `سورة ${sm[1]} · الآية ${audioState.ayah}${repInfo}`;
       document.getElementById('audioTitle').textContent = titleLabel;
       document.getElementById('audioSub').textContent = rec.name;
-      document.getElementById('audioPlayPauseBtn').textContent = audioState.playing ? '⏸' : '▶';
+      const playPauseBtn = document.getElementById('audioPlayPauseBtn');
+      playPauseBtn.innerHTML = audioState.playing ? SVG_ICON_PAUSE : SVG_ICON_PLAY;
     }
 
     let autoFollowedAudioKey = '';
@@ -6831,7 +7275,7 @@
       document.querySelectorAll('.r-ayah-wrap.playing-ayah').forEach(el => {
         el.classList.remove('playing-ayah');
         const btn = el.querySelector('.r-ayah-listen-btn');
-        if (btn) btn.textContent = btn.dataset.idleLabel || 'اسمع الشيخ 🔊';
+        if (btn) btn.innerHTML = RECITE_LISTEN_LABELS[btn.dataset.idleMode || 'listen'] || RECITE_LISTEN_LABELS.listen;
       });
 
       // Highlight and scroll inside Tasmee' when playing within Tasmee'
@@ -6846,7 +7290,7 @@
         if (rWrap) {
           rWrap.classList.add('playing-ayah');
           const btn = rWrap.querySelector('.r-ayah-listen-btn');
-          if (btn) btn.textContent = 'إيقاف الشيخ ⏸';
+          if (btn) btn.innerHTML = RECITE_LISTEN_LABELS.playing;
           if (reciteActive) {
             scrollReciteAyahIntoView(audioState.ayah);
           }
@@ -7366,13 +7810,14 @@
         const playingThis = isPlayingReciteAyah(ayahN);
         const ayahAllowed = words.every(isReciteWordShown);
         const isLocked = !ayahAllowed && guardMode === 'strict_only';
-        const idleLabel = ayahAllowed
-          ? 'اسمع الشيخ 🔊'
-          : (guardMode === 'strict_only' ? 'مخفية — سمّع أولاً 🔒' : 'إظهار وسماع الآية 🔊');
+        const idleMode = ayahAllowed
+          ? 'listen'
+          : (guardMode === 'strict_only' ? 'locked' : 'reveal');
+        const idleHtml = RECITE_LISTEN_LABELS[idleMode];
         html += `<div class="r-ayah-wrap ${playingThis ? 'playing-ayah' : ''}" data-r-ayah="${ayahN}">`;
         html += `<div class="r-ayah-head">
           <span class="tabular">الآية ${toArabicDigits(ayahN)}</span>
-          <button type="button" class="r-ayah-listen-btn${isLocked ? ' locked' : ''}" data-r-listen-ayah="${ayahN}" data-idle-label="${escapeAttr(idleLabel)}">${playingThis ? 'إيقاف الشيخ ⏸' : idleLabel}</button>
+          <button type="button" class="r-ayah-listen-btn${isLocked ? ' locked' : ''}" data-r-listen-ayah="${ayahN}" data-idle-mode="${idleMode}">${playingThis ? RECITE_LISTEN_LABELS.playing : idleHtml}</button>
         </div>`;
         words.forEach(w => {
           const isCurrent = w.id === reciteState.cursor && w.status === 'pending';
@@ -8198,9 +8643,33 @@
         });
       });
 
+      const offlineStatusEl = document.getElementById('offlineStatusText');
+      const downloadBtnEl = document.getElementById('downloadOfflineBtn');
+      const packs = state.offlinePacks || { quran: false, tajweed: false, tafsirs: [], audio: {} };
+      const savedTafsirCount = (packs.tafsirs || []).length;
+      const savedReciterCount = Object.keys(packs.audio || {}).length;
       if (state.offlineReady) {
-        document.getElementById('offlineStatusText').textContent = 'المصحف الكامل والتفسير الميسر محفوظان على جهازك ويعملان بدون إنترنت.';
-        document.getElementById('downloadOfflineBtn').textContent = 'تحديث النسخة المحلية';
+        const extras = [];
+        if (packs.tajweed) extras.push('التجويد');
+        if (savedTafsirCount) extras.push(`${savedTafsirCount} تفسير/ترجمة`);
+        if (savedReciterCount) extras.push(`${savedReciterCount} قارئ`);
+        if (offlineStatusEl) {
+          offlineStatusEl.textContent = extras.length
+            ? `المصحف الكامل محفوظ على جهازك بدون إنترنت مع: ${extras.join('، ')}.`
+            : 'المصحف الكامل محفوظ على جهازك ويعمل بدون إنترنت. يمكنك إضافة تفاسير أو قراء أو التجويد من «اختيار التفاسير والقراء».';
+        }
+        if (downloadBtnEl) {
+          downloadBtnEl.textContent = '✓ تم التنزيل (جاهز بدون إنترنت)';
+          downloadBtnEl.disabled = true;
+          downloadBtnEl.classList.add('btn-offline-done');
+        }
+      } else {
+        if (offlineStatusEl) offlineStatusEl.textContent = 'يمكنك تنزيل المصحف الكامل (114 سورة) والتفسير الميسر أو اختيار تفاسير وقراء محددين للعمل بدون إنترنت.';
+        if (downloadBtnEl && !offlineDownloadRunning) {
+          downloadBtnEl.textContent = 'تنزيل المصحف كاملاً';
+          downloadBtnEl.disabled = false;
+          downloadBtnEl.classList.remove('btn-offline-done');
+        }
       }
     }
 
@@ -8299,58 +8768,720 @@
       });
     });
 
-    // Offline Full Quran Downloader
-    document.getElementById('downloadOfflineBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('downloadOfflineBtn');
-      const wrap = document.getElementById('offlineProgressWrap');
+    // ==================== SELECTIVE OFFLINE DOWNLOAD MANAGER ====================
+    const POPULAR_SURAHS = [1, 18, 36, 55, 56, 67];
+    let offlineDownloadRunning = false;
+    let offlineAbortController = null;
+    const offlineManagerState = {
+      activeTab: 'core',
+      pickQuran: !state.offlinePacks?.quran,
+      pickTajweed: false,
+      pickTafsirs: new Set(state.offlinePacks?.tafsirs?.includes('ar.muyassar') ? [] : ['ar.muyassar']),
+      pickReciters: new Set(),
+      audioScope: 'juz30', // 'juz30' | 'popular' | 'range' | 'all'
+      audioFrom: 1,
+      audioTo: 10,
+      reciterSearch: ''
+    };
+
+    // One-time migration probe for pre-existing legacy downloads
+    (async function probeLegacyOfflinePacks() {
+      let changed = false;
+      if (state.offlineReady && !state.offlinePacks.quran) {
+        state.offlinePacks.quran = true;
+        changed = true;
+      }
+      if (!state.offlinePacks.tafsirs.includes('ar.muyassar')) {
+        const legacyMuyassar = await idbGet('full_tafsir_muyassar');
+        if (legacyMuyassar && Object.keys(legacyMuyassar).length >= 114) {
+          state.offlinePacks.tafsirs.push('ar.muyassar');
+          offlineManagerState.pickTafsirs.delete('ar.muyassar');
+          changed = true;
+        }
+      }
+      if (changed) {
+        saveState();
+        renderKhatmah();
+        window.dispatchEvent(new CustomEvent('mushaf-offline-updated'));
+      }
+    })();
+
+    function getReciterAvailableSurahs(rec) {
+      if (rec.mode === 'surah-map') {
+        return Object.keys(rec.surahMap || {}).map(Number).filter(n => n >= 1 && n <= 114).sort((a, b) => a - b);
+      }
+      const missingSet = new Set(rec.missing || []);
+      return SURAHS.map(s => s[0]).filter(n => !missingSet.has(n));
+    }
+
+    function getAudioUrlListForSurah(rec, surahNum) {
+      if (rec.mode === 'ayah') {
+        const count = getSurahMeta(surahNum)[4] || 0;
+        const urls = [];
+        for (let a = 1; a <= count; a++) {
+          urls.push(`${rec.base}${pad3(surahNum)}${pad3(a)}.mp3`);
+        }
+        return urls;
+      }
+      if (rec.mode === 'surah') {
+        if ((rec.missing || []).includes(surahNum)) return [];
+        return [`${rec.base}${pad3(surahNum)}.mp3`];
+      }
+      if (rec.mode === 'surah-map') {
+        const f = rec.surahMap && rec.surahMap[surahNum];
+        return f ? [`${rec.base}${encodeURIComponent(f)}`] : [];
+      }
+      return [];
+    }
+
+    function getSelectedScopeSurahs() {
+      if (offlineManagerState.audioScope === 'juz30') {
+        return Array.from({ length: 37 }, (_, i) => 78 + i);
+      }
+      if (offlineManagerState.audioScope === 'popular') {
+        return [...POPULAR_SURAHS];
+      }
+      if (offlineManagerState.audioScope === 'range') {
+        const f = Math.max(1, Math.min(114, Number(offlineManagerState.audioFrom) || 1));
+        const t = Math.max(1, Math.min(114, Number(offlineManagerState.audioTo) || f));
+        const lo = Math.min(f, t), hi = Math.max(f, t);
+        return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+      }
+      return Array.from({ length: 114 }, (_, i) => i + 1);
+    }
+
+    function getNewSurahsToDownloadForReciter(rec) {
+      const savedSet = new Set(state.offlinePacks.audio[rec.id] || []);
+      const availSet = new Set(getReciterAvailableSurahs(rec));
+      return getSelectedScopeSurahs().filter(s => availSet.has(s) && !savedSet.has(s));
+    }
+
+    function getPendingSelectionSummary() {
+      const quran = offlineManagerState.pickQuran && !state.offlinePacks.quran;
+      const tajweed = offlineManagerState.pickTajweed && !state.offlinePacks.tajweed;
+      const tafsirs = Array.from(offlineManagerState.pickTafsirs).filter(k => TAFSIR_EDITIONS[k] && !state.offlinePacks.tafsirs.includes(k));
+      const audio = [];
+      offlineManagerState.pickReciters.forEach(recId => {
+        const rec = RECITERS.find(r => r.id === recId);
+        if (!rec) return;
+        const surahs = getNewSurahsToDownloadForReciter(rec);
+        if (surahs.length) audio.push({ rec, surahs });
+      });
+      const count = (quran ? 1 : 0) + (tajweed ? 1 : 0) + tafsirs.length + audio.length;
+      return { quran, tajweed, tafsirs, audio, count };
+    }
+
+    function setOfflineProgressUI(pct, msg) {
       const bar = document.getElementById('offlineProgressBar');
       const txt = document.getElementById('offlineProgressText');
-      btn.disabled = true;
-      wrap.classList.remove('hidden');
+      const mBar = document.getElementById('installOfflineProgressBar');
+      const mTxt = document.getElementById('installOfflineProgressText');
+      if (bar) bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (txt) txt.textContent = msg;
+      if (mBar) mBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (mTxt) mTxt.textContent = msg;
+    }
 
-      try {
-        txt.textContent = 'جارٍ تنزيل نص القرآن الكريم الكامل (6,236 آية)...';
-        bar.style.width = '20%';
-        const r1 = await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani');
-        if (!r1.ok) throw new Error('تعذر تنزيل نص المصحف');
-        const j1 = await r1.json();
-        const fullQuran = {};
-        j1.data.surahs.forEach(s => {
-          fullQuran[s.number] = s.ayahs.map(a => ({
-            n: a.numberInSurah,
-            text: stripUthmaniBismillah(a.text, s.number, a.numberInSurah),
-            page: a.page,
-            juz: a.juz
-          }));
-        });
-        await idbSet('full_quran_uthmani', fullQuran);
-        bar.style.width = '60%';
-
-        txt.textContent = 'جارٍ تنزيل التفسير الميسر كاملاً...';
-        const r2 = await fetch('https://api.alquran.cloud/v1/quran/ar.muyassar');
-        if (r2.ok) {
-          const j2 = await r2.json();
-          const fullTafsir = {};
-          j2.data.surahs.forEach(s => {
-            const m = {};
-            s.ayahs.forEach(a => { m[a.numberInSurah] = a.text; });
-            fullTafsir[s.number] = m;
-          });
-          await idbSet('full_tafsir_muyassar', fullTafsir);
+    async function runBatched(items, limit, worker, signal) {
+      let idx = 0;
+      const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+        while (idx < items.length) {
+          if (signal && signal.aborted) return;
+          const current = items[idx++];
+          await worker(current);
         }
+      });
+      await Promise.all(runners);
+    }
 
-        bar.style.width = '100%';
-        state.offlineReady = true;
-        saveState();
-        txt.textContent = 'تم حفظ المصحف الكامل والتفسير الميسر بنجاح للعمل بدون إنترنت!';
-        renderKhatmah();
-        showToast('اكتمل تنزيل المصحف الكامل للعمل بدون إنترنت');
-      } catch (err) {
-        txt.textContent = err.message || 'حدث خطأ أثناء التنزيل.';
-        showToast('تعذر إكمال التنزيل');
-      } finally {
-        btn.disabled = false;
+    async function downloadQuranPack(signal, onProgress) {
+      onProgress(0, 'جارٍ تنزيل نص القرآن الكريم الكامل (114 سورة)...');
+      const res = await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani', { signal });
+      if (!res.ok) throw new Error('تعذر تنزيل نص المصحف');
+      const json = await res.json();
+      const fullQuran = {};
+      json.data.surahs.forEach(s => {
+        fullQuran[s.number] = s.ayahs.map(a => ({
+          n: a.numberInSurah,
+          text: stripUthmaniBismillah(a.text, s.number, a.numberInSurah),
+          page: a.page,
+          juz: a.juz
+        }));
+      });
+      await idbSet('full_quran_uthmani', fullQuran);
+      state.offlinePacks.quran = true;
+      state.offlineReady = true;
+      offlineManagerState.pickQuran = false;
+      saveState();
+      onProgress(1, 'تم حفظ نص المصحف الكامل بنجاح.');
+    }
+
+    async function downloadTajweedPack(signal, onProgress) {
+      onProgress(0, 'جارٍ تنزيل ألوان وقواعد التجويد (114 سورة)...');
+      let bulkOk = false;
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/quran/quran-tajweed', { signal });
+        if (res.ok) {
+          const json = await res.json();
+          const surahs = json?.data?.surahs || [];
+          if (surahs.length === 114) {
+            for (let i = 0; i < surahs.length; i++) {
+              if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+              const s = surahs[i];
+              const map = {};
+              (s.ayahs || []).forEach(a => {
+                map[a.numberInSurah] = stripTajweedBismillah(a.text, s.number, a.numberInSurah);
+              });
+              await idbSet(`surah_tajweed_${s.number}`, map);
+              tajweedCache.set(s.number, map);
+              if (i % 10 === 0 || i === 113) {
+                onProgress((i + 1) / 114, `حفظ التجويد: سورة ${i + 1} من 114...`);
+              }
+            }
+            bulkOk = true;
+          }
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') throw e;
       }
+      if (!bulkOk) {
+        const nums = Array.from({ length: 114 }, (_, i) => i + 1);
+        let done = 0;
+        let failed = 0;
+        await runBatched(nums, 5, async (sNum) => {
+          try {
+            const res = await fetch(`https://api.alquran.cloud/v1/surah/${sNum}/quran-tajweed`, { signal });
+            if (!res.ok) throw new Error('Tajweed failed');
+            const json = await res.json();
+            const map = {};
+            (json.data?.ayahs || []).forEach(a => {
+              map[a.numberInSurah] = stripTajweedBismillah(a.text, sNum, a.numberInSurah);
+            });
+            await idbSet(`surah_tajweed_${sNum}`, map);
+            tajweedCache.set(sNum, map);
+          } catch (e) {
+            if (e && e.name === 'AbortError') throw e;
+            failed++;
+          } finally {
+            done++;
+            onProgress(done / 114, `جارٍ تنزيل التجويد: ${done} / 114 سورة...`);
+          }
+        }, signal);
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        if (failed > 0) throw new Error(`تعذر تنزيل ${failed} سورة من التجويد. أعد المحاولة لاحقاً.`);
+      }
+      state.offlinePacks.tajweed = true;
+      offlineManagerState.pickTajweed = false;
+      saveState();
+      onProgress(1, 'تم حفظ ألوان وقواعد التجويد بنجاح.');
+    }
+
+    async function downloadTafsirPack(ed, signal, onProgress) {
+      const meta = TAFSIR_EDITIONS[ed];
+      if (!meta) return;
+      onProgress(0, `جارٍ تنزيل «${meta.name}»...`);
+      if (meta.source === 'alquran') {
+        const res = await fetch(`https://api.alquran.cloud/v1/quran/${ed}`, { signal });
+        if (!res.ok) throw new Error(`تعذر تنزيل ${meta.name}`);
+        const json = await res.json();
+        const fullMap = {};
+        const surahs = json?.data?.surahs || [];
+        for (let i = 0; i < surahs.length; i++) {
+          if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+          const s = surahs[i];
+          const m = {};
+          (s.ayahs || []).forEach(a => { m[a.numberInSurah] = a.text; });
+          fullMap[s.number] = m;
+          await idbSet(`tafsir_${ed}_${s.number}`, m);
+          tafsirCache.set(`${ed}_${s.number}`, m);
+        }
+        if (ed === 'ar.muyassar') {
+          await idbSet('full_tafsir_muyassar', fullMap);
+        }
+      } else {
+        const nums = Array.from({ length: 114 }, (_, i) => i + 1);
+        let done = 0;
+        let failed = 0;
+        await runBatched(nums, 6, async (sNum) => {
+          try {
+            const res = await fetch(`https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/${ed}/${sNum}.json`, { signal });
+            if (!res.ok) throw new Error('Tafsir surah failed');
+            const json = await res.json();
+            const list = Array.isArray(json) ? json : (Array.isArray(json.ayahs) ? json.ayahs : []);
+            const map = {};
+            list.forEach((item, idx) => {
+              const ayNum = item && item.ayah != null ? Number(item.ayah) : (idx + 1);
+              if (item && item.text) map[ayNum] = String(item.text).trim();
+            });
+            if (!Object.keys(map).length) throw new Error('Empty tafsir');
+            await idbSet(`tafsir_${ed}_${sNum}`, map);
+            tafsirCache.set(`${ed}_${sNum}`, map);
+          } catch (e) {
+            if (e && e.name === 'AbortError') throw e;
+            failed++;
+          } finally {
+            done++;
+            onProgress(done / 114, `جارٍ تنزيل «${meta.name}»: ${done} / 114 سورة...`);
+          }
+        }, signal);
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        if (failed > 0) throw new Error(`تعذر تنزيل ${failed} سورة من «${meta.name}».`);
+      }
+      if (!state.offlinePacks.tafsirs.includes(ed)) {
+        state.offlinePacks.tafsirs.push(ed);
+      }
+      offlineManagerState.pickTafsirs.delete(ed);
+      saveState();
+      onProgress(1, `تم حفظ «${meta.name}» بنجاح.`);
+    }
+
+    async function fetchAndCacheAudioFile(cache, url, signal) {
+      const existing = await cache.match(url);
+      if (existing) return true;
+      try {
+        const res = await fetch(url, { signal });
+        if (res.ok) {
+          await cache.put(url, res.clone());
+          return true;
+        }
+        return false;
+      } catch (e) {
+        if (e && e.name === 'AbortError') throw e;
+        // Fallback to no-cors opaque response for CDNs without CORS headers
+        try {
+          const opq = await fetch(url, { mode: 'no-cors', signal });
+          if (opq && (opq.ok || opq.type === 'opaque')) {
+            await cache.put(url, opq.clone());
+            return true;
+          }
+        } catch (e2) {
+          if (e2 && e2.name === 'AbortError') throw e2;
+        }
+        return false;
+      }
+    }
+
+    async function downloadReciterAudioPack(rec, surahs, signal, onProgress) {
+      if (!('caches' in window)) {
+        throw new Error('متصفحك لا يدعم تخزين الصوت بدون إنترنت.');
+      }
+      const cache = await caches.open(AUDIO_CACHE_NAME);
+      const totalFiles = surahs.reduce((sum, s) => sum + getAudioUrlListForSurah(rec, s).length, 0);
+      if (!totalFiles) return { savedSurahs: 0, failedFiles: 0 };
+
+      let doneFiles = 0;
+      let failedFiles = 0;
+      let savedSurahs = 0;
+      const savedSet = new Set(state.offlinePacks.audio[rec.id] || []);
+
+      for (let i = 0; i < surahs.length; i++) {
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        const sNum = surahs[i];
+        const sm = getSurahMeta(sNum);
+        const urls = getAudioUrlListForSurah(rec, sNum);
+        let surahFailed = 0;
+        const concurrency = rec.mode === 'ayah' ? 5 : 2;
+        await runBatched(urls, concurrency, async (url) => {
+          const ok = await fetchAndCacheAudioFile(cache, url, signal);
+          if (!ok) { surahFailed++; failedFiles++; }
+          doneFiles++;
+          onProgress(
+            doneFiles / totalFiles,
+            `${rec.name} — سورة ${sm[1]} (${doneFiles} / ${totalFiles} ملف)...`
+          );
+        }, signal);
+        if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+        if (surahFailed === 0 && urls.length > 0) {
+          savedSet.add(sNum);
+          savedSurahs++;
+          state.offlinePacks.audio[rec.id] = Array.from(savedSet).sort((a, b) => a - b);
+          saveState();
+        }
+      }
+      return { savedSurahs, failedFiles };
+    }
+
+    async function removeOfflinePack(type, key) {
+      if (offlineDownloadRunning) {
+        showToast('انتظر حتى ينتهي التنزيل الحالي أو اضغط إلغاء.');
+        return;
+      }
+      if (type === 'quran') {
+        await idbDelete('full_quran_uthmani');
+        state.offlinePacks.quran = false;
+        state.offlineReady = false;
+        offlineManagerState.pickQuran = true;
+      } else if (type === 'tajweed') {
+        for (let s = 1; s <= 114; s++) {
+          await idbDelete(`surah_tajweed_${s}`);
+        }
+        tajweedCache.clear();
+        state.offlinePacks.tajweed = false;
+      } else if (type === 'tafsir') {
+        for (let s = 1; s <= 114; s++) {
+          await idbDelete(`tafsir_${key}_${s}`);
+          tafsirCache.delete(`${key}_${s}`);
+        }
+        if (key === 'ar.muyassar') await idbDelete('full_tafsir_muyassar');
+        state.offlinePacks.tafsirs = state.offlinePacks.tafsirs.filter(k => k !== key);
+      } else if (type === 'audio') {
+        const rec = RECITERS.find(r => r.id === key);
+        const savedSurahs = state.offlinePacks.audio[key] || [];
+        if (rec && 'caches' in window && savedSurahs.length) {
+          try {
+            const cache = await caches.open(AUDIO_CACHE_NAME);
+            for (const s of savedSurahs) {
+              const urls = getAudioUrlListForSurah(rec, s);
+              for (const u of urls) {
+                await cache.delete(u);
+              }
+            }
+          } catch {}
+        }
+        delete state.offlinePacks.audio[key];
+      }
+      saveState();
+      renderKhatmah();
+      renderOfflineManager();
+      window.dispatchEvent(new CustomEvent('mushaf-offline-updated'));
+      showToast('تم حذف الحزمة المحددة من جهازك.');
+    }
+
+    async function executeSelectiveOfflineDownload(plan) {
+      if (offlineDownloadRunning) return;
+      if (!plan || !plan.count) {
+        showToast('اختر عنصراً واحداً غير محمّل على الأقل.');
+        return;
+      }
+      offlineDownloadRunning = true;
+      offlineAbortController = new AbortController();
+      const signal = offlineAbortController.signal;
+
+      const btn = document.getElementById('downloadOfflineBtn');
+      const wrap = document.getElementById('offlineProgressWrap');
+      const mBtn = document.getElementById('installOfflineDownloadBtn');
+      const mCancel = document.getElementById('installOfflineCancelBtn');
+      const mWrap = document.getElementById('installOfflineProgressWrap');
+
+      if (btn) btn.disabled = true;
+      if (mBtn) mBtn.disabled = true;
+      mCancel?.classList.remove('hidden');
+      wrap?.classList.remove('hidden');
+      mWrap?.classList.remove('hidden');
+
+      const tasks = [];
+      if (plan.quran) tasks.push({ kind: 'quran' });
+      if (plan.tajweed) tasks.push({ kind: 'tajweed' });
+      plan.tafsirs.forEach(ed => tasks.push({ kind: 'tafsir', ed }));
+      plan.audio.forEach(item => tasks.push({ kind: 'audio', rec: item.rec, surahs: item.surahs }));
+
+      let audioWarnings = 0;
+      const errors = [];
+      try {
+        for (let t = 0; t < tasks.length; t++) {
+          if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+          const task = tasks[t];
+          const basePct = (t / tasks.length) * 100;
+          const spanPct = 100 / tasks.length;
+          const stepProg = (ratio, msg) => {
+            setOfflineProgressUI(basePct + ratio * spanPct, msg);
+          };
+          try {
+            if (task.kind === 'quran') {
+              await downloadQuranPack(signal, stepProg);
+            } else if (task.kind === 'tajweed') {
+              await downloadTajweedPack(signal, stepProg);
+            } else if (task.kind === 'tafsir') {
+              await downloadTafsirPack(task.ed, signal, stepProg);
+            } else if (task.kind === 'audio') {
+              const res = await downloadReciterAudioPack(task.rec, task.surahs, signal, stepProg);
+              if (res.failedFiles > 0) audioWarnings += res.failedFiles;
+            }
+            renderKhatmah();
+            renderOfflineManager();
+            window.dispatchEvent(new CustomEvent('mushaf-offline-updated'));
+          } catch (taskErr) {
+            if (taskErr && taskErr.name === 'AbortError') throw taskErr;
+            errors.push(taskErr?.message || 'حدث خطأ في إحدى الحزم');
+          }
+        }
+        if (errors.length) {
+          setOfflineProgressUI(100, `اكتمل مع تنبيهات: ${errors[0]}`);
+          showToast('تم حفظ المتاح مع تعذر جزء من التنزيل');
+        } else if (audioWarnings > 0) {
+          setOfflineProgressUI(100, `تم الحفظ بنجاح (تعذر تنزيل ${audioWarnings} ملف صوتي — أعد المحاولة للسور المتبقية).`);
+          showToast('تم الحفظ مع تعذر بعض الملفات الصوتية');
+        } else {
+          setOfflineProgressUI(100, 'تم حفظ جميع الاختيارات بنجاح للعمل بدون إنترنت!');
+          showToast('اكتمل تنزيل الملفات المحددة بدون إنترنت');
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          setOfflineProgressUI(0, 'تم إلغاء التنزيل — السور والحزم المكتملة بقيت محفوظة.');
+          showToast('تم إلغاء التنزيل');
+        } else {
+          setOfflineProgressUI(0, err?.message || 'حدث خطأ أثناء التنزيل.');
+          showToast('تعذر إكمال التنزيل');
+        }
+      } finally {
+        offlineDownloadRunning = false;
+        offlineAbortController = null;
+        mCancel?.classList.add('hidden');
+        renderKhatmah();
+        renderOfflineManager();
+        window.dispatchEvent(new CustomEvent('mushaf-offline-updated'));
+      }
+    }
+
+    // Legacy quick full-Quran + Muyassar download from #view-khatmah
+    async function runOfflineDownload() {
+      if (state.offlineReady) {
+        showToast('المصحف الكامل محمّل بالفعل ويعمل بدون إنترنت');
+        return;
+      }
+      const tafsirs = state.offlinePacks.tafsirs.includes('ar.muyassar') ? [] : ['ar.muyassar'];
+      await executeSelectiveOfflineDownload({
+        quran: true,
+        tajweed: false,
+        tafsirs,
+        audio: [],
+        count: 1 + tafsirs.length
+      });
+    }
+
+    function renderOfflineManager() {
+      const box = document.getElementById('installOfflineBox');
+      if (!box) return;
+      const packs = state.offlinePacks || { quran: false, tajweed: false, tafsirs: [], audio: {} };
+
+      // Tabs
+      box.querySelectorAll('[data-offline-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.offlineTab === offlineManagerState.activeTab);
+      });
+      document.getElementById('offlineTabCore')?.classList.toggle('hidden', offlineManagerState.activeTab !== 'core');
+      document.getElementById('offlineTabTafsirs')?.classList.toggle('hidden', offlineManagerState.activeTab !== 'tafsirs');
+      document.getElementById('offlineTabAudio')?.classList.toggle('hidden', offlineManagerState.activeTab !== 'audio');
+
+      // Core packs
+      const quranCb = document.getElementById('offlinePickQuran');
+      const quranRow = document.getElementById('offlineRowQuran');
+      const quranStatus = document.getElementById('offlineStatusQuran');
+      if (quranCb && quranRow && quranStatus) {
+        quranRow.classList.toggle('is-saved', packs.quran);
+        quranCb.checked = packs.quran ? true : offlineManagerState.pickQuran;
+        quranCb.disabled = packs.quran || offlineDownloadRunning;
+        quranStatus.innerHTML = packs.quran ? `<span class="offline-badge-done">✓ محمّل</span>` : '';
+      }
+
+      const tjCb = document.getElementById('offlinePickTajweed');
+      const tjRow = document.getElementById('offlineRowTajweed');
+      const tjStatus = document.getElementById('offlineStatusTajweed');
+      if (tjCb && tjRow && tjStatus) {
+        tjRow.classList.toggle('is-saved', packs.tajweed);
+        tjCb.checked = packs.tajweed ? true : offlineManagerState.pickTajweed;
+        tjCb.disabled = packs.tajweed || offlineDownloadRunning;
+        tjStatus.innerHTML = packs.tajweed ? `<span class="offline-badge-done">✓ محمّل</span>` : '';
+      }
+
+      // Tafsirs list
+      const tafsirListEl = document.getElementById('offlineTafsirList');
+      if (tafsirListEl) {
+        tafsirListEl.innerHTML = Object.entries(TAFSIR_EDITIONS).map(([ed, meta]) => {
+          const isSaved = packs.tafsirs.includes(ed);
+          const isChecked = isSaved || offlineManagerState.pickTafsirs.has(ed);
+          const sizeNote = meta.source === 'alquran' ? 'تحميل سريع (دفعة واحدة)' : '114 سورة كاملة';
+          return `<label class="offline-pack-row ${isSaved ? 'is-saved' : ''}">
+            <span class="offline-pack-left">
+              <input type="checkbox" data-offline-tafsir="${ed}" ${isChecked ? 'checked' : ''} ${isSaved || offlineDownloadRunning ? 'disabled' : ''} />
+              <span class="offline-pack-info">
+                <span class="offline-pack-name">${escapeHtml(meta.name)}</span>
+                <span class="offline-pack-meta">${sizeNote}</span>
+              </span>
+            </span>
+            <span class="offline-pack-actions">
+              ${isSaved ? `<span class="offline-badge-done">✓ محمّل</span>` : ''}
+            </span>
+          </label>`;
+        }).join('');
+        tafsirListEl.querySelectorAll('[data-offline-tafsir]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const ed = cb.dataset.offlineTafsir;
+            if (cb.checked) offlineManagerState.pickTafsirs.add(ed);
+            else offlineManagerState.pickTafsirs.delete(ed);
+            updateOfflineActionFooter();
+          });
+        });
+      }
+
+      // Audio scopes
+      document.querySelectorAll('[data-audio-scope]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.audioScope === offlineManagerState.audioScope);
+      });
+      document.getElementById('offlineAudioRangeRow')?.classList.toggle('hidden', offlineManagerState.audioScope !== 'range');
+      const scopeHint = document.getElementById('offlineAudioScopeHint');
+      if (scopeHint) {
+        const sList = getSelectedScopeSurahs();
+        if (offlineManagerState.audioScope === 'juz30') {
+          scopeHint.textContent = 'جزء عمّ: 37 سورة (من النبأ إلى الناس). حجم الصوت يختلف حسب القارئ.';
+        } else if (offlineManagerState.audioScope === 'popular') {
+          scopeHint.textContent = 'السور المختارة: الفاتحة، الكهف، يس، الرحمن، الواقعة، الملك (6 سور).';
+        } else if (offlineManagerState.audioScope === 'range') {
+          scopeHint.textContent = `النطاق المخصص: ${sList.length} سورة. حجم الصوت يختلف حسب القارئ وعدد السور.`;
+        } else {
+          scopeHint.textContent = 'المصحف كاملاً (114 سورة). قد يحتاج مساحة كبيرة ووقتاً أطول حسب القارئ.';
+        }
+      }
+
+      // Reciters list
+      const recListEl = document.getElementById('offlineReciterList');
+      if (recListEl) {
+        const q = (offlineManagerState.reciterSearch || '').trim().toLowerCase();
+        const filtered = q ? RECITERS.filter(r => r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)) : RECITERS;
+        if (!filtered.length) {
+          recListEl.innerHTML = `<div class="reciter-pick-empty">لا يوجد قارئ مطابق للبحث</div>`;
+        } else {
+          recListEl.innerHTML = filtered.map(rec => {
+            const avail = getReciterAvailableSurahs(rec);
+            const saved = packs.audio[rec.id] || [];
+            const fullDone = saved.length >= avail.length && avail.length > 0;
+            const newCount = getNewSurahsToDownloadForReciter(rec).length;
+            const scopeDone = newCount === 0 && saved.length > 0;
+            const modeLabel = rec.mode === 'ayah' ? 'آية بآية (متاح للتكرار والتسميع)' : (rec.mode === 'surah-map' ? `تلاوات مختارة (${avail.length} سورة)` : `سور كاملة (${avail.length} سورة)`);
+            const checked = offlineManagerState.pickReciters.has(rec.id) && newCount > 0;
+            const disabled = offlineDownloadRunning || scopeDone;
+            let badgeHtml = '';
+            if (fullDone) badgeHtml = `<span class="offline-badge-done">✓ مكتمل (${saved.length})</span>`;
+            else if (scopeDone) badgeHtml = `<span class="offline-badge-done">✓ النطاق محمّل (${saved.length})</span>`;
+            else if (saved.length > 0) badgeHtml = `<span class="offline-badge-partial">${saved.length}/${avail.length}</span>`;
+            return `<label class="offline-pack-row ${scopeDone ? 'is-saved' : ''}">
+              <span class="offline-pack-left">
+                <input type="checkbox" data-offline-reciter="${rec.id}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
+                <span class="offline-pack-info">
+                  <span class="offline-pack-name">${escapeHtml(rec.name)}</span>
+                  <span class="offline-pack-meta">${modeLabel}${newCount > 0 && !scopeDone ? ` · سيُحمّل ${newCount} سورة` : ''}</span>
+                </span>
+              </span>
+              <span class="offline-pack-actions">${badgeHtml}</span>
+            </label>`;
+          }).join('');
+          recListEl.querySelectorAll('[data-offline-reciter]').forEach(cb => {
+            cb.addEventListener('change', () => {
+              const id = cb.dataset.offlineReciter;
+              if (cb.checked) offlineManagerState.pickReciters.add(id);
+              else offlineManagerState.pickReciters.delete(id);
+              updateOfflineActionFooter();
+            });
+          });
+        }
+      }
+
+      // Saved packs summary chips
+      const savedWrap = document.getElementById('installOfflineSavedWrap');
+      const savedList = document.getElementById('installOfflineSavedList');
+      if (savedWrap && savedList) {
+        const chips = [];
+        if (packs.quran) chips.push({ type: 'quran', key: 'quran', label: 'المصحف (114 سورة)' });
+        if (packs.tajweed) chips.push({ type: 'tajweed', key: 'tajweed', label: 'التجويد (114 سورة)' });
+        packs.tafsirs.forEach(ed => {
+          if (TAFSIR_EDITIONS[ed]) chips.push({ type: 'tafsir', key: ed, label: TAFSIR_EDITIONS[ed].name });
+        });
+        Object.entries(packs.audio).forEach(([recId, surahs]) => {
+          const rec = RECITERS.find(r => r.id === recId);
+          if (rec && surahs.length) chips.push({ type: 'audio', key: recId, label: `${rec.name} (${surahs.length} سورة)` });
+        });
+        savedWrap.classList.toggle('hidden', chips.length === 0);
+        savedList.innerHTML = chips.map(c =>
+          `<span class="offline-saved-chip">${escapeHtml(c.label)}<button type="button" data-del-pack-type="${c.type}" data-del-pack-key="${escapeHtml(c.key)}" title="حذف من الجهاز" aria-label="حذف ${escapeHtml(c.label)}">×</button></span>`
+        ).join('');
+        savedList.querySelectorAll('[data-del-pack-type]').forEach(btn => {
+          btn.addEventListener('click', () => removeOfflinePack(btn.dataset.delPackType, btn.dataset.delPackKey));
+        });
+      }
+
+      updateOfflineActionFooter();
+    }
+
+    function updateOfflineActionFooter() {
+      const mBtn = document.getElementById('installOfflineDownloadBtn');
+      const summaryBadge = document.getElementById('installOfflineSummaryBadge');
+      const packs = state.offlinePacks || { quran: false, tajweed: false, tafsirs: [], audio: {} };
+      const hasAnySaved = packs.quran || packs.tajweed || packs.tafsirs.length > 0 || Object.keys(packs.audio).length > 0;
+      if (summaryBadge) summaryBadge.classList.toggle('hidden', !hasAnySaved);
+
+      if (!mBtn) return;
+      const plan = getPendingSelectionSummary();
+      if (offlineDownloadRunning) {
+        mBtn.textContent = 'جارٍ التنزيل...';
+        mBtn.disabled = true;
+        mBtn.classList.remove('btn-offline-done');
+      } else if (plan.count > 0) {
+        mBtn.textContent = `تنزيل المحدد (${plan.count}) بدون إنترنت`;
+        mBtn.disabled = false;
+        mBtn.classList.remove('btn-offline-done');
+      } else if (hasAnySaved) {
+        mBtn.textContent = '✓ كل المحدد محمّل (جاهز بدون إنترنت)';
+        mBtn.disabled = true;
+        mBtn.classList.add('btn-offline-done');
+      } else {
+        mBtn.textContent = 'اختر عنصراً للتحميل بدون إنترنت';
+        mBtn.disabled = true;
+        mBtn.classList.remove('btn-offline-done');
+      }
+    }
+
+    // Wire selective offline manager UI controls
+    document.querySelectorAll('[data-offline-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        offlineManagerState.activeTab = btn.dataset.offlineTab;
+        renderOfflineManager();
+      });
+    });
+    document.getElementById('offlinePickQuran')?.addEventListener('change', (e) => {
+      offlineManagerState.pickQuran = Boolean(e.target.checked);
+      updateOfflineActionFooter();
+    });
+    document.getElementById('offlinePickTajweed')?.addEventListener('change', (e) => {
+      offlineManagerState.pickTajweed = Boolean(e.target.checked);
+      updateOfflineActionFooter();
+    });
+    document.getElementById('offlineSelectMuyassarOnlyBtn')?.addEventListener('click', () => {
+      offlineManagerState.pickTafsirs.clear();
+      if (!state.offlinePacks.tafsirs.includes('ar.muyassar')) {
+        offlineManagerState.pickTafsirs.add('ar.muyassar');
+      }
+      renderOfflineManager();
+    });
+    document.getElementById('offlineClearTafsirPickBtn')?.addEventListener('click', () => {
+      offlineManagerState.pickTafsirs.clear();
+      renderOfflineManager();
+    });
+    document.querySelectorAll('[data-audio-scope]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        offlineManagerState.audioScope = btn.dataset.audioScope;
+        renderOfflineManager();
+      });
+    });
+    document.getElementById('offlineAudioFrom')?.addEventListener('input', (e) => {
+      offlineManagerState.audioFrom = Number(e.target.value) || 1;
+      renderOfflineManager();
+    });
+    document.getElementById('offlineAudioTo')?.addEventListener('input', (e) => {
+      offlineManagerState.audioTo = Number(e.target.value) || 10;
+      renderOfflineManager();
+    });
+    document.getElementById('offlineReciterSearch')?.addEventListener('input', (e) => {
+      offlineManagerState.reciterSearch = e.target.value || '';
+      renderOfflineManager();
+    });
+    document.getElementById('installOfflineDownloadBtn')?.addEventListener('click', () => {
+      executeSelectiveOfflineDownload(getPendingSelectionSummary());
+    });
+    document.getElementById('installOfflineCancelBtn')?.addEventListener('click', () => {
+      if (offlineAbortController) offlineAbortController.abort();
+    });
+    document.getElementById('downloadOfflineBtn')?.addEventListener('click', runOfflineDownload);
+    document.getElementById('openOfflineManagerBtn')?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('mushaf-open-install-modal', { detail: { scrollToOffline: true } }));
     });
 
     // Export / Import JSON backup
@@ -9425,6 +10556,12 @@
           closeSettingsReciterPicker();
           return;
         }
+        const installModalEl = document.getElementById('installAppModalOverlay');
+        if (installModalEl && !installModalEl.classList.contains('hidden')) {
+          installModalEl.classList.add('hidden');
+          syncModalScrollLock();
+          return;
+        }
         if (typeof closeMiracleModal === 'function') closeMiracleModal();
         closeTajweedModal();
         closeTafsirModal();
@@ -9432,7 +10569,6 @@
         closeShareModal();
         closeSettings();
         closeSidebarDrawer();
-        document.getElementById('installAppModalOverlay')?.classList.add('hidden');
         syncModalScrollLock();
       }
     });
@@ -9519,12 +10655,28 @@
     });
 
     document.getElementById('clearCacheBtn').addEventListener('click', async () => {
+      if (offlineAbortController) offlineAbortController.abort();
       await idbClear();
+      if ('caches' in window) {
+        try { await caches.delete(AUDIO_CACHE_NAME); } catch {}
+      }
       surahTextCache.clear();
       tafsirCache.clear();
+      tajweedCache.clear();
+      decodedAyahCache.clear();
       state.offlineReady = false;
+      state.offlinePacks = { quran: false, tajweed: false, tafsirs: [], audio: {} };
+      offlineManagerState.pickQuran = true;
+      offlineManagerState.pickTajweed = false;
+      offlineManagerState.pickTafsirs = new Set(['ar.muyassar']);
+      offlineManagerState.pickReciters.clear();
       saveState();
-      showToast('تم مسح الذاكرة المؤقتة للمصحف');
+      document.getElementById('offlineProgressWrap')?.classList.add('hidden');
+      document.getElementById('installOfflineProgressWrap')?.classList.add('hidden');
+      renderKhatmah();
+      renderOfflineManager();
+      window.dispatchEvent(new CustomEvent('mushaf-offline-updated'));
+      showToast('تم مسح الذاكرة المؤقتة والملفات المحفوظة بدون إنترنت');
     });
 
     // ==================== DAILY AYAH, QUICK STRIP, FOCUS, VOLUME & STREAK ====================
@@ -11351,12 +12503,17 @@
     // ==================== PWA APP INSTALL CONTROLLER ====================
     (function initPwaController() {
       const INSTALL_BANNER_DISMISSED_KEY = 'mushaf_install_banner_dismissed_v1';
+      const APP_INSTALLED_KEY = 'mushaf_app_installed_v1';
       let deferredInstallPrompt = null;
 
       function isRunningStandalone() {
         return window.matchMedia('(display-mode: standalone)').matches ||
           window.navigator.standalone === true ||
           document.referrer.startsWith('android-app://');
+      }
+
+      function isAppInstalled() {
+        return isRunningStandalone() || localStorage.getItem(APP_INSTALLED_KEY) === '1';
       }
 
       function detectPlatformOS() {
@@ -11421,8 +12578,11 @@
         `).join('');
       }
 
+      const installOfflineStatus = document.getElementById('installOfflineStatusText');
+      let swOfflineReady = Boolean('serviceWorker' in navigator && navigator.serviceWorker?.controller);
+
       function updateInstallUI() {
-        const installed = isRunningStandalone();
+        const installed = isAppInstalled();
         const inIframe = isInsideIframe();
 
         if (iframeNoticeEl) {
@@ -11435,6 +12595,25 @@
         if (settingsInstallBtn) settingsInstallBtn.classList.toggle('hidden', installed);
         if (directActionWrap) directActionWrap.classList.toggle('hidden', installed || !deferredInstallPrompt);
         if (alreadyWrap) alreadyWrap.classList.toggle('hidden', !installed);
+
+        if (installOfflineStatus) {
+          const packs = state.offlinePacks || { quran: false, tajweed: false, tafsirs: [], audio: {} };
+          const anySaved = packs.quran || packs.tajweed || packs.tafsirs.length > 0 || Object.keys(packs.audio).length > 0;
+          if (state.offlineReady) {
+            installOfflineStatus.textContent = '✓ المصحف الكامل محفوظ ويعمل بدون إنترنت — ويمكنك إضافة تفاسير أو قراء أو التجويد بالأسفل.';
+            installOfflineStatus.classList.add('install-status-ready');
+          } else if (anySaved) {
+            installOfflineStatus.textContent = '✓ تم حفظ بعض المحتويات للعمل بدون إنترنت — يمكنك تحديد المزيد وتنزيله بالأسفل.';
+            installOfflineStatus.classList.add('install-status-ready');
+          } else if (swOfflineReady) {
+            installOfflineStatus.textContent = '✓ واجهة التطبيق محفوظة للعمل بدون إنترنت — اختر ما تريد تنزيله بالأسفل.';
+            installOfflineStatus.classList.remove('install-status-ready');
+          } else {
+            installOfflineStatus.textContent = 'اختر ما تريد حفظه على جهازك للعمل بدون إنترنت: المصحف، التجويد، أي تفسير أو أكثر، وأي شيخ معين.';
+            installOfflineStatus.classList.remove('install-status-ready');
+          }
+        }
+        renderOfflineManager();
 
         if (settingsInstallHint) {
           if (installed) {
@@ -11458,13 +12637,19 @@
         }
       }
 
-      function openInstallModal() {
-        closeAllModals('installAppModalOverlay');
+      function openInstallModal(opts = {}) {
+        const settingsOpen = !document.getElementById('settingsOverlay')?.classList.contains('hidden');
+        closeAllModals(settingsOpen ? ['installAppModalOverlay', 'settingsOverlay'] : 'installAppModalOverlay');
         selectedInstallOs = detectPlatformOS();
         renderInstallSteps();
         updateInstallUI();
         modalOverlay?.classList.remove('hidden');
         syncModalScrollLock();
+        if (opts && opts.scrollToOffline) {
+          requestAnimationFrame(() => {
+            document.getElementById('installOfflineBox')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
       }
 
       function closeInstallModal() {
@@ -11480,6 +12665,7 @@
             if (choice && choice.outcome === 'accepted') {
               deferredInstallPrompt = null;
               localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
+              localStorage.setItem(APP_INSTALLED_KEY, '1');
               showToast('تم بدء تثبيت تطبيق المصحف الشريف على جهازك');
               updateInstallUI();
               closeInstallModal();
@@ -11495,6 +12681,7 @@
       // Capture native Chrome/Edge/Android install prompt
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
+        localStorage.removeItem(APP_INSTALLED_KEY);
         deferredInstallPrompt = e;
         updateInstallUI();
       });
@@ -11502,9 +12689,19 @@
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
         localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
+        localStorage.setItem(APP_INSTALLED_KEY, '1');
         updateInstallUI();
         closeInstallModal();
         showToast('تم تثبيت تطبيق المصحف الشريف بنجاح!');
+      });
+
+      window.addEventListener('mushaf-sw-offline-ready', () => {
+        swOfflineReady = true;
+        updateInstallUI();
+      });
+      window.addEventListener('mushaf-offline-updated', updateInstallUI);
+      window.addEventListener('mushaf-open-install-modal', (e) => {
+        openInstallModal(e?.detail || {});
       });
 
       // Wire buttons — strictly trigger real standalone app installation
@@ -11512,7 +12709,6 @@
       bannerGuideBtn?.addEventListener('click', openInstallModal);
       khatmahInstallBtn?.addEventListener('click', triggerNativeInstallOrGuide);
       settingsInstallBtn?.addEventListener('click', () => {
-        document.getElementById('settingsOverlay')?.classList.add('hidden');
         triggerNativeInstallOrGuide();
       });
       nativePromptBtn?.addEventListener('click', async () => {
@@ -11522,6 +12718,8 @@
           const choice = await deferredInstallPrompt.userChoice;
           if (choice && choice.outcome === 'accepted') {
             deferredInstallPrompt = null;
+            localStorage.setItem(INSTALL_BANNER_DISMISSED_KEY, '1');
+            localStorage.setItem(APP_INSTALLED_KEY, '1');
             updateInstallUI();
             closeInstallModal();
             showToast('تم تثبيت التطبيق على جهازك!');

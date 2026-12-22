@@ -7114,26 +7114,12 @@
       });
     }
 
-   function openSettingsReciterPicker() {
+    function openSettingsReciterPicker() {
       const panel = document.getElementById('settingReciterPanel');
       const trigger = document.getElementById('settingReciterTrigger');
       const search = document.getElementById('settingReciterSearch');
       const list = document.getElementById('settingReciterList');
       if (!panel || !trigger) return;
-      
-      // [تعديل للهواتف]: إذا كانت القائمة مفتوحة بالفعل، قم بإغلاقها عند الضغط مرة أخرى (Toggle)
-      const isHidden = panel.classList.contains('hidden');
-      if (!isHidden) {
-        closeSettingsReciterPicker();
-        return;
-      }
-
-      // إغلاق أي قوائم خطوط أخرى قد تكون مفتوحة لكي لا تتداخل معها
-      if (typeof closeFontPicker === 'function') {
-        closeFontPicker('quran');
-        closeFontPicker('ui');
-      }
-
       if (search) search.value = '';
       renderSettingsReciterList('');
       panel.classList.remove('hidden');
@@ -7240,28 +7226,6 @@
           }
         }
       }
-    }
-
-    // [إضافة ضرورية جداً للهواتف]: ربط زر القائمة بـ touchstart/click لضمان عمله الفوري على الجوال
-    const settingReciterTriggerEl = document.getElementById('settingReciterTrigger');
-    if (settingReciterTriggerEl) {
-      const handleTriggerToggle = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        openSettingsReciterPicker();
-      };
-      settingReciterTriggerEl.addEventListener('click', handleTriggerToggle);
-      settingReciterTriggerEl.addEventListener('touchend', handleTriggerToggle, { passive: false });
-    }
-
-    // إغلاق القائمة عند النقر خارجها في الهواتف
-    document.addEventListener('click', (e) => {
-      const picker = document.getElementById('settingReciterPicker');
-      const panel = document.getElementById('settingReciterPanel');
-      if (picker && panel && !panel.classList.contains('hidden') && !picker.contains(e.target)) {
-        closeSettingsReciterPicker();
-      }
-    });
 
       const mushafActive = document.getElementById('view-mushaf')?.classList.contains('active');
       if (audioState.active && audioState.playMode === 'ayah') {

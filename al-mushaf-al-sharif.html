@@ -1505,7 +1505,7 @@
     .font-card-btn.span-full { grid-column: 1 / -1; }
 
     /* Custom Default Reciter Picker (always opens from top / first item) */
-    .reciter-picker { position: relative; }
+  .reciter-picker { position: relative; }
     .reciter-picker-trigger {
       width: 100%;
       display: flex;
@@ -1543,6 +1543,11 @@
       color: var(--accent);
     }
     .reciter-picker-panel {
+      position: absolute; /* [تعديل هام للهواتف]: لكي تطفو القائمة فوق العناصر وتظهر بوضوح */
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 999; /* [تعديل هام]: لرفع طبقة الظهور فوق باقي محتويات نافذة الإعدادات */
       margin-top: 8px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -1574,6 +1579,7 @@
     .reciter-picker-list {
       max-height: min(290px, 42dvh);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch; /* [تعديل هام]: لضمان سلاسة التمرير باللمس في آيفون وأندرويد */
       overscroll-behavior: contain;
       padding: 4px;
     }
@@ -1584,15 +1590,16 @@
       justify-content: space-between;
       gap: 8px;
       text-align: right;
-      padding: 9px 10px;
+      padding: 11px 10px; /* [تعديل خفيف]: زيادة مساحة الضغط بإصبع اليد على الشاشات اللمسية */
       border-radius: 6px;
       font-size: 13.5px;
       color: var(--ink);
       background: transparent;
       border: 1px solid transparent;
       line-height: 1.4;
+      cursor: pointer;
     }
-    .reciter-pick-item:hover { background: var(--surface-hover); }
+    .reciter-pick-item:hover, .reciter-pick-item:active { background: var(--surface-hover); } /* [تعديل]: دعم اللمس المباشر :active */
     .reciter-pick-item.active {
       background: var(--accent-soft);
       color: var(--accent);
@@ -7107,12 +7114,26 @@
       });
     }
 
-    function openSettingsReciterPicker() {
+   function openSettingsReciterPicker() {
       const panel = document.getElementById('settingReciterPanel');
       const trigger = document.getElementById('settingReciterTrigger');
       const search = document.getElementById('settingReciterSearch');
       const list = document.getElementById('settingReciterList');
       if (!panel || !trigger) return;
+      
+      // [تعديل للهواتف]: إذا كانت القائمة مفتوحة بالفعل، قم بإغلاقها عند الضغط مرة أخرى (Toggle)
+      const isHidden = panel.classList.contains('hidden');
+      if (!isHidden) {
+        closeSettingsReciterPicker();
+        return;
+      }
+
+      // إغلاق أي قوائم خطوط أخرى قد تكون مفتوحة لكي لا تتداخل معها
+      if (typeof closeFontPicker === 'function') {
+        closeFontPicker('quran');
+        closeFontPicker('ui');
+      }
+
       if (search) search.value = '';
       renderSettingsReciterList('');
       panel.classList.remove('hidden');
@@ -7219,6 +7240,28 @@
           }
         }
       }
+    }
+
+    // [إضافة ضرورية جداً للهواتف]: ربط زر القائمة بـ touchstart/click لضمان عمله الفوري على الجوال
+    const settingReciterTriggerEl = document.getElementById('settingReciterTrigger');
+    if (settingReciterTriggerEl) {
+      const handleTriggerToggle = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openSettingsReciterPicker();
+      };
+      settingReciterTriggerEl.addEventListener('click', handleTriggerToggle);
+      settingReciterTriggerEl.addEventListener('touchend', handleTriggerToggle, { passive: false });
+    }
+
+    // إغلاق القائمة عند النقر خارجها في الهواتف
+    document.addEventListener('click', (e) => {
+      const picker = document.getElementById('settingReciterPicker');
+      const panel = document.getElementById('settingReciterPanel');
+      if (picker && panel && !panel.classList.contains('hidden') && !picker.contains(e.target)) {
+        closeSettingsReciterPicker();
+      }
+    });
 
       const mushafActive = document.getElementById('view-mushaf')?.classList.contains('active');
       if (audioState.active && audioState.playMode === 'ayah') {

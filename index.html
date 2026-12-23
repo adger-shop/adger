@@ -2553,9 +2553,6 @@
 
 
 
-
-
-
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
@@ -2639,14 +2636,14 @@
             /* الشريط العلوي الثابت */
             .header {
                 position: fixed;
-                top: 12px;
+                top: 0;
                 left: 0;
                 right: 0;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 gap: var(--header-items-gap); /* مسافة متساوية بين المجموعات وصندوق البحث */
-                height: 66px;
+                height: 74px;
                 background-color: white;
                 padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً */
                 box-sizing: border-box;
@@ -2655,7 +2652,8 @@
             }
             @media (max-width: 768px) { /* تثبيت الارتفاع في الشاشات الصغيرة */
                 .header {
-                    top: 1px;
+                    top: 0;
+                    height: 56px;
                 }
             }
 
@@ -2683,7 +2681,7 @@
                 z-index: 999;
                 display: flex;
                 align-items: center;
-                margin: 0 var(--bar-edge-space); /* تطابق تام يميناً ويساراً مع حشوة الشريط العلوي */
+                margin: 0; /* بدون حشوة على يمين ويسار خلفية عناصر الكل في كل الشاشات */
                 padding: 0;
                 box-sizing: border-box;
                 overflow-x: auto; /* التمرير الأفقي */
@@ -2719,7 +2717,7 @@
                 flex-shrink: 0;
                 gap: var(--sub-items-gap); /* مسافة متساوية بين عناصر الكل */
                 margin: 0;
-                padding: 0;
+                padding: 0 var(--bar-edge-space);
                 position: relative;
                 white-space: nowrap; /* منع النص من الانتقال لسطر جديد */
                 user-select: none; /* منع تحديد النص */
@@ -2744,11 +2742,42 @@
                 transition: all 0.3s ease;
             }
     
-            /* صندوق البحث */
+            /* صندوق البحث - في منتصف الخلفية تماماً أفقياً وعمودياً */
             .search-wrapper {
-                flex-grow: 1;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: calc(100% - 780px);
+                max-width: 640px;
                 margin: 0;
-                position: relative;
+                z-index: 2;
+            }
+            /* شاشات التابلت: بدون حشوة كبيرة يمين ويسار صندوق البحث */
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .search-wrapper {
+                    position: relative;
+                    top: auto;
+                    left: auto;
+                    transform: none;
+                    flex: 1;
+                    min-width: 0;
+                    width: auto;
+                    max-width: none;
+                    margin: 0;
+                }
+            }
+            @media (min-width: 1025px) and (max-width: 1199px) {
+                .search-wrapper {
+                    width: calc(100% - 658px);
+                    max-width: 560px;
+                }
+            }
+            @media (min-width: 1568px) {
+                .search-wrapper {
+                    width: calc(100% - 820px);
+                    max-width: 680px;
+                }
             }
     
             #search-box {
@@ -2992,14 +3021,14 @@
             @media only screen and (max-width: 768px) {
                 /* المسافة المتساوية بين عناصر الشريط العلوي على الهواتف */
                 :root {
-                    --header-items-gap: 14px;
+                    --header-items-gap: 10px;
                     --sub-items-gap: 22px;
                 }
 
-                /* حشوة الشريط العلوي 15px يميناً ويساراً */
+                /* حشوة الشريط العلوي 12px يميناً ويساراً لمطابقة شريط "الكل" وتوسيع صندوق البحث */
                 .header {
-                    padding-left: 15px;
-                    padding-right: 15px;
+                    padding-left: 12px;
+                    padding-right: 12px;
                 }
 
                 /* الخلفية السفلية لعناصر الكل بدون أي حشوة يميناً أو يساراً */
@@ -3017,9 +3046,15 @@
                 }
 
                 .search-wrapper {
-                    width: 100%;
-                    max-width: none;
-                    margin: 0;
+                    position: relative;
+                    top: auto;
+                    left: auto;
+                    transform: none;
+                    flex: 1;
+                    min-width: 0;
+                    width: auto;
+                    max-width: 560px;
+                    margin: 0 auto;
                 }
     
                 #search-box {
@@ -3225,6 +3260,16 @@
             text-overflow: ellipsis; /* إضافة نقاط (...) للنص الزائد */
             max-width: 150px; /* تحديد عرض أقصى للعنصر (يمكن تعديله حسب الحاجة) */
             display: inline-block; /* لجعل العنصر يتصرف كعنصر inline مع إمكانية تحديد عرض */
+        }
+        @media (min-width: 769px) and (max-width: 1199px) {
+            #usernameDisplay {
+                max-width: 55px;
+            }
+        }
+        @media (min-width: 1200px) and (max-width: 1399px) {
+            #usernameDisplay {
+                max-width: 90px;
+            }
         }
               </style>
           </head>
@@ -3499,14 +3544,14 @@
         /* الشريط العلوي الثابت - متطابق مع متغيرات المسافات بالترتيب */
         .header {
             position: fixed;
-            top: 12px;
+            top: 0;
             left: 0;
             right: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: var(--header-items-gap); /* مسافة متساوية بين كل عناصر الشريط العلوي */
-            height: 66px;
+            height: 74px;
             background-color: white;
             padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً مع شريط الكل */
             box-sizing: border-box;
@@ -3514,7 +3559,8 @@
         }
         @media (max-width: 768px) { /* تثبيت الارتفاع في الشاشات الصغيرة */
             .header {
-                top: 1px;
+                top: 0;
+                height: 56px;
             }
         }
 
@@ -3542,7 +3588,7 @@
             z-index: 999;
             display: flex;
             align-items: center;
-            margin: 0 var(--bar-edge-space); /* حشوة متطابقة تماماً مع .header يميناً ويساراً في الشاشات الكبيرة والمتوسطة */
+            margin: 0; /* بدون حشوة على يمين ويسار خلفية عناصر الكل في كل الشاشات */
             padding: 0;
             box-sizing: border-box;
             overflow-x: auto;
@@ -3574,7 +3620,7 @@
             flex-shrink: 0;
             gap: var(--sub-items-gap); /* مسافة متساوية تماماً بين عناصر الكل */
             margin: 0;
-            padding: 0;
+            padding: 0 var(--bar-edge-space);
             position: relative;
             white-space: nowrap;
         }
@@ -3595,10 +3641,10 @@
 
         /* إعادة ضبط الهواتف هنا أيضاً لضمان عدم وجود أي تعارض في الترتيب */
         @media only screen and (max-width: 768px) {
-            /* حشوة الشريط العلوي 15px يميناً ويساراً */
+            /* حشوة الشريط العلوي 12px يميناً ويساراً */
             .header {
-                padding-left: 15px;
-                padding-right: 15px;
+                padding-left: 12px;
+                padding-right: 12px;
             }
             /* إلغاء حشوة خلفية عناصر الكل بالكامل */
             .sub-header {
@@ -4052,6 +4098,7 @@
         bottom: 0 !important;
         height: auto !important;
         max-height: none !important;
+        touch-action: pan-y !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
         overscroll-behavior: contain !important;
@@ -4451,7 +4498,120 @@
             يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.
         </p>
     </div>
-    
+    <script>
+    (function () {
+        function init() {
+            const menu = document.getElementById('menuPopup');
+            if (!menu) return;
+
+            let startX = 0;
+            let startY = 0;
+            let currentX = 0;
+            let isDragging = false;
+            let isClosing = false;
+            let direction = null; // 'x' أو null
+            let resetTimer = null;
+            let blockClickUntil = 0;
+
+            menu.addEventListener('click', function (e) {
+                if (Date.now() < blockClickUntil) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, true);
+
+            const onTouchStart = (e) => {
+                if (isClosing || e.touches.length !== 1) return;
+                if (resetTimer) {
+                    clearTimeout(resetTimer);
+                    resetTimer = null;
+                }
+                isDragging = true;
+                direction = null;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                currentX = startX;
+            };
+
+            const onTouchMove = (e) => {
+                if (!isDragging || isClosing) return;
+
+                const touchX = e.touches[0].clientX;
+                const touchY = e.touches[0].clientY;
+                const deltaX = touchX - startX;
+                const deltaY = touchY - startY;
+
+                // تحديد هل الحركة تمرير عمودي أم سحب أفقي لليسار
+                if (!direction) {
+                    if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 6) {
+                        isDragging = false;
+                        return;
+                    }
+                    if (deltaX < -6 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        direction = 'x';
+                        menu.style.setProperty('transition', 'none', 'important');
+                    } else {
+                        return;
+                    }
+                }
+
+                if (e.cancelable) e.preventDefault();
+                currentX = touchX;
+                const moveX = Math.min(0, deltaX); // يتحرك لليسار ويمكن إرجاعه لليمين حتى 0
+                menu.style.setProperty('transform', `translateX(${moveX}px)`, 'important');
+            };
+
+            const onTouchEnd = () => {
+                if (!isDragging || isClosing) return;
+                isDragging = false;
+
+                if (direction !== 'x') return;
+
+                blockClickUntil = Date.now() + 300;
+                const deltaX = currentX - startX;
+                menu.style.setProperty('transition', 'transform 0.3s ease-out', 'important');
+
+                if (deltaX < -100) {
+                    isClosing = true;
+                    menu.style.setProperty('transform', 'translateX(-100%)', 'important');
+                    resetTimer = setTimeout(() => {
+                        menu.style.setProperty('transition', 'none', 'important');
+                        if (typeof toggleMenu === 'function') {
+                            toggleMenu();
+                        }
+                        menu.style.removeProperty('transform');
+                        void menu.offsetWidth;
+                        menu.style.removeProperty('transition');
+                        isClosing = false;
+                        resetTimer = null;
+                    }, 300);
+                } else {
+                    menu.style.setProperty('transform', 'translateX(0)', 'important');
+                    resetTimer = setTimeout(() => {
+                        menu.style.removeProperty('transform');
+                        menu.style.removeProperty('transition');
+                        resetTimer = null;
+                    }, 300);
+                }
+
+                direction = null;
+            };
+
+            menu.addEventListener('touchstart', onTouchStart, { passive: true });
+            menu.addEventListener('touchmove', onTouchMove, { passive: false });
+            menu.addEventListener('touchend', onTouchEnd);
+            menu.addEventListener('touchcancel', onTouchEnd);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>
+
+
 <script type="module">
       import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.5";
         const supabase = createClient(

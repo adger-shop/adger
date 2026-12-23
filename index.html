@@ -2553,6 +2553,7 @@
 
 
 
+
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
@@ -2896,12 +2897,31 @@
                 margin: 0;
             }
 
-            /* أيقونة التسجيل الخاصة بالهواتف (مخفية على التابلت والكمبيوتر) */
+            /* أيقونة ونص التسجيل الخاصة بالهواتف (مخفية على التابلت والكمبيوتر) */
             .mobile-user-icon {
                 display: none;
+                gap: 6px;
                 user-select: none;
                 -webkit-tap-highlight-color: transparent;
                 outline: none;
+                min-width: 0;
+            }
+
+            .mobile-welcome-message {
+                font-family: Cairo, sans-serif;
+                font-size: 13px;
+                color: #007bff;
+                display: block;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 115px;
+                line-height: 1.3;
+            }
+
+            .mobile-welcome-message span {
+                font-weight: bold;
+                color: #333;
             }
 
             .message-button {
@@ -2912,6 +2932,7 @@
                 width: 24px;
                 height: 24px;
                 color: #333;
+                flex-shrink: 0;
             }
     
             .cart-icon {
@@ -3045,7 +3066,7 @@
             @media only screen and (max-width: 768px) {
                 /* المسافة المتساوية في الهواتف */
                 :root {
-                    --header-items-gap: 16px;
+                    --header-items-gap: 14px;
                     --sub-items-gap: 22px;
                     --mobile-sub-edge-space: 10px;
                 }
@@ -3064,15 +3085,15 @@
                     order: 1;
                     height: 30px;
                     gap: 12px;
-                    min-width: 0;
+                    flex-shrink: 0;
                 }
 
-                /* التسجيل والعربة والمنيو بالأعلى على اليسار بنفس الحجم تماماً */
+                /* أهلاً [الاسم] + أيقونة التسجيل والعربة والمنيو بالأعلى على اليسار */
                 .left-elements {
                     order: 2;
                     height: 30px;
-                    gap: 16px;
-                    flex-shrink: 0;
+                    gap: 14px;
+                    min-width: 0;
                 }
 
                 .mobile-user-icon {
@@ -3131,6 +3152,12 @@
                 #search-button svg {
                     width: 18px !important;
                     height: 18px !important;
+                }
+            }
+
+            @media only screen and (min-width: 481px) and (max-width: 768px) {
+                .mobile-welcome-message {
+                    max-width: 180px;
                 }
             }
         </style>
@@ -3282,8 +3309,9 @@
                     <span style="font-family: Cairo, sans-serif;">مراسلة</span>
                 </div>
 
-                <!-- أيقونة التسجيل في الهواتف مكان المراسلة وبنفس حجم السلة والمنيو -->
+                <!-- التسجيل + نص أهلاً [الاسم / سجل دخول] في الهواتف مكان المراسلة وبنفس حجم السلة والمنيو -->
                 <div class="mobile-user-icon" onclick="window.location.href='account.html'" aria-label="التسجيل" role="button">
+                    <span class="mobile-welcome-message" id="mobileWelcomeText">أهلاً</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
@@ -3309,6 +3337,31 @@
             </div>
         </div>
         <script>
+            // مزامنة نص "أهلاً [الاسم / سجل دخول]" تلقائياً مع #welcomeMessage في الهواتف بدون تكرار الـ id
+            (function () {
+                function syncMobileWelcome() {
+                    const src = document.getElementById('welcomeMessage');
+                    const dst = document.getElementById('mobileWelcomeText');
+                    if (!src || !dst) return;
+                    const clone = src.cloneNode(true);
+                    clone.removeAttribute('id');
+                    const withIds = clone.querySelectorAll('[id]');
+                    for (let i = 0; i < withIds.length; i++) {
+                        withIds[i].removeAttribute('id');
+                    }
+                    dst.innerHTML = clone.innerHTML;
+                }
+                syncMobileWelcome();
+                const srcWelcome = document.getElementById('welcomeMessage');
+                if (srcWelcome && typeof MutationObserver !== 'undefined') {
+                    new MutationObserver(syncMobileWelcome).observe(srcWelcome, {
+                        childList: true,
+                        subtree: true,
+                        characterData: true
+                    });
+                }
+            })();
+
             // تحديث عدد المنتجات عند تحميل الصفحة
             document.getElementById('cartCount').textContent = localStorage.getItem('cartCount') || 0;
         
@@ -4613,6 +4666,13 @@
                     return menu.classList.contains('active') || window.getComputedStyle(menu).display !== 'none';
                 }
 
+                function isEventInsideMenu(e) {
+                    const target = e.target;
+                    if (!target) return false;
+                    const el = target.nodeType === 1 ? target : target.parentElement;
+                    return !!(el && el.closest && el.closest('#menuPopup'));
+                }
+
                 function getCurrentTranslateX() {
                     const transform = window.getComputedStyle(menu).transform;
                     if (!transform || transform === 'none') return 0;
@@ -4723,13 +4783,13 @@
                     blockClickUntil = Date.now() + 300;
 
                     const menuWidth = menu.offsetWidth || 250;
-                    // لا تُغلق تلقائياً إلا عندما توشك على الوصول للحافة اليسرى (78% من العرض، أي يتبقى ~55px فقط)
+                    // لا تُغلق تلقائياً إلا عندما توشك على الوصول للحافة اليسرى (78% من العرض، يتبقى ~55px فقط)
                     const almostAtEdge = currentOffset <= -(menuWidth * 0.78);
 
                     const first = samples[0];
                     const last = samples[samples.length - 1];
                     const recentMoveX = (first && last) ? (last.x - first.x) : 0;
-                    // يتجاهل الاهتزاز البسيط (حتى 8px)؛ وإذا سحبها عكس الاتجاه لليمين لا تُغلق أبداً
+                    // إذا سحبها عكس الاتجاه لليمين (> 8px) لا تُغلق أبداً
                     const pullingBackRight = recentMoveX > 8;
                     const shouldClose = almostAtEdge && !pullingBackRight;
 
@@ -4775,19 +4835,32 @@
                     }
                 }, true);
 
-                // أحداث اللمس (مباشرة على القائمة كما في الكود السلس تماماً)
-                menu.addEventListener('touchstart', function (e) {
+                // التقاط اللمس على مستوى window (capture) لمنع أي سكربت سحب قديم بالصفحة من التعارض أو الإغلاق المبكر
+                window.addEventListener('touchstart', function (e) {
+                    if (!isEventInsideMenu(e) || !isMenuVisible()) return;
+                    e.stopImmediatePropagation();
                     if (e.touches.length !== 1) return;
                     startDrag(e.touches[0].clientX, e.touches[0].clientY);
-                }, { passive: true });
+                }, { passive: true, capture: true });
 
-                menu.addEventListener('touchmove', function (e) {
-                    if (!isDragging || e.touches.length !== 1) return;
+                window.addEventListener('touchmove', function (e) {
+                    if (!isDragging) return;
+                    e.stopImmediatePropagation();
+                    if (e.touches.length !== 1) return;
                     moveDrag(e.touches[0].clientX, e.touches[0].clientY, e);
-                }, { passive: false });
+                }, { passive: false, capture: true });
 
-                menu.addEventListener('touchend', endDrag, { passive: true });
-                menu.addEventListener('touchcancel', endDrag, { passive: true });
+                window.addEventListener('touchend', function (e) {
+                    if (!isDragging) return;
+                    e.stopImmediatePropagation();
+                    endDrag();
+                }, { passive: true, capture: true });
+
+                window.addEventListener('touchcancel', function (e) {
+                    if (!isDragging) return;
+                    e.stopImmediatePropagation();
+                    endDrag();
+                }, { passive: true, capture: true });
 
                 // دعم السحب بالماوس أيضاً للاختبار على الكمبيوتر
                 menu.addEventListener('mousedown', function (e) {

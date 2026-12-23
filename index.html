@@ -2553,6 +2553,7 @@
 
 
 
+
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
@@ -2657,7 +2658,7 @@
                     height: 66px;
                 }
             }
-            @media (max-width: 768px) { /* صفّان في الهواتف: أدجر والسلة/المنيو بالأعلى، والبحث أسفلهم بعرض الشاشة */
+            @media (max-width: 768px) { /* صفّان في الهواتف: أدجر والحساب يميناً، ومراسلة والسلة والمنيو يساراً، والبحث أسفلهم */
                 .header {
                     top: 0;
                     height: 90px;
@@ -3032,12 +3033,12 @@
             }
     
             /* =====================================================================
-               إعدادات الهواتف والشاشات ذات المنتجين (768px فأقل - تختفي عناصر البلد واللغة والحساب)
+               إعدادات الهواتف والشاشات ذات المنتجين (768px فأقل)
                ===================================================================== */
             @media only screen and (max-width: 768px) {
                 /* المسافة المتساوية في الهواتف */
                 :root {
-                    --header-items-gap: 14px;
+                    --header-items-gap: 12px;
                     --sub-items-gap: 22px;
                     --mobile-sub-edge-space: 10px;
                 }
@@ -3051,17 +3052,60 @@
                     column-gap: 10px;
                 }
 
-                /* أدجر بالأعلى على اليمين */
+                /* أدجر وأيقونة الحساب بالأعلى على اليمين */
                 .right-elements {
                     order: 1;
                     height: 30px;
+                    gap: 10px;
+                    min-width: 0;
                 }
 
-                /* العربة والمنيو بالأعلى على اليسار */
+                .right-elements span {
+                    font-size: 13.5px;
+                }
+
+                .user-icon {
+                    display: flex;
+                    gap: 5px;
+                    min-width: 0;
+                    -webkit-tap-highlight-color: transparent;
+                }
+
+                .user-icon svg {
+                    width: 20px;
+                    height: 20px;
+                }
+
+                .welcome-message {
+                    font-size: 13.5px;
+                    white-space: nowrap;
+                    gap: 4px;
+                }
+
+                /* مراسلة والعربة والمنيو بالأعلى على اليسار */
                 .left-elements {
                     order: 2;
                     height: 30px;
-                    gap: 16px;
+                    gap: 12px;
+                    flex-shrink: 0;
+                }
+
+                .message-button {
+                    display: flex;
+                    gap: 4px;
+                    font-size: 13px;
+                    white-space: nowrap;
+                    -webkit-tap-highlight-color: transparent;
+                }
+
+                .message-button svg {
+                    width: 21px;
+                    height: 21px;
+                }
+
+                .menu-icon svg, .cart-icon svg {
+                    width: 23px;
+                    height: 23px;
                 }
 
                 /* الخلفية السفلية لعناصر الكل بدون أي حشوة يميناً أو يساراً */
@@ -3108,6 +3152,13 @@
                     height: 18px !important;
                 }
             }
+
+            /* على الشاشات الصغيرة جداً (< 360px): أيقونة مراسلة فقط لمنع التزاحم */
+            @media only screen and (max-width: 359px) {
+                .message-button span {
+                    display: none;
+                }
+            }
         </style>
     </head>
     <body>
@@ -3138,10 +3189,16 @@
                 </div>
                 
                 <style>
-                    /* إخفاء العنصر عندما يكون السطر منتجين أو أقل (768px فأقل) */
-                    @media only screen and (max-width: 768px) {
+                    /* إظهار اللغة على الشاشات العريضة 640px فأكثر وإخفاؤها في الهواتف الضيقة */
+                    @media only screen and (max-width: 639px) {
                         .element-to-hide {
                             display: none;
+                        }
+                    }
+                    @media only screen and (min-width: 640px) and (max-width: 768px) {
+                        .element-to-hide {
+                            font-size: 13.5px;
+                            white-space: nowrap;
                         }
                     }
                 </style>
@@ -3149,10 +3206,10 @@
                     اللغة / <span style="color: red;">ع</span>
                 </div>
                 <style>
-                    /* إخفاء العنصر عندما يكون السطر منتجين أو أقل (768px فأقل) */
+                    /* أيقونة الحساب ظاهرة الآن في صف الهواتف العلوي لتوزيع متناسق */
                     @media only screen and (max-width: 768px) {
                         .user-icon {
-                            display: none;
+                            display: flex;
                         }
                     }
                 </style>
@@ -3197,11 +3254,22 @@
             <!-- العناصر على اليسار -->
             <div class="left-elements">
                 <style>
-                    /* إخفاء العنصر وحاويته عندما يكون السطر منتجين أو أقل (768px فأقل) */
-                    @media only screen and (max-width: 768px) {
+                    /* إظهار البلد (مصر + العلم) على الهواتف العريضة 520px فأكثر */
+                    @media only screen and (max-width: 519px) {
                         .container22,
                         .hide-on-mobile {
                             display: none;
+                        }
+                    }
+                    @media only screen and (min-width: 520px) and (max-width: 768px) {
+                        .country-code {
+                            font-size: 13.5px;
+                        }
+                        .country-code > span:first-child {
+                            display: none;
+                        }
+                        .flag {
+                            width: 18px;
                         }
                     }
     
@@ -3226,10 +3294,10 @@
                 </div>
                 
                 <style>
-                    /* إخفاء زر المراسلة عندما يكون السطر منتجين أو أقل (768px فأقل) */
+                    /* زر مراسلة ظاهر الآن في صف الهواتف العلوي بشكل متناسق */
                     @media only screen and (max-width: 768px) {
                         .message-button {
-                            display: none;
+                            display: flex;
                         }
                     }
                 </style>
@@ -3300,6 +3368,16 @@
             text-overflow: ellipsis; /* إضافة نقاط (...) للنص الزائد */
             max-width: 150px; /* تحديد عرض أقصى للعنصر (يمكن تعديله حسب الحاجة) */
             display: inline-block; /* لجعل العنصر يتصرف كعنصر inline مع إمكانية تحديد عرض */
+        }
+        @media (max-width: 480px) {
+            #usernameDisplay {
+                max-width: 55px;
+            }
+        }
+        @media (min-width: 481px) and (max-width: 768px) {
+            #usernameDisplay {
+                max-width: 110px;
+            }
         }
         @media (min-width: 769px) and (max-width: 1024px) {
             #usernameDisplay {
@@ -4548,10 +4626,12 @@
                 let activeTouchId = null;
                 let startX = 0;
                 let startY = 0;
+                let lastTouchX = 0;
+                let lastMoveDir = null; // 'left' | 'right' | null
                 let startOffset = 0;
                 let currentOffset = 0;
                 let isDragging = false;
-                let isAnimatingClose = false; // يمكن إمساك القائمة وإرجاعها لليمين أثناء حركة الإغلاق
+                let isAnimatingClose = false; // حتى أثناء انزلاق الإغلاق يمكن إمساكها وإرجاعها لليمين
                 let isFinalizingClose = false; // قفل نهائي لحظة تنفيذ toggleMenu فقط
                 let direction = null;
                 let resetTimer = null;
@@ -4621,6 +4701,8 @@
                     activeTouchId = touch.identifier;
                     startX = touch.clientX;
                     startY = touch.clientY;
+                    lastTouchX = touch.clientX;
+                    lastMoveDir = null;
                     startOffset = currentPos;
                     currentOffset = currentPos;
                     isDragging = true;
@@ -4644,12 +4726,12 @@
                     const deltaY = touch.clientY - startY;
 
                     if (!direction) {
-                        if (Math.abs(deltaY) > 7 && Math.abs(deltaY) > Math.abs(deltaX) * 1.25 && startOffset === 0) {
+                        if (Math.abs(deltaY) > 10 && Math.abs(deltaY) > Math.abs(deltaX) * 1.4 && startOffset === 0) {
                             isDragging = false;
                             activeTouchId = null;
                             return;
                         }
-                        if ((deltaX < -6 && Math.abs(deltaX) >= Math.abs(deltaY)) || (startOffset < 0 && Math.abs(deltaX) > 3)) {
+                        if ((deltaX < -5 && Math.abs(deltaX) >= Math.abs(deltaY)) || (startOffset < 0 && Math.abs(deltaX) > 2)) {
                             direction = 'x';
                             menu.style.setProperty('transition', 'none', 'important');
                             menu.style.setProperty('will-change', 'transform', 'important');
@@ -4659,6 +4741,13 @@
                     }
 
                     if (e.cancelable) e.preventDefault();
+
+                    if (touch.clientX > lastTouchX + 1) {
+                        lastMoveDir = 'right';
+                    } else if (touch.clientX < lastTouchX - 1) {
+                        lastMoveDir = 'left';
+                    }
+                    lastTouchX = touch.clientX;
 
                     const nextOffset = Math.min(0, startOffset + deltaX);
                     currentOffset = nextOffset;
@@ -4694,22 +4783,21 @@
                     blockClickUntil = Date.now() + 300;
 
                     const menuWidth = menu.offsetWidth || 250;
-                    const closeThreshold = menuWidth * 0.55; // لا تُغلق من مسافة قريبة
+                    // لا تُغلق تلقائياً إلا عندما توشك فعلاً على الوصول للحافة اليسرى (82% من العرض، أي يتبقى ~45px فقط)
+                    const almostAtEdge = currentOffset <= -(menuWidth * 0.82);
 
                     const first = samples[0];
                     const last = samples[samples.length - 1];
                     const dt = last && first ? (last.t - first.t) : 0;
                     const vx = dt > 0 ? (last.x - first.x) / dt : 0;
 
-                    const pullingBackRight = vx > 0.08;
-                    const fastSwipeLeft = vx < -0.7 && currentOffset < -(menuWidth * 0.40);
-                    const draggedFarEnough = currentOffset < -closeThreshold;
-                    const shouldClose = !pullingBackRight && (fastSwipeLeft || draggedFarEnough);
-
-                    menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
+                    // إذا كان المستخدم يحرّك عكس الاتجاه لليمين، لا تُغلق أبداً مهما كانت المسافة
+                    const pullingBackRight = lastMoveDir === 'right' || vx > 0.02;
+                    const shouldClose = almostAtEdge && !pullingBackRight;
 
                     if (shouldClose) {
                         isAnimatingClose = true;
+                        menu.style.setProperty('transition', 'transform 0.18s ease-out', 'important');
                         menu.style.setProperty('transform', 'translate3d(-100%, 0, 0)', 'important');
 
                         resetTimer = setTimeout(() => {
@@ -4732,9 +4820,10 @@
                                     cleanupInlineStyles();
                                 }
                             }, 25);
-                        }, 280);
+                        }, 180);
                     } else {
                         isAnimatingClose = false;
+                        menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
                         menu.style.setProperty('transform', 'translate3d(0, 0, 0)', 'important');
                         resetTimer = setTimeout(() => {
                             cleanupInlineStyles();
@@ -4742,6 +4831,7 @@
                     }
 
                     direction = null;
+                    lastMoveDir = null;
                 };
 
                 menu.addEventListener('touchstart', onTouchStart, { passive: true });
@@ -4792,10 +4882,6 @@
             يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.
         </p>
     </div>
-```
-
-> **ملاحظة سريعة:** إذا لاحظت أن بداية محتوى الصفحة على الهواتف (أسفل شريط «الكل») مختفية قليلاً خلف الشريط الثابت الجديد (`90px + 38px ≈ 128px`)، اجعل `padding-top` أو `margin-top` الخاص بأول قسم بعد الشريط على الهواتف **`128px`**.
-
     <script>
     (function () {
         function init() {

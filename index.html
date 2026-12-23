@@ -3029,20 +3029,20 @@
                 }
     
                 #search-box {
-                    padding: 9px 12px 9px 40px;
+                    padding: 9px 12px 9px 46px;
                     font-size: 14px;
                 }
     
-                /* تصغير عرض وحجم زر وعدسة البحث في الهواتف */
+                /* تكبير عرض وحجم زر وعدسة البحث في الهواتف قليلاً */
                 #search-button {
                     left: 3px;
-                    width: 34px !important;
-                    height: 29px !important;
+                    width: 40px !important;
+                    height: 30px !important;
                 }
 
                 #search-button svg {
-                    width: 16px !important;
-                    height: 16px !important;
+                    width: 18px !important;
+                    height: 18px !important;
                 }
             }
         </style>
@@ -4442,17 +4442,40 @@
                 const menu = document.getElementById('menuPopup');
                 if (!menu) return;
 
+                let activeTouchId = null;
                 let startX = 0;
                 let startY = 0;
-                let currentX = 0;
+                let startOffset = 0;
+                let currentOffset = 0;
                 let isDragging = false;
                 let isClosing = false;
                 let direction = null;
                 let resetTimer = null;
                 let finishPoll = null;
                 let blockClickUntil = 0;
+                let samples = [];
 
-                function cleanupInlineStyles() {
+                function getCurrentTranslateX() {
+                    const transform = window.getComputedStyle(menu).transform;
+                    if (!transform || transform === 'none') return 0;
+                    try {
+                        return new DOMMatrix(transform).m41;
+                    } catch (err) {
+                        const match = transform.match(/matrix(?:3d)?\((.+)\)/);
+                        if (!match) return 0;
+                        const vals = match[1].split(',').map(Number);
+                        return vals.length === 16 ? vals[12] : (vals[4] || 0);
+                    }
+                }
+
+                function findTouchById(touchList, id) {
+                    for (let i = 0; i < touchList.length; i++) {
+                        if (touchList[i].identifier === id) return touchList[i];
+                    }
+                    return null;
+                }
+
+                function clearTimers() {
                     if (resetTimer) {
                         clearTimeout(resetTimer);
                         resetTimer = null;
@@ -4461,10 +4484,15 @@
                         clearInterval(finishPoll);
                         finishPoll = null;
                     }
+                }
+
+                function cleanupInlineStyles() {
+                    clearTimers();
                     menu.style.removeProperty('transform');
                     menu.style.removeProperty('transition');
                     menu.style.removeProperty('visibility');
                     menu.style.removeProperty('pointer-events');
+                    menu.style.removeProperty('will-change');
                     isClosing = false;
                 }
 
@@ -4477,57 +4505,90 @@
 
                 const onTouchStart = (e) => {
                     if (isClosing || e.touches.length !== 1) return;
-                    if (resetTimer) {
-                        clearTimeout(resetTimer);
-                        resetTimer = null;
-                    }
+
+                    clearTimers();
+
+                    const touch = e.touches[0];
+                    activeTouchId = touch.identifier;
+                    startX = touch.clientX;
+                    startY = touch.clientY;
+                    startOffset = Math.min(0, getCurrentTranslateX());
+                    currentOffset = startOffset;
                     isDragging = true;
                     direction = null;
-                    startX = e.touches[0].clientX;
-                    startY = e.touches[0].clientY;
-                    currentX = startX;
+                    samples = [{ x: touch.clientX, t: performance.now() }];
                 };
 
                 const onTouchMove = (e) => {
-                    if (!isDragging || isClosing) return;
+                    if (!isDragging || isClosing || activeTouchId === null) return;
 
-                    const touchX = e.touches[0].clientX;
-                    const touchY = e.touches[0].clientY;
-                    const deltaX = touchX - startX;
-                    const deltaY = touchY - startY;
+                    const touch = findTouchById(e.touches, activeTouchId);
+                    if (!touch) return;
+
+                    const deltaX = touch.clientX - startX;
+                    const deltaY = touch.clientY - startY;
 
                     if (!direction) {
-                        if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 6) {
+                        if (Math.abs(deltaY) > 7 && Math.abs(deltaY) > Math.abs(deltaX) * 1.25) {
                             isDragging = false;
+                            activeTouchId = null;
                             return;
                         }
-                        if (deltaX < -6 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                        if ((deltaX < -6 && Math.abs(deltaX) >= Math.abs(deltaY)) || (startOffset < 0 && Math.abs(deltaX) > 4)) {
                             direction = 'x';
                             menu.style.setProperty('transition', 'none', 'important');
+                            menu.style.setProperty('will-change', 'transform', 'important');
                         } else {
                             return;
                         }
                     }
 
                     if (e.cancelable) e.preventDefault();
-                    currentX = touchX;
-                    const moveX = Math.min(0, deltaX);
-                    menu.style.setProperty('transform', `translateX(${moveX}px)`, 'important');
+
+                    const nextOffset = Math.min(0, startOffset + deltaX);
+                    currentOffset = nextOffset;
+                    menu.style.setProperty('transform', `translate3d(${nextOffset}px, 0, 0)`, 'important');
+
+                    const now = performance.now();
+                    samples.push({ x: touch.clientX, t: now });
+                    while (samples.length > 2 && now - samples[0].t > 120) {
+                        samples.shift();
+                    }
                 };
 
-                const onTouchEnd = () => {
+                const onTouchEnd = (e) => {
                     if (!isDragging || isClosing) return;
+
+                    if (activeTouchId !== null && e && e.changedTouches) {
+                        const endedTouch = findTouchById(e.changedTouches, activeTouchId);
+                        if (!endedTouch) return;
+                    }
+
                     isDragging = false;
+                    activeTouchId = null;
 
                     if (direction !== 'x') return;
 
                     blockClickUntil = Date.now() + 300;
-                    const deltaX = currentX - startX;
-                    menu.style.setProperty('transition', 'transform 0.3s ease-out', 'important');
 
-                    if (deltaX < -100) {
+                    const menuWidth = menu.offsetWidth || 250;
+                    const closeThreshold = Math.min(100, menuWidth * 0.38);
+
+                    const first = samples[0];
+                    const last = samples[samples.length - 1];
+                    const dt = last && first ? (last.t - first.t) : 0;
+                    const vx = dt > 0 ? (last.x - first.x) / dt : 0;
+
+                    const pullingBackRight = vx > 0.12;
+                    const fastSwipeLeft = vx < -0.45 && currentOffset < -30;
+                    const draggedFarEnough = currentOffset < -closeThreshold;
+                    const shouldClose = !pullingBackRight && (fastSwipeLeft || draggedFarEnough);
+
+                    menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
+
+                    if (shouldClose) {
                         isClosing = true;
-                        menu.style.setProperty('transform', 'translateX(-100%)', 'important');
+                        menu.style.setProperty('transform', 'translate3d(-100%, 0, 0)', 'important');
 
                         resetTimer = setTimeout(() => {
                             resetTimer = null;
@@ -4547,9 +4608,9 @@
                                     cleanupInlineStyles();
                                 }
                             }, 25);
-                        }, 300);
+                        }, 280);
                     } else {
-                        menu.style.setProperty('transform', 'translateX(0)', 'important');
+                        menu.style.setProperty('transform', 'translate3d(0, 0, 0)', 'important');
                         resetTimer = setTimeout(() => {
                             cleanupInlineStyles();
                         }, 300);
@@ -4559,9 +4620,9 @@
                 };
 
                 menu.addEventListener('touchstart', onTouchStart, { passive: true });
-                menu.addEventListener('touchmove', onTouchMove, { passive: false });
-                menu.addEventListener('touchend', onTouchEnd);
-                menu.addEventListener('touchcancel', onTouchEnd);
+                window.addEventListener('touchmove', onTouchMove, { passive: false });
+                window.addEventListener('touchend', onTouchEnd, { passive: true });
+                window.addEventListener('touchcancel', onTouchEnd, { passive: true });
             }
 
             if (document.readyState === 'loading') {

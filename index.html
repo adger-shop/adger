@@ -4047,14 +4047,25 @@
     </div>
 <style>
     #menuPopup {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        height: auto !important;
+        max-height: none !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
-        max-height: 100vh !important;
-        max-height: 100dvh !important;
+        overscroll-behavior: contain !important;
+        overscroll-behavior-y: contain !important;
         box-sizing: border-box !important;
         -webkit-overflow-scrolling: touch;
         justify-content: flex-start !important;
         padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    @media (pointer: coarse) {
+        #menuPopup {
+            bottom: -120px !important;
+            padding-bottom: calc(142px + env(safe-area-inset-bottom, 0px)) !important;
+        }
     }
     #menuPopup > .back-arrow {
         flex-shrink: 0 !important;

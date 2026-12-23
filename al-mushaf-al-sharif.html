@@ -1249,10 +1249,14 @@
       font-size: 12.5px;
       width: auto;
     }
+    #playerReciterSelect {
+      min-width: 140px;
+      max-width: 100%;
+    }
     @media (min-width: 1025px) {
       .audio-bar { flex-wrap: nowrap; }
       .audio-options { flex-wrap: nowrap; flex-shrink: 0; }
-      #playerReciterSelect { max-width: 210px; }
+      #playerReciterSelect { min-width: 150px; max-width: 210px; flex: 0 1 210px; }
     }
 
     /* ============ Drawer & Modals ============ */
@@ -1505,7 +1509,7 @@
     .font-card-btn.span-full { grid-column: 1 / -1; }
 
     /* Custom Default Reciter Picker (always opens from top / first item) */
-  .reciter-picker { position: relative; }
+    .reciter-picker { position: relative; }
     .reciter-picker-trigger {
       width: 100%;
       display: flex;
@@ -1543,11 +1547,6 @@
       color: var(--accent);
     }
     .reciter-picker-panel {
-      position: absolute; /* [تعديل هام للهواتف]: لكي تطفو القائمة فوق العناصر وتظهر بوضوح */
-      top: 100%;
-      left: 0;
-      right: 0;
-      z-index: 999; /* [تعديل هام]: لرفع طبقة الظهور فوق باقي محتويات نافذة الإعدادات */
       margin-top: 8px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -1556,6 +1555,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      scroll-margin-block: 16px;
     }
     .reciter-picker-search-wrap {
       padding: 8px;
@@ -1577,9 +1577,10 @@
       border-color: var(--accent);
     }
     .reciter-picker-list {
+      max-height: 240px;
+      max-height: min(290px, 42vh);
       max-height: min(290px, 42dvh);
       overflow-y: auto;
-      -webkit-overflow-scrolling: touch; /* [تعديل هام]: لضمان سلاسة التمرير باللمس في آيفون وأندرويد */
       overscroll-behavior: contain;
       padding: 4px;
     }
@@ -1590,16 +1591,15 @@
       justify-content: space-between;
       gap: 8px;
       text-align: right;
-      padding: 11px 10px; /* [تعديل خفيف]: زيادة مساحة الضغط بإصبع اليد على الشاشات اللمسية */
+      padding: 9px 10px;
       border-radius: 6px;
       font-size: 13.5px;
       color: var(--ink);
       background: transparent;
       border: 1px solid transparent;
       line-height: 1.4;
-      cursor: pointer;
     }
-    .reciter-pick-item:hover, .reciter-pick-item:active { background: var(--surface-hover); } /* [تعديل]: دعم اللمس المباشر :active */
+    .reciter-pick-item:hover { background: var(--surface-hover); }
     .reciter-pick-item.active {
       background: var(--accent-soft);
       color: var(--accent);
@@ -2940,6 +2940,7 @@
       .audio-bar { gap: 8px 12px; }
       .audio-close-btn { order: 3; }
       .audio-options { width: 100%; justify-content: flex-start; order: 4; }
+      #playerReciterSelect { flex: 1 1 180px; min-width: 160px; max-width: 320px; }
     }
 
     @media (max-width: 900px) {
@@ -2996,10 +2997,35 @@
       .audio-bar {
         bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
         padding: 8px max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px));
-        gap: 8px;
-        flex-wrap: nowrap;
+        gap: 6px 8px;
+        flex-wrap: wrap;
       }
-      .audio-options { display: none; }
+      .audio-options {
+        display: flex;
+        width: 100%;
+        order: 4;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .audio-options .select {
+        min-height: 34px;
+        font-size: 12px;
+        padding: 4px 10px 4px 28px;
+        background-position: left 8px center;
+      }
+      #playerReciterSelect {
+        flex: 1 1 160px;
+        min-width: 130px;
+        max-width: 100%;
+      }
+      #playerRepeatSelect,
+      #playerSleepSelect {
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+      .audio-options .vol-range { display: none; }
       .audio-meta { min-width: 0; }
       .audio-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     }
@@ -3173,6 +3199,23 @@
         max-width: 100% !important;
         width: 100%;
         flex: 1 1 100%;
+      }
+      .audio-options { gap: 6px; }
+      .audio-options .select {
+        min-height: 32px;
+        font-size: 12px;
+      }
+      #playerReciterSelect {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+      }
+      #playerRepeatSelect,
+      #playerSleepSelect {
+        flex: 1 1 calc(50% - 3px);
+        min-width: 0;
+        max-width: none;
       }
     }
 
@@ -7186,6 +7229,11 @@
       bar.classList.toggle('hidden', !audioState.active);
       document.documentElement.style.setProperty('--player-h', audioState.active ? `${bar.offsetHeight + 12}px` : '0px');
       if (!audioState.active) return;
+      requestAnimationFrame(() => {
+        if (audioState.active && !bar.classList.contains('hidden')) {
+          document.documentElement.style.setProperty('--player-h', `${bar.offsetHeight + 12}px`);
+        }
+      });
 
       const sm = getSurahMeta(audioState.surah);
       const rec = audioState.activeReciter || getReciterObj();

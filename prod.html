@@ -2817,11 +2817,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 align-items: center;
                 font-family: Cairo, sans-serif;
                 font-size: 14px;
-                margin-bottom: 0px; /* مسافة 0 تماماً أسفل الشريط */
+                margin-bottom: -14px;
             }
-            @media (max-width: 768px) {
+            @media (max-width: 768px) { /* تعديل المارغن فقط للشاشات الأكبر من الهواتف */
                 .footer{
-                 margin-bottom: 0px; /* مسافة 0 تماماً للهواتف */
+                 margin-bottom: -15px;
                 }
             }
 
@@ -2842,6 +2842,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     </body>
     </html>
+
+
 
 
 

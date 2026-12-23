@@ -3018,7 +3018,7 @@
             }
     
             .adger {
-                font-family: Arial, sans-serif;
+                font-family: 'Cairo', sans-serif;
                 font-size: 27px;
                 margin: 0;
                 font-weight: bold;
@@ -3033,8 +3033,8 @@
     
             @media (max-width: 768px) {
                 .adger {
-                    font-size: 24px;
-                    line-height: 1.1;
+                    font-size: 23px;
+                    line-height: 1.3;
                 }
             }
     
@@ -4708,6 +4708,40 @@
                     isFinalizingClose = false;
                 }
 
+                function triggerAutoClose(durationMs) {
+                    if (isAnimatingClose || isFinalizingClose) return;
+                    isDragging = false;
+                    isMouseDragging = false;
+                    direction = null;
+                    blockClickUntil = Date.now() + 350;
+                    isAnimatingClose = true;
+
+                    const ms = durationMs || 180;
+                    menu.style.setProperty('transition', `transform ${ms}ms ease-out`, 'important');
+                    menu.style.setProperty('transform', 'translateX(-100%)', 'important');
+
+                    resetTimer = setTimeout(() => {
+                        resetTimer = null;
+                        isAnimatingClose = false;
+                        isFinalizingClose = true;
+                        menu.style.setProperty('visibility', 'hidden', 'important');
+                        menu.style.setProperty('pointer-events', 'none', 'important');
+
+                        if (isMenuVisible() && typeof toggleMenu === 'function') {
+                            toggleMenu();
+                        }
+
+                        const startedAt = Date.now();
+                        finishPoll = setInterval(() => {
+                            const stillAnimating = menu.classList.contains('closing') || (menu.classList.contains('active') && window.getComputedStyle(menu).display !== 'none');
+                            const timedOut = Date.now() - startedAt > 420;
+                            if (!stillAnimating || timedOut) {
+                                cleanupInlineStyles();
+                            }
+                        }, 25);
+                    }, ms);
+                }
+
                 function startDrag(clientX, clientY) {
                     if (isFinalizingClose || !isMenuVisible()) return false;
 
@@ -4765,6 +4799,12 @@
                     while (samples.length > 2 && now - samples[0].t > 120) {
                         samples.shift();
                     }
+
+                    // عند الاقتراب من نهاية النافذة (85% من العرض، يتبقى ~37px فقط) تُغلق تلقائياً بسلاسة
+                    if (nextOffset <= -(menuWidth * 0.85)) {
+                        triggerAutoClose(150);
+                        return;
+                    }
                 }
 
                 function endDrag() {
@@ -4783,41 +4823,16 @@
                     blockClickUntil = Date.now() + 300;
 
                     const menuWidth = menu.offsetWidth || 250;
-                    // لا تُغلق تلقائياً إلا عندما توشك على الوصول للحافة اليسرى (78% من العرض، يتبقى ~55px فقط)
-                    const almostAtEdge = currentOffset <= -(menuWidth * 0.78);
+                    const almostAtEdge = currentOffset <= -(menuWidth * 0.72);
 
                     const first = samples[0];
                     const last = samples[samples.length - 1];
                     const recentMoveX = (first && last) ? (last.x - first.x) : 0;
-                    // إذا سحبها عكس الاتجاه لليمين (> 8px) لا تُغلق أبداً
                     const pullingBackRight = recentMoveX > 8;
                     const shouldClose = almostAtEdge && !pullingBackRight;
 
                     if (shouldClose) {
-                        isAnimatingClose = true;
-                        menu.style.setProperty('transition', 'transform 0.2s ease-out', 'important');
-                        menu.style.setProperty('transform', 'translateX(-100%)', 'important');
-
-                        resetTimer = setTimeout(() => {
-                            resetTimer = null;
-                            isAnimatingClose = false;
-                            isFinalizingClose = true;
-                            menu.style.setProperty('visibility', 'hidden', 'important');
-                            menu.style.setProperty('pointer-events', 'none', 'important');
-
-                            if (isMenuVisible() && typeof toggleMenu === 'function') {
-                                toggleMenu();
-                            }
-
-                            const startedAt = Date.now();
-                            finishPoll = setInterval(() => {
-                                const stillAnimating = menu.classList.contains('closing') || (menu.classList.contains('active') && window.getComputedStyle(menu).display !== 'none');
-                                const timedOut = Date.now() - startedAt > 420;
-                                if (!stillAnimating || timedOut) {
-                                    cleanupInlineStyles();
-                                }
-                            }, 25);
-                        }, 200);
+                        triggerAutoClose(200);
                     } else {
                         isAnimatingClose = false;
                         menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
@@ -4835,7 +4850,6 @@
                     }
                 }, true);
 
-                // التقاط اللمس على مستوى window (capture) لمنع أي سكربت سحب قديم بالصفحة من التعارض أو الإغلاق المبكر
                 window.addEventListener('touchstart', function (e) {
                     if (!isEventInsideMenu(e) || !isMenuVisible()) return;
                     e.stopImmediatePropagation();
@@ -4844,7 +4858,10 @@
                 }, { passive: true, capture: true });
 
                 window.addEventListener('touchmove', function (e) {
-                    if (!isDragging) return;
+                    if (!isDragging) {
+                        if (isAnimatingClose && isEventInsideMenu(e)) e.stopImmediatePropagation();
+                        return;
+                    }
                     e.stopImmediatePropagation();
                     if (e.touches.length !== 1) return;
                     moveDrag(e.touches[0].clientX, e.touches[0].clientY, e);
@@ -4862,7 +4879,6 @@
                     endDrag();
                 }, { passive: true, capture: true });
 
-                // دعم السحب بالماوس أيضاً للاختبار على الكمبيوتر
                 menu.addEventListener('mousedown', function (e) {
                     if (e.button !== 0) return;
                     if (startDrag(e.clientX, e.clientY)) {

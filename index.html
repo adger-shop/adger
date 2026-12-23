@@ -1545,8 +1545,6 @@
 
 
 
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1560,21 +1558,30 @@
             overscroll-behavior-x: none;
         }
 
+        /* الشاشات الكبيرة (1250px فأكثر): أسفل شريط الكل (125px) بمسافة مناسبة */
         .white-bar {
-            height: 94px;
+            height: 120px;
             background-color: white;
             text-align: center;
             margin-bottom: 20px;
         }
-        @media (max-width: 768px) {
+        /* الشاشات المتوسطة واللابتوب (1025px إلى 1249px): أسفل شريط الكل (125px) بمسافة 18px */
+        @media (max-width: 1249px) {
             .white-bar {
-                height: 73px;
+                height: 109px;
             }
         }
-          @media (max-width: 1250px) {
+        /* شاشات التابلت (769px إلى 1024px): أسفل شريط الكل (108px) بمسافة 16px */
+        @media (max-width: 1024px) {
             .white-bar {
-           margin-bottom: 30px;         
-           }
+                height: 90px;
+            }
+        }
+        /* الهواتف (768px فأقل): أسفل شريط الكل (128px) بمسافة صغيرة مناسبة 8px */
+        @media (max-width: 768px) {
+            .white-bar {
+                height: 102px;
+            }
         }
 
         .content {
@@ -2547,19 +2554,13 @@
 
 
 
-
-
-
-
-
-
-
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>الصفحة الرئيسية</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
             /* =====================================================================
                لوحة التحكم بالمسافات (يمكنك تعديل أي رقم هنا وسيتطبق بانتظام)
@@ -2581,8 +2582,17 @@
             /* شاشات التابلت (769px إلى 1024px - 4 أعمدة في المنتجات) */
             @media (min-width: 769px) and (max-width: 1024px) {
                 :root {
-                    --bar-edge-space: 25px; /* 20px حشوة .gallery + 5px توسيط البطاقات */
+                    --bar-edge-space: 18px;
+                    --header-items-gap: 11px;
                     --mobile-sub-edge-space: 10px;
+                }
+            }
+
+            /* الشاشات الأكبر من الهواتف بقليل (769px إلى 860px) */
+            @media (min-width: 769px) and (max-width: 860px) {
+                :root {
+                    --bar-edge-space: 14px;
+                    --header-items-gap: 10px;
                 }
             }
 
@@ -2614,7 +2624,7 @@
                 padding: 0;
                 box-sizing: border-box;
                 direction: rtl;
-                font-family: Arial, sans-serif;
+                font-family: 'Cairo', sans-serif;
                 background-color: #ffffff;
             }
 
@@ -2652,10 +2662,15 @@
                 z-index: 997;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);
             }
-            @media (min-width: 769px) and (max-width: 1024px) { /* ارتفاع أقل للتابلت */
+            /* رفع الشريط العلوي مؤقتاً فقط أثناء فتح نافذة اللغة بدون إظهار أي شريط أو ظل أعلى "الكل" */
+            .header.lang-open {
+                z-index: 1005;
+                box-shadow: none !important;
+            }
+            @media (min-width: 769px) and (max-width: 1024px) { /* ارتفاع مطابِق تماماً لبداية شريط الكل (62px) */
                 .header {
                     top: 0;
-                    height: 66px;
+                    height: 62px;
                 }
             }
             @media (max-width: 768px) { /* صفّان في الهواتف: أدجر يميناً، والتسجيل والسلة والمنيو يساراً، والبحث أسفلهم */
@@ -2694,13 +2709,22 @@
                 z-index: 999;
                 display: flex;
                 align-items: center;
-                margin: 0; /* بدون حشوة على يمين ويسار خلفية عناصر الكل في كل الشاشات */
+                margin: 0;
                 padding: 0;
                 box-sizing: border-box;
                 overflow-x: auto; /* التمرير الأفقي */
                 overflow-y: hidden;
                 scrollbar-width: none; /* إخفاء شريط التمرير في Firefox */
                 -ms-overflow-style: none; /* إخفاء شريط التمرير في IE و Edge */
+            }
+            /* في الشاشات الأكبر من التابلت: حشوة عناصر الكل يميناً ويساراً مطابقة تماماً لحشوة الخلفية العلوية */
+            @media (min-width: 1025px) {
+                .sub-header {
+                    margin-left: var(--bar-edge-space) !important;
+                    margin-right: var(--bar-edge-space) !important;
+                    padding-left: 0 !important;
+                    padding-right: 0 !important;
+                }
             }
             @media (min-width: 1569px) { /* تباعد سفلي إضافي للشاشات الكبيرة */
                 .sub-header {
@@ -2710,14 +2734,14 @@
                     padding-bottom: 12px;
                 }
             }
-            @media (min-width: 769px) and (max-width: 1024px) { /* مسافة أقل أعلى عناصر الكل ونفس حشوة الهواتف في التابلت */
+            @media (min-width: 769px) and (max-width: 1024px) { /* في التابلت: بدون حشوة أثناء التمرير كالهواتف تماماً */
                 .sub-header {
                     top: 62px;
                     height: 46px;
-                    margin-left: 0;
-                    margin-right: 0;
-                    padding-left: 0;
-                    padding-right: 0;
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
+                    padding-left: 0 !important;
+                    padding-right: 0 !important;
                 }
                 .sub-header-background {
                     top: 62px;
@@ -2746,7 +2770,7 @@
                 flex-shrink: 0;
                 gap: var(--sub-items-gap); /* مسافة متساوية بين عناصر الكل */
                 margin: 0;
-                padding: 0 var(--bar-edge-space);
+                padding: 0;
                 position: relative;
                 white-space: nowrap; /* منع النص من الانتقال لسطر جديد */
                 user-select: none; /* منع تحديد النص */
@@ -2755,16 +2779,23 @@
             }
     
             .sub-header nav a {
+                font-family: 'Cairo', sans-serif;
                 text-decoration: none;
                 color: #333;
                 font-size: 16px;
                 cursor: pointer;
                 padding: 10px 0; /* إضافة حشو لتحسين المظهر */
             }
+            @media (min-width: 1025px) {
+                .sub-header nav {
+                    padding-left: 0 !important;
+                    padding-right: 0 !important;
+                }
+            }
             @media (min-width: 769px) and (max-width: 1024px) {
                 .sub-header nav {
-                    padding-left: var(--mobile-sub-edge-space);
-                    padding-right: var(--mobile-sub-edge-space);
+                    padding-left: var(--mobile-sub-edge-space) !important;
+                    padding-right: var(--mobile-sub-edge-space) !important;
                 }
                 .sub-header nav a {
                     padding: 8px 0;
@@ -2796,16 +2827,21 @@
                 z-index: 2;
             }
     
+            /* صندوق البحث بنفس الخط القديم تماماً */
             #search-box {
                 width: 100%;
                 padding: 10px 12px 10px 53px;
                 font-size: 16px;
+                font-family: Arial, sans-serif;
                 border: 1px solid #000000;
                 border-radius: 51px;
                 outline: none;
                 box-sizing: border-box;
                 text-align: right;
                 direction: rtl;
+            }
+            #search-box::placeholder {
+                font-family: Arial, sans-serif;
             }
     
             #search-button {
@@ -2828,7 +2864,7 @@
             }
             @media (max-width: 1066px) {
                 #search-button {
-                    width: 49px !important;
+                    width: 59px !important;
                 }
             }
     
@@ -2850,8 +2886,120 @@
                 color: #333;
             }
 
+            /* زر اللغة مع سهم سفلي ونافذة منبثقة أنيقة بدون أي تأثير hover أو focus */
             .element-to-hide {
+                position: relative;
+                font-family: 'Cairo', sans-serif !important;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 16px !important;
+                font-weight: 400;
+                line-height: 1.2;
+                color: #333;
+                white-space: nowrap;
                 margin: 0;
+                padding: 0;
+                background: transparent !important;
+                cursor: pointer;
+                user-select: none;
+                -webkit-tap-highlight-color: transparent;
+                outline: none;
+            }
+            .element-to-hide:hover,
+            .element-to-hide:focus,
+            .element-to-hide:active,
+            .element-to-hide.open {
+                background: transparent !important;
+                outline: none;
+            }
+            .element-to-hide > .lang-label {
+                font-family: 'Cairo', sans-serif !important;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 1.2;
+                color: #333;
+            }
+            .element-to-hide > .lang-value {
+                font-family: 'Cairo', sans-serif !important;
+                font-size: 16px;
+                font-weight: bold !important;
+                line-height: 1.2;
+                color: #e11d48;
+            }
+            .element-to-hide > .lang-arrow {
+                width: 14px;
+                height: 14px;
+                color: #475569;
+                flex-shrink: 0;
+                transition: transform 0.25s ease, color 0.2s ease;
+                margin-top: 1px;
+            }
+            .element-to-hide.open > .lang-arrow {
+                transform: rotate(180deg);
+                color: #0f172a;
+            }
+
+            /* نافذة اللغة المنبثقة الصغيرة */
+            .lang-popup {
+                position: absolute;
+                top: calc(100% + 10px);
+                right: 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 215px;
+                padding: 12px 14px;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 13px;
+                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-6px) scale(0.97);
+                transform-origin: top right;
+                transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+                pointer-events: none;
+                cursor: default;
+                z-index: 1006;
+                box-sizing: border-box;
+            }
+            .lang-popup::before {
+                content: "";
+                position: absolute;
+                top: -6px;
+                right: 18px;
+                width: 10px;
+                height: 10px;
+                background: #ffffff;
+                border-top: 1px solid #e2e8f0;
+                border-right: 1px solid #e2e8f0;
+                transform: rotate(-45deg);
+            }
+            .element-to-hide.open .lang-popup {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) scale(1);
+                pointer-events: auto;
+            }
+            .lang-popup-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+                color: #2563eb;
+                flex-shrink: 0;
+            }
+            .lang-popup-text {
+                font-family: 'Cairo', sans-serif !important;
+                font-size: 13.5px !important;
+                font-weight: 600 !important;
+                color: #1e293b !important;
+                line-height: 1.4;
+                white-space: nowrap;
             }
     
             .user-icon {
@@ -2871,11 +3019,14 @@
             }
     
             .welcome-message {
+                font-family: 'Cairo', sans-serif;
                 font-size: 16px;
+                line-height: 1.2;
                 color: #007bff;
                 display: flex;
                 align-items: center;
                 gap: 5px;
+                white-space: nowrap;
             }
     
             .welcome-message span {
@@ -2908,7 +3059,7 @@
             }
 
             .mobile-welcome-message {
-                font-family: Cairo, sans-serif;
+                font-family: 'Cairo', sans-serif;
                 font-size: 13px;
                 color: #007bff;
                 display: block;
@@ -2925,7 +3076,11 @@
             }
 
             .message-button {
+                font-family: 'Cairo', sans-serif;
+                font-size: 16px;
+                line-height: 1.2;
                 gap: 5px; /* المسافة بين أيقونة الرسالة وكلمة مراسلة */
+                white-space: nowrap;
             }
     
             .menu-icon svg, .cart-icon svg, .message-button svg, .mobile-user-icon svg {
@@ -2942,12 +3097,14 @@
                 outline: none;
             }
     
+            /* عدّاد العربة بنفس الخط والشكل القديم تماماً */
             .cart-count {
                 position: absolute;
                 top: -8px;
                 right: -8px;
                 background-color: red;
                 color: white;
+                font-family: Arial, sans-serif;
                 font-size: 12px;
                 padding: 2px 6px;
                 border-radius: 50%;
@@ -3006,6 +3163,7 @@
             }
     
             .menu-popup p {
+                font-family: 'Cairo', sans-serif;
                 font-size: 18px;
                 color: #333;
                 cursor: pointer;
@@ -3020,6 +3178,7 @@
             .adger {
                 font-family: 'Cairo', sans-serif;
                 font-size: 27px;
+                line-height: 1.2;
                 margin: 0;
                 font-weight: bold;
                 background: linear-gradient(to right, #f37420, #ffc4c4);
@@ -3047,10 +3206,12 @@
             }
     
             .country-code {
+                font-family: 'Cairo', sans-serif;
                 display: inline-flex;
                 align-items: center;
                 gap: 5px; /* المسافة داخل كتلة البلد والعلم */
-                font-size: 18px;
+                font-size: 16px;
+                line-height: 1.2;
                 margin: 0;
             }
     
@@ -3059,9 +3220,111 @@
                 height: 16px;
                 margin: 0;
             }
+
+            /* =====================================================================
+               أحجام متناسقة ومريحة للتابلت (769px–1024px) - زر وعدسة البحث تتبع قاعدة max-width: 1066px
+               ===================================================================== */
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .adger {
+                    font-size: 24px;
+                }
+                .element-to-hide {
+                    padding: 0;
+                    gap: 4px;
+                    font-size: 14.5px !important;
+                }
+                .element-to-hide > .lang-label,
+                .element-to-hide > .lang-value,
+                .right-elements span,
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    font-size: 14.5px !important;
+                }
+                .element-to-hide > .lang-arrow {
+                    width: 13px;
+                    height: 13px;
+                }
+                .user-icon {
+                    gap: 7px;
+                }
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    gap: 4px;
+                }
+                .flag {
+                    width: 20px !important;
+                }
+                .user-icon svg,
+                .message-button svg,
+                .cart-icon svg,
+                .menu-icon svg {
+                    width: 22px;
+                    height: 22px;
+                }
+                .cart-count {
+                    font-size: 11px;
+                    padding: 1.5px 5.5px;
+                    top: -7px;
+                    right: -7px;
+                }
+                #search-box {
+                    height: 40px;
+                    padding: 0 12px 0 67px;
+                    font-size: 14.5px;
+                }
+            }
+
+            /* الشاشات الأكبر من الهواتف بقليل (769px إلى 860px) */
+            @media (min-width: 769px) and (max-width: 860px) {
+                .adger {
+                    font-size: 23px;
+                }
+                .element-to-hide {
+                    padding: 0;
+                    gap: 3px;
+                    font-size: 14px !important;
+                }
+                .element-to-hide > .lang-label,
+                .element-to-hide > .lang-value,
+                .right-elements span,
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    font-size: 14px !important;
+                }
+                .element-to-hide > .lang-arrow {
+                    width: 12px;
+                    height: 12px;
+                }
+                .user-icon {
+                    gap: 6px;
+                }
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    gap: 4px;
+                }
+                .flag {
+                    width: 18px !important;
+                }
+                .user-icon svg,
+                .message-button svg,
+                .cart-icon svg,
+                .menu-icon svg {
+                    width: 21px;
+                    height: 21px;
+                }
+                #search-box {
+                    height: 40px;
+                    padding: 0 12px 0 67px;
+                    font-size: 14px;
+                }
+            }
     
             /* =====================================================================
-               إعدادات الهواتف والشاشات ذات المنتجين (768px فأقل)
+               إعدادات الهواتف والشاشات ذات المنتجين (768px فأقل) - زر وعدسة البحث تتبع قاعدة max-width: 1066px
                ===================================================================== */
             @media only screen and (max-width: 768px) {
                 /* المسافة المتساوية في الهواتف */
@@ -3139,19 +3402,8 @@
     
                 #search-box {
                     height: 40px;
-                    padding: 0 14px 0 52px;
+                    padding: 0 14px 0 67px;
                     font-size: 14.5px;
-                }
-    
-                #search-button {
-                    left: 3px;
-                    width: 44px !important;
-                    height: 32px !important;
-                }
-
-                #search-button svg {
-                    width: 18px !important;
-                    height: 18px !important;
                 }
             }
 
@@ -3168,6 +3420,13 @@
             <!-- العناصر على اليمين -->
             <div class="right-elements">
                 <style>
+@media (min-width: 769px) {
+    .adger {
+        position: relative;
+        top: -2px; /* يمكنك تعديلها إلى -3px أو -1px حسب نظرك */
+    }
+}
+
                     .adger-container {
                       display: flex;
                       align-items: center;
@@ -3183,29 +3442,90 @@
                     .adger-container h2 {
                       margin: 0;
                     }
+
+                    .adger-mobile {
+                        display: none;
+                    }
+
+                    @media (max-width: 768px) {
+                        .adger-desktop {
+                            display: none;
+                        }
+                        .adger-mobile {
+                            display: block;
+                        }
+                    }
                 </style>
                 
                 <div class="adger-container">
-                    <h2 class="adger" onclick="window.location.href='index.html';">أدجر</h2>
+                    <h2 class="adger adger-desktop" onclick="window.location.href='index.html';">أدجر</h2>
+                    <h2 class="adger adger-mobile" onclick="window.location.href='index.html';">أدجـــــر</h2>
                 </div>
                 
                 <style>
-                    /* إظهار اللغة على الشاشات العريضة 640px فأكثر وإخفاؤها في الهواتف الضيقة */
-                    @media only screen and (max-width: 639px) {
+                    /* إخفاء اللغة في كل الشاشات التي يظهر بها أدجر بالأعلى (768px فأقل) */
+                    @media only screen and (max-width: 768px) {
                         .element-to-hide {
                             display: none;
                         }
                     }
-                    @media only screen and (min-width: 640px) and (max-width: 768px) {
-                        .element-to-hide {
-                            font-size: 13.5px;
-                            white-space: nowrap;
-                        }
-                    }
                 </style>
-                <div class="element-to-hide" style="font-family: Cairo, sans-serif;">
-                    اللغة / <span style="color: red;">ع</span>
+                <div class="element-to-hide" id="langSwitcher" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                    <span class="lang-label">اللغة /</span>
+                    <span class="lang-value">ع</span>
+                    <svg class="lang-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                    <div class="lang-popup" id="langPopup" role="dialog" aria-live="polite">
+                        <span class="lang-popup-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </span>
+                        <span class="lang-popup-text">لا يوجد خيار تحديد اللغات</span>
+                    </div>
                 </div>
+                <script>
+                    (function () {
+                        const langSwitcher = document.getElementById('langSwitcher');
+                        const langPopup = document.getElementById('langPopup');
+                        const headerEl = langSwitcher ? langSwitcher.closest('.header') : null;
+                        if (!langSwitcher || !langPopup) return;
+
+                        function setLangOpen(open) {
+                            langSwitcher.classList.toggle('open', open);
+                            langSwitcher.setAttribute('aria-expanded', open ? 'true' : 'false');
+                            if (headerEl) headerEl.classList.toggle('lang-open', open);
+                        }
+
+                        langSwitcher.addEventListener('click', function (e) {
+                            if (langPopup.contains(e.target)) return;
+                            e.stopPropagation();
+                            setLangOpen(!langSwitcher.classList.contains('open'));
+                        });
+
+                        langSwitcher.addEventListener('keydown', function (e) {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                setLangOpen(!langSwitcher.classList.contains('open'));
+                            } else if (e.key === 'Escape') {
+                                setLangOpen(false);
+                            }
+                        });
+
+                        document.addEventListener('click', function (e) {
+                            if (!langSwitcher.contains(e.target)) {
+                                setLangOpen(false);
+                            }
+                        });
+
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape') setLangOpen(false);
+                        });
+                    })();
+                </script>
                 <style>
                     /* إخفاء أيقونة الحساب هنا في الهواتف لأن مكانها الآن بجانب السلة والمنيو بدلاً من مراسلة */
                     @media only screen and (max-width: 768px) {
@@ -3255,22 +3575,11 @@
             <!-- العناصر على اليسار -->
             <div class="left-elements">
                 <style>
-                    /* إظهار البلد (مصر + العلم) على الهواتف العريضة 520px فأكثر */
-                    @media only screen and (max-width: 519px) {
+                    /* إخفاء البلد في كل الشاشات التي يظهر بها أدجر بالأعلى (768px فأقل) */
+                    @media only screen and (max-width: 768px) {
                         .container22,
                         .hide-on-mobile {
                             display: none;
-                        }
-                    }
-                    @media only screen and (min-width: 520px) and (max-width: 768px) {
-                        .country-code {
-                            font-size: 13.5px;
-                        }
-                        .country-code > span:first-child {
-                            display: none;
-                        }
-                        .flag {
-                            width: 18px;
                         }
                     }
     
@@ -3404,7 +3713,12 @@
             max-width: 150px; /* تحديد عرض أقصى للعنصر (يمكن تعديله حسب الحاجة) */
             display: inline-block; /* لجعل العنصر يتصرف كعنصر inline مع إمكانية تحديد عرض */
         }
-        @media (min-width: 769px) and (max-width: 1024px) {
+        @media (min-width: 769px) and (max-width: 860px) {
+            #usernameDisplay {
+                max-width: 50px;
+            }
+        }
+        @media (min-width: 861px) and (max-width: 1024px) {
             #usernameDisplay {
                 max-width: 75px;
             }
@@ -3412,9 +3726,6 @@
               </style>
           </head>
           <body>
-      
-
-
 
             
             
@@ -3655,7 +3966,7 @@
     <style>
         /* التنسيقات العامة */
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Cairo', sans-serif;
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -3790,6 +4101,7 @@
             white-space: nowrap;
         }
         .sub-header nav a {
+            font-family: 'Cairo', sans-serif;
             text-decoration: none;
             color: #333;
             font-size: 16px;
@@ -3899,6 +4211,7 @@
         }
 
         .menu-popup p {
+            font-family: 'Cairo', sans-serif;
             font-size: 18px;
             color: #333;
             cursor: pointer;
@@ -4642,7 +4955,7 @@
         </p>
     </div>
 
-    <script>
+   <script>
         (function () {
             function init() {
                 const menu = document.getElementById('menuPopup');
@@ -4655,12 +4968,13 @@
                 let direction = null;
                 let startX = 0;
                 let startY = 0;
+                let lastAnchorX = 0;
+                let lastSignificantDir = 'left'; // 'left' | 'right'
                 let startOffset = 0;
                 let currentOffset = 0;
                 let resetTimer = null;
                 let finishPoll = null;
                 let blockClickUntil = 0;
-                let samples = [];
 
                 function isMenuVisible() {
                     return menu.classList.contains('active') || window.getComputedStyle(menu).display !== 'none';
@@ -4753,11 +5067,12 @@
 
                     startX = clientX;
                     startY = clientY;
+                    lastAnchorX = clientX;
+                    lastSignificantDir = 'left';
                     startOffset = currentPos;
                     currentOffset = currentPos;
                     isDragging = true;
                     direction = null;
-                    samples = [{ x: clientX, t: Date.now() }];
 
                     if (caughtMidClose) {
                         menu.style.setProperty('transition', 'none', 'important');
@@ -4789,16 +5104,16 @@
 
                     if (e && e.cancelable) e.preventDefault();
 
+                    // تتبّع آخر اتجاه حركة واضح (يتجاهل الاهتزاز البسيط أقل من 4px)
+                    if (Math.abs(clientX - lastAnchorX) >= 4) {
+                        lastSignificantDir = clientX > lastAnchorX ? 'right' : 'left';
+                        lastAnchorX = clientX;
+                    }
+
                     const menuWidth = menu.offsetWidth || 250;
                     const nextOffset = Math.min(0, Math.max(-menuWidth, startOffset + deltaX));
                     currentOffset = nextOffset;
                     menu.style.setProperty('transform', `translateX(${nextOffset}px)`, 'important');
-
-                    const now = Date.now();
-                    samples.push({ x: clientX, t: now });
-                    while (samples.length > 2 && now - samples[0].t > 120) {
-                        samples.shift();
-                    }
 
                     // عند الاقتراب من نهاية النافذة (85% من العرض، يتبقى ~37px فقط) تُغلق تلقائياً بسلاسة
                     if (nextOffset <= -(menuWidth * 0.85)) {
@@ -4823,16 +5138,15 @@
                     blockClickUntil = Date.now() + 300;
 
                     const menuWidth = menu.offsetWidth || 250;
-                    const almostAtEdge = currentOffset <= -(menuWidth * 0.72);
-
-                    const first = samples[0];
-                    const last = samples[samples.length - 1];
-                    const recentMoveX = (first && last) ? (last.x - first.x) : 0;
-                    const pullingBackRight = recentMoveX > 8;
-                    const shouldClose = almostAtEdge && !pullingBackRight;
+                    // طالما سُحبت لليسار أكثر من 25px ولم يتحرك المستخدم للاتجاه المعاكس (لليمين)، تكمل الإغلاق بسلاسة
+                    const movedLeftEnough = currentOffset <= -25;
+                    const pullingBackRight = lastSignificantDir === 'right';
+                    const shouldClose = movedLeftEnough && !pullingBackRight;
 
                     if (shouldClose) {
-                        triggerAutoClose(200);
+                        const remainingRatio = Math.max(0, 1 - Math.abs(currentOffset) / menuWidth);
+                        const duration = Math.max(140, Math.min(260, Math.round(remainingRatio * 260)));
+                        triggerAutoClose(duration);
                     } else {
                         isAnimatingClose = false;
                         menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
@@ -4940,118 +5254,157 @@
             يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.
         </p>
     </div>
+
     <script>
-    (function () {
-        function init() {
-            const menu = document.getElementById('menuPopup');
-            if (!menu) return;
+        (function () {
+            try {
+                const STATE_STORAGE_KEY = 'adger_scroll_state_' + window.location.pathname + window.location.search;
+                const PRODUCTS_CACHE_KEY = 'adger_products_cache';
 
-            let startX = 0;
-            let startY = 0;
-            let currentX = 0;
-            let isDragging = false;
-            let isClosing = false;
-            let direction = null; // 'x' أو null
-            let resetTimer = null;
-            let blockClickUntil = 0;
-
-            menu.addEventListener('click', function (e) {
-                if (Date.now() < blockClickUntil) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-            }, true);
-
-            const onTouchStart = (e) => {
-                if (isClosing || e.touches.length !== 1) return;
-                if (resetTimer) {
-                    clearTimeout(resetTimer);
-                    resetTimer = null;
-                }
-                isDragging = true;
-                direction = null;
-                startX = e.touches[0].clientX;
-                startY = e.touches[0].clientY;
-                currentX = startX;
-            };
-
-            const onTouchMove = (e) => {
-                if (!isDragging || isClosing) return;
-
-                const touchX = e.touches[0].clientX;
-                const touchY = e.touches[0].clientY;
-                const deltaX = touchX - startX;
-                const deltaY = touchY - startY;
-
-                // تحديد هل الحركة تمرير عمودي أم سحب أفقي لليسار
-                if (!direction) {
-                    if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 6) {
-                        isDragging = false;
-                        return;
+                function isBackForward() {
+                    const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+                    if (navEntries && navEntries.length > 0) {
+                        return navEntries[0].type === 'back_forward';
                     }
-                    if (deltaX < -6 && Math.abs(deltaX) > Math.abs(deltaY)) {
-                        direction = 'x';
-                        menu.style.setProperty('transition', 'none', 'important');
-                    } else {
-                        return;
-                    }
+                    return !!(performance.navigation && performance.navigation.type === 2);
                 }
 
-                if (e.cancelable) e.preventDefault();
-                currentX = touchX;
-                const moveX = Math.min(0, deltaX); // يتحرك لليسار ويمكن إرجاعه لليمين حتى 0
-                menu.style.setProperty('transform', `translateX(${moveX}px)`, 'important');
-            };
+                if (!isBackForward()) {
+                    document.documentElement.style.visibility = '';
+                    return;
+                }
 
-            const onTouchEnd = () => {
-                if (!isDragging || isClosing) return;
-                isDragging = false;
+                const rawState = sessionStorage.getItem(STATE_STORAGE_KEY);
+                if (!rawState) {
+                    document.documentElement.style.visibility = '';
+                    return;
+                }
 
-                if (direction !== 'x') return;
+                const savedState = JSON.parse(rawState);
+                if (!savedState || !savedState.filteredIds || !savedState.filteredIds.length) {
+                    document.documentElement.style.visibility = '';
+                    return;
+                }
 
-                blockClickUntil = Date.now() + 300;
-                const deltaX = currentX - startX;
-                menu.style.setProperty('transition', 'transform 0.3s ease-out', 'important');
+                if ('scrollRestoration' in history) {
+                    history.scrollRestoration = 'manual';
+                }
 
-                if (deltaX < -100) {
-                    isClosing = true;
-                    menu.style.setProperty('transform', 'translateX(-100%)', 'important');
-                    resetTimer = setTimeout(() => {
-                        menu.style.setProperty('transition', 'none', 'important');
-                        if (typeof toggleMenu === 'function') {
-                            toggleMenu();
+                const rawProducts = sessionStorage.getItem(PRODUCTS_CACHE_KEY);
+                if (!rawProducts) return;
+
+                const cachedProducts = JSON.parse(rawProducts);
+                if (!cachedProducts || !cachedProducts.length) return;
+
+                const productMap = new Map(cachedProducts.map(p => [String(p.id), p]));
+                const restoredProducts = [];
+                savedState.filteredIds.forEach(id => {
+                    const prod = productMap.get(String(id));
+                    if (prod) restoredProducts.push(prod);
+                });
+
+                if (!restoredProducts.length) return;
+
+                const gallery = document.getElementById('gallery');
+                if (!gallery) return;
+
+                const navLinks = document.querySelectorAll('.sub-header nav a');
+                navLinks.forEach(a => a.classList.remove('active'));
+                let matchedLink = null;
+                if (savedState.activeCategory) {
+                    navLinks.forEach(a => {
+                        if (a.textContent.trim() === savedState.activeCategory.trim()) {
+                            matchedLink = a;
                         }
-                        menu.style.removeProperty('transform');
-                        void menu.offsetWidth;
-                        menu.style.removeProperty('transition');
-                        isClosing = false;
-                        resetTimer = null;
-                    }, 300);
-                } else {
-                    menu.style.setProperty('transform', 'translateX(0)', 'important');
-                    resetTimer = setTimeout(() => {
-                        menu.style.removeProperty('transform');
-                        menu.style.removeProperty('transition');
-                        resetTimer = null;
-                    }, 300);
+                    });
+                }
+                if (matchedLink) {
+                    matchedLink.classList.add('active');
+                } else if (navLinks[0]) {
+                    navLinks[0].classList.add('active');
                 }
 
-                direction = null;
-            };
+                const activeItem = document.querySelector('.sub-header nav a.active');
+                const underline = document.querySelector('.underline');
+                if (activeItem && underline) {
+                    underline.style.width = `${activeItem.offsetWidth}px`;
+                    underline.style.left = `${activeItem.offsetLeft}px`;
+                }
 
-            menu.addEventListener('touchstart', onTouchStart, { passive: true });
-            menu.addEventListener('touchmove', onTouchMove, { passive: false });
-            menu.addEventListener('touchend', onTouchEnd);
-            menu.addEventListener('touchcancel', onTouchEnd);
-        }
+                const subHeader = document.querySelector('.sub-header');
+                if (subHeader && typeof savedState.subHeaderScrollLeft === 'number') {
+                    subHeader.scrollLeft = savedState.subHeaderScrollLeft;
+                }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
-        }
-    })();
-</script>
+                gallery.innerHTML = '';
+                const countToLoad = Math.min(restoredProducts.length, Math.max(20, savedState.loadedItems || 20));
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 0; i < countToLoad; i++) {
+                    const product = restoredProducts[i];
+                    const [intPrice, decPrice] = product.price.toFixed(2).split('.');
+                    const productDiv = document.createElement('div');
+                    productDiv.className = 'image-container product';
+                    productDiv.setAttribute('data-name', product.search_keywords || product.dataName || product.name);
+                    productDiv.setAttribute('data-id', product.id);
+                    productDiv.innerHTML = `
+                        <div class="image-frame">
+                            <a href="${product.link}">
+                                <div class="image-wrapper">
+                                    <img data-src="${product.image}" alt="${product.name}" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAE9gH8dP5TLgAAAABJRU5ErkJggg==">
+                                    <div class="add-to-cart" onclick="event.preventDefault(); event.stopPropagation(); window.addToCart(this, '${product.id}', '${product.name}', '${product.image}', ${product.price}, '${product.dataName}', '${product.discountTexts[0] || ''}');">
+                                        <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="text-under">
+                                <h1>${product.name}</h1>
+                                <h2 style="font-family: Cairo, sans-serif; color: #ffa600; font-size: 13px; margin-top: -5px;">${product.dataName}</h2>
+                                <div class="container">
+                                    <div class="price-dec">.${decPrice}</div>
+                                    <div class="number">${intPrice}</div>
+                                    <div class="letter">جنيه</div>
+                                </div>
+                                <div class="product1212" style="overflow: hidden; height: 20px; position: relative;">
+                                    <h3 class="rotating-text1212" data-texts='${JSON.stringify(product.discountTexts)}' style="position: absolute; width: 100%; transition: transform 0.6s ease, opacity 0.6s ease; transform: translateY(0); opacity: 1;">${product.discountTexts[0] || ''}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    fragment.appendChild(productDiv);
+                }
+
+                gallery.appendChild(fragment);
+
+                const targetY = savedState.scrollY || 0;
+                function scrollToInstant(y) {
+                    try {
+                        window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+                    } catch (e) {
+                        window.scrollTo(0, y);
+                    }
+                }
+
+                scrollToInstant(targetY);
+                requestAnimationFrame(function () {
+                    scrollToInstant(targetY);
+                    document.documentElement.style.visibility = '';
+                });
+
+                window.__adgerEarlyRestored = {
+                    allProducts: cachedProducts,
+                    filteredProducts: restoredProducts,
+                    loadedItems: countToLoad,
+                    scrollY: targetY
+                };
+            } catch (e) {
+                document.documentElement.style.visibility = '';
+            }
+        })();
+    </script>
+   
 
 
 <script type="module">
@@ -5066,6 +5419,65 @@
         const itemsPerLoad = 20;
         let loadedItems = 0;
         let isLoading = false;
+        let isPageReadyForStateSave = false;
+        let saveScrollTimeout = null;
+
+        const STATE_STORAGE_KEY = 'adger_scroll_state_' + window.location.pathname + window.location.search;
+        const PRODUCTS_CACHE_KEY = 'adger_products_cache';
+
+        function isBackForwardNavigation() {
+            try {
+                const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+                if (navEntries && navEntries.length > 0) {
+                    return navEntries[0].type === 'back_forward';
+                }
+                if (performance.navigation) {
+                    return performance.navigation.type === 2;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function getSavedState() {
+            try {
+                const raw = sessionStorage.getItem(STATE_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function cacheProducts(products) {
+            try {
+                sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify(products));
+            } catch (e) {}
+        }
+
+        function savePageState() {
+            if (!isPageReadyForStateSave || !allSupabaseProducts.length) return;
+            try {
+                const activeLink = document.querySelector('.sub-header nav a.active');
+                const subHeader = document.querySelector('.sub-header');
+                const state = {
+                    scrollY: window.scrollY || window.pageYOffset || 0,
+                    subHeaderScrollLeft: subHeader ? subHeader.scrollLeft : 0,
+                    activeCategory: activeLink ? activeLink.textContent.trim() : '',
+                    loadedItems: loadedItems,
+                    filteredIds: filteredProducts.map(p => p.id),
+                    timestamp: Date.now()
+                };
+                sessionStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function scrollToInstant(y) {
+            try {
+                window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+            } catch (e) {
+                window.scrollTo(0, y);
+            }
+        }
+
         let keywordMap = {
             'خصومات': ['خصومات', 'خصم', 'تخفيضات', 'تخفيض', 'عروض', 'عرض'],
             'إلكترونيات': ['إلكترونيات', 'الكترونيات', 'الكتروني', 'جوال', 'هاتف', 'محمول', 'تابلت'],
@@ -5177,6 +5589,7 @@
         }
 
         function navigateToCart() {
+            savePageState();
             window.location.href = 'cart.html';
         }
 
@@ -5215,6 +5628,7 @@
                     .select('id, name, category, data_name, images, price, old_price, discount_text_1, discount_text_2');
                 if (error) throw error;
                 allSupabaseProducts = data.map(mapSupabaseProduct);
+                cacheProducts(allSupabaseProducts);
             } catch (err) {
                 console.error("Error fetching products from Supabase:", err);
                 gallery.innerHTML = '';
@@ -5409,12 +5823,41 @@
             element.classList.add('active');
             updateUnderlinePosition();
             element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            savePageState();
         }
 
         document.addEventListener('scroll', function () {
             if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1800 && loadedItems < filteredProducts.length && !isLoading) {
                 isLoading = true;
                 loadProducts(loadedItems, itemsPerLoad);
+            }
+            if (isPageReadyForStateSave) {
+                if (saveScrollTimeout) clearTimeout(saveScrollTimeout);
+                saveScrollTimeout = setTimeout(savePageState, 120);
+            }
+        });
+
+        document.addEventListener('click', function () {
+            savePageState();
+        }, true);
+
+        window.addEventListener('pagehide', savePageState);
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') {
+                savePageState();
+            }
+        });
+
+        window.addEventListener('pageshow', function (event) {
+            document.documentElement.style.visibility = '';
+            if (event.persisted) {
+                updateWelcomeMessage();
+                updateCartCount();
+                isPageReadyForStateSave = true;
+                const saved = getSavedState();
+                if (saved && saved.scrollY > 0 && window.scrollY === 0) {
+                    scrollToInstant(saved.scrollY);
+                }
             }
         });
 
@@ -5451,12 +5894,84 @@
             document.getElementById('error-message').style.display = 'none';
             updateWelcomeMessage();
             updateCartCount();
+
+            if (window.__adgerEarlyRestored) {
+                allSupabaseProducts = window.__adgerEarlyRestored.allProducts;
+                filteredProducts = window.__adgerEarlyRestored.filteredProducts;
+                loadedItems = window.__adgerEarlyRestored.loadedItems;
+                updateUnderlinePosition();
+                document.querySelectorAll("img[data-src]:not(.loaded)").forEach(img => observer.observe(img));
+                startRotatingText(".rotating-text1212:not(.rotating)");
+                scrollToInstant(window.__adgerEarlyRestored.scrollY);
+                document.documentElement.style.visibility = '';
+                isPageReadyForStateSave = true;
+                return;
+            }
+
+            const isBackForward = isBackForwardNavigation();
+            const savedState = isBackForward ? getSavedState() : null;
+
             await fetchAllProductsFromSupabase();
+
+            if (savedState && savedState.filteredIds && savedState.filteredIds.length > 0 && allSupabaseProducts.length > 0) {
+                const navLinks = document.querySelectorAll('.sub-header nav a');
+                navLinks.forEach(a => a.classList.remove('active'));
+                let matchedLink = null;
+                if (savedState.activeCategory) {
+                    navLinks.forEach(a => {
+                        if (a.textContent.trim() === savedState.activeCategory.trim()) {
+                            matchedLink = a;
+                        }
+                    });
+                }
+                if (matchedLink) {
+                    matchedLink.classList.add('active');
+                    updateUnderlinePosition();
+                } else {
+                    setupDefaultCategory();
+                }
+
+                const productMap = new Map(allSupabaseProducts.map(p => [String(p.id), p]));
+                const restoredProducts = [];
+                savedState.filteredIds.forEach(id => {
+                    const prod = productMap.get(String(id));
+                    if (prod) restoredProducts.push(prod);
+                });
+
+                if (restoredProducts.length > 0) {
+                    const gallery = document.getElementById('gallery');
+                    const noResultsMessage = document.getElementById('no-results-message');
+                    gallery.innerHTML = '';
+                    if (noResultsMessage) noResultsMessage.style.display = 'none';
+
+                    filteredProducts = restoredProducts;
+                    loadedItems = 0;
+                    const countToLoad = Math.min(filteredProducts.length, Math.max(itemsPerLoad, savedState.loadedItems || itemsPerLoad));
+                    loadProducts(0, countToLoad);
+
+                    const subHeader = document.querySelector('.sub-header');
+                    if (subHeader && typeof savedState.subHeaderScrollLeft === 'number') {
+                        subHeader.scrollLeft = savedState.subHeaderScrollLeft;
+                    }
+
+                    const targetY = savedState.scrollY || 0;
+                    scrollToInstant(targetY);
+                    requestAnimationFrame(() => {
+                        scrollToInstant(targetY);
+                        document.documentElement.style.visibility = '';
+                        isPageReadyForStateSave = true;
+                    });
+                    return;
+                }
+            }
+
             if (allSupabaseProducts.length > 0) {
                 setupDefaultCategory();
                 const searchTerm = getSearchTermFromURL();
                 fetchAndFilterProducts(searchTerm || 'الكل');
             }
+            document.documentElement.style.visibility = '';
+            isPageReadyForStateSave = true;
         }
 
         window.addEventListener('online', () => {
@@ -5466,13 +5981,15 @@
             }
         });
         
-        window.onload = initializeApp;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
 
     </script>
 </body>
 </html>
-
-
 
 
 

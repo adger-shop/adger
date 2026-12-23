@@ -2573,14 +2573,15 @@
                 /* 3. المسافة المتساوية بين كل عنصر وآخر في شريط "الكل" */
                 --sub-items-gap: 28px;
 
-                /* 4. المسافة على يمين أول عنصر (الكل) ويسار آخر عنصر (كاميرات) في الهواتف */
-                --mobile-sub-edge-space: 12px;
+                /* 4. المسافة على يمين أول عنصر (الكل) ويسار آخر عنصر (كاميرات) في الهواتف والتابلت */
+                --mobile-sub-edge-space: 10px;
             }
 
             /* شاشات التابلت (769px إلى 1024px - 4 أعمدة في المنتجات) */
             @media (min-width: 769px) and (max-width: 1024px) {
                 :root {
                     --bar-edge-space: 25px; /* 20px حشوة .gallery + 5px توسيط البطاقات */
+                    --mobile-sub-edge-space: 10px;
                 }
             }
 
@@ -2650,10 +2651,16 @@
                 z-index: 997;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);
             }
+            @media (min-width: 769px) and (max-width: 1024px) { /* ارتفاع أقل للتابلت */
+                .header {
+                    top: 0;
+                    height: 66px;
+                }
+            }
             @media (max-width: 768px) { /* تثبيت الارتفاع في الشاشات الصغيرة */
                 .header {
                     top: 0;
-                    height: 56px;
+                    height: 52px;
                 }
             }
 
@@ -2697,12 +2704,28 @@
                     padding-bottom: 12px;
                 }
             }
-            @media (max-width: 768px) { /* ارتفاع شريط الكل وخلفيته في الهواتف */
+            @media (min-width: 769px) and (max-width: 1024px) { /* مسافة أقل أعلى عناصر الكل ونفس حشوة الهواتف في التابلت */
                 .sub-header {
-                    top: 56px;
+                    top: 62px;
+                    height: 46px;
+                    margin-left: 0;
+                    margin-right: 0;
+                    padding-left: 0;
+                    padding-right: 0;
                 }
                 .sub-header-background {
-                    top: 56px;
+                    top: 62px;
+                    height: 46px;
+                }
+            }
+            @media (max-width: 768px) { /* ارتفاع شريط الكل وخلفيته في الهواتف - أقل مسافة علوية */
+                .sub-header {
+                    top: 49px;
+                    height: 42px;
+                }
+                .sub-header-background {
+                    top: 49px;
+                    height: 42px;
                 }
             }
     
@@ -2731,6 +2754,20 @@
                 font-size: 16px;
                 cursor: pointer;
                 padding: 10px 0; /* إضافة حشو لتحسين المظهر */
+            }
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .sub-header nav {
+                    padding-left: var(--mobile-sub-edge-space);
+                    padding-right: var(--mobile-sub-edge-space);
+                }
+                .sub-header nav a {
+                    padding: 8px 0;
+                }
+            }
+            @media (max-width: 768px) {
+                .sub-header nav a {
+                    padding: 6px 0;
+                }
             }
 
             /* الخط الرصاصي الرفيع تحت العنصر المحدد */
@@ -3529,10 +3566,16 @@
             box-sizing: border-box;
             z-index: 997;
         }
+        @media (min-width: 769px) and (max-width: 1024px) { /* ارتفاع أقل للتابلت */
+            .header {
+                top: 0;
+                height: 66px;
+            }
+        }
         @media (max-width: 768px) { /* تثبيت الارتفاع في الشاشات الصغيرة */
             .header {
                 top: 0;
-                height: 56px;
+                height: 52px;
             }
         }
 
@@ -3576,12 +3619,28 @@
                 padding-bottom: 12px;
             }
         }
-        @media (max-width: 768px) { /* ارتفاع شريط الكل وخلفيته في الهواتف */
+        @media (min-width: 769px) and (max-width: 1024px) { /* مسافة أقل أعلى عناصر الكل ونفس حشوة الهواتف في التابلت */
             .sub-header {
-                top: 56px;
+                top: 62px;
+                height: 46px;
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 0;
+                padding-right: 0;
             }
             .sub-header-background {
-                top: 56px;
+                top: 62px;
+                height: 46px;
+            }
+        }
+        @media (max-width: 768px) { /* ارتفاع شريط الكل وخلفيته في الهواتف - أقل مسافة علوية */
+            .sub-header {
+                top: 49px;
+                height: 42px;
+            }
+            .sub-header-background {
+                top: 49px;
+                height: 42px;
             }
         }
         .sub-header::-webkit-scrollbar {
@@ -3602,6 +3661,20 @@
             font-size: 16px;
             cursor: pointer;
             padding: 10px 0;
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .sub-header nav {
+                padding-left: var(--mobile-sub-edge-space);
+                padding-right: var(--mobile-sub-edge-space);
+            }
+            .sub-header nav a {
+                padding: 8px 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .sub-header nav a {
+                padding: 6px 0;
+            }
         }
         .underline {
             position: absolute;
@@ -4448,7 +4521,8 @@
                 let startOffset = 0;
                 let currentOffset = 0;
                 let isDragging = false;
-                let isClosing = false;
+                let isAnimatingClose = false; // يمكن إمساك القائمة وإرجاعها لليمين أثناء حركة الإغلاق
+                let isFinalizingClose = false; // قفل نهائي لحظة تنفيذ toggleMenu فقط
                 let direction = null;
                 let resetTimer = null;
                 let finishPoll = null;
@@ -4493,7 +4567,8 @@
                     menu.style.removeProperty('visibility');
                     menu.style.removeProperty('pointer-events');
                     menu.style.removeProperty('will-change');
-                    isClosing = false;
+                    isAnimatingClose = false;
+                    isFinalizingClose = false;
                 }
 
                 menu.addEventListener('click', function (e) {
@@ -4504,23 +4579,33 @@
                 }, true);
 
                 const onTouchStart = (e) => {
-                    if (isClosing || e.touches.length !== 1) return;
+                    if (isFinalizingClose || e.touches.length !== 1) return;
+
+                    const currentPos = Math.min(0, getCurrentTranslateX());
+                    const caughtMidClose = isAnimatingClose || currentPos < -1;
 
                     clearTimers();
+                    isAnimatingClose = false;
 
                     const touch = e.touches[0];
                     activeTouchId = touch.identifier;
                     startX = touch.clientX;
                     startY = touch.clientY;
-                    startOffset = Math.min(0, getCurrentTranslateX());
-                    currentOffset = startOffset;
+                    startOffset = currentPos;
+                    currentOffset = currentPos;
                     isDragging = true;
                     direction = null;
                     samples = [{ x: touch.clientX, t: performance.now() }];
+
+                    if (caughtMidClose) {
+                        menu.style.setProperty('transition', 'none', 'important');
+                        menu.style.setProperty('transform', `translate3d(${currentPos}px, 0, 0)`, 'important');
+                        blockClickUntil = Date.now() + 250;
+                    }
                 };
 
                 const onTouchMove = (e) => {
-                    if (!isDragging || isClosing || activeTouchId === null) return;
+                    if (!isDragging || isFinalizingClose || activeTouchId === null) return;
 
                     const touch = findTouchById(e.touches, activeTouchId);
                     if (!touch) return;
@@ -4529,12 +4614,12 @@
                     const deltaY = touch.clientY - startY;
 
                     if (!direction) {
-                        if (Math.abs(deltaY) > 7 && Math.abs(deltaY) > Math.abs(deltaX) * 1.25) {
+                        if (Math.abs(deltaY) > 7 && Math.abs(deltaY) > Math.abs(deltaX) * 1.25 && startOffset === 0) {
                             isDragging = false;
                             activeTouchId = null;
                             return;
                         }
-                        if ((deltaX < -6 && Math.abs(deltaX) >= Math.abs(deltaY)) || (startOffset < 0 && Math.abs(deltaX) > 4)) {
+                        if ((deltaX < -6 && Math.abs(deltaX) >= Math.abs(deltaY)) || (startOffset < 0 && Math.abs(deltaX) > 3)) {
                             direction = 'x';
                             menu.style.setProperty('transition', 'none', 'important');
                             menu.style.setProperty('will-change', 'transform', 'important');
@@ -4557,7 +4642,7 @@
                 };
 
                 const onTouchEnd = (e) => {
-                    if (!isDragging || isClosing) return;
+                    if (!isDragging || isFinalizingClose) return;
 
                     if (activeTouchId !== null && e && e.changedTouches) {
                         const endedTouch = findTouchById(e.changedTouches, activeTouchId);
@@ -4567,31 +4652,40 @@
                     isDragging = false;
                     activeTouchId = null;
 
-                    if (direction !== 'x') return;
+                    if (direction !== 'x') {
+                        if (startOffset < 0) {
+                            menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
+                            menu.style.setProperty('transform', 'translate3d(0, 0, 0)', 'important');
+                            resetTimer = setTimeout(cleanupInlineStyles, 300);
+                        }
+                        return;
+                    }
 
                     blockClickUntil = Date.now() + 300;
 
                     const menuWidth = menu.offsetWidth || 250;
-                    const closeThreshold = Math.min(100, menuWidth * 0.38);
+                    const closeThreshold = menuWidth * 0.55; // لا تُغلق من مسافة قريبة
 
                     const first = samples[0];
                     const last = samples[samples.length - 1];
                     const dt = last && first ? (last.t - first.t) : 0;
                     const vx = dt > 0 ? (last.x - first.x) / dt : 0;
 
-                    const pullingBackRight = vx > 0.12;
-                    const fastSwipeLeft = vx < -0.45 && currentOffset < -30;
+                    const pullingBackRight = vx > 0.08;
+                    const fastSwipeLeft = vx < -0.7 && currentOffset < -(menuWidth * 0.40);
                     const draggedFarEnough = currentOffset < -closeThreshold;
                     const shouldClose = !pullingBackRight && (fastSwipeLeft || draggedFarEnough);
 
                     menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
 
                     if (shouldClose) {
-                        isClosing = true;
+                        isAnimatingClose = true;
                         menu.style.setProperty('transform', 'translate3d(-100%, 0, 0)', 'important');
 
                         resetTimer = setTimeout(() => {
                             resetTimer = null;
+                            isAnimatingClose = false;
+                            isFinalizingClose = true;
                             menu.style.setProperty('visibility', 'hidden', 'important');
                             menu.style.setProperty('pointer-events', 'none', 'important');
 
@@ -4610,6 +4704,7 @@
                             }, 25);
                         }, 280);
                     } else {
+                        isAnimatingClose = false;
                         menu.style.setProperty('transform', 'translate3d(0, 0, 0)', 'important');
                         resetTimer = setTimeout(() => {
                             cleanupInlineStyles();

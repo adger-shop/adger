@@ -2742,42 +2742,15 @@
                 transition: all 0.3s ease;
             }
     
-            /* صندوق البحث - في منتصف الخلفية تماماً أفقياً وعمودياً */
+            /* صندوق البحث - يملأ المساحة بالكامل بمسافات متساوية تماماً في كل الشاشات */
             .search-wrapper {
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: calc(100% - 780px);
-                max-width: 640px;
+                position: relative;
+                flex: 1 1 auto;
+                min-width: 0;
+                width: auto;
+                max-width: none;
                 margin: 0;
                 z-index: 2;
-            }
-            /* شاشات التابلت: بدون حشوة كبيرة يمين ويسار صندوق البحث */
-            @media (min-width: 769px) and (max-width: 1024px) {
-                .search-wrapper {
-                    position: relative;
-                    top: auto;
-                    left: auto;
-                    transform: none;
-                    flex: 1;
-                    min-width: 0;
-                    width: auto;
-                    max-width: none;
-                    margin: 0;
-                }
-            }
-            @media (min-width: 1025px) and (max-width: 1199px) {
-                .search-wrapper {
-                    width: calc(100% - 658px);
-                    max-width: 560px;
-                }
-            }
-            @media (min-width: 1568px) {
-                .search-wrapper {
-                    width: calc(100% - 820px);
-                    max-width: 680px;
-                }
             }
     
             #search-box {
@@ -3019,16 +2992,17 @@
                إعدادات الهواتف والشاشات ذات المنتجين (768px فأقل - تختفي عناصر البلد واللغة والحساب)
                ===================================================================== */
             @media only screen and (max-width: 768px) {
-                /* المسافة المتساوية بين عناصر الشريط العلوي على الهواتف */
+                /* المسافة المتساوية تماماً بين كل عنصر وآخر في الشريط العلوي على الهواتف */
                 :root {
-                    --header-items-gap: 10px;
+                    --header-items-gap: 8px;
                     --sub-items-gap: 22px;
+                    --mobile-sub-edge-space: 10px;
                 }
 
-                /* حشوة الشريط العلوي 12px يميناً ويساراً لمطابقة شريط "الكل" وتوسيع صندوق البحث */
+                /* حشوة الشريط العلوي 10px يميناً ويساراً لتكبير عرض صندوق البحث */
                 .header {
-                    padding-left: 12px;
-                    padding-right: 12px;
+                    padding-left: 10px;
+                    padding-right: 10px;
                 }
 
                 /* الخلفية السفلية لعناصر الكل بدون أي حشوة يميناً أو يساراً */
@@ -3047,25 +3021,28 @@
 
                 .search-wrapper {
                     position: relative;
-                    top: auto;
-                    left: auto;
-                    transform: none;
-                    flex: 1;
+                    flex: 1 1 auto;
                     min-width: 0;
                     width: auto;
-                    max-width: 560px;
-                    margin: 0 auto;
+                    max-width: none;
+                    margin: 0;
                 }
     
                 #search-box {
-                    padding: 10px 12px 10px 45px;
+                    padding: 9px 12px 9px 40px;
                     font-size: 14px;
                 }
     
+                /* تصغير عرض وحجم زر وعدسة البحث في الهواتف */
                 #search-button {
                     left: 3px;
-                    width: 45px;
-                    height: 32px;
+                    width: 34px !important;
+                    height: 29px !important;
+                }
+
+                #search-button svg {
+                    width: 16px !important;
+                    height: 16px !important;
                 }
             }
         </style>
@@ -3261,14 +3238,9 @@
             max-width: 150px; /* تحديد عرض أقصى للعنصر (يمكن تعديله حسب الحاجة) */
             display: inline-block; /* لجعل العنصر يتصرف كعنصر inline مع إمكانية تحديد عرض */
         }
-        @media (min-width: 769px) and (max-width: 1199px) {
+        @media (min-width: 769px) and (max-width: 1024px) {
             #usernameDisplay {
-                max-width: 55px;
-            }
-        }
-        @media (min-width: 1200px) and (max-width: 1399px) {
-            #usernameDisplay {
-                max-width: 90px;
+                max-width: 75px;
             }
         }
               </style>
@@ -3641,10 +3613,10 @@
 
         /* إعادة ضبط الهواتف هنا أيضاً لضمان عدم وجود أي تعارض في الترتيب */
         @media only screen and (max-width: 768px) {
-            /* حشوة الشريط العلوي 12px يميناً ويساراً */
+            /* حشوة الشريط العلوي 10px يميناً ويساراً */
             .header {
-                padding-left: 12px;
-                padding-right: 12px;
+                padding-left: 10px;
+                padding-right: 10px;
             }
             /* إلغاء حشوة خلفية عناصر الكل بالكامل */
             .sub-header {
@@ -4463,6 +4435,142 @@
             </span>
         </p>
     </div>
+
+    <script>
+        (function () {
+            function init() {
+                const menu = document.getElementById('menuPopup');
+                if (!menu) return;
+
+                let startX = 0;
+                let startY = 0;
+                let currentX = 0;
+                let isDragging = false;
+                let isClosing = false;
+                let direction = null;
+                let resetTimer = null;
+                let finishPoll = null;
+                let blockClickUntil = 0;
+
+                function cleanupInlineStyles() {
+                    if (resetTimer) {
+                        clearTimeout(resetTimer);
+                        resetTimer = null;
+                    }
+                    if (finishPoll) {
+                        clearInterval(finishPoll);
+                        finishPoll = null;
+                    }
+                    menu.style.removeProperty('transform');
+                    menu.style.removeProperty('transition');
+                    menu.style.removeProperty('visibility');
+                    menu.style.removeProperty('pointer-events');
+                    isClosing = false;
+                }
+
+                menu.addEventListener('click', function (e) {
+                    if (Date.now() < blockClickUntil) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                }, true);
+
+                const onTouchStart = (e) => {
+                    if (isClosing || e.touches.length !== 1) return;
+                    if (resetTimer) {
+                        clearTimeout(resetTimer);
+                        resetTimer = null;
+                    }
+                    isDragging = true;
+                    direction = null;
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                    currentX = startX;
+                };
+
+                const onTouchMove = (e) => {
+                    if (!isDragging || isClosing) return;
+
+                    const touchX = e.touches[0].clientX;
+                    const touchY = e.touches[0].clientY;
+                    const deltaX = touchX - startX;
+                    const deltaY = touchY - startY;
+
+                    if (!direction) {
+                        if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 6) {
+                            isDragging = false;
+                            return;
+                        }
+                        if (deltaX < -6 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                            direction = 'x';
+                            menu.style.setProperty('transition', 'none', 'important');
+                        } else {
+                            return;
+                        }
+                    }
+
+                    if (e.cancelable) e.preventDefault();
+                    currentX = touchX;
+                    const moveX = Math.min(0, deltaX);
+                    menu.style.setProperty('transform', `translateX(${moveX}px)`, 'important');
+                };
+
+                const onTouchEnd = () => {
+                    if (!isDragging || isClosing) return;
+                    isDragging = false;
+
+                    if (direction !== 'x') return;
+
+                    blockClickUntil = Date.now() + 300;
+                    const deltaX = currentX - startX;
+                    menu.style.setProperty('transition', 'transform 0.3s ease-out', 'important');
+
+                    if (deltaX < -100) {
+                        isClosing = true;
+                        menu.style.setProperty('transform', 'translateX(-100%)', 'important');
+
+                        resetTimer = setTimeout(() => {
+                            resetTimer = null;
+                            menu.style.setProperty('visibility', 'hidden', 'important');
+                            menu.style.setProperty('pointer-events', 'none', 'important');
+
+                            const isOpen = menu.classList.contains('active') || window.getComputedStyle(menu).display !== 'none';
+                            if (isOpen && typeof toggleMenu === 'function') {
+                                toggleMenu();
+                            }
+
+                            const startedAt = Date.now();
+                            finishPoll = setInterval(() => {
+                                const stillAnimating = menu.classList.contains('closing') || (menu.classList.contains('active') && window.getComputedStyle(menu).display !== 'none');
+                                const timedOut = Date.now() - startedAt > 420;
+                                if (!stillAnimating || timedOut) {
+                                    cleanupInlineStyles();
+                                }
+                            }, 25);
+                        }, 300);
+                    } else {
+                        menu.style.setProperty('transform', 'translateX(0)', 'important');
+                        resetTimer = setTimeout(() => {
+                            cleanupInlineStyles();
+                        }, 300);
+                    }
+
+                    direction = null;
+                };
+
+                menu.addEventListener('touchstart', onTouchStart, { passive: true });
+                menu.addEventListener('touchmove', onTouchMove, { passive: false });
+                menu.addEventListener('touchend', onTouchEnd);
+                menu.addEventListener('touchcancel', onTouchEnd);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
     
     <div id="gallery" class="gallery">
         <div id="loading-animation" style="display: flex; justify-content: center; align-items: center; height: 100px; width: 100%;">

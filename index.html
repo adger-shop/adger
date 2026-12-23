@@ -2553,7 +2553,6 @@
 
 
 
-
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
@@ -2658,7 +2657,7 @@
                     height: 66px;
                 }
             }
-            @media (max-width: 768px) { /* صفّان في الهواتف: أدجر والحساب يميناً، ومراسلة والسلة والمنيو يساراً، والبحث أسفلهم */
+            @media (max-width: 768px) { /* صفّان في الهواتف: أدجر يميناً، والتسجيل والسلة والمنيو يساراً، والبحث أسفلهم */
                 .header {
                     top: 0;
                     height: 90px;
@@ -2890,18 +2889,26 @@
                 gap: var(--header-items-gap); /* مسافة متساوية بين عناصر اليسار */
             }
     
-            .menu-icon, .cart-icon, .message-button {
+            .menu-icon, .cart-icon, .message-button, .mobile-user-icon {
                 cursor: pointer;
                 display: flex;
                 align-items: center;
                 margin: 0;
             }
 
+            /* أيقونة التسجيل الخاصة بالهواتف (مخفية على التابلت والكمبيوتر) */
+            .mobile-user-icon {
+                display: none;
+                user-select: none;
+                -webkit-tap-highlight-color: transparent;
+                outline: none;
+            }
+
             .message-button {
                 gap: 5px; /* المسافة بين أيقونة الرسالة وكلمة مراسلة */
             }
     
-            .menu-icon svg, .cart-icon svg, .message-button svg {
+            .menu-icon svg, .cart-icon svg, .message-button svg, .mobile-user-icon svg {
                 width: 24px;
                 height: 24px;
                 color: #333;
@@ -3038,7 +3045,7 @@
             @media only screen and (max-width: 768px) {
                 /* المسافة المتساوية في الهواتف */
                 :root {
-                    --header-items-gap: 12px;
+                    --header-items-gap: 16px;
                     --sub-items-gap: 22px;
                     --mobile-sub-edge-space: 10px;
                 }
@@ -3052,58 +3059,32 @@
                     column-gap: 10px;
                 }
 
-                /* أدجر وأيقونة الحساب بالأعلى على اليمين */
+                /* أدجر بالأعلى على اليمين */
                 .right-elements {
                     order: 1;
                     height: 30px;
-                    gap: 10px;
+                    gap: 12px;
                     min-width: 0;
                 }
 
-                .right-elements span {
-                    font-size: 13.5px;
-                }
-
-                .user-icon {
-                    display: flex;
-                    gap: 5px;
-                    min-width: 0;
-                    -webkit-tap-highlight-color: transparent;
-                }
-
-                .user-icon svg {
-                    width: 20px;
-                    height: 20px;
-                }
-
-                .welcome-message {
-                    font-size: 13.5px;
-                    white-space: nowrap;
-                    gap: 4px;
-                }
-
-                /* مراسلة والعربة والمنيو بالأعلى على اليسار */
+                /* التسجيل والعربة والمنيو بالأعلى على اليسار بنفس الحجم تماماً */
                 .left-elements {
                     order: 2;
                     height: 30px;
-                    gap: 12px;
+                    gap: 16px;
                     flex-shrink: 0;
                 }
 
-                .message-button {
+                .mobile-user-icon {
                     display: flex;
-                    gap: 4px;
-                    font-size: 13px;
-                    white-space: nowrap;
-                    -webkit-tap-highlight-color: transparent;
+                    align-items: center;
+                    justify-content: center;
                 }
 
-                .message-button svg {
-                    width: 21px;
-                    height: 21px;
-                }
-
-                .menu-icon svg, .cart-icon svg {
+                /* حجم متطابق ومتناسب تماماً للتسجيل والسلة والمنيو في الهواتف */
+                .mobile-user-icon svg,
+                .cart-icon svg,
+                .menu-icon svg {
                     width: 23px;
                     height: 23px;
                 }
@@ -3150,13 +3131,6 @@
                 #search-button svg {
                     width: 18px !important;
                     height: 18px !important;
-                }
-            }
-
-            /* على الشاشات الصغيرة جداً (< 360px): أيقونة مراسلة فقط لمنع التزاحم */
-            @media only screen and (max-width: 359px) {
-                .message-button span {
-                    display: none;
                 }
             }
         </style>
@@ -3206,10 +3180,10 @@
                     اللغة / <span style="color: red;">ع</span>
                 </div>
                 <style>
-                    /* أيقونة الحساب ظاهرة الآن في صف الهواتف العلوي لتوزيع متناسق */
+                    /* إخفاء أيقونة الحساب هنا في الهواتف لأن مكانها الآن بجانب السلة والمنيو بدلاً من مراسلة */
                     @media only screen and (max-width: 768px) {
                         .user-icon {
-                            display: flex;
+                            display: none;
                         }
                     }
                 </style>
@@ -3294,10 +3268,10 @@
                 </div>
                 
                 <style>
-                    /* زر مراسلة ظاهر الآن في صف الهواتف العلوي بشكل متناسق */
+                    /* إزالة زر المراسلة في الهواتف */
                     @media only screen and (max-width: 768px) {
                         .message-button {
-                            display: flex;
+                            display: none;
                         }
                     }
                 </style>
@@ -3306,6 +3280,14 @@
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                     </svg>
                     <span style="font-family: Cairo, sans-serif;">مراسلة</span>
+                </div>
+
+                <!-- أيقونة التسجيل في الهواتف مكان المراسلة وبنفس حجم السلة والمنيو -->
+                <div class="mobile-user-icon" onclick="window.location.href='account.html'" aria-label="التسجيل" role="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
                 </div>
                 
                 <div class="cart-icon">
@@ -3368,16 +3350,6 @@
             text-overflow: ellipsis; /* إضافة نقاط (...) للنص الزائد */
             max-width: 150px; /* تحديد عرض أقصى للعنصر (يمكن تعديله حسب الحاجة) */
             display: inline-block; /* لجعل العنصر يتصرف كعنصر inline مع إمكانية تحديد عرض */
-        }
-        @media (max-width: 480px) {
-            #usernameDisplay {
-                max-width: 55px;
-            }
-        }
-        @media (min-width: 481px) and (max-width: 768px) {
-            #usernameDisplay {
-                max-width: 110px;
-            }
         }
         @media (min-width: 769px) and (max-width: 1024px) {
             #usernameDisplay {
@@ -4623,21 +4595,23 @@
                 const menu = document.getElementById('menuPopup');
                 if (!menu) return;
 
-                let activeTouchId = null;
+                let isDragging = false;
+                let isMouseDragging = false;
+                let isAnimatingClose = false;
+                let isFinalizingClose = false;
+                let direction = null;
                 let startX = 0;
                 let startY = 0;
-                let lastTouchX = 0;
-                let lastMoveDir = null; // 'left' | 'right' | null
                 let startOffset = 0;
                 let currentOffset = 0;
-                let isDragging = false;
-                let isAnimatingClose = false; // حتى أثناء انزلاق الإغلاق يمكن إمساكها وإرجاعها لليمين
-                let isFinalizingClose = false; // قفل نهائي لحظة تنفيذ toggleMenu فقط
-                let direction = null;
                 let resetTimer = null;
                 let finishPoll = null;
                 let blockClickUntil = 0;
                 let samples = [];
+
+                function isMenuVisible() {
+                    return menu.classList.contains('active') || window.getComputedStyle(menu).display !== 'none';
+                }
 
                 function getCurrentTranslateX() {
                     const transform = window.getComputedStyle(menu).transform;
@@ -4650,13 +4624,6 @@
                         const vals = match[1].split(',').map(Number);
                         return vals.length === 16 ? vals[12] : (vals[4] || 0);
                     }
-                }
-
-                function findTouchById(touchList, id) {
-                    for (let i = 0; i < touchList.length; i++) {
-                        if (touchList[i].identifier === id) return touchList[i];
-                    }
-                    return null;
                 }
 
                 function clearTimers() {
@@ -4681,15 +4648,8 @@
                     isFinalizingClose = false;
                 }
 
-                menu.addEventListener('click', function (e) {
-                    if (Date.now() < blockClickUntil) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                    }
-                }, true);
-
-                const onTouchStart = (e) => {
-                    if (isFinalizingClose || e.touches.length !== 1) return;
+                function startDrag(clientX, clientY) {
+                    if (isFinalizingClose || !isMenuVisible()) return false;
 
                     const currentPos = Math.min(0, getCurrentTranslateX());
                     const caughtMidClose = isAnimatingClose || currentPos < -1;
@@ -4697,41 +4657,34 @@
                     clearTimers();
                     isAnimatingClose = false;
 
-                    const touch = e.touches[0];
-                    activeTouchId = touch.identifier;
-                    startX = touch.clientX;
-                    startY = touch.clientY;
-                    lastTouchX = touch.clientX;
-                    lastMoveDir = null;
+                    startX = clientX;
+                    startY = clientY;
                     startOffset = currentPos;
                     currentOffset = currentPos;
                     isDragging = true;
                     direction = null;
-                    samples = [{ x: touch.clientX, t: performance.now() }];
+                    samples = [{ x: clientX, t: Date.now() }];
 
                     if (caughtMidClose) {
                         menu.style.setProperty('transition', 'none', 'important');
-                        menu.style.setProperty('transform', `translate3d(${currentPos}px, 0, 0)`, 'important');
+                        menu.style.setProperty('transform', `translateX(${currentPos}px)`, 'important');
                         blockClickUntil = Date.now() + 250;
                     }
-                };
+                    return true;
+                }
 
-                const onTouchMove = (e) => {
-                    if (!isDragging || isFinalizingClose || activeTouchId === null) return;
+                function moveDrag(clientX, clientY, e) {
+                    if (!isDragging || isFinalizingClose) return;
 
-                    const touch = findTouchById(e.touches, activeTouchId);
-                    if (!touch) return;
-
-                    const deltaX = touch.clientX - startX;
-                    const deltaY = touch.clientY - startY;
+                    const deltaX = clientX - startX;
+                    const deltaY = clientY - startY;
 
                     if (!direction) {
-                        if (Math.abs(deltaY) > 10 && Math.abs(deltaY) > Math.abs(deltaX) * 1.4 && startOffset === 0) {
+                        if (startOffset === 0 && Math.abs(deltaY) > 12 && Math.abs(deltaY) > Math.abs(deltaX) * 1.5) {
                             isDragging = false;
-                            activeTouchId = null;
                             return;
                         }
-                        if ((deltaX < -5 && Math.abs(deltaX) >= Math.abs(deltaY)) || (startOffset < 0 && Math.abs(deltaX) > 2)) {
+                        if ((deltaX < -6 && Math.abs(deltaX) >= Math.abs(deltaY) * 0.8) || (startOffset < 0 && Math.abs(deltaX) > 2)) {
                             direction = 'x';
                             menu.style.setProperty('transition', 'none', 'important');
                             menu.style.setProperty('will-change', 'transform', 'important');
@@ -4740,41 +4693,28 @@
                         }
                     }
 
-                    if (e.cancelable) e.preventDefault();
+                    if (e && e.cancelable) e.preventDefault();
 
-                    if (touch.clientX > lastTouchX + 1) {
-                        lastMoveDir = 'right';
-                    } else if (touch.clientX < lastTouchX - 1) {
-                        lastMoveDir = 'left';
-                    }
-                    lastTouchX = touch.clientX;
-
-                    const nextOffset = Math.min(0, startOffset + deltaX);
+                    const menuWidth = menu.offsetWidth || 250;
+                    const nextOffset = Math.min(0, Math.max(-menuWidth, startOffset + deltaX));
                     currentOffset = nextOffset;
-                    menu.style.setProperty('transform', `translate3d(${nextOffset}px, 0, 0)`, 'important');
+                    menu.style.setProperty('transform', `translateX(${nextOffset}px)`, 'important');
 
-                    const now = performance.now();
-                    samples.push({ x: touch.clientX, t: now });
+                    const now = Date.now();
+                    samples.push({ x: clientX, t: now });
                     while (samples.length > 2 && now - samples[0].t > 120) {
                         samples.shift();
                     }
-                };
+                }
 
-                const onTouchEnd = (e) => {
+                function endDrag() {
                     if (!isDragging || isFinalizingClose) return;
-
-                    if (activeTouchId !== null && e && e.changedTouches) {
-                        const endedTouch = findTouchById(e.changedTouches, activeTouchId);
-                        if (!endedTouch) return;
-                    }
-
                     isDragging = false;
-                    activeTouchId = null;
 
                     if (direction !== 'x') {
                         if (startOffset < 0) {
                             menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
-                            menu.style.setProperty('transform', 'translate3d(0, 0, 0)', 'important');
+                            menu.style.setProperty('transform', 'translateX(0)', 'important');
                             resetTimer = setTimeout(cleanupInlineStyles, 300);
                         }
                         return;
@@ -4783,22 +4723,20 @@
                     blockClickUntil = Date.now() + 300;
 
                     const menuWidth = menu.offsetWidth || 250;
-                    // لا تُغلق تلقائياً إلا عندما توشك فعلاً على الوصول للحافة اليسرى (82% من العرض، أي يتبقى ~45px فقط)
-                    const almostAtEdge = currentOffset <= -(menuWidth * 0.82);
+                    // لا تُغلق تلقائياً إلا عندما توشك على الوصول للحافة اليسرى (78% من العرض، أي يتبقى ~55px فقط)
+                    const almostAtEdge = currentOffset <= -(menuWidth * 0.78);
 
                     const first = samples[0];
                     const last = samples[samples.length - 1];
-                    const dt = last && first ? (last.t - first.t) : 0;
-                    const vx = dt > 0 ? (last.x - first.x) / dt : 0;
-
-                    // إذا كان المستخدم يحرّك عكس الاتجاه لليمين، لا تُغلق أبداً مهما كانت المسافة
-                    const pullingBackRight = lastMoveDir === 'right' || vx > 0.02;
+                    const recentMoveX = (first && last) ? (last.x - first.x) : 0;
+                    // يتجاهل الاهتزاز البسيط (حتى 8px)؛ وإذا سحبها عكس الاتجاه لليمين لا تُغلق أبداً
+                    const pullingBackRight = recentMoveX > 8;
                     const shouldClose = almostAtEdge && !pullingBackRight;
 
                     if (shouldClose) {
                         isAnimatingClose = true;
-                        menu.style.setProperty('transition', 'transform 0.18s ease-out', 'important');
-                        menu.style.setProperty('transform', 'translate3d(-100%, 0, 0)', 'important');
+                        menu.style.setProperty('transition', 'transform 0.2s ease-out', 'important');
+                        menu.style.setProperty('transform', 'translateX(-100%)', 'important');
 
                         resetTimer = setTimeout(() => {
                             resetTimer = null;
@@ -4807,8 +4745,7 @@
                             menu.style.setProperty('visibility', 'hidden', 'important');
                             menu.style.setProperty('pointer-events', 'none', 'important');
 
-                            const isOpen = menu.classList.contains('active') || window.getComputedStyle(menu).display !== 'none';
-                            if (isOpen && typeof toggleMenu === 'function') {
+                            if (isMenuVisible() && typeof toggleMenu === 'function') {
                                 toggleMenu();
                             }
 
@@ -4820,24 +4757,56 @@
                                     cleanupInlineStyles();
                                 }
                             }, 25);
-                        }, 180);
+                        }, 200);
                     } else {
                         isAnimatingClose = false;
                         menu.style.setProperty('transition', 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)', 'important');
-                        menu.style.setProperty('transform', 'translate3d(0, 0, 0)', 'important');
-                        resetTimer = setTimeout(() => {
-                            cleanupInlineStyles();
-                        }, 300);
+                        menu.style.setProperty('transform', 'translateX(0)', 'important');
+                        resetTimer = setTimeout(cleanupInlineStyles, 300);
                     }
 
                     direction = null;
-                    lastMoveDir = null;
-                };
+                }
 
-                menu.addEventListener('touchstart', onTouchStart, { passive: true });
-                window.addEventListener('touchmove', onTouchMove, { passive: false });
-                window.addEventListener('touchend', onTouchEnd, { passive: true });
-                window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+                menu.addEventListener('click', function (e) {
+                    if (Date.now() < blockClickUntil) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                }, true);
+
+                // أحداث اللمس (مباشرة على القائمة كما في الكود السلس تماماً)
+                menu.addEventListener('touchstart', function (e) {
+                    if (e.touches.length !== 1) return;
+                    startDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }, { passive: true });
+
+                menu.addEventListener('touchmove', function (e) {
+                    if (!isDragging || e.touches.length !== 1) return;
+                    moveDrag(e.touches[0].clientX, e.touches[0].clientY, e);
+                }, { passive: false });
+
+                menu.addEventListener('touchend', endDrag, { passive: true });
+                menu.addEventListener('touchcancel', endDrag, { passive: true });
+
+                // دعم السحب بالماوس أيضاً للاختبار على الكمبيوتر
+                menu.addEventListener('mousedown', function (e) {
+                    if (e.button !== 0) return;
+                    if (startDrag(e.clientX, e.clientY)) {
+                        isMouseDragging = true;
+                    }
+                });
+
+                window.addEventListener('mousemove', function (e) {
+                    if (!isMouseDragging) return;
+                    moveDrag(e.clientX, e.clientY, e);
+                });
+
+                window.addEventListener('mouseup', function () {
+                    if (!isMouseDragging) return;
+                    isMouseDragging = false;
+                    endDrag();
+                });
             }
 
             if (document.readyState === 'loading') {

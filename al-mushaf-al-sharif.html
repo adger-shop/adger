@@ -723,6 +723,53 @@
       white-space: nowrap;
       vertical-align: baseline;
     }
+    .waqf-mark {
+      display: inline-block;
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 0.44em;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold);
+      vertical-align: 1.08em;
+      margin: 0;
+      margin-inline-start: 0.28em;
+      margin-inline-end: 0.16em;
+      padding: 0;
+      white-space: nowrap;
+      letter-spacing: 0;
+      word-spacing: 0;
+      font-style: normal;
+      text-decoration: none;
+      opacity: 1;
+      user-select: none;
+      -webkit-user-select: none;
+      direction: rtl;
+    }
+    .waqf-mark.waqf-meem {
+      font-size: 0.48em;
+      vertical-align: 0.98em;
+    }
+    .waqf-mark.waqf-jeem,
+    .waqf-mark.waqf-la,
+    .waqf-mark.waqf-seen {
+      font-size: 0.46em;
+      vertical-align: 1.02em;
+    }
+    .waqf-mark.waqf-dots {
+      font-size: 0.44em;
+      vertical-align: 1.06em;
+      margin-inline-start: 0.3em;
+      margin-inline-end: 0.18em;
+    }
+    .waqf-mark.waqf-dots svg {
+      display: block;
+      width: 0.98em;
+      height: 0.76em;
+      fill: currentColor;
+    }
+    .waqf-mark + .waqf-mark {
+      margin-inline-start: 0.18em;
+    }
 
     /* Verse-by-Verse Mode */
     .ayah-list {
@@ -2554,6 +2601,10 @@
       overflow-wrap: break-word;
       word-wrap: break-word;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+    .daily-ayah-card .waqf-mark {
+      color: #E7C87D;
+      text-shadow: none;
     }
     .daily-ayah-meta {
       font-size: 12.5px;
@@ -5219,27 +5270,121 @@
         .replace(/ٱ/g, 'ا');
     }
 
+    const WAQF_MARKS_META = {
+      '\u06D6': { cls: 'waqf-sila', label: 'صلى', title: 'الوصل أولى مع جواز الوقف' },
+      '\u06D7': { cls: 'waqf-qala', label: 'قلى', title: 'الوقف أولى مع جواز الوصل' },
+      '\u06D8': { cls: 'waqf-meem', label: 'م', title: 'وقف لازم' },
+      '\u06D9': { cls: 'waqf-la', label: 'لا', title: 'لا وقف (الوقف ممنوع)' },
+      '\u06DA': { cls: 'waqf-jeem', label: 'ج', title: 'جواز الوقف' },
+      '\u06DB': { cls: 'waqf-dots', label: '∴', title: 'وقف المعانقة (يقف على أحد الموضعين دون الآخر)', isDots: true },
+      '\u06DC': { cls: 'waqf-seen', label: 'س', title: 'سكتة لطيفة دون تنفس' }
+    };
+
+    const WAQF_DOTS_SVG = '<svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><circle cx="9" cy="3.1" r="2.2"/><circle cx="4.1" cy="10.9" r="2.2"/><circle cx="13.9" cy="10.9" r="2.2"/></svg>';
+
+    function isWaqfMarkAt(str, idx) {
+      const ch = str[idx];
+      if (!WAQF_MARKS_META[ch]) return false;
+      // U+06DC appears both as a boundary sakta mark (عِوَجَا ۜ, مَّرْقَدِنَا ۜ, مَنْ ۜ رَاقٍ, بَلْ ۜ رَانَ)
+      // and mid-word over ص (يَبْصُۜطُ, بَصْۜطَةً). Only treat it as a waqf mark at boundaries.
+      if (ch === '\u06DC') {
+        const prev = idx > 0 ? str[idx - 1] : '';
+        const next = idx + 1 < str.length ? str[idx + 1] : '';
+        if (prev === '\u0635' && next && !/[\s\u200C\u2060\u06D6-\u06DC\]]/.test(next)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function renderWaqfMarkHtml(ch) {
+      const meta = WAQF_MARKS_META[ch];
+      if (!meta) return '';
+      const inner = meta.isDots ? WAQF_DOTS_SVG : meta.label;
+      return `<span class="waqf-mark ${meta.cls}" title="${meta.title}" aria-label="${meta.title}">${inner}</span>`;
+    }
+
     function normalizeQuranWaqfText(text) {
-      return String(text || '')
+      const cleaned = String(text || '')
         .replace(/\uFEFF/g, '')
         .replace(/\u00A0/g, ' ')
-        .replace(/[ \t\r\n]+/g, ' ')
-        // Amiri Quran encodes U+06D6..U+06DC (صلى، قلى، م، لا، ج، ؞، س) as true
-        // zero-width GPOS combining marks. Remove any preceding space or ZWNJ so
-        // they attach authentically to the base word without drifting or wrapping.
-        .replace(/[\s\u200C]*([\u06D6-\u06DC]+)/g, '$1')
-        // Keep Rub el Hizb (۞) glued snugly to the following word
-        .replace(/\u06DE[\s\u200C]*/g, '\u06DE\u2060')
-        // Keep Sajdah symbol (۩) glued snugly to the preceding word
-        .replace(/[\s\u200C]*\u06E9/g, '\u2060\u06E9')
-        .trim();
+        .replace(/\u2060/g, '')
+        .replace(/[ \t\r\n]+/g, ' ');
+      // Keep clean single spacing around standalone waqf marks for plain text / copy / cache
+      // without touching mid-word صۜ (e.g. يَبْصُۜطُ, بَصْۜطَةً).
+      let out = '';
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (ch === '\u200C' && i + 1 < cleaned.length && isWaqfMarkAt(cleaned, i + 1)) {
+          continue;
+        }
+        if (isWaqfMarkAt(cleaned, i)) {
+          if (out.length && out[out.length - 1] !== ' ') out += ' ';
+          out += ch;
+          if (i + 1 < cleaned.length && cleaned[i + 1] !== ' ' && cleaned[i + 1] !== '\u200C') {
+            out += ' ';
+          }
+          continue;
+        }
+        if (ch === '\u06DE') {
+          if (out.length && out[out.length - 1] !== ' ') out += ' ';
+          out += '\u06DE';
+          let k = i + 1;
+          while (k < cleaned.length && (cleaned[k] === ' ' || cleaned[k] === '\u200C')) k++;
+          if (k < cleaned.length) out += '\u2060';
+          i = k - 1;
+          continue;
+        }
+        if (ch === '\u06E9') {
+          out = out.replace(/[ \t\u200C]+$/, '');
+          out += '\u2060\u06E9';
+          continue;
+        }
+        out += ch;
+      }
+      return out.replace(/ {2,}/g, ' ').trim();
     }
 
     function formatQuranPlainHtml(text) {
-      const clean = normalizeQuranWaqfText(text);
-      return escapeHtml(clean)
-        .replace(/\u06DE\u2060?/g, '<span class="rub-mark">\u06DE</span>\u2060')
-        .replace(/\u2060?\u06E9/g, '\u2060<span class="sajda-mark">\u06E9</span>');
+      const s = String(text || '')
+        .replace(/\uFEFF/g, '')
+        .replace(/\u00A0/g, ' ')
+        .replace(/[ \t\r\n]+/g, ' ')
+        .trim();
+      if (!s) return '';
+      let out = '';
+      let pendingSpace = false;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === ' ' || ch === '\u200C' || ch === '\u2060') {
+          if (ch === ' ') pendingSpace = true;
+          continue;
+        }
+        if (isWaqfMarkAt(s, i)) {
+          // Glue waqf mark directly to the preceding word (or consecutive waqf mark)
+          // so justification never stretches the gap and marks never wrap alone.
+          pendingSpace = false;
+          out += '\u2060' + renderWaqfMarkHtml(ch);
+          continue;
+        }
+        if (ch === '\u06E9') {
+          pendingSpace = false;
+          out += '\u2060<span class="sajda-mark">\u06E9</span>';
+          continue;
+        }
+        if (pendingSpace && out.length) {
+          out += ' ';
+        }
+        pendingSpace = false;
+        if (ch === '\u06DE') {
+          out += '<span class="rub-mark">\u06DE</span>\u2060';
+          // Swallow space right after Rub el Hizb so it stays glued to the following word
+          while (i + 1 < s.length && (s[i + 1] === ' ' || s[i + 1] === '\u200C' || s[i + 1] === '\u2060')) i++;
+          continue;
+        }
+        out += escapeHtml(ch);
+      }
+      return out;
     }
 
     function stripUthmaniBismillah(text, surahNum, ayahNum) {
@@ -5694,20 +5839,100 @@
       return String(rawText || '')
         .replace(/\uFEFF/g, '')
         .replace(/\u00A0/g, ' ')
-        // If a waqf combining mark follows a closing tajweed bracket, pull it inside
-        // so it stays attached to its base letter in the same text run (no dotted circle).
-        .replace(/\][\s\u200C]*([\u06D6-\u06DC]+)/g, '$1]')
-        .replace(/[\s\u200C]*([\u06D6-\u06DC]+)/g, '$1')
-        .replace(/\u06DE[\s\u200C]*/g, '\u06DE\u2060')
-        .replace(/[\s\u200C]*\u06E9/g, '\u2060\u06E9')
+        .replace(/[ \t\r\n]+/g, ' ')
         .trim();
+    }
+
+    function splitTajweedInnerByWaqf(innerStr) {
+      const parts = [];
+      let buf = '';
+      let depth = 0;
+      for (let k = 0; k < innerStr.length; k++) {
+        if (innerStr[k] === '[') {
+          const nestedOpen = innerStr.slice(k).match(/^\[([a-z]+)(?::\d+)?\[/);
+          if (nestedOpen) {
+            depth++;
+            buf += nestedOpen[0];
+            k += nestedOpen[0].length - 1;
+            continue;
+          }
+        } else if (innerStr[k] === ']' && depth > 0) {
+          depth--;
+          buf += ']';
+          continue;
+        }
+        if (depth === 0 && isWaqfMarkAt(innerStr, k)) {
+          // Strip trailing spaces/ZWNJ from preceding text chunk so waqf attaches cleanly
+          const trimmed = buf.replace(/[ \t\u200C\u2060]+$/, '');
+          if (trimmed) parts.push({ type: 'text', raw: trimmed });
+          buf = '';
+          parts.push({ type: 'waqf', ch: innerStr[k] });
+          continue;
+        }
+        if (depth === 0 && innerStr[k] === '\u06E9') {
+          const trimmed = buf.replace(/[ \t\u200C\u2060]+$/, '');
+          if (trimmed) parts.push({ type: 'text', raw: trimmed });
+          buf = '';
+          parts.push({ type: 'sajda' });
+          continue;
+        }
+        buf += innerStr[k];
+      }
+      if (buf) parts.push({ type: 'text', raw: buf });
+      return parts;
+    }
+
+    function renderTajweedChunk(rule, code, chunkRaw) {
+      const leadingSpace = /^[ \t\u200C\u2060]* /.test(chunkRaw);
+      const trailingSpace = / [ \t\u200C\u2060]*$/.test(chunkRaw);
+      const core = chunkRaw.replace(/^[ \t\u200C\u2060]+|[ \t\u200C\u2060]+$/g, '');
+      if (!core) return leadingSpace || trailingSpace ? ' ' : '';
+      const plainSample = core
+        .replace(/\[[a-z]+(?::\d+)?\[/g, '')
+        .replace(/\]/g, '')
+        .replace(/[\u200C\u2060\u06D6-\u06DB]/g, '')
+        .replace(/\u06DC(?=$|[\s\u200C\u06D6-\u06DC\]])/g, '')
+        .trim();
+      const innerHtml = renderTajweedHtml(core, true);
+      const wrapped = rule
+        ? `<span class="tj-seg ${rule.cls}" data-tj-code="${code}" data-tj-sample="${escapeHtml(plainSample)}" role="button" tabindex="0" title="${escapeHtml(rule.name)} — ${escapeHtml(rule.duration)}">${innerHtml}</span>`
+        : innerHtml;
+      return `${leadingSpace ? ' ' : ''}${wrapped}${trailingSpace ? ' ' : ''}`;
     }
 
     function renderTajweedHtml(rawText, _isNested) {
       const s = _isNested ? String(rawText || '') : normalizeTajweedWaqf(rawText);
       let out = '';
+      let pendingSpace = false;
       let i = 0;
       while (i < s.length) {
+        if (s[i] === ' ' || s[i] === '\u200C' || s[i] === '\u2060') {
+          if (s[i] === ' ') pendingSpace = true;
+          i++;
+          continue;
+        }
+        if (isWaqfMarkAt(s, i)) {
+          pendingSpace = false;
+          out += '\u2060' + renderWaqfMarkHtml(s[i]);
+          i++;
+          continue;
+        }
+        if (s[i] === '\u06E9') {
+          pendingSpace = false;
+          out += '\u2060<span class="sajda-mark">\u06E9</span>';
+          i++;
+          continue;
+        }
+        if (s[i] === '\u06DE') {
+          if (pendingSpace && out.length) out += ' ';
+          pendingSpace = false;
+          out += '<span class="rub-mark">\u06DE</span>\u2060';
+          while (i + 1 < s.length && (s[i + 1] === ' ' || s[i + 1] === '\u200C' || s[i + 1] === '\u2060')) i++;
+          i++;
+          continue;
+        }
+        if (pendingSpace && out.length) out += ' ';
+        pendingSpace = false;
         if (s[i] === '[') {
           const openMatch = s.slice(i).match(/^\[([a-z]+)(?::\d+)?\[/);
           if (openMatch) {
@@ -5731,13 +5956,16 @@
             }
             const inner = s.slice(startContent, j);
             const rule = TAJWEED_RULES[code];
-            const plainSample = inner.replace(/\[[a-z]+(?::\d+)?\[/g, '').replace(/\]/g, '');
-            const innerHtml = renderTajweedHtml(inner, true);
-            if (rule) {
-              out += `<span class="tj-seg ${rule.cls}" data-tj-code="${code}" data-tj-sample="${escapeHtml(plainSample)}" role="button" tabindex="0" title="${escapeHtml(rule.name)} — ${escapeHtml(rule.duration)}">${innerHtml}</span>`;
-            } else {
-              out += innerHtml;
-            }
+            const pieces = splitTajweedInnerByWaqf(inner);
+            pieces.forEach(p => {
+              if (p.type === 'waqf') {
+                out += '\u2060' + renderWaqfMarkHtml(p.ch);
+              } else if (p.type === 'sajda') {
+                out += '\u2060<span class="sajda-mark">\u06E9</span>';
+              } else {
+                out += renderTajweedChunk(rule, code, p.raw);
+              }
+            });
             i = j < s.length ? j + 1 : s.length;
             continue;
           }
@@ -5745,13 +5973,7 @@
           continue;
         }
         if (s[i] === ']') { i++; continue; }
-        if (s[i] === '\u06DE') {
-          out += '<span class="rub-mark">\u06DE</span>\u2060';
-        } else if (s[i] === '\u06E9') {
-          out += '\u2060<span class="sajda-mark">\u06E9</span>';
-        } else {
-          out += escapeHtml(s[i]);
-        }
+        out += escapeHtml(s[i]);
         i++;
       }
       return out;
@@ -5774,7 +5996,9 @@
       document.getElementById('tjModalDesc').textContent = rule.desc;
       document.getElementById('tjModalTip').textContent = rule.tip;
       if (typeof closeAllModals === 'function') closeAllModals('tajweedModalOverlay');
-      document.getElementById('tajweedModalOverlay').classList.remove('hidden');
+      const tjOv = document.getElementById('tajweedModalOverlay');
+      tjOv.classList.remove('hidden');
+      resetModalScroll(tjOv);
       syncModalScrollLock();
     }
 
@@ -5992,6 +6216,39 @@
     }
 
     // ==================== NAVIGATION ====================
+    function scrollPageToTopInstant() {
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    function scrollElementTopInstant(el, offset = 10) {
+      if (!el) return;
+      const header = document.querySelector('.topbar');
+      const headerH = header ? header.offsetHeight : 64;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < headerH - 12) {
+        const targetY = Math.max(0, rect.top + window.scrollY - (headerH + offset));
+        try {
+          window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+        } catch {
+          window.scrollTo(0, targetY);
+        }
+      }
+    }
+
+    function resetModalScroll(overlayEl) {
+      if (!overlayEl) return;
+      overlayEl.scrollTop = 0;
+      overlayEl.querySelectorAll('.modal-box, .drawer-panel, .tafsir-modal-preview, .tafsir-modal-body, .miracle-modal-scroll, #noteModalAyahPreview').forEach(el => {
+        el.scrollTop = 0;
+      });
+    }
+
     function switchView(viewId) {
       const wasRecite = document.getElementById('view-recite')?.classList.contains('active');
       if (wasRecite && viewId !== 'recite' && isListening) {
@@ -6005,11 +6262,11 @@
         highlightPlayingAyah();
         showToast('تم إيقاف التلاوة عند الدخول للتسميع حتى لا يقرأ الشيخ نصاً مخفياً');
       }
+      if (typeof closeAllModals === 'function') closeAllModals();
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${viewId}`));
       document.querySelector('.app-shell')?.classList.toggle('mushaf-fullbleed', viewId === 'mushaf');
       document.querySelectorAll('.nav-link, .mob-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
-      if (typeof closeAllModals === 'function') closeAllModals();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollPageToTopInstant();
       if (viewId === 'khatmah') { renderKhatmah(); renderSavedItems(); }
       if (viewId === 'adhkar') { renderAdhkar(); renderTasbeeh(); }
       if (viewId === 'recite') {
@@ -6017,6 +6274,7 @@
         if (!reciteState.words.length) prepareReciteSession();
       }
       if (viewId === 'explore') { renderExploreView(); }
+      scrollPageToTopInstant();
     }
 
     document.querySelectorAll('.nav-link, .mob-tab').forEach(btn => {
@@ -6159,7 +6417,7 @@
         if (rect.top >= headerH + 14 && rect.top <= window.innerHeight * 0.72) return;
         const targetY = Math.max(0, rect.top + window.scrollY - (headerH + 16));
         try {
-          window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+          window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'instant' });
         } catch {
           window.scrollTo(0, targetY);
         }
@@ -6168,10 +6426,10 @@
       const toolbar = document.querySelector('#view-mushaf .reader-toolbar');
       const canvas = document.getElementById('mushafCanvas');
       const anchor = toolbar || canvas;
-      if (!anchor) { window.scrollTo(0, 0); return; }
+      if (!anchor) { scrollPageToTopInstant(); return; }
       const targetY = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - (headerH + 8));
       try {
-        window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'auto' });
+        window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'instant' });
       } catch {
         window.scrollTo(0, targetY);
       }
@@ -8573,7 +8831,7 @@
       metaEl.textContent = `عدد النتائج المعروضة: ${ayahHits.length} آية ${surahHits.length ? `· ${surahHits.length} سورة` : ''}`;
       html += ayahHits.map(h => {
         const sm = getSurahMeta(h.surah);
-        const safeText = escapeHtml(h.text);
+        const safeText = formatQuranPlainHtml(h.text);
         return `
           <div class="search-result-item">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -9560,6 +9818,7 @@
         currentDhikrCat = btn.dataset.dhikrCat;
         document.querySelectorAll('[data-dhikr-cat]').forEach(b => b.classList.toggle('active', b === btn));
         renderAdhkar();
+        scrollElementTopInstant(document.getElementById('adhkarList'));
       });
     });
 
@@ -9628,8 +9887,10 @@
       const initialEdition = state.tafsirEdition !== 'none' ? state.tafsirEdition : 'ar-tafsir-ibn-kathir';
       sel.value = initialEdition;
       document.getElementById('tafsirModalTitle').textContent = `تفسير سورة ${sm[1]} · الآية ${ayah}`;
-      document.getElementById('tafsirModalAyahPreview').textContent = ayahText || '';
-      document.getElementById('tafsirModalOverlay').classList.remove('hidden');
+      document.getElementById('tafsirModalAyahPreview').innerHTML = formatQuranPlainHtml(ayahText || '');
+      const tafOv = document.getElementById('tafsirModalOverlay');
+      tafOv.classList.remove('hidden');
+      resetModalScroll(tafOv);
       syncModalScrollLock();
       loadTafsirModalContent(initialEdition);
     }
@@ -9666,10 +9927,12 @@
       activeNoteAyahText = ayahText;
       const sm = getSurahMeta(surah);
       document.getElementById('noteModalTitle').textContent = `ملاحظة — سورة ${sm[1]} · الآية ${ayah}`;
-      document.getElementById('noteModalAyahPreview').textContent = ayahText || '';
+      document.getElementById('noteModalAyahPreview').innerHTML = formatQuranPlainHtml(ayahText || '');
       document.getElementById('noteModalTextarea').value = state.notes[activeNoteKey]?.text || '';
       document.getElementById('deleteNoteBtn').classList.toggle('hidden', !state.notes[activeNoteKey]);
-      document.getElementById('noteModalOverlay').classList.remove('hidden');
+      const noteOv = document.getElementById('noteModalOverlay');
+      noteOv.classList.remove('hidden');
+      resetModalScroll(noteOv);
       syncModalScrollLock();
     }
     const closeNoteModal = () => {
@@ -10365,33 +10628,156 @@
       drawRubElHizbStar(ctx, W / 2, ayBoxBottom, 9, t.gold, t.bg2, 1.5);
 
       // 5) Render Ayah Text cleanly centered inside the ornate Ayah Frame
+      // with dedicated raised golden waqf/pause marks (zero mispositioning across fonts/OS)
+      const parseCanvasAyahClusters = (text) => {
+        const s = String(text || '').replace(/\uFEFF/g, '').replace(/\u00A0/g, ' ').replace(/[ \t\r\n]+/g, ' ').trim();
+        const clusters = [];
+        let cur = [];
+        let wordBuf = '';
+        const flushWord = () => {
+          if (wordBuf) {
+            cur.push({ kind: 'word', text: wordBuf });
+            wordBuf = '';
+          }
+        };
+        const flushCluster = () => {
+          flushWord();
+          if (cur.length) {
+            clusters.push(cur);
+            cur = [];
+          }
+        };
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          if (ch === ' ' || ch === '\u200C' || ch === '\u2060') {
+            if (ch === ' ') {
+              flushWord();
+              // Keep waqf marks glued to their preceding word cluster
+              let k = i + 1;
+              while (k < s.length && (s[k] === ' ' || s[k] === '\u200C' || s[k] === '\u2060')) k++;
+              if (k < s.length && (isWaqfMarkAt(s, k) || s[k] === '\u06E9')) {
+                i = k - 1;
+                continue;
+              }
+              flushCluster();
+            }
+            continue;
+          }
+          if (isWaqfMarkAt(s, i)) {
+            flushWord();
+            cur.push({ kind: 'waqf', ch, meta: WAQF_MARKS_META[ch] });
+            continue;
+          }
+          wordBuf += ch;
+        }
+        flushCluster();
+        return clusters;
+      };
+
+      const measureCluster = (cluster, fontSize) => {
+        let w = 0;
+        const waqfFontSize = Math.round(fontSize * 0.46);
+        const ayahFont = `400 ${fontSize}px "Amiri Quran", "Amiri", serif`;
+        const waqfFont = `700 ${waqfFontSize}px "Amiri", "Noto Naskh Arabic", serif`;
+        for (const seg of cluster) {
+          if (seg.kind === 'word') {
+            ctx.font = ayahFont;
+            w += ctx.measureText(seg.text).width;
+          } else if (seg.meta?.isDots) {
+            w += fontSize * 0.46 + fontSize * 0.16;
+          } else {
+            ctx.font = waqfFont;
+            w += ctx.measureText(seg.meta.label).width + fontSize * 0.18;
+          }
+        }
+        return w;
+      };
+
+      const wrapCanvasClusters = (clusters, maxWidth, fontSize) => {
+        ctx.font = `400 ${fontSize}px "Amiri Quran", "Amiri", serif`;
+        const spaceW = ctx.measureText(' ').width;
+        const linesOut = [];
+        let line = [];
+        let lineW = 0;
+        for (const cl of clusters) {
+          const cw = measureCluster(cl, fontSize);
+          const nextW = line.length ? lineW + spaceW + cw : cw;
+          if (line.length && nextW > maxWidth) {
+            linesOut.push({ clusters: line, width: lineW });
+            line = [cl];
+            lineW = cw;
+          } else {
+            line.push(cl);
+            lineW = nextW;
+          }
+        }
+        if (line.length) linesOut.push({ clusters: line, width: lineW });
+        return linesOut;
+      };
+
       const rawAyah = String(shareCtxData.text || '').trim();
       const hasMarker = /﴿[٠-٩]+﴾/.test(rawAyah);
       const ayahDisplay = hasMarker ? rawAyah : `${rawAyah} ﴿${toArabicDigits(shareCtxData.ayah)}﴾`;
+      const canvasClusters = parseCanvasAyahClusters(ayahDisplay);
 
       const maxTextW = ayBoxW - 92;
       const availTextH = ayBoxH - 58;
       let fontSize = ayahDisplay.length > 360 ? 28 : ayahDisplay.length > 230 ? 34 : ayahDisplay.length > 120 ? 42 : 50;
-      ctx.font = `400 ${fontSize}px "Amiri Quran", "Amiri", serif`;
-      let lines = wrapArabicLines(ctx, ayahDisplay, maxTextW);
-      let lineH = fontSize * 1.72;
+      let lines = wrapCanvasClusters(canvasClusters, maxTextW, fontSize);
+      let lineH = fontSize * 1.78;
       while ((lines.length * lineH > availTextH || lines.length > 11) && fontSize > 21) {
         fontSize -= 2;
-        ctx.font = `400 ${fontSize}px "Amiri Quran", "Amiri", serif`;
-        lines = wrapArabicLines(ctx, ayahDisplay, maxTextW);
-        lineH = fontSize * 1.66;
+        lines = wrapCanvasClusters(canvasClusters, maxTextW, fontSize);
+        lineH = fontSize * 1.7;
       }
 
       const maxLines = Math.max(1, Math.floor(availTextH / lineH));
       const shownLines = lines.slice(0, maxLines);
-      const totalAyahH = shownLines.length * lineH;
       const centerY = ayBoxTop + ayBoxH / 2;
       const firstLineY = centerY - ((shownLines.length - 1) * lineH) / 2;
+      const ayahFont = `400 ${fontSize}px "Amiri Quran", "Amiri", serif`;
+      const waqfFontSize = Math.round(fontSize * 0.46);
+      const waqfFont = `700 ${waqfFontSize}px "Amiri", "Noto Naskh Arabic", serif`;
 
-      ctx.fillStyle = t.text;
+      ctx.save();
+      ctx.font = ayahFont;
+      const spaceW = ctx.measureText(' ').width;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
       shownLines.forEach((ln, i) => {
-        ctx.fillText(ln, W / 2, firstLineY + i * lineH);
+        const y = firstLineY + i * lineH;
+        let x = W / 2 + ln.width / 2;
+        ln.clusters.forEach((cl, ci) => {
+          if (ci > 0) x -= spaceW;
+          cl.forEach(seg => {
+            if (seg.kind === 'word') {
+              ctx.font = ayahFont;
+              ctx.fillStyle = t.text;
+              ctx.fillText(seg.text, x, y);
+              x -= ctx.measureText(seg.text).width;
+            } else if (seg.meta?.isDots) {
+              const dw = fontSize * 0.42;
+              const cxDots = x - fontSize * 0.1 - dw / 2;
+              const cyDots = y - fontSize * 0.42;
+              const dr = Math.max(2, fontSize * 0.056);
+              ctx.fillStyle = t.gold;
+              ctx.beginPath();
+              ctx.arc(cxDots, cyDots - dr * 2.2, dr, 0, Math.PI * 2);
+              ctx.arc(cxDots - dr * 2.4, cyDots + dr * 1.6, dr, 0, Math.PI * 2);
+              ctx.arc(cxDots + dr * 2.4, cyDots + dr * 1.6, dr, 0, Math.PI * 2);
+              ctx.fill();
+              x -= fontSize * 0.46 + fontSize * 0.16;
+            } else {
+              ctx.font = waqfFont;
+              ctx.fillStyle = t.gold;
+              const lbl = seg.meta.label;
+              ctx.fillText(lbl, x - fontSize * 0.1, y - fontSize * 0.44);
+              x -= ctx.measureText(lbl).width + fontSize * 0.18;
+            }
+          });
+        });
       });
+      ctx.restore();
 
       // 6) Optional Tafsir Box below the Ayah Frame
       if (includeTaf) {
@@ -10449,7 +10835,9 @@
     function openShareModal(surah, ayah, text, tafsir) {
       closeAllModals('shareModalOverlay');
       shareCtxData = { ...shareCtxData, surah, ayah, text, tafsir };
-      document.getElementById('shareModalOverlay').classList.remove('hidden');
+      const shareOv = document.getElementById('shareModalOverlay');
+      shareOv.classList.remove('hidden');
+      resetModalScroll(shareOv);
       syncModalScrollLock();
       drawShareCard();
       if (document.fonts && document.fonts.ready) {
@@ -10701,7 +11089,7 @@
     ];
     const dailyIdx = Math.floor(Date.now() / 86400000) % DAILY_AYAHS.length;
     const todayAyah = DAILY_AYAHS[dailyIdx];
-    document.getElementById('dailyAyahText').textContent = todayAyah.text;
+    document.getElementById('dailyAyahText').innerHTML = formatQuranPlainHtml(todayAyah.text);
     document.getElementById('dailyAyahMeta').textContent = todayAyah.label;
     document.getElementById('dailyAyahOpenBtn').addEventListener('click', () => { switchView('mushaf'); openSurah(todayAyah.s, todayAyah.a); });
     document.getElementById('dailyAyahPlayBtn').addEventListener('click', () => playAyah(todayAyah.s, todayAyah.a, { singleShot: true }));
@@ -12046,7 +12434,7 @@
                       <button type="button" class="btn btn-sm" data-ex-copy="${escapeAttr(copyPayload)}">نسخ</button>
                     </div>
                   </div>
-                  <div class="search-result-text">${ay.t}</div>
+                  <div class="search-result-text">${formatQuranPlainHtml(ay.t)}</div>
                 </div>`;
             }).join('')}`;
 
@@ -12169,7 +12557,7 @@
                     <span class="tabular">المقال ${idx + 1}</span>
                   </div>
                   <h3 class="miracle-title" data-open-miracle="${idx}">${escapeHtml(m.title)}</h3>
-                  <div class="miracle-ayah">${m.t}</div>
+                  <div class="miracle-ayah">${formatQuranPlainHtml(m.t)}</div>
                   <div class="miracle-ref tabular">سورة ${escapeHtml(sName)} · الآية ${m.a}</div>
                   <div class="miracle-desc">${escapeHtml(m.desc)}</div>
                   <div class="miracle-actions">
@@ -12203,6 +12591,7 @@
             miraclesRenderLimit = 24;
             document.querySelectorAll('[data-miracle-cat]').forEach(b => b.classList.toggle('active', b.dataset.miracleCat === currentMiracleCat));
             renderMiraclesGrid();
+            scrollElementTopInstant(document.getElementById('exploreContent'));
           });
         });
         document.querySelectorAll('[data-miracle-view]').forEach(btn => {
@@ -12210,6 +12599,7 @@
             miracleViewMode = btn.dataset.miracleView;
             document.querySelectorAll('[data-miracle-view]').forEach(b => b.classList.toggle('active', b.dataset.miracleView === miracleViewMode));
             renderMiraclesGrid();
+            scrollElementTopInstant(document.getElementById('exploreContent'));
           });
         });
         document.getElementById('miracleSearchInput')?.addEventListener('input', (e) => {
@@ -12400,7 +12790,7 @@
       if (titleEl) titleEl.textContent = m.title;
 
       const ayahEl = document.getElementById('miracleModalAyah');
-      if (ayahEl) ayahEl.textContent = m.t;
+      if (ayahEl) ayahEl.innerHTML = formatQuranPlainHtml(m.t);
 
       const bodyEl = document.getElementById('miracleModalArticleBody');
       if (bodyEl) {
@@ -12438,7 +12828,9 @@
       activeMiracleModalList = Array.isArray(list) && list.length ? list : QURAN_MIRACLES;
       activeMiracleModalIdx = Math.max(0, Math.min(Number(idx) || 0, activeMiracleModalList.length - 1));
       renderMiracleModalContent();
-      document.getElementById('miracleModalOverlay')?.classList.remove('hidden');
+      const mirOv = document.getElementById('miracleModalOverlay');
+      mirOv?.classList.remove('hidden');
+      resetModalScroll(mirOv);
       syncModalScrollLock();
     }
 
@@ -12502,6 +12894,7 @@
       btn.addEventListener('click', () => {
         currentExploreTab = btn.dataset.exploreTab;
         renderExploreView();
+        scrollPageToTopInstant();
       });
     });
 
@@ -12644,6 +13037,7 @@
         renderInstallSteps();
         updateInstallUI();
         modalOverlay?.classList.remove('hidden');
+        resetModalScroll(modalOverlay);
         syncModalScrollLock();
         if (opts && opts.scrollToOffline) {
           requestAnimationFrame(() => {

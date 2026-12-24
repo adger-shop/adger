@@ -713,12 +713,12 @@
       vertical-align: baseline;
     }
     .mushaf-continuous .ayah-marker {
-      margin-inline-start: 0.17em;
+      margin-inline-start: 0.16em;
       margin-inline-end: 0;
     }
     .mushaf-continuous .ayah-sep {
       font-family: 'Amiri', 'Amiri Quran', serif;
-      font-size: 0.42em;
+      font-size: 0.47em;
       line-height: 1;
       letter-spacing: 0;
       word-spacing: 0;
@@ -754,8 +754,8 @@
       color: var(--gold);
       vertical-align: 1.08em;
       margin: 0;
-      margin-inline-start: 0.28em;
-      margin-inline-end: 0.16em;
+      margin-inline-start: 0.18em;
+      margin-inline-end: 0.04em;
       padding: 0;
       white-space: nowrap;
       letter-spacing: 0;
@@ -780,8 +780,8 @@
     .waqf-mark.waqf-dots {
       font-size: 0.44em;
       vertical-align: 1.06em;
-      margin-inline-start: 0.3em;
-      margin-inline-end: 0.18em;
+      margin-inline-start: 0.2em;
+      margin-inline-end: 0.06em;
     }
     .waqf-mark.waqf-dots svg {
       display: block;
@@ -5329,9 +5329,8 @@
 
     function normalizeQuranWaqfText(text) {
       const cleaned = String(text || '')
-        .replace(/\uFEFF/g, '')
-        .replace(/\u00A0/g, ' ')
-        .replace(/\u2060/g, '')
+        .replace(/[\u200B\u200E\u200F\uFEFF\u2060]/g, '')
+        .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
         .replace(/[ \t\r\n]+/g, ' ');
       // Keep clean single spacing around standalone waqf marks for plain text / copy / cache
       // without touching mid-word صۜ (e.g. يَبْصُۜطُ, بَصْۜطَةً).
@@ -5370,8 +5369,8 @@
 
     function formatQuranPlainHtml(text) {
       const s = String(text || '')
-        .replace(/\uFEFF/g, '')
-        .replace(/\u00A0/g, ' ')
+        .replace(/[\u200B\u200E\u200F\uFEFF]/g, '')
+        .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
         .replace(/[ \t\r\n]+/g, ' ')
         .trim();
       if (!s) return '';
@@ -5860,8 +5859,8 @@
 
     function normalizeTajweedWaqf(rawText) {
       return String(rawText || '')
-        .replace(/\uFEFF/g, '')
-        .replace(/\u00A0/g, ' ')
+        .replace(/[\u200B\u200E\u200F\uFEFF]/g, '')
+        .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
         .replace(/[ \t\r\n]+/g, ' ')
         .trim();
     }
@@ -5928,6 +5927,22 @@
       let out = '';
       let pendingSpace = false;
       let i = 0;
+      const appendSafeText = (chunk) => {
+        if (!chunk) return;
+        let part = chunk;
+        if (part.startsWith(' ')) {
+          if (out.length) pendingSpace = true;
+          part = part.slice(1);
+        }
+        const hadTrailing = part.endsWith(' ');
+        if (hadTrailing) part = part.slice(0, -1);
+        if (part) {
+          if (pendingSpace && out.length && !out.endsWith(' ')) out += ' ';
+          pendingSpace = false;
+          out += part;
+        }
+        if (hadTrailing) pendingSpace = true;
+      };
       while (i < s.length) {
         if (s[i] === ' ' || s[i] === '\u200C' || s[i] === '\u2060') {
           if (s[i] === ' ') pendingSpace = true;
@@ -5936,26 +5951,26 @@
         }
         if (isWaqfMarkAt(s, i)) {
           pendingSpace = false;
+          out = out.replace(/ +$/, '');
           out += '\u2060' + renderWaqfMarkHtml(s[i]);
           i++;
           continue;
         }
         if (s[i] === '\u06E9') {
           pendingSpace = false;
+          out = out.replace(/ +$/, '');
           out += '\u2060<span class="sajda-mark">\u06E9</span>';
           i++;
           continue;
         }
         if (s[i] === '\u06DE') {
-          if (pendingSpace && out.length) out += ' ';
+          if (pendingSpace && out.length && !out.endsWith(' ')) out += ' ';
           pendingSpace = false;
           out += '<span class="rub-mark">\u06DE</span>\u2060';
           while (i + 1 < s.length && (s[i + 1] === ' ' || s[i + 1] === '\u200C' || s[i + 1] === '\u2060')) i++;
           i++;
           continue;
         }
-        if (pendingSpace && out.length) out += ' ';
-        pendingSpace = false;
         if (s[i] === '[') {
           const openMatch = s.slice(i).match(/^\[([a-z]+)(?::\d+)?\[/);
           if (openMatch) {
@@ -5982,11 +5997,15 @@
             const pieces = splitTajweedInnerByWaqf(inner);
             pieces.forEach(p => {
               if (p.type === 'waqf') {
+                pendingSpace = false;
+                out = out.replace(/ +$/, '');
                 out += '\u2060' + renderWaqfMarkHtml(p.ch);
               } else if (p.type === 'sajda') {
+                pendingSpace = false;
+                out = out.replace(/ +$/, '');
                 out += '\u2060<span class="sajda-mark">\u06E9</span>';
               } else {
-                out += renderTajweedChunk(rule, code, p.raw);
+                appendSafeText(renderTajweedChunk(rule, code, p.raw));
               }
             });
             i = j < s.length ? j + 1 : s.length;
@@ -5996,8 +6015,15 @@
           continue;
         }
         if (s[i] === ']') { i++; continue; }
+        if (pendingSpace && out.length && !out.endsWith(' ')) out += ' ';
+        pendingSpace = false;
         out += escapeHtml(s[i]);
         i++;
+      }
+      if (_isNested && pendingSpace && out.length && !out.endsWith(' ')) {
+        out += ' ';
+      } else if (!_isNested) {
+        out = out.replace(/ +$/, '');
       }
       return out;
     }
@@ -6772,10 +6798,10 @@
 
     // ==================== MUSHAF CONTINUOUS KASHIDA JUSTIFICATION ====================
     const KASHIDA_DUAL_JOIN_A = new Set('بتثجحخسشصضطظعغفقكلمنهيئ'.split(''));
-    const KASHIDA_RIGHT_JOIN_B = new Set('اأإآٱبتثجحخدذرزسشصضطظعغفقكلمنهةيى'.split(''));
-    const KASHIDA_COMBINING_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06DF-\u06E8\u06EA-\u06ED]/;
-    const KASHIDA_SENSITIVE_MARK_RE = /[\u0670\u0653\u0654\u0655\u06E2\u06E3\u06E5\u06E6\u06E7\u06E8]/;
-    const KASHIDA_SENSITIVE_B_RE = /[\u0653\u0654\u0655\u06E2\u06E3\u06E5\u06E6\u06E7\u06E8]/;
+    const KASHIDA_RIGHT_JOIN_B = new Set('اأإآٱبتثجحخدذرزسشصضطظعغفقكلمنهةيىئؤ'.split(''));
+    const KASHIDA_COMBINING_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06DC\u06DF-\u06E8\u06EA-\u06ED]/;
+    const KASHIDA_SENSITIVE_MARK_RE = /[\u0670\u0653\u0654\u0655\u06DC\u06E2\u06E3\u06E5\u06E6\u06E7\u06E8]/;
+    const KASHIDA_SENSITIVE_B_RE = /[\u0653\u0654\u0655\u06DC\u06E2\u06E3\u06E5\u06E6\u06E7\u06E8]/;
     const KASHIDA_STROKE_SET_A = new Set('سشصضكطظعغفق'.split(''));
     const KASHIDA_PREF_SET_B = new Set('منيورزدتقفب'.split(''));
     const KASHIDA_VERT_STACK_A = new Set('بتثنيلفم'.split(''));
@@ -6791,87 +6817,127 @@
       return _kashidaCanvasCtx;
     }
 
-    function extractNodeWordSlots(text, nodeRef, nodeUid) {
-      const words = [];
-      const len = text.length;
-      let pos = 0;
-      let wordIdx = 0;
-      while (pos < len) {
-        while (pos < len && (text[pos] === ' ' || text[pos] === '\t' || text[pos] === '\n' || text[pos] === '\r')) pos++;
-        if (pos >= len) break;
-        const wordStart = pos;
-        while (pos < len && text[pos] !== ' ' && text[pos] !== '\t' && text[pos] !== '\n' && text[pos] !== '\r') pos++;
-        const wordEnd = pos;
-        const w = text.slice(wordStart, wordEnd);
-
-        const tokens = [];
-        let i = 0;
-        while (i < w.length) {
-          const ch = w[i];
-          if (ch === '\u0640' || ch === '\u2060' || ch === '\u200C') {
-            tokens.push({ base: ch, baseOffset: wordStart + i, endOffset: wordStart + i + 1, marks: '', sep: true });
-            i++;
-            continue;
-          }
-          if (KASHIDA_COMBINING_RE.test(ch)) {
-            i++;
-            continue;
-          }
-          const baseOffset = wordStart + i;
-          i++;
-          let marks = '';
-          while (i < w.length && KASHIDA_COMBINING_RE.test(w[i])) {
-            marks += w[i];
-            i++;
-          }
-          tokens.push({ base: ch, baseOffset, endOffset: wordStart + i, marks, sep: false });
+    function measureDomKashidaWidth(container, cs, fontSize) {
+      let kashidaW = 0;
+      try {
+        const probe = document.createElement('span');
+        probe.setAttribute('aria-hidden', 'true');
+        probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;white-space:nowrap;top:-9999px;left:-9999px;margin:0;padding:0;border:0;letter-spacing:0;font:inherit;font-feature-settings:inherit;text-rendering:inherit;direction:rtl;';
+        container.appendChild(probe);
+        const pairs = [['ســم', 'سـم'], ['بــي', 'بـي'], ['نــم', 'نـم']];
+        const diffs = [];
+        for (let i = 0; i < pairs.length; i++) {
+          probe.textContent = pairs[i][0];
+          const w2 = probe.getBoundingClientRect().width;
+          probe.textContent = pairs[i][1];
+          const w1 = probe.getBoundingClientRect().width;
+          if (w2 > w1) diffs.push(w2 - w1);
         }
-
-        const plain = tokens.map(t => (t.sep ? '' : t.base)).join('');
-        const allahRanges = [];
-        let aIdx = plain.indexOf('لله');
-        while (aIdx !== -1) {
-          allahRanges.push([aIdx, aIdx + 2]);
-          aIdx = plain.indexOf('لله', aIdx + 1);
+        probe.remove();
+        if (diffs.length) {
+          kashidaW = diffs.reduce((a, b) => a + b, 0) / diffs.length;
         }
-        let p = 0;
-        for (let t = 0; t < tokens.length; t++) {
-          tokens[t].pIdx = tokens[t].sep ? -1 : p++;
+      } catch {}
+      if (!(kashidaW > 0)) {
+        const ctx = getKashidaMeasureCtx();
+        kashidaW = fontSize * 0.185;
+        if (ctx) {
+          ctx.font = `${cs.fontWeight || 400} ${cs.fontSize} ${cs.fontFamily}`;
+          const d1 = ctx.measureText('ســم').width - ctx.measureText('سـم').width;
+          const d2 = ctx.measureText('بــي').width - ctx.measureText('بـي').width;
+          const d3 = ctx.measureText('نــم').width - ctx.measureText('نـم').width;
+          const diffs = [d1, d2, d3].filter(d => d > 0);
+          if (diffs.length) kashidaW = diffs.reduce((a, b) => a + b, 0) / diffs.length;
         }
-
-        const slots = [];
-        const wordId = `${nodeUid}:${wordIdx++}`;
-        for (let k = 0; k < tokens.length - 1; k++) {
-          const A = tokens[k];
-          const B = tokens[k + 1];
-          if (A.sep || B.sep || A.endOffset !== B.baseOffset) continue;
-          if (!KASHIDA_DUAL_JOIN_A.has(A.base) || !KASHIDA_RIGHT_JOIN_B.has(B.base)) continue;
-          if (A.base === 'ل' && 'اأإآٱ'.includes(B.base)) continue;
-          if (KASHIDA_SENSITIVE_MARK_RE.test(A.marks) || KASHIDA_SENSITIVE_B_RE.test(B.marks)) continue;
-          if (allahRanges.some(([s, e]) => A.pIdx >= s && B.pIdx <= e)) continue;
-
-          let score = 60;
-          if (KASHIDA_STROKE_SET_A.has(A.base)) score += 28;
-          else if ('بتثمني'.includes(A.base)) score += 12;
-          else if ('حجخ'.includes(A.base)) score += 6;
-          else if (A.base === 'ل') score += 4;
-          else if (A.base === 'ه' || A.base === 'ئ') score -= 8;
-
-          if (k === tokens.length - 2) score += 12;
-          if (KASHIDA_PREF_SET_B.has(B.base)) score += 6;
-          if (A.base === 'ل' && k === 1 && tokens[0] && (tokens[0].base === 'ٱ' || tokens[0].base === 'ا')) score -= 22;
-          if (!KASHIDA_STROKE_SET_A.has(A.base) && 'اأإآٱ'.includes(B.base)) score -= 8;
-          if (KASHIDA_VERT_STACK_A.has(A.base) && KASHIDA_VERT_STACK_B.has(B.base)) score -= 28;
-          if (A.base === 'ل' && B.base === 'ل') score -= 25;
-          if (k === 0 && tokens.length >= 4) score -= 14;
-
-          if (score >= 20) {
-            slots.push({ node: nodeRef, offset: A.endOffset, score, wordId, wordStart, wordEnd });
-          }
-        }
-        words.push({ wordStart, wordEnd, slots });
       }
-      return words;
+      return Math.max(fontSize * 0.06, Math.min(fontSize * 0.45, kashidaW));
+    }
+
+    function extractLogicalWordSlots(chars, wordId) {
+      if (!chars.length) return [];
+      const tokens = [];
+      let i = 0;
+      while (i < chars.length) {
+        const c = chars[i];
+        if (c.ch === '\u0640' || c.ch === '\u2060' || c.ch === '\u200C') {
+          tokens.push({ base: c.ch, baseNode: c.node, baseOffset: c.offset, endNode: c.node, endOffset: c.offset + 1, marks: '', sep: true });
+          i++;
+          continue;
+        }
+        if (KASHIDA_COMBINING_RE.test(c.ch)) {
+          i++;
+          continue;
+        }
+        const baseNode = c.node;
+        const baseOffset = c.offset;
+        let endNode = c.node;
+        let endOffset = c.offset + 1;
+        i++;
+        let marks = '';
+        while (i < chars.length && KASHIDA_COMBINING_RE.test(chars[i].ch)) {
+          marks += chars[i].ch;
+          if (chars[i].node === endNode) {
+            endOffset = chars[i].offset + 1;
+          } else {
+            endNode = chars[i].node;
+            endOffset = chars[i].offset + 1;
+          }
+          i++;
+        }
+        tokens.push({ base: c.ch, baseNode, baseOffset, endNode, endOffset, marks, sep: false });
+      }
+
+      const plain = tokens.map(t => (t.sep ? '' : t.base)).join('');
+      const allahRanges = [];
+      let aIdx = plain.indexOf('لله');
+      while (aIdx !== -1) {
+        allahRanges.push([aIdx, aIdx + 2]);
+        aIdx = plain.indexOf('لله', aIdx + 1);
+      }
+      let p = 0;
+      for (let t = 0; t < tokens.length; t++) {
+        tokens[t].pIdx = tokens[t].sep ? -1 : p++;
+      }
+
+      const slots = [];
+      for (let k = 0; k < tokens.length - 1; k++) {
+        const A = tokens[k];
+        const B = tokens[k + 1];
+        if (A.sep || B.sep) continue;
+        if (A.endNode === B.baseNode && A.endOffset !== B.baseOffset) continue;
+        if (!KASHIDA_DUAL_JOIN_A.has(A.base) || !KASHIDA_RIGHT_JOIN_B.has(B.base)) continue;
+        if (A.base === 'ل' && 'اأإآٱ'.includes(B.base)) continue;
+        if (KASHIDA_SENSITIVE_MARK_RE.test(A.marks) || KASHIDA_SENSITIVE_B_RE.test(B.marks)) continue;
+        if (allahRanges.some(([s, e]) => A.pIdx >= s && B.pIdx <= e)) continue;
+
+        let score = 60;
+        if (KASHIDA_STROKE_SET_A.has(A.base)) score += 28;
+        else if ('بتثمني'.includes(A.base)) score += 12;
+        else if ('حجخ'.includes(A.base)) score += 6;
+        else if (A.base === 'ل') score += 4;
+        else if (A.base === 'ه' || A.base === 'ئ') score -= 8;
+
+        if (k === tokens.length - 2) score += 12;
+        if (KASHIDA_PREF_SET_B.has(B.base)) score += 6;
+        if (A.base === 'ل' && k === 1 && tokens[0] && (tokens[0].base === 'ٱ' || tokens[0].base === 'ا')) score -= 22;
+        if (!KASHIDA_STROKE_SET_A.has(A.base) && 'اأإآٱ'.includes(B.base)) score -= 8;
+        if (KASHIDA_VERT_STACK_A.has(A.base) && KASHIDA_VERT_STACK_B.has(B.base)) score -= 28;
+        if (A.base === 'ل' && B.base === 'ل') score -= 25;
+        if (k === 0 && tokens.length >= 4) score -= 14;
+        if (A.endNode === B.baseNode) score += 6;
+        const aParent = A.endNode.parentElement;
+        if (aParent && aParent.classList.contains('tj-silent')) score -= 26;
+
+        score = Math.max(1, score);
+        slots.push({
+          node: A.endNode,
+          offset: A.endOffset,
+          score,
+          tier: score >= 20 ? 1 : 2,
+          wordId
+        });
+      }
+      return slots;
     }
 
     function collectVisualLines(container, fontSize) {
@@ -6903,9 +6969,11 @@
             if (lines[k].midY < midY - lineYThreshold * 2) break;
           }
           if (!found) {
-            lines.push({ midY, minLeft: r.left, slots: [], spaces: 0, lastAnchor: null });
+            lines.push({ midY, top: r.top, bottom: r.bottom, minLeft: r.left, slots: [], spaces: 0, ayahSeps: [], lastAnchor: null });
           } else {
             if (r.left < found.minLeft) found.minLeft = r.left;
+            if (r.top < found.top) found.top = r.top;
+            if (r.bottom > found.bottom) found.bottom = r.bottom;
           }
         }
       }
@@ -6913,11 +6981,23 @@
       lines.sort((a, b) => a.midY - b.midY);
       for (let i = 0; i < smallRects.length && lines.length; i++) {
         const sr = smallRects[i];
-        let bestIdx = 0;
+        let bestIdx = -1;
         let bestDist = Infinity;
+        // Waqf marks sit elevated above the line baseline (vertical-align: 1.08em),
+        // so prefer a line whose box extends below/around sr.midY rather than snapping to the line above.
         for (let k = 0; k < lines.length; k++) {
-          const d = Math.abs(lines[k].midY - sr.midY);
-          if (d < bestDist) { bestDist = d; bestIdx = k; }
+          if (sr.midY >= lines[k].top - fontSize * 0.55 && sr.midY <= lines[k].bottom + fontSize * 0.15) {
+            const d = Math.abs(lines[k].midY - sr.midY);
+            if (d < bestDist) { bestDist = d; bestIdx = k; }
+          }
+        }
+        if (bestIdx < 0) {
+          bestIdx = 0;
+          bestDist = Infinity;
+          for (let k = 0; k < lines.length; k++) {
+            const d = Math.abs(lines[k].midY - sr.midY);
+            if (d < bestDist) { bestDist = d; bestIdx = k; }
+          }
         }
         if (sr.left < lines[bestIdx].minLeft) lines[bestIdx].minLeft = sr.left;
       }
@@ -6952,7 +7032,19 @@
       const key = `${Math.round(contentWidth)}|${cs.fontFamily}|${fontSize.toFixed(1)}|${cs.lineHeight}|${cs.fontWeight}`;
       if (!forceRebalance && container.dataset.balKey === key) return false;
 
-      // Restore original text before measuring
+      // Restore original text & ayah-seps before measuring
+      const sepEls = container.querySelectorAll('.ayah-sep');
+      for (let i = 0; i < sepEls.length; i++) {
+        const sep = sepEls[i];
+        if (sep._isMidFixed) {
+          sep.style.display = '';
+          sep.style.width = '';
+          sep.style.height = '';
+          sep.style.verticalAlign = '';
+          sep.textContent = ' ';
+          sep._isMidFixed = false;
+        }
+      }
       const restoreWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
       let tn;
       while ((tn = restoreWalker.nextNode())) {
@@ -6973,18 +7065,7 @@
       container.style.textAlignLast = 'right';
 
       try {
-        const ctx = getKashidaMeasureCtx();
-        let kashidaW = fontSize * 0.185;
-        if (ctx) {
-          ctx.font = `${cs.fontWeight || 400} ${cs.fontSize} ${cs.fontFamily}`;
-          const d1 = ctx.measureText('ســم').width - ctx.measureText('سـم').width;
-          const d2 = ctx.measureText('بــي').width - ctx.measureText('بـي').width;
-          const d3 = ctx.measureText('نــم').width - ctx.measureText('نـم').width;
-          const diffs = [d1, d2, d3].filter(d => d > 0);
-          if (diffs.length) kashidaW = diffs.reduce((a, b) => a + b, 0) / diffs.length;
-        }
-        kashidaW = Math.max(fontSize * 0.06, Math.min(fontSize * 0.45, kashidaW));
-
+        const kashidaW = measureDomKashidaWidth(container, cs, fontSize);
         const lines = collectVisualLines(container, fontSize);
         if (lines.length < 2) {
           container.dataset.balKey = key;
@@ -6993,153 +7074,287 @@
 
         const lineYThreshold = Math.max(8, fontSize * 0.68);
         const range = document.createRange();
-        const textWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-        let nodeUid = 0;
+        const ayahEls = container.querySelectorAll('.mushaf-ayah-inline');
+        let wordUid = 0;
 
-        while ((tn = textWalker.nextNode())) {
-          const val = tn.nodeValue;
-          if (!val) continue;
-          const parentEl = tn.parentElement;
-          if (parentEl && parentEl.closest('.ayah-marker, .ayah-sep, .waqf-mark, .rub-mark, .sajda-mark')) continue;
+        // Extract unified logical words (merging across Tajweed spans) & active space rects
+        for (let ai = 0; ai < ayahEls.length; ai++) {
+          const ayahEl = ayahEls[ai];
+          let curWordChars = [];
+          const wordsInAyah = [];
+          const spacesInAyah = [];
 
-          if (/^[ \t\r\n]+$/.test(val)) {
-            range.selectNodeContents(tn);
-            const rects = range.getClientRects();
-            if (rects.length && rects[0].width > 0.5) {
-              const r = rects[0];
-              const li = findLineIndexForY(lines, (r.top + r.bottom) * 0.5);
-              lines[li].spaces++;
-            }
-            continue;
-          }
+          const flushWord = () => {
+            if (!curWordChars.length) return;
+            const first = curWordChars[0];
+            const last = curWordChars[curWordChars.length - 1];
+            const slots = extractLogicalWordSlots(curWordChars, wordUid++);
+            wordsInAyah.push({
+              startNode: first.node,
+              startOffset: first.offset,
+              endNode: last.node,
+              endOffset: last.offset + 1,
+              slots
+            });
+            curWordChars = [];
+          };
 
-          const words = extractNodeWordSlots(val, tn, nodeUid++);
-          const hasAnySlots = words.some(w => w.slots.length > 0);
-          const spaceCountInNode = (val.match(/ /g) || []).length;
-          if (!hasAnySlots && spaceCountInNode === 0) continue;
-
-          range.selectNodeContents(tn);
-          const tnRects = range.getClientRects();
-          let singleLineIdx = -1;
-          if (tnRects.length === 1) {
-            singleLineIdx = findLineIndexForY(lines, (tnRects[0].top + tnRects[0].bottom) * 0.5);
-          } else if (tnRects.length > 1) {
-            const firstIdx = findLineIndexForY(lines, (tnRects[0].top + tnRects[0].bottom) * 0.5);
-            let allSame = true;
-            for (let ri = 1; ri < tnRects.length; ri++) {
-              if (findLineIndexForY(lines, (tnRects[ri].top + tnRects[ri].bottom) * 0.5) !== firstIdx) {
-                allSame = false;
-                break;
+          const walker = document.createTreeWalker(
+            ayahEl,
+            NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+            {
+              acceptNode(node) {
+                if (node.nodeType === 1) {
+                  if (node.classList && (node.classList.contains('ayah-marker') || node.classList.contains('waqf-mark') || node.classList.contains('rub-mark') || node.classList.contains('sajda-mark'))) {
+                    return NodeFilter.FILTER_REJECT;
+                  }
+                  return NodeFilter.FILTER_SKIP;
+                }
+                return NodeFilter.FILTER_ACCEPT;
               }
             }
-            if (allSame) singleLineIdx = firstIdx;
+          );
+
+          // Walk children recursively so boundary elements still flush words cleanly
+          const visitNode = (node) => {
+            if (node.nodeType === 3) {
+              const val = node.nodeValue || '';
+              for (let idx = 0; idx < val.length; idx++) {
+                const ch = val[idx];
+                if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r') {
+                  flushWord();
+                  // Collapse consecutive whitespace runs cleanly
+                  const spStart = idx;
+                  while (idx + 1 < val.length && (val[idx + 1] === ' ' || val[idx + 1] === '\t' || val[idx + 1] === '\n' || val[idx + 1] === '\r')) idx++;
+                  spacesInAyah.push({ node, start: spStart, end: idx + 1 });
+                } else {
+                  curWordChars.push({ ch, node, offset: idx });
+                }
+              }
+              return;
+            }
+            if (node.nodeType === 1) {
+              if (node.classList && (node.classList.contains('ayah-marker') || node.classList.contains('waqf-mark') || node.classList.contains('rub-mark') || node.classList.contains('sajda-mark'))) {
+                flushWord();
+                return;
+              }
+              const children = node.childNodes;
+              for (let c = 0; c < children.length; c++) visitNode(children[c]);
+            }
+          };
+          void walker;
+          visitNode(ayahEl);
+          flushWord();
+
+          // Map words & spaces to visual lines
+          // Fast path if entire ayah sits on a single visual line
+          const ayahRects = ayahEl.getClientRects();
+          let singleAyahLineIdx = -1;
+          if (ayahRects.length === 1) {
+            singleAyahLineIdx = findLineIndexForY(lines, (ayahRects[0].top + ayahRects[0].bottom) * 0.5);
+          } else if (ayahRects.length > 1) {
+            const nonZero = [];
+            for (let r = 0; r < ayahRects.length; r++) {
+              if (ayahRects[r].width > 0.4 && ayahRects[r].height >= fontSize * 0.52) nonZero.push(ayahRects[r]);
+            }
+            if (nonZero.length) {
+              const firstLi = findLineIndexForY(lines, (nonZero[0].top + nonZero[0].bottom) * 0.5);
+              let allSame = true;
+              for (let r = 1; r < nonZero.length; r++) {
+                if (findLineIndexForY(lines, (nonZero[r].top + nonZero[r].bottom) * 0.5) !== firstLi) {
+                  allSame = false;
+                  break;
+                }
+              }
+              if (allSame) singleAyahLineIdx = firstLi;
+            }
           }
 
-          if (singleLineIdx >= 0) {
-            const ln = lines[singleLineIdx];
-            ln.spaces += spaceCountInNode;
-            for (let wi = 0; wi < words.length; wi++) {
-              for (let si = 0; si < words[wi].slots.length; si++) {
-                ln.slots.push(words[wi].slots[si]);
+          if (singleAyahLineIdx >= 0) {
+            const ln = lines[singleAyahLineIdx];
+            for (let wi = 0; wi < wordsInAyah.length; wi++) {
+              const w = wordsInAyah[wi];
+              for (let si = 0; si < w.slots.length; si++) ln.slots.push(w.slots[si]);
+              ln.lastAnchor = { startNode: w.startNode, startOffset: w.startOffset, endNode: w.endNode, endOffset: w.endOffset };
+            }
+            for (let si = 0; si < spacesInAyah.length; si++) {
+              const sp = spacesInAyah[si];
+              if (si === 0 && sp.start === 0) {
+                range.setStart(sp.node, sp.start);
+                range.setEnd(sp.node, sp.end);
+                const sr = range.getBoundingClientRect();
+                if (sr.width > 0.3) ln.spaces++;
+              } else {
+                ln.spaces++;
               }
-              ln.lastAnchor = { node: tn, start: words[wi].wordStart, end: words[wi].wordEnd };
             }
           } else {
-            for (let wi = 0; wi < words.length; wi++) {
-              const w = words[wi];
-              range.setStart(tn, w.wordStart);
-              range.setEnd(tn, w.wordEnd);
+            for (let wi = 0; wi < wordsInAyah.length; wi++) {
+              const w = wordsInAyah[wi];
+              range.setStart(w.startNode, w.startOffset);
+              range.setEnd(w.endNode, w.endOffset);
               const wRect = range.getBoundingClientRect();
               if (wRect.width <= 0 && wRect.height <= 0) continue;
               const li = findLineIndexForY(lines, (wRect.top + wRect.bottom) * 0.5);
               const ln = lines[li];
-              if (wi < words.length - 1) ln.spaces++;
-              for (let si = 0; si < w.slots.length; si++) {
-                ln.slots.push(w.slots[si]);
+              for (let si = 0; si < w.slots.length; si++) ln.slots.push(w.slots[si]);
+              ln.lastAnchor = { startNode: w.startNode, startOffset: w.startOffset, endNode: w.endNode, endOffset: w.endOffset };
+            }
+            for (let si = 0; si < spacesInAyah.length; si++) {
+              const sp = spacesInAyah[si];
+              range.setStart(sp.node, sp.start);
+              range.setEnd(sp.node, sp.end);
+              const spRects = range.getClientRects();
+              for (let r = 0; r < spRects.length; r++) {
+                if (spRects[r].width > 0.3) {
+                  const li = findLineIndexForY(lines, (spRects[r].top + spRects[r].bottom) * 0.5);
+                  lines[li].spaces++;
+                  break;
+                }
               }
-              ln.lastAnchor = { node: tn, start: w.wordStart, end: w.wordEnd };
             }
           }
         }
+
+        // Map active (non-EOL-collapsed) .ayah-sep spans to their visual lines
+        for (let i = 0; i < sepEls.length; i++) {
+          const sep = sepEls[i];
+          const sRects = sep.getClientRects();
+          let activeRect = null;
+          for (let r = 0; r < sRects.length; r++) {
+            if (sRects[r].width > 0.35 && sRects[r].height > 0.35) {
+              activeRect = sRects[r];
+              break;
+            }
+          }
+          if (!activeRect) continue;
+          const prevEl = sep.previousElementSibling;
+          const nextEl = sep.nextElementSibling;
+          if (!prevEl || !nextEl) continue;
+          const sepMidY = (activeRect.top + activeRect.bottom) * 0.5;
+          const nextRects = nextEl.getClientRects();
+          let nextFirstRect = null;
+          for (let r = 0; r < nextRects.length; r++) {
+            if (nextRects[r].width > 0.4 && nextRects[r].height >= fontSize * 0.52) {
+              nextFirstRect = nextRects[r];
+              break;
+            }
+          }
+          if (!nextFirstRect) continue;
+          const nextMidY = (nextFirstRect.top + nextFirstRect.bottom) * 0.5;
+          if (Math.abs(sepMidY - nextMidY) > lineYThreshold) continue;
+          const li = findLineIndexForY(lines, sepMidY);
+          lines[li].ayahSeps.push({ el: sep, width: activeRect.width });
+        }
+
+        const addSlotsToLine = (sortedTier1, sortedTier2, wordUsed, chosenMap, editBySlot, edits, maxNeed, allowSparseExtra, spaceCount) => {
+          let rem = maxNeed;
+          const bump = (sl) => {
+            wordUsed.set(sl.wordId, (wordUsed.get(sl.wordId) || 0) + 1);
+            chosenMap.set(sl, (chosenMap.get(sl) || 0) + 1);
+            let ed = editBySlot.get(sl);
+            if (ed) {
+              ed.count++;
+            } else {
+              ed = { slot: sl, count: 1 };
+              edits.push(ed);
+              editBySlot.set(sl, ed);
+            }
+            rem--;
+          };
+
+          // Round 1: Tier 1, max 1 per word
+          for (let s = 0; s < sortedTier1.length && rem > 0; s++) {
+            if (!wordUsed.get(sortedTier1[s].wordId)) bump(sortedTier1[s]);
+          }
+          // Round 2: Tier 1, up to 2 per slot, 3 per word
+          for (let pass = 0; pass < 2 && rem > 0; pass++) {
+            for (let s = 0; s < sortedTier1.length && rem > 0; s++) {
+              const sl = sortedTier1[s];
+              if ((chosenMap.get(sl) || 0) >= 2 || (wordUsed.get(sl.wordId) || 0) >= 3) continue;
+              bump(sl);
+            }
+          }
+          // Round 3: Tier 1, up to 3 per slot, 4 per word
+          if (rem > 0) {
+            for (let s = 0; s < sortedTier1.length && rem > 0; s++) {
+              const sl = sortedTier1[s];
+              if ((chosenMap.get(sl) || 0) >= 3 || (wordUsed.get(sl.wordId) || 0) >= 4) continue;
+              bump(sl);
+            }
+          }
+          // Round 3.5: Tier 2 valid Arabic joins fallback when Tier 1 didn't finish filling the line
+          if (rem > 0 && sortedTier2.length) {
+            for (let pass = 0; pass < 2 && rem > 0; pass++) {
+              for (let s = 0; s < sortedTier2.length && rem > 0; s++) {
+                const sl = sortedTier2[s];
+                if ((chosenMap.get(sl) || 0) >= 2 || (wordUsed.get(sl.wordId) || 0) >= 4) continue;
+                bump(sl);
+              }
+            }
+          }
+          // Round 4: Sparse line protection (prevents CSS justify from stretching word gaps)
+          const allSorted = sortedTier2.length ? sortedTier1.concat(sortedTier2) : sortedTier1;
+          if (allowSparseExtra && rem > 0 && rem * kashidaW > spaceCount * Math.max(1.0, fontSize * 0.04)) {
+            for (let pass = 0; pass < 2 && rem > 0; pass++) {
+              for (let s = 0; s < allSorted.length && rem > 0; s++) {
+                const sl = allSorted[s];
+                if ((chosenMap.get(sl) || 0) >= 5 || (wordUsed.get(sl.wordId) || 0) >= 7) continue;
+                bump(sl);
+              }
+            }
+          }
+          // Round 5: Extreme sparse line protection
+          if (allowSparseExtra && rem > 0 && rem * kashidaW > spaceCount * Math.max(2.0, fontSize * 0.075)) {
+            for (let pass = 0; pass < 3 && rem > 0; pass++) {
+              for (let s = 0; s < allSorted.length && rem > 0; s++) {
+                const sl = allSorted[s];
+                if ((chosenMap.get(sl) || 0) >= 8 || (wordUsed.get(sl.wordId) || 0) >= 11) continue;
+                bump(sl);
+              }
+            }
+          }
+          return maxNeed - rem;
+        };
 
         // Plan kashida insertions for every non-final line
         const linePlans = [];
         for (let i = 0; i < lines.length - 1; i++) {
           const line = lines[i];
+          if (!line.slots.length) continue;
           const slack = line.minLeft - contentLeft;
-          const spaceCount = Math.max(1, line.spaces);
-          const allowSlack = Math.min(3.5, spaceCount * 0.35);
+          const spaceCount = Math.max(1, line.spaces + line.ayahSeps.length);
+          const allowSlack = Math.min(0.8, spaceCount * 0.1);
           const targetGain = slack - allowSlack;
-          const needed = Math.floor(targetGain / kashidaW);
-          if (needed <= 0 || !line.slots.length) continue;
+          const needed = Math.max(0, Math.floor(targetGain / kashidaW));
+          if (needed <= 0 && slack <= Math.max(2.0, kashidaW * 0.65)) continue;
 
-          const sorted = line.slots.slice().sort((a, b) => b.score - a.score);
+          const sortedTier1 = line.slots.filter(s => s.tier === 1).sort((a, b) => b.score - a.score);
+          const sortedTier2 = line.slots.filter(s => s.tier !== 1).sort((a, b) => b.score - a.score);
           const wordUsed = new Map();
           const chosenMap = new Map();
-          let rem = needed;
+          const edits = [];
+          const editBySlot = new Map();
 
-          // Round 1: max 1 kashida per distinct word
-          for (let s = 0; s < sorted.length && rem > 0; s++) {
-            const sl = sorted[s];
-            if (wordUsed.get(sl.wordId)) continue;
-            wordUsed.set(sl.wordId, 1);
-            chosenMap.set(sl, 1);
-            rem--;
-          }
-          // Round 2: up to 2 per slot, 3 per word
-          for (let pass = 0; pass < 2 && rem > 0; pass++) {
-            for (let s = 0; s < sorted.length && rem > 0; s++) {
-              const sl = sorted[s];
-              const wCount = wordUsed.get(sl.wordId) || 0;
-              const sCount = chosenMap.get(sl) || 0;
-              if (sCount >= 2 || wCount >= 3) continue;
-              wordUsed.set(sl.wordId, wCount + 1);
-              chosenMap.set(sl, sCount + 1);
-              rem--;
-            }
-          }
-          // Round 3: up to 3 per slot, 4 per word
-          if (rem > 0) {
-            for (let s = 0; s < sorted.length && rem > 0; s++) {
-              const sl = sorted[s];
-              const wCount = wordUsed.get(sl.wordId) || 0;
-              const sCount = chosenMap.get(sl) || 0;
-              if (sCount >= 3 || wCount >= 4) continue;
-              wordUsed.set(sl.wordId, wCount + 1);
-              chosenMap.set(sl, sCount + 1);
-              rem--;
-            }
-          }
-          // Round 4 fallback on sparse lines so CSS justify never balloons word spaces
-          if (rem > 0 && rem * kashidaW > spaceCount * Math.max(1.2, fontSize * 0.05)) {
-            for (let pass = 0; pass < 2 && rem > 0; pass++) {
-              for (let s = 0; s < sorted.length && rem > 0; s++) {
-                const sl = sorted[s];
-                const wCount = wordUsed.get(sl.wordId) || 0;
-                const sCount = chosenMap.get(sl) || 0;
-                if (sCount >= 5 || wCount >= 6) continue;
-                wordUsed.set(sl.wordId, wCount + 1);
-                chosenMap.set(sl, sCount + 1);
-                rem--;
-              }
-            }
+          if (needed > 0) {
+            addSlotsToLine(sortedTier1, sortedTier2, wordUsed, chosenMap, editBySlot, edits, needed, true, spaceCount);
           }
 
-          if (chosenMap.size) {
-            const edits = [];
-            chosenMap.forEach((count, sl) => edits.push({ slot: sl, count }));
-            edits.sort((a, b) => a.slot.score - b.slot.score); // lowest score first for trimming
-            linePlans.push({
-              lineIdx: i,
-              line,
-              edits,
-              sorted,
-              wordUsed,
-              chosenMap,
-              allowSlack,
-              trimmed: false
-            });
-          }
+          // Lowest score first for trimming if a slot causes a wrap
+          edits.sort((a, b) => (a.slot.tier - b.slot.tier) * -100 + (a.slot.score - b.slot.score));
+          linePlans.push({
+            lineIdx: i,
+            line,
+            edits,
+            sortedTier1,
+            sortedTier2,
+            wordUsed,
+            chosenMap,
+            editBySlot,
+            spaceCount,
+            allowSlack,
+            trimmed: false
+          });
         }
 
         if (!linePlans.length) {
@@ -7156,6 +7371,15 @@
               if (ed.count <= 0) continue;
               if (!byNode.has(ed.slot.node)) byNode.set(ed.slot.node, []);
               byNode.get(ed.slot.node).push({ offset: ed.slot.offset, count: ed.count });
+            }
+          }
+          const touchedNodes = new Set(byNode.keys());
+          // Ensure previously edited nodes that were trimmed back to 0 also restore
+          const rWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+          let rn;
+          while ((rn = rWalker.nextNode())) {
+            if (rn._origText !== undefined && !touchedNodes.has(rn) && rn.nodeValue !== rn._origText) {
+              rn.nodeValue = rn._origText;
             }
           }
           const appliedEditsByNode = new Map();
@@ -7184,16 +7408,20 @@
               const lp = linePlans[p];
               const anc = lp.line.lastAnchor;
               if (!anc) continue;
-              const nodeEds = appliedEditsByNode.get(anc.node) || [];
+              const startEds = appliedEditsByNode.get(anc.startNode) || [];
+              const endEds = anc.endNode === anc.startNode ? startEds : (appliedEditsByNode.get(anc.endNode) || []);
               let shiftStart = 0;
-              let shiftEnd = 0;
-              for (let ei = 0; ei < nodeEds.length; ei++) {
-                if (nodeEds[ei].offset < anc.start) shiftStart += nodeEds[ei].count;
-                if (nodeEds[ei].offset < anc.end) shiftEnd += nodeEds[ei].count;
+              for (let ei = 0; ei < startEds.length; ei++) {
+                if (startEds[ei].offset < anc.startOffset) shiftStart += startEds[ei].count;
               }
-              const maxLen = anc.node.nodeValue.length;
-              range.setStart(anc.node, Math.min(anc.start + shiftStart, maxLen));
-              range.setEnd(anc.node, Math.min(anc.end + shiftEnd, maxLen));
+              let shiftEnd = 0;
+              for (let ei = 0; ei < endEds.length; ei++) {
+                if (endEds[ei].offset < anc.endOffset) shiftEnd += endEds[ei].count;
+              }
+              const sMax = anc.startNode.nodeValue.length;
+              const eMax = anc.endNode.nodeValue.length;
+              range.setStart(anc.startNode, Math.max(0, Math.min(anc.startOffset + shiftStart, sMax)));
+              range.setEnd(anc.endNode, Math.max(0, Math.min(anc.endOffset + shiftEnd, eMax)));
               const r = range.getBoundingClientRect();
               const newMidY = (r.top + r.bottom) * 0.5;
               if (newMidY > lp.line.midY + lineYThreshold) {
@@ -7205,7 +7433,7 @@
                     break;
                   }
                 }
-                break;
+                if (trimmedAny) break;
               }
             }
             if (!trimmedAny) break;
@@ -7215,10 +7443,11 @@
           return postLines;
         };
 
-        const postLines = runOverflowGuard(12);
+        const guardBudget = Math.max(24, linePlans.length * 2);
+        let postLines = runOverflowGuard(guardBudget);
 
-        // Top-up pass for lines that remained noticeably under-filled due to metric differences
-        if (postLines.length === lines.length) {
+        // Two iterative top-up passes so lines never stop 1-2 kashidas short
+        for (let topRound = 0; topRound < 2 && postLines.length === lines.length; topRound++) {
           let toppedUp = false;
           for (let p = 0; p < linePlans.length; p++) {
             const lp = linePlans[p];
@@ -7226,37 +7455,64 @@
             const postLine = postLines[lp.lineIdx];
             if (!postLine) continue;
             const remSlack = postLine.minLeft - contentLeft;
-            const spaceCount = Math.max(1, lp.line.spaces);
-            if (remSlack <= Math.max(4.5, spaceCount * 0.9)) continue;
-            const extra = Math.floor((remSlack - lp.allowSlack) / kashidaW);
-            if (extra <= 0) continue;
-
-            let added = 0;
-            const editBySlot = new Map(lp.edits.map(ed => [ed.slot, ed]));
-            for (let pass = 0; pass < 3 && added < extra; pass++) {
-              for (let s = 0; s < lp.sorted.length && added < extra; s++) {
-                const sl = lp.sorted[s];
-                const wCount = lp.wordUsed.get(sl.wordId) || 0;
-                const sCount = lp.chosenMap.get(sl) || 0;
-                if (sCount >= 4 || wCount >= 5) continue;
-                lp.wordUsed.set(sl.wordId, wCount + 1);
-                lp.chosenMap.set(sl, sCount + 1);
-                let ed = editBySlot.get(sl);
-                if (ed) {
-                  ed.count++;
-                } else {
-                  ed = { slot: sl, count: 1 };
-                  lp.edits.push(ed);
-                  editBySlot.set(sl, ed);
-                }
-                added++;
-                toppedUp = true;
-              }
+            if (remSlack < kashidaW * 0.88 || remSlack <= Math.max(2.2, lp.spaceCount * 0.3)) continue;
+            const extra = Math.max(1, Math.floor((remSlack - 0.2) / kashidaW));
+            const added = addSlotsToLine(
+              lp.sortedTier1,
+              lp.sortedTier2,
+              lp.wordUsed,
+              lp.chosenMap,
+              lp.editBySlot,
+              lp.edits,
+              extra,
+              true,
+              lp.spaceCount
+            );
+            if (added > 0) {
+              lp.edits.sort((a, b) => (a.slot.tier - b.slot.tier) * -100 + (a.slot.score - b.slot.score));
+              toppedUp = true;
             }
           }
-          if (toppedUp) {
-            appliedEditsByNode = applyPlans();
-            runOverflowGuard(6);
+          if (!toppedUp) break;
+          appliedEditsByNode = applyPlans();
+          postLines = runOverflowGuard(guardBudget);
+        }
+
+        // Lock mid-line .ayah-sep widths on lines with leftover slack so justify never balloons the gap on the left of ﴿N﴾
+        if (postLines.length === lines.length) {
+          const lockedSeps = [];
+          for (let i = 0; i < lines.length - 1; i++) {
+            const line = lines[i];
+            if (!line.ayahSeps.length || line.spaces < 1) continue;
+            const remSlack = postLines[i].minLeft - contentLeft;
+            if (remSlack <= 1.2) continue;
+            for (let si = 0; si < line.ayahSeps.length; si++) {
+              const item = line.ayahSeps[si];
+              const curRect = item.el.getBoundingClientRect();
+              const curW = curRect.width > 0.35 ? curRect.width : item.width;
+              const targetW = Math.max(1.5, Math.min(curW, fontSize * 0.118));
+              item.el.style.display = 'inline-block';
+              item.el.style.width = `${targetW.toFixed(2)}px`;
+              item.el.style.height = '1px';
+              item.el.style.verticalAlign = 'baseline';
+              item.el.textContent = '';
+              item.el._isMidFixed = true;
+              lockedSeps.push(item.el);
+            }
+          }
+          if (lockedSeps.length) {
+            const checkLines = collectVisualLines(container, fontSize);
+            if (checkLines.length > lines.length) {
+              for (let i = 0; i < lockedSeps.length; i++) {
+                const sep = lockedSeps[i];
+                sep.style.display = '';
+                sep.style.width = '';
+                sep.style.height = '';
+                sep.style.verticalAlign = '';
+                sep.textContent = ' ';
+                sep._isMidFixed = false;
+              }
+            }
           }
         }
 

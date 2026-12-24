@@ -2853,7 +2853,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
      </style>
  <br>
-    <!DOCTYPE html>
+   <!DOCTYPE html>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <html lang="ar" dir="rtl">
     <head>
@@ -2912,11 +2912,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 align-items: center;
                 font-family: Cairo, sans-serif;
                 font-size: 14px;
-                margin-bottom: -14px;
+                margin-bottom: 62px; /* نفس ارتفاع الشريط الثابت بالأسفل تماماً فتكون المسافة 0 */
             }
-            @media (max-width: 768px) { /* تعديل المارغن فقط للشاشات الأكبر من الهواتف */
-                .footer{
-                 margin-bottom: -16px;
+            @media (max-width: 768px) {
+                .footer {
+                    margin-bottom: 62px;
                 }
             }
 
@@ -2939,72 +2939,6 @@ document.addEventListener('DOMContentLoaded', () => {
     </html>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<br>
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -3022,7 +2956,7 @@ document.addEventListener('DOMContentLoaded', () => {
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin: 20px;
+            margin: 0; /* إزالة الهامش حتى لا تظهر مسافة بين الفوتر والشريط الثابت */
         }
 
         .image-frame {
@@ -5055,4 +4989,3 @@ document.addEventListener('DOMContentLoaded', () => {
             updateCartCount();
         </script>
 
-        <br>

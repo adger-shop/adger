@@ -4620,7 +4620,48 @@ document.addEventListener('DOMContentLoaded', () => {
                 </span>
             </p>
         </div>
+<script>
+    (function () {
+        function initMenuResetScroll() {
+            const menu = document.getElementById('menuPopup');
+            if (!menu) return;
 
+            let wasOpen = menu.classList.contains('active') && !menu.classList.contains('closing');
+
+            function scrollToTop() {
+                menu.scrollTop = 0;
+                if (typeof menu.scrollTo === 'function') {
+                    menu.scrollTo({ top: 0, behavior: 'auto' });
+                }
+            }
+
+            function checkMenuState() {
+                const style = window.getComputedStyle(menu);
+                const isClosing = menu.classList.contains('closing');
+                const isOpen = (menu.classList.contains('active') || style.display !== 'none') && !isClosing && style.visibility !== 'hidden';
+
+                if (isOpen && !wasOpen) {
+                    scrollToTop();
+                    requestAnimationFrame(scrollToTop);
+                }
+                wasOpen = isOpen;
+            }
+
+            if (typeof MutationObserver !== 'undefined') {
+                new MutationObserver(checkMenuState).observe(menu, {
+                    attributes: true,
+                    attributeFilter: ['class', 'style']
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMenuResetScroll);
+        } else {
+            initMenuResetScroll();
+        }
+    })();
+</script>
         <script>
             (function () {
                 function init() {

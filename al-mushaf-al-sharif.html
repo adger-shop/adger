@@ -647,8 +647,8 @@
       font-size: clamp(18px, var(--quran-size), 46px);
       line-height: var(--quran-leading);
       font-weight: var(--quran-weight);
-      text-align: justify;
-      text-align-last: center;
+      text-align: right;
+      text-align-last: right;
       color: var(--ink);
       word-spacing: normal;
       letter-spacing: 0;
@@ -693,7 +693,7 @@
       font-size: 0.72em;
       color: var(--gold);
       margin: 0;
-      margin-inline-start: 0.14em;
+      margin-inline-start: 0.06em;
       padding: 0;
       font-weight: 700;
       white-space: nowrap;
@@ -3140,7 +3140,7 @@
         font-size: clamp(18px, var(--quran-size), 7.4vw);
         padding: 4px 0 12px;
         word-spacing: normal;
-        text-align: justify;
+        text-align: right;
         text-align-last: right;
       }
       .ayah-text-block {
@@ -13156,6 +13156,5 @@
     openSurah(currentSurahNum, null, { isBoot: true });
   })();
   </script>
-  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

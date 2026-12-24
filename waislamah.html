@@ -2031,6 +2031,134 @@
         margin-bottom: 0;
       }
     }
+
+    /* ===== إصلاحات نهائية ===== */
+    /* استعادة كاملة لخلفية الموسوعة على الشاشات الأكبر من 499px (كما كانت أصلاً) */
+    @media (min-width: 500px) {
+      .hero {
+        padding: 38px 32px !important;
+        margin: 22px auto 34px !important;
+        border-radius: 24px !important;
+      }
+      .hero h1 {
+        font-size: clamp(1.75rem, 3.8vw, 2.9rem) !important;
+        margin-bottom: 10px !important;
+        line-height: 1.3 !important;
+      }
+      .hero p {
+        font-size: clamp(0.92rem, 1.5vw, 1.02rem) !important;
+        margin-bottom: 20px !important;
+        max-width: 650px !important;
+      }
+      .hero-btns { gap: 10px !important; }
+      .btn-gold, .btn-outline-light {
+        padding: 11px 20px !important;
+        font-size: 0.92rem !important;
+      }
+      .ayah-box { padding: 20px !important; }
+      .ayah-text { font-size: clamp(1.2rem, 2.2vw, 1.4rem) !important; }
+      .stats-row { gap: 8px !important; margin-top: 12px !important; }
+      .stat-mini { padding: 9px 4px !important; }
+      .stat-mini strong { font-size: 1.18rem !important; }
+      .stat-mini span { font-size: 0.72rem !important; }
+      .sync-banner { margin-top: 14px !important; font-size: 0.84rem !important; min-height: 26px !important; }
+      .hero-grid { display: grid !important; }
+      .hero-grid > div:first-child { order: unset !important; }
+      .hero-grid > .ayah-box { order: unset !important; margin-bottom: 0 !important; }
+      .btn-text-short { display: none !important; }
+      .btn-text-full { display: inline !important; }
+      .close-x { display: none !important; }
+      .close-full { display: inline !important; }
+    }
+
+    /* تعديلات الهواتف 499px وأقل فقط */
+    @media (max-width: 499px) {
+      /* إعادة ترتيب: الآية أولاً */
+      .hero-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+      }
+      .hero-grid > div:first-child { order: 2; }
+      .hero-grid > .ayah-box { order: 1; margin-bottom: 2px; }
+
+      .hero {
+        padding: 12px 10px !important;
+        margin: 8px auto 12px !important;
+        border-radius: 16px !important;
+      }
+      .hero h1 { font-size: 1.3rem !important; margin-bottom: 4px !important; line-height: 1.25 !important; }
+      .hero p { font-size: 0.82rem !important; margin-bottom: 8px !important; line-height: 1.5 !important; }
+      .hero-btns { gap: 6px !important; }
+      .btn-gold, .btn-outline-light { padding: 8px 12px !important; font-size: 0.8rem !important; }
+      .btn-text-full { display: none !important; }
+      .btn-text-short { display: inline !important; }
+
+      /* حشوة صغيرة لخلفية الآية على اليمين واليسار */
+      .ayah-box { padding: 14px 12px !important; }
+      .ayah-text { font-size: 1.15rem !important; }
+
+      /* منع انكسار نصوص الإحصائيات */
+      .stats-row { gap: 4px !important; margin-top: 8px !important; }
+      .stat-mini { padding: 6px 2px !important; }
+      .stat-mini strong { font-size: 1rem !important; }
+      .stat-mini span {
+        font-size: 0.65rem !important;
+        white-space: nowrap !important;
+        display: block;
+        line-height: 1.2;
+      }
+
+      .sync-banner { margin-top: 6px !important; font-size: 0.74rem !important; line-height: 1.4 !important; min-height: auto !important; }
+
+      /* لوحة الفقه: حشوة جانبية صغيرة تطابق حدود البطاقات */
+      .fiqh-panel {
+        padding: 14px 8px !important;
+        border-radius: 14px !important;
+      }
+      .fiqh-lesson-box { padding: 12px 10px !important; }
+
+      /* نافذة الأذكار: زر إغلاق X فقط بجانب النص */
+      .adhkar-win-head {
+        padding: 8px 10px !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+      }
+      .adhkar-win-head > div:first-child {
+        flex: 1;
+        min-width: 0;
+      }
+      .adhkar-win-head strong {
+        font-size: 1.05rem !important;
+        line-height: 1.3 !important;
+        display: block;
+      }
+      .adhkar-win-head div[style*="font-size:0.8rem"] { display: none !important; }
+      .close-full { display: none !important; }
+      .close-x {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.15);
+        font-size: 1.1rem;
+        font-weight: 800;
+      }
+      .adhkar-win-tabs { padding: 6px 8px !important; }
+      .adhkar-tab-btn { padding: 5px 8px !important; font-size: 0.74rem !important; }
+      .adhkar-win-body { padding: 10px 8px !important; gap: 8px !important; }
+      .win-dhikr-item { padding: 12px !important; }
+    }
+
+    /* منع انكسار الإحصائيات على الشاشات المتوسطة الصغيرة أيضاً */
+    @media (max-width: 600px) and (min-width: 500px) {
+      .stat-mini span {
+        font-size: 0.68rem !important;
+        white-space: nowrap !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2128,10 +2256,10 @@
             آلاف الدروس والخطب الصوتية المباشرة لكبار أئمة السلفية ومشايخ أهل السنة (ابن باز، الألباني، ابن عثيمين، صالح الفوزان، صالح اللحيدان، عبد العزيز بن عبد الله آل الشيخ، عبد العزيز الطريفي، عثمان الخميس، خالد الراشد، العريفي، محمد حسين يعقوب، محمد حسان)، مع ٢٤ كتاباً كاملاً و٣٢ قصة كاملة.
           </p>
           <div class="hero-btns">
-            <button class="btn-gold" onclick="playRandomSermon()">🎧 <span class="btn-text-full">تشغيل مادة صوتية عشوائية</span><span class="btn-text-short">تشغيل مادة عشوائية</span></button>
+            <button class="btn-gold" onclick="playRandomSermon()">🎧 <span class="btn-text-full">تشغيل مادة صوتية عشوائية</span><span class="btn-text-short">تشغيل عشوائي</span></button>
             <button class="btn-outline-light" onclick="openAdhkarWindow('morning')">☀️ أذكار الصباح والمساء</button>
             <a href="#books" class="btn-outline-light">📖 ٢٤ كتاباً كاملاً</a>
-            <a href="#stories" class="btn-outline-light">✨ ٣٢ قصة كاملة</a>
+            <a href="#stories" class="btn-outline-light">📖 ٣٢ قصة كاملة</a>
           </div>
           <div class="sync-banner" id="syncStatus">✅ مكتبة صوتية سلفية جاهزة للاستماع والتحميل المباشر</div>
         </div>
@@ -2313,7 +2441,7 @@
           <strong style="font-size:1.35rem; font-family:'Amiri',serif;">حصن المسلم — أذكار الصباح والمساء</strong>
           <div style="font-size:0.8rem; color:#f9dc98;">مرتبة ومضبوطة بالشكل مع الفضل وعداد التكرار</div>
         </div>
-        <button class="dock-btn" onclick="closeModal('adhkarModal')">إغلاق ✕</button>
+        <button class="dock-btn close-adhkar-btn" onclick="closeModal('adhkarModal')"><span class="close-full">إغلاق ✕</span><span class="close-x">✕</span></button>
       </div>
 
       <div class="adhkar-win-tabs">

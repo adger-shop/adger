@@ -88,7 +88,7 @@
 
         .search-container input[type="text"] {
             width: 100%;
-            padding: 10px 16px 10px 110px;
+            padding: 10px 16px 10px 114px;
             font-size: 16px;
             border: 1.5px solid #1f2937;
             border-radius: 51px;
@@ -109,7 +109,7 @@
 
         @media (max-width: 767px) {
             .search-container input[type="text"] {
-                padding: 10px 14px 10px 85px;
+                padding: 10px 14px 10px 88px;
             }
         }
 
@@ -166,10 +166,14 @@
         .search-container .clear-button {
             position: absolute;
             left: 82px;
-            top: 54%;
+            top: 50%;
             transform: translateY(-50%);
             background: none;
             border: none;
+            padding: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             font-size: 16px;
             color: #4b5563;
@@ -197,8 +201,9 @@
         }
 
         .search-container .clear-button svg {
-            width: 19px;
-            height: 19px;
+            width: 21px;
+            height: 21px;
+            display: block;
         }
 
         .back-button {
@@ -236,13 +241,23 @@
             height: 22px;
         }
 
-        .search-history-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            margin-top: 22px;
-        }
+     .search-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-top: 38px; /* للكمبيوتر (بدلاً من 46px) */
+}
+@media (max-width: 1024px) {
+    .search-history-header {
+        margin-top: 36px; /* للتابلت (بدلاً من 40px) */
+    }
+}
+@media (max-width: 768px) {
+    .search-history-header {
+        margin-top: 32px; /* للهواتف كما هي */
+    }
+}
 
         .search-history-header h2 {
             margin: 0;
@@ -253,7 +268,7 @@
         }
         @media (max-width: 555px) {
             .search-history-header h2 {
-                font-size: 15px;
+                font-size: 17px;
             }
         }
 
@@ -278,8 +293,8 @@
         }
         @media (max-width: 555px) {
             .search-history-header .delete-all-button {
-                height: 20px;
-                width: 20px;
+                height: 23px;
+                width: 23px;
             }
         }
 
@@ -699,7 +714,7 @@
             font-family: 'Cairo', sans-serif;
         }
         @media (max-width: 555px) {
-            .discover-more-header h2 { font-size: 15px; }
+            .discover-more-header h2 { font-size: 17px; }
         }
 
         .discover-more-grid {
@@ -938,7 +953,6 @@
             </div>
         </div>
     </div>
-    
     <script>
         // --- Element Constants ---
         const deleteAllButton = document.getElementById('delete-all-button');

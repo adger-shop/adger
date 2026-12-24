@@ -1417,7 +1417,119 @@
       #fiqhContent > div:last-child { padding-inline: 0; }
       #fiqhContent > div:last-child > h3 { padding-inline: 8px; font-size: 1.2rem !important; }
       #fiqhContent > div:last-child > div { padding: 10px 9px !important; border-radius: 9px !important; }
-      .trivia-card, .adhkar-banner { padding: 16px 12px; }
+      /* تصغير تحدي الثقافة ولافتة أذكار الصباح والمساء وبطاقات الأذكار في الهواتف */
+      .trivia-card, #triviaBox {
+        margin-top: 20px !important;
+        padding: 13px 11px;
+        border-radius: 15px;
+      }
+      #triviaBox > div:first-child {
+        margin-bottom: 10px !important;
+        gap: 8px !important;
+      }
+      #triviaBox > div:first-child h3 {
+        font-size: 1.18rem !important;
+        line-height: 1.3;
+        margin-bottom: 2px;
+      }
+      #triviaBox > div:first-child p {
+        font-size: 0.78rem !important;
+        line-height: 1.45;
+      }
+      #triviaBox > div:first-child > div:last-child {
+        padding: 4px 10px !important;
+        font-size: 0.76rem !important;
+        border-radius: 9px !important;
+      }
+      #triviaStage > div {
+        padding: 12px 10px !important;
+        border-radius: 12px !important;
+      }
+      #triviaStage > div > div:nth-child(1) {
+        font-size: 0.74rem !important;
+        margin-bottom: 4px !important;
+      }
+      #triviaStage > div > div:nth-child(2) {
+        font-size: 0.96rem !important;
+        line-height: 1.5;
+        margin-bottom: 10px !important;
+      }
+      #triviaStage > div > div:nth-child(3) {
+        gap: 7px !important;
+      }
+      #triviaStage .quiz-opt {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        line-height: 1.4;
+      }
+      #triviaStage h4 {
+        font-size: 1.16rem !important;
+        margin-bottom: 6px !important;
+      }
+      #triviaStage p {
+        font-size: 0.82rem !important;
+        margin-bottom: 10px !important;
+      }
+      #triviaStage .btn-gold {
+        padding: 7px 14px;
+        font-size: 0.8rem;
+        border-radius: 9px;
+      }
+
+      .adhkar-banner {
+        padding: 14px 12px;
+        border-radius: 15px;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .adhkar-banner h3 {
+        font-size: 1.2rem;
+        line-height: 1.32;
+        margin-bottom: 3px;
+      }
+      .adhkar-banner p {
+        font-size: 0.78rem;
+        line-height: 1.48;
+      }
+      .adhkar-banner-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .adhkar-banner-actions .btn-gold,
+      .adhkar-banner-actions .btn-outline-light {
+        width: 100%;
+        padding: 7px 8px;
+        font-size: 0.76rem;
+        border-radius: 9px;
+        gap: 4px;
+        justify-content: center;
+      }
+
+      .adhkar-grid { gap: 10px; }
+      .dhikr-card {
+        padding: 12px 11px;
+        gap: 8px;
+        border-radius: 13px;
+        border-top-width: 3px;
+      }
+      .dhikr-arabic {
+        font-size: 1.1rem;
+        line-height: 1.78;
+      }
+      .dhikr-virtue {
+        font-size: 0.74rem;
+        line-height: 1.45;
+        padding: 6px 9px;
+        border-radius: 8px;
+      }
+      .dhikr-foot { font-size: 0.76rem; }
+      .dhikr-count-pill {
+        padding: 3px 10px;
+        font-size: 0.74rem;
+      }
       .modal-backdrop { padding: 6px; }
       .adhkar-window, .reader-window { height: 95dvh; border-radius: 16px; }
       .adhkar-win-head {
@@ -1862,6 +1974,25 @@
       #fiqhContent > div:last-child { padding-inline: 0; }
       #fiqhContent > div:last-child > h3 { padding-inline: 7px; font-size: 1.12rem !important; }
       #fiqhContent > div:last-child > div { padding: 9px 8px !important; }
+      .trivia-card, #triviaBox { padding: 11px 9px; border-radius: 13px; }
+      #triviaBox > div:first-child h3 { font-size: 1.08rem !important; }
+      #triviaBox > div:first-child p { font-size: 0.74rem !important; }
+      #triviaBox > div:first-child > div:last-child { padding: 3px 8px !important; font-size: 0.72rem !important; }
+      #triviaStage > div { padding: 10px 8px !important; border-radius: 10px !important; }
+      #triviaStage > div > div:nth-child(2) { font-size: 0.9rem !important; margin-bottom: 8px !important; }
+      #triviaStage .quiz-opt { padding: 6px 8px; font-size: 0.76rem; }
+      .adhkar-banner { padding: 12px 10px; border-radius: 13px; gap: 8px; margin-bottom: 12px; }
+      .adhkar-banner h3 { font-size: 1.1rem; }
+      .adhkar-banner p { font-size: 0.74rem; }
+      .adhkar-banner-actions { gap: 6px; }
+      .adhkar-banner-actions .btn-gold,
+      .adhkar-banner-actions .btn-outline-light { padding: 6px 6px; font-size: 0.72rem; }
+      .adhkar-grid { gap: 8px; }
+      .dhikr-card { padding: 10px 9px; gap: 7px; border-radius: 12px; }
+      .dhikr-arabic { font-size: 1.04rem; line-height: 1.72; }
+      .dhikr-virtue { font-size: 0.71rem; padding: 5px 8px; }
+      .dhikr-foot { font-size: 0.73rem; }
+      .dhikr-count-pill { padding: 2px 9px; font-size: 0.7rem; }
       .nav-container { padding: 0 8px; gap: 5px; }
       .brand { gap: 5px; }
       .brand-icon { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
@@ -2061,7 +2192,7 @@
             <button class="btn-gold" onclick="playRandomSermon()"><span>🎧 تشغيل مادة <span class="hero-btn-extra-word">صوتية </span>عشوائية</span></button>
             <button class="btn-outline-light" onclick="openAdhkarWindow('morning')">☀️ أذكار الصباح والمساء</button>
             <a href="#books" class="btn-outline-light">📖 ٢٤ كتاباً كاملاً</a>
-            <a href="#stories" class="btn-outline-light">✨ ٣٢ قصة كاملة</a>
+            <a href="#stories" class="btn-outline-light">📜 ٣٢ قصة كاملة</a>
           </div>
           <div class="sync-banner" id="syncStatus">✅ مكتبة صوتية سلفية جاهزة للاستماع والتحميل المباشر</div>
         </div>
@@ -2162,7 +2293,7 @@
     <section id="stories">
       <div class="section-head">
         <div>
-          <h2>✨ واحة القصص والسير الكاملة (٣٢ قصة كاملة)</h2>
+          <h2>واحة القصص والسير الكاملة (٣٢ قصة كاملة)</h2>
           <p>تفتح كل قصة كاملةً تماماً في اللحظة الأولى مع فصولها مرتبة على الجانب للتنقل السريع داخلها</p>
         </div>
       </div>

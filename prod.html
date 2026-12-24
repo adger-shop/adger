@@ -2581,13 +2581,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <div class="line3"></div>
 
-    <!DOCTYPE html>
+   <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>عناوين ونصوص</title>
+        <title>استكشف المزيد</title>
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+        
+        <!-- مكتبة Supabase لجلب المنتجات عشوائياً -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
         <style>
             body {
                 margin: 0;
@@ -2657,42 +2661,87 @@ document.addEventListener('DOMContentLoaded', () => {
                 -ms-user-select: none;     /* لمتصفح Internet Explorer */
                  user-select: none;         /* للمتصفحات الحديثة */
                 -webkit-tap-highlight-color: transparent; /* لإزالة الوميض الأزرق عند اللمس */
+                animation: fadeIn 0.4s ease-in-out;
+
+                /* قص الاسم الطويل ووضع (...) تلقائياً */
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 250px;
             }
+
             /* تأثير hover */
             .text-container p:hover {
                 background-color: #e4e4e4; /* تغيير لون الخلفية عند تمرير الماوس */
-                transform: scale(1.02); /* تكبير العنصر بنسبة 5% */
+                transform: scale(1.02); /* تكبير العنصر بنسبة 2% */
+            }
+
+            /* علامة التحميل الجميلة (Skeleton Shimmer Loader) */
+            .skeleton-loader {
+                height: 41px;
+                border-radius: 5px;
+                display: inline-block;
+                margin: 0 10px 8px 0;
+                flex-shrink: 0;
+                position: relative;
+                right: -22px;
+                box-sizing: border-box;
+                background: linear-gradient(90deg, #f0f0f0 25%, #e4e4e4 50%, #f0f0f0 75%);
+                background-size: 200% 100%;
+                animation: shimmer 1.5s infinite;
+                pointer-events: none;
+            }
+
+            @keyframes shimmer {
+                0% { background-position: 200% 0; }
+                100% { background-position: -200% 0; }
+            }
+
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(4px); }
+                to { opacity: 1; transform: translateY(0); }
             }
     
             @media (max-width: 768px) {
-                .text-container p {
+                .text-container p, .skeleton-loader {
                     right: -29px;
-                    padding: 8px; /* زيادة الـ padding لتحسين المساحة على الشاشات الصغيرة */
+                    padding: 8px;
+                    max-width: 190px; /* حد أقصى مناسب للهواتف لوضع النقاط (...) */
                 }
             }
     
-            .text-container p + p {
+            .text-container p + p, .text-container .skeleton-loader + .skeleton-loader {
                 margin-right: 0;
             }
     
             .text-container p:first-child,
-            .text-container p:nth-child(2n + 1) {
+            .text-container p:nth-child(2n + 1),
+            .text-container .skeleton-loader:first-child,
+            .text-container .skeleton-loader:nth-child(2n + 1) {
                 margin-right: 1px;
             }
         </style>
     </head>
     <body>
         <div class="content">
-            <h1>الأكثرُ طلبًا</h1>
-            <div class="text-container">
-                <p onclick="redirectToPage(1)">كتاب ابقَ قويًا 365 يومًا في السنة</p>
-                <p onclick="redirectToPage(2)">حذاء جلد - p30 سكاي مريح</p>
-                <p onclick="redirectToPage(3)">مج حراري فاخر 500 مل مع كوبين</p>
-                <p onclick="redirectToPage(4)">ايربودز A-16 بلوتوث</p>
+            <h1>استكشف المزيد</h1>
+            <div class="text-container" id="products-list">
+                <!-- علامات التحميل الجميلة تظهر أولاً بأحجام متناسقة -->
+                <div class="skeleton-loader" style="width: 170px;"></div>
+                <div class="skeleton-loader" style="width: 140px;"></div>
+                <div class="skeleton-loader" style="width: 190px;"></div>
+                <div class="skeleton-loader" style="width: 130px;"></div>
+                <div class="skeleton-loader" style="width: 160px;"></div>
             </div>
         </div>
     
         <script>
+            // إعداد الاتصال بقاعدة بيانات Supabase
+            const supabaseClient = window.supabase ? window.supabase.createClient(
+                'https://aagsmtkuygnlgeyboarg.supabase.co',
+                'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhZ3NtdGt1eWdubGdleWJvYXJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ3NDQzNDEsImV4cCI6MjA3MDMyMDM0MX0.rgMrAM3vURYo7bFvy9okiogXEh9wyFwp9Z0yAxBE9SI'
+            ) : null;
+
             function redirectToPage(id) {
                 window.location.href = `prod.html?id=${id}`;
             }
@@ -2709,8 +2758,55 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             }
+
+            // دالة خلط عشوائي للعناصر
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            // جلب 5 منتجات عشوائية تتغير مع كل فتح للصفحة
+            async function loadExploreProducts() {
+                const listEl = document.getElementById('products-list');
+                if (!supabaseClient || !listEl) return;
+
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('products')
+                        .select('id, name');
+
+                    if (error || !data || data.length === 0) return;
+
+                    // استبعاد المنتج الحالي المفتوح حتى لا يقترح المنتج لنفسه
+                    const currentId = new URLSearchParams(window.location.search).get('id');
+                    let availableProducts = data;
+                    if (currentId) {
+                        availableProducts = data.filter(p => String(p.id) !== String(currentId));
+                    }
+
+                    // اختيار 5 منتجات عشوائية جديدة في كل مرة
+                    const random5 = shuffleArray([...availableProducts]).slice(0, 5);
+
+                    // استبدال علامات التحميل بالمنتجات الحقيقية
+                    listEl.innerHTML = '';
+                    random5.forEach(prod => {
+                        const p = document.createElement('p');
+                        p.textContent = prod.name || 'منتج';
+                        p.title = prod.name || ''; // يتيح للمستخدم رؤية الاسم بالكامل عند الوقوف عليه
+                        p.onclick = () => redirectToPage(prod.id);
+                        listEl.appendChild(p);
+                    });
+                } catch (e) {
+                    console.error("خطأ في جلب منتجات استكشف المزيد:", e);
+                }
+            }
     
             window.onload = function () {
+                loadExploreProducts();
+
                 const urlParams = new URLSearchParams(window.location.search);
                 const searchTerm = urlParams.get('search');
     
@@ -2725,7 +2821,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </script>
     </body>
     </html>
-
 
 
 
@@ -3234,60 +3329,85 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>الصفحة الرئيسية</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
-            /* =====================================================================
-               لوحة التحكم بالمسافات (مطابقة تماماً للكود المحفوظ)
-               ===================================================================== */
-            :root {
-                /* 1. الحشوة الافتراضية يمين ويسار الشريط العلوي */
-                --bar-edge-space: 15px;
+        /* =====================================================================
+   لوحة التحكم بالمسافات
+   ===================================================================== */
+:root {
+    /* 1. الحشوة الافتراضية يمين ويسار الشريط العلوي */
+    --bar-edge-space: 14px;
 
-                /* 2. المسافة المتساوية بين كل عنصر وآخر في الشريط العلوي (شاملاً سهم الرجوع) */
-                --header-items-gap: 14px;
-            }
+    /* 2. المسافة المتساوية بين كل عنصر وآخر في الشريط العلوي (شاملاً سهم الرجوع) */
+    --header-items-gap: 14px;
+}
 
-            /* شاشات التابلت (769px إلى 1024px) */
-            @media (min-width: 769px) and (max-width: 1024px) {
-                :root {
-                    --bar-edge-space: 15px;
-                }
-            }
+/* الشاشات المتوسطة الصغيرة (500px إلى 768px) */
+@media (min-width: 500px) and (max-width: 768px) {
+    :root {
+        --bar-edge-space: 10px;
+        --header-items-gap: 10px;
+    }
+}
 
-            /* الشاشات المتوسطة واللابتوب (1025px إلى 1567px) */
-            @media (min-width: 1025px) and (max-width: 1567px) {
-                :root {
-                    --bar-edge-space: 18px;
-                }
-            }
+/* شاشات التابلت (769px إلى 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    :root {
+        --bar-edge-space: 12px;
+        --header-items-gap: 11px;
+    }
+}
 
-            /* توسيع المسافة بين عناصر الشريط العلوي بدءاً من 1200px */
-            @media (min-width: 1200px) {
-                :root {
-                    --header-items-gap: 24px;
-                }
-            }
+/* الشاشات الأكبر من الهواتف بقليل (769px إلى 860px) */
+@media (min-width: 769px) and (max-width: 860px) {
+    :root {
+        --bar-edge-space: 10px;
+        --header-items-gap: 10px;
+    }
+}
 
-            /* الشاشات الكبيرة جداً (1568px فأكثر) */
-            @media (min-width: 1568px) {
-                :root {
-                    --bar-edge-space: 20px;
-                    --header-items-gap: 24px;
-                }
-            }
+/* الشاشات المتوسطة واللابتوب (1025px إلى 1567px) */
+@media (min-width: 1025px) and (max-width: 1567px) {
+    :root {
+        --bar-edge-space: 15px;
+    }
+}
+
+/* توسيع المسافة بين عناصر الشريط العلوي بدءاً من 1200px */
+@media (min-width: 1200px) {
+    :root {
+        --header-items-gap: 24px;
+    }
+}
+
+/* الشاشات الكبيرة جداً (1568px فأكثر) */
+@media (min-width: 1568px) {
+    :root {
+        --bar-edge-space: 18px;
+        --header-items-gap: 24px;
+    }
+}
 
             /* التنسيق العام */
             body {
                 margin: 0;
-                font-family: Arial, sans-serif;
+                padding: 0;
+                box-sizing: border-box;
+                direction: rtl;
+                font-family: 'Cairo', sans-serif;
                 background-color: #ffffff;
-                padding-top: 66px; /* تعديل الحشو الأعلى بعد إزالة الشريط */
+                padding-top: 74px; /* مطابِق لارتفاع الشريط العلوي بعد إزالة شريط الكل */
+            }
+            @media (max-width: 1024px) {
+                body {
+                    padding-top: 62px;
+                }
             }
     
             /* الشريط العلوي الثابت */
@@ -3300,31 +3420,66 @@ document.addEventListener('DOMContentLoaded', () => {
                 justify-content: space-between;
                 align-items: center;
                 gap: var(--header-items-gap); /* مسافة متساوية بين المجموعات وصندوق البحث */
-                height: 66px;
+                height: 74px;
                 background-color: white;
-                padding: 0 var(--bar-edge-space);
+                padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً */
                 box-sizing: border-box;
-                z-index: 111111111;
+                z-index: 997;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);
             }
-    
-            /* صندوق البحث */
-            .search-wrapper {
-                flex-grow: 1;
-                margin: 0;
-                position: relative;
+            /* رفع الشريط العلوي مؤقتاً فقط أثناء فتح نافذة اللغة */
+            .header.lang-open {
+                z-index: 1005;
+                box-shadow: none !important;
+            }
+            @media (min-width: 500px) and (max-width: 768px) {
+                .header {
+                    top: 0 !important;
+                    height: 62px !important;
+                }
+            }
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .header {
+                    top: 0;
+                    height: 62px;
+                }
+            }
+            @media (max-width: 499px) {
+                .header {
+                    top: 0;
+                    height: 62px;
+                    flex-wrap: nowrap;
+                }
             }
     
+            /* صندوق البحث - يملأ المساحة بالكامل بمسافات متساوية تماماً في كل الشاشات */
+            .search-wrapper {
+                position: relative;
+                display: flex;
+                align-items: center;
+                flex: 1 1 auto;
+                min-width: 0;
+                width: auto;
+                max-width: none;
+                margin: 0;
+                z-index: 2;
+            }
+    
+            /* صندوق البحث بنفس الخط القديم تماماً */
             #search-box {
                 width: 100%;
                 padding: 10px 12px 10px 53px;
                 font-size: 16px;
+                font-family: Arial, sans-serif;
                 border: 1px solid #000000;
                 border-radius: 51px;
                 outline: none;
                 box-sizing: border-box;
                 text-align: right;
                 direction: rtl;
+            }
+            #search-box::placeholder {
+                font-family: Arial, sans-serif;
             }
     
             #search-button {
@@ -3347,7 +3502,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             @media (max-width: 1066px) {
                 #search-button {
-                    width: 46px;
+                    width: 59px !important;
                 }
             }
     
@@ -3357,10 +3512,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 color: white;
             }
     
+            /* عناصر الجانب الأيمن في الشريط العلوي */
             .right-elements {
                 display: flex;
                 align-items: center;
                 gap: var(--header-items-gap); /* مسافة متساوية بين عناصر اليمين */
+                flex-shrink: 0;
             }
     
             .right-elements span {
@@ -3368,15 +3525,127 @@ document.addEventListener('DOMContentLoaded', () => {
                 color: #333;
             }
 
+            /* زر اللغة مع سهم سفلي ونافذة منبثقة أنيقة بدون أي تأثير hover أو focus */
             .element-to-hide {
+                position: relative;
+                font-family: 'Cairo', sans-serif !important;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 16px !important;
+                font-weight: 400;
+                line-height: 1.2;
+                color: #333;
+                white-space: nowrap;
                 margin: 0;
+                padding: 0;
+                background: transparent !important;
+                cursor: pointer;
+                user-select: none;
+                -webkit-tap-highlight-color: transparent;
+                outline: none;
+            }
+            .element-to-hide:hover,
+            .element-to-hide:focus,
+            .element-to-hide:active,
+            .element-to-hide.open {
+                background: transparent !important;
+                outline: none;
+            }
+            .element-to-hide > .lang-label {
+                font-family: 'Cairo', sans-serif !important;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 1.2;
+                color: #333;
+            }
+            .element-to-hide > .lang-value {
+                font-family: 'Cairo', sans-serif !important;
+                font-size: 16px;
+                font-weight: bold !important;
+                line-height: 1.2;
+                color: #e11d48;
+            }
+            .element-to-hide > .lang-arrow {
+                width: 14px;
+                height: 14px;
+                color: #475569;
+                flex-shrink: 0;
+                transition: transform 0.25s ease, color 0.2s ease;
+                margin-top: 1px;
+            }
+            .element-to-hide.open > .lang-arrow {
+                transform: rotate(180deg);
+                color: #0f172a;
+            }
+
+            /* نافذة اللغة المنبثقة الصغيرة */
+            .lang-popup {
+                position: absolute;
+                top: calc(100% + 10px);
+                right: 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 215px;
+                padding: 12px 14px;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 13px;
+                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-6px) scale(0.97);
+                transform-origin: top right;
+                transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+                pointer-events: none;
+                cursor: default;
+                z-index: 1006;
+                box-sizing: border-box;
+            }
+            .lang-popup::before {
+                content: "";
+                position: absolute;
+                top: -6px;
+                right: 18px;
+                width: 10px;
+                height: 10px;
+                background: #ffffff;
+                border-top: 1px solid #e2e8f0;
+                border-right: 1px solid #e2e8f0;
+                transform: rotate(-45deg);
+            }
+            .element-to-hide.open .lang-popup {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) scale(1);
+                pointer-events: auto;
+            }
+            .lang-popup-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+                color: #2563eb;
+                flex-shrink: 0;
+            }
+            .lang-popup-text {
+                font-family: 'Cairo', sans-serif !important;
+                font-size: 13.5px !important;
+                font-weight: 600 !important;
+                color: #1e293b !important;
+                line-height: 1.4;
+                white-space: nowrap;
             }
     
             .user-icon {
                 cursor: pointer;
                 display: flex;
                 align-items: center;
-                gap: 10px;
+                gap: 10px; /* المسافة بين نص الترحيب وأيقونة الحساب */
                 margin: 0;
                 justify-content: center;
             }
@@ -3389,22 +3658,45 @@ document.addEventListener('DOMContentLoaded', () => {
             }
     
             .welcome-message {
+                font-family: 'Cairo', sans-serif;
                 font-size: 16px;
+                line-height: 1.2;
                 color: #007bff;
                 display: flex;
                 align-items: center;
                 gap: 5px;
+                white-space: nowrap;
             }
     
             .welcome-message span {
                 font-weight: bold;
                 color: #333;
             }
+
+            #usernameDisplay {
+                white-space: nowrap; /* منع النص من الانتقال إلى سطر جديد */
+                overflow: hidden; /* إخفاء النص الزائد */
+                text-overflow: ellipsis; /* إضافة نقاط (...) للنص الزائد */
+                max-width: 150px; /* تحديد عرض أقصى للعنصر */
+                display: inline-block;
+            }
+            @media (min-width: 769px) and (max-width: 860px) {
+                #usernameDisplay {
+                    max-width: 50px;
+                }
+            }
+            @media (min-width: 861px) and (max-width: 1024px) {
+                #usernameDisplay {
+                    max-width: 75px;
+                }
+            }
     
+            /* عناصر الجانب الأيسر في الشريط العلوي */
             .left-elements {
                 display: flex;
                 align-items: center;
                 gap: var(--header-items-gap); /* مسافة متساوية بين عناصر اليسار */
+                flex-shrink: 0;
             }
     
             .menu-icon, .cart-icon, .message-button {
@@ -3415,13 +3707,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             .message-button {
-                gap: 5px;
+                font-family: 'Cairo', sans-serif;
+                font-size: 16px;
+                line-height: 1.2;
+                gap: 5px; /* المسافة بين أيقونة الرسالة وكلمة مراسلة */
+                white-space: nowrap;
             }
     
             .menu-icon svg, .cart-icon svg, .message-button svg {
                 width: 24px;
                 height: 24px;
                 color: #333;
+                flex-shrink: 0;
             }
     
             .cart-icon {
@@ -3431,18 +3728,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 outline: none;
             }
     
+            /* عدّاد العربة بنفس الخط والشكل القديم تماماً */
             .cart-count {
                 position: absolute;
                 top: -8px;
                 right: -8px;
                 background-color: red;
                 color: white;
+                font-family: Arial, sans-serif;
                 font-size: 12px;
                 padding: 2px 6px;
                 border-radius: 50%;
             }
     
-            /* تعديلات النافذة الجانبية */
+            /* تعديلات النافذة الجانبية (مطابقة تماماً للكود المحفوظ) */
             .menu-popup {
                 display: none;
                 position: fixed;
@@ -3453,27 +3752,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 background-color: white;
                 box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
                 padding: 20px;
-                z-index: 100999999999999999990;
+                z-index: 1010;
                 transition: left 0.3s ease-in-out;
                 overflow-y: auto;
             }
     
             @keyframes slideIn {
-                from {
-                    left: -250px;
-                }
-                to {
-                    left: 0;
-                }
+                from { left: -250px; }
+                to { left: 0; }
             }
     
             @keyframes slideOut {
-                from {
-                    left: 0;
-                }
-                to {
-                    left: -250px;
-                }
+                from { left: 0; }
+                to { left: -250px; }
             }
     
             .menu-popup.active {
@@ -3503,6 +3794,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
     
             .menu-popup p {
+                font-family: 'Cairo', sans-serif;
                 font-size: 18px;
                 color: #333;
                 cursor: pointer;
@@ -3515,8 +3807,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
     
             .adger {
-                font-family: Arial, sans-serif;
+                font-family: 'Cairo', sans-serif;
                 font-size: 27px;
+                line-height: 1.2;
                 margin: 0;
                 font-weight: bold;
                 background: linear-gradient(to right, #f37420, #ffc4c4);
@@ -3530,7 +3823,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
             @media (max-width: 768px) {
                 .adger {
-                    font-size: 20px;
+                    font-size: 23px;
+                    line-height: 1.3;
                 }
             }
     
@@ -3543,10 +3837,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
     
             .country-code {
+                font-family: 'Cairo', sans-serif;
                 display: inline-flex;
                 align-items: center;
-                gap: 5px;
-                font-size: 18px;
+                gap: 5px; /* المسافة داخل كتلة البلد والعلم */
+                font-size: 16px;
+                line-height: 1.2;
                 margin: 0;
             }
     
@@ -3555,33 +3851,158 @@ document.addEventListener('DOMContentLoaded', () => {
                 height: 16px;
                 margin: 0;
             }
-    
-            /* تعديلات للهواتف (768px فأقل - حيث تختفي عناصر البلد واللغة والحساب) */
-            @media only screen and (max-width: 768px) {
-                :root {
-                    --header-items-gap: 14px;
-                }
 
-                .header {
-                    padding-left: 15px;
-                    padding-right: 15px;
+            /* =====================================================================
+               إعدادات الشاشات الصغيرة المتوسطة (500px–768px): متساوية تماماً مع 769px–860px
+               ===================================================================== */
+            @media (min-width: 500px) and (max-width: 768px) {
+                .adger-container svg,
+                .cart-icon svg,
+                .menu-icon svg {
+                    width: 21px;
+                    height: 21px;
                 }
-
-                .search-wrapper {
-                    width: 100%; /* Let the search bar take full width on mobile */
-                    max-width: none;
-                    margin: 0; /* Reset margin for mobile */
+                .cart-count {
+                    font-size: 11px;
+                    padding: 1.5px 5.5px;
+                    top: -7px;
+                    right: -7px;
                 }
-    
                 #search-box {
-                    padding: 10px 12px 10px 45px; /* Adjust padding for mobile, if needed */
-                    font-size: 14px; /* Smaller font size for mobile */
+                    height: 40px !important;
+                    padding: 0 12px 0 67px;
+                    font-size: 14px;
                 }
+            }
+
+            /* =====================================================================
+               أحجام متناسقة ومريحة للتابلت (769px–1024px) - زر وعدسة البحث تتبع قاعدة max-width: 1066px
+               ===================================================================== */
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .adger {
+                    font-size: 24px;
+                }
+                .element-to-hide {
+                    padding: 0;
+                    gap: 4px;
+                    font-size: 14.5px !important;
+                }
+                .element-to-hide > .lang-label,
+                .element-to-hide > .lang-value,
+                .right-elements span,
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    font-size: 14.5px !important;
+                }
+                .element-to-hide > .lang-arrow {
+                    width: 13px;
+                    height: 13px;
+                }
+                .user-icon {
+                    gap: 7px;
+                }
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    gap: 4px;
+                }
+                .flag {
+                    width: 20px !important;
+                }
+                .adger-container svg,
+                .user-icon svg,
+                .message-button svg,
+                .cart-icon svg,
+                .menu-icon svg {
+                    width: 22px;
+                    height: 22px;
+                }
+                .cart-count {
+                    font-size: 11px;
+                    padding: 1.5px 5.5px;
+                    top: -7px;
+                    right: -7px;
+                }
+                #search-box {
+                    height: 40px;
+                    padding: 0 12px 0 67px;
+                    font-size: 14.5px;
+                }
+            }
+
+            /* الشاشات الأكبر من الهواتف بقليل (769px إلى 860px) */
+            @media (min-width: 769px) and (max-width: 860px) {
+                .adger {
+                    font-size: 23px;
+                }
+                .element-to-hide {
+                    padding: 0;
+                    gap: 3px;
+                    font-size: 14px !important;
+                }
+                .element-to-hide > .lang-label,
+                .element-to-hide > .lang-value,
+                .right-elements span,
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    font-size: 14px !important;
+                }
+                .element-to-hide > .lang-arrow {
+                    width: 12px;
+                    height: 12px;
+                }
+                .user-icon {
+                    gap: 6px;
+                }
+                .welcome-message,
+                .country-code,
+                .message-button {
+                    gap: 4px;
+                }
+                .flag {
+                    width: 18px !important;
+                }
+                .adger-container svg,
+                .user-icon svg,
+                .message-button svg,
+                .cart-icon svg,
+                .menu-icon svg {
+                    width: 21px;
+                    height: 21px;
+                }
+                #search-box {
+                    height: 40px;
+                    padding: 0 12px 0 67px;
+                    font-size: 14px;
+                }
+            }
     
-                #search-button {
-                    left: 3px;
-                    width: 45px; /* Smaller button for mobile */
-                    height: 32px;
+            /* =====================================================================
+               إعدادات الهواتف (499px فأقل): سهم الرجوع يميناً، البحث في المنتصف، المنيو يساراً
+               ===================================================================== */
+            @media only screen and (max-width: 499px) {
+                :root {
+                    --bar-edge-space: 10px;
+                    --header-items-gap: 12px;
+                }
+
+                .adger,
+                .cart-icon {
+                    display: none;
+                }
+
+                .adger-container svg,
+                .menu-icon svg {
+                    width: 23px;
+                    height: 23px;
+                }
+
+                #search-box {
+                    height: 40px;
+                    padding: 0 14px 0 67px;
+                    font-size: 14.5px;
                 }
             }
         </style>
@@ -3592,6 +4013,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <!-- العناصر على اليمين -->
             <div class="right-elements">
                 <style>
+@media (min-width: 500px) {
+    .adger {
+        position: relative;
+        top: -2px; /* يمكنك تعديلها إلى -3px أو -1px حسب نظرك */
+    }
+}
+
                     .adger-container {
                         display: flex;
                         align-items: center;
@@ -3601,7 +4029,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
                     .adger-container svg {
                         margin: 0;
-                        cursor: pointer; /* This makes the cursor change to a pointing hand */
+                        cursor: pointer;
                         color: #1a1a1a;
                         background-color: #f1f1f1; /* Light background */
                         border-radius: 50%; /* Makes the background circular */
@@ -3609,7 +4037,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         flex-shrink: 0;
                     }
     
-                    /* Set cursor for both SVG and text within the container */
                     .adger-container svg, .adger-container h2 {
                         cursor: pointer;
                     }
@@ -3627,18 +4054,71 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
     
                 <style>
-                    /* إخفاء العنصر على الهواتف */
+                    /* إخفاء اللغة في كل الشاشات التي آخرها 768px */
                     @media only screen and (max-width: 768px) {
                         .element-to-hide {
                             display: none;
                         }
                     }
                 </style>
-                <div class="element-to-hide" style="font-family: Cairo, sans-serif;">
-                    اللغة / <span style="color: red;">ع</span>
+                <div class="element-to-hide" id="langSwitcher" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                    <span class="lang-label">اللغة /</span>
+                    <span class="lang-value">ع</span>
+                    <svg class="lang-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                    <div class="lang-popup" id="langPopup" role="dialog" aria-live="polite">
+                        <span class="lang-popup-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </span>
+                        <span class="lang-popup-text">لا يوجد خيار تحديد اللغات</span>
+                    </div>
                 </div>
+                <script>
+                    (function () {
+                        const langSwitcher = document.getElementById('langSwitcher');
+                        const langPopup = document.getElementById('langPopup');
+                        const headerEl = langSwitcher ? langSwitcher.closest('.header') : null;
+                        if (!langSwitcher || !langPopup) return;
+
+                        function setLangOpen(open) {
+                            langSwitcher.classList.toggle('open', open);
+                            langSwitcher.setAttribute('aria-expanded', open ? 'true' : 'false');
+                            if (headerEl) headerEl.classList.toggle('lang-open', open);
+                        }
+
+                        langSwitcher.addEventListener('click', function (e) {
+                            if (langPopup.contains(e.target)) return;
+                            e.stopPropagation();
+                            setLangOpen(!langSwitcher.classList.contains('open'));
+                        });
+
+                        langSwitcher.addEventListener('keydown', function (e) {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                setLangOpen(!langSwitcher.classList.contains('open'));
+                            } else if (e.key === 'Escape') {
+                                setLangOpen(false);
+                            }
+                        });
+
+                        document.addEventListener('click', function (e) {
+                            if (!langSwitcher.contains(e.target)) {
+                                setLangOpen(false);
+                            }
+                        });
+
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Escape') setLangOpen(false);
+                        });
+                    })();
+                </script>
                 <style>
-                    /* إخفاء العنصر على الهواتف */
+                    /* إخفاء أيقونة الحساب في الشاشات التي آخرها 768px */
                     @media only screen and (max-width: 768px) {
                         .user-icon {
                             display: none;
@@ -3686,7 +4166,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <!-- العناصر على اليسار -->
             <div class="left-elements">
                 <style>
-                    /* إخفاء العنصر وحاويته على الهواتف لمنع ترك مسافة فارغة */
+                    /* إخفاء البلد في كل الشاشات التي آخرها 768px */
                     @media only screen and (max-width: 768px) {
                         .container22,
                         .hide-on-mobile {
@@ -3715,7 +4195,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
     
                 <style>
-                    /* إخفاء زر المراسلة على الهواتف */
+                    /* إخفاء زر المراسلة في الشاشات التي آخرها 768px */
                     @media only screen and (max-width: 768px) {
                         .message-button {
                             display: none;
@@ -3984,4 +4464,3 @@ if (username) {
             // تحديث العدد عند تحميل الصفحة لأول مرة
             updateCartCount();
         </script>
-<br>

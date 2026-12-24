@@ -1580,7 +1580,7 @@
         /* الهواتف (768px فأقل): أسفل شريط الكل (128px) بمسافة صغيرة مناسبة 8px */
         @media (max-width: 768px) {
             .white-bar {
-                height: 102px;
+                height: 88px;
             }
         }
 
@@ -2550,10 +2550,6 @@
 
 
 
-
-
-
-
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
@@ -2577,6 +2573,16 @@
 
                 /* 4. المسافة على يمين أول عنصر (الكل) ويسار آخر عنصر (كاميرات) في الهواتف والتابلت */
                 --mobile-sub-edge-space: 10px;
+            }
+
+            /* الشاشات المتوسطة الصغيرة (500px إلى 768px - متساوية مع 769px–860px) */
+            @media (min-width: 500px) and (max-width: 768px) {
+                :root {
+                    --bar-edge-space: 14px;
+                    --header-items-gap: 10px;
+                    --sub-items-gap: 28px;
+                    --mobile-sub-edge-space: 10px;
+                }
             }
 
             /* شاشات التابلت (769px إلى 1024px - 4 أعمدة في المنتجات) */
@@ -2639,9 +2645,9 @@
                 box-sizing: border-box;
                 z-index: 1000;
             }
-            @media (max-width: 768px) { /* للهواتف */
+            @media (max-width: 768px) { /* للهواتف والشاشات حتى 768px */
                 .top-background {
-                    height: 1px;
+                    height: 1px !important;
                 }
             }
     
@@ -2667,13 +2673,19 @@
                 z-index: 1005;
                 box-shadow: none !important;
             }
+            @media (min-width: 500px) and (max-width: 768px) { /* صف واحد: نفس ارتفاع 769px–860px تماماً (62px) */
+                .header {
+                    top: 0 !important;
+                    height: 62px !important;
+                }
+            }
             @media (min-width: 769px) and (max-width: 1024px) { /* ارتفاع مطابِق تماماً لبداية شريط الكل (62px) */
                 .header {
                     top: 0;
                     height: 62px;
                 }
             }
-            @media (max-width: 768px) { /* صفّان في الهواتف: أدجر يميناً، والتسجيل والسلة والمنيو يساراً، والبحث أسفلهم */
+            @media (max-width: 499px) { /* صفّان في الهواتف: أدجر يميناً، والتسجيل والسلة والمنيو يساراً، والبحث أسفلهم */
                 .header {
                     top: 0;
                     height: 90px;
@@ -2734,6 +2746,17 @@
                     padding-bottom: 12px;
                 }
             }
+            @media (min-width: 500px) and (max-width: 768px) { /* نفس شريط الكل في 769px–860px تماماً */
+                .sub-header,
+                .sub-header-background {
+                    top: 62px !important;
+                    height: 46px !important;
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
+                    padding-left: 0 !important;
+                    padding-right: 0 !important;
+                }
+            }
             @media (min-width: 769px) and (max-width: 1024px) { /* في التابلت: بدون حشوة أثناء التمرير كالهواتف تماماً */
                 .sub-header {
                     top: 62px;
@@ -2748,7 +2771,7 @@
                     height: 46px;
                 }
             }
-            @media (max-width: 768px) { /* ارتفاع شريط الكل وخلفيته في الهواتف أسفل صندوق البحث */
+            @media (max-width: 499px) { /* ارتفاع شريط الكل وخلفيته في الهواتف أسفل صندوق البحث */
                 .sub-header {
                     top: 88px;
                     height: 40px;
@@ -2792,16 +2815,20 @@
                     padding-right: 0 !important;
                 }
             }
-            @media (min-width: 769px) and (max-width: 1024px) {
+            @media (min-width: 500px) and (max-width: 1024px) {
                 .sub-header nav {
                     padding-left: var(--mobile-sub-edge-space) !important;
                     padding-right: var(--mobile-sub-edge-space) !important;
                 }
                 .sub-header nav a {
-                    padding: 8px 0;
+                    padding: 8px 0 !important;
                 }
             }
-            @media (max-width: 768px) {
+            @media (max-width: 499px) {
+                .sub-header nav {
+                    padding-left: var(--mobile-sub-edge-space);
+                    padding-right: var(--mobile-sub-edge-space);
+                }
                 .sub-header nav a {
                     padding: 5px 0;
                 }
@@ -3222,6 +3249,32 @@
             }
 
             /* =====================================================================
+               إعدادات الشاشات الصغيرة المتوسطة (500px–768px): متساوية تماماً مع 769px–860px
+               ===================================================================== */
+            @media (min-width: 500px) and (max-width: 768px) {
+                .search-wrapper {
+                    display: flex !important;
+                    align-items: center !important;
+                }
+                .cart-icon svg,
+                .menu-icon svg {
+                    width: 21px;
+                    height: 21px;
+                }
+                .cart-count {
+                    font-size: 11px;
+                    padding: 1.5px 5.5px;
+                    top: -7px;
+                    right: -7px;
+                }
+                #search-box {
+                    height: 40px !important;
+                    padding: 0 12px 0 67px;
+                    font-size: 14px;
+                }
+            }
+
+            /* =====================================================================
                أحجام متناسقة ومريحة للتابلت (769px–1024px) - زر وعدسة البحث تتبع قاعدة max-width: 1066px
                ===================================================================== */
             @media (min-width: 769px) and (max-width: 1024px) {
@@ -3324,9 +3377,9 @@
             }
     
             /* =====================================================================
-               إعدادات الهواتف والشاشات ذات المنتجين (768px فأقل) - زر وعدسة البحث تتبع قاعدة max-width: 1066px
+               إعدادات الهواتف (499px فأقل) - زر وعدسة البحث تتبع قاعدة max-width: 1066px
                ===================================================================== */
-            @media only screen and (max-width: 768px) {
+            @media only screen and (max-width: 499px) {
                 /* المسافة المتساوية في الهواتف */
                 :root {
                     --header-items-gap: 14px;
@@ -3407,7 +3460,7 @@
                 }
             }
 
-            @media only screen and (min-width: 481px) and (max-width: 768px) {
+            @media only screen and (min-width: 481px) and (max-width: 499px) {
                 .mobile-welcome-message {
                     max-width: 180px;
                 }
@@ -3420,7 +3473,7 @@
             <!-- العناصر على اليمين -->
             <div class="right-elements">
                 <style>
-@media (min-width: 769px) {
+@media (min-width: 500px) {
     .adger {
         position: relative;
         top: -2px; /* يمكنك تعديلها إلى -3px أو -1px حسب نظرك */
@@ -3442,28 +3495,14 @@
                     .adger-container h2 {
                       margin: 0;
                     }
-
-                    .adger-mobile {
-                        display: none;
-                    }
-
-                    @media (max-width: 768px) {
-                        .adger-desktop {
-                            display: none;
-                        }
-                        .adger-mobile {
-                            display: block;
-                        }
-                    }
                 </style>
                 
                 <div class="adger-container">
-                    <h2 class="adger adger-desktop" onclick="window.location.href='index.html';">أدجر</h2>
-                    <h2 class="adger adger-mobile" onclick="window.location.href='index.html';">أدجـــــر</h2>
+                    <h2 class="adger" onclick="window.location.href='index.html';">أدجر</h2>
                 </div>
                 
                 <style>
-                    /* إخفاء اللغة في كل الشاشات التي يظهر بها أدجر بالأعلى (768px فأقل) */
+                    /* إخفاء اللغة في كل الشاشات التي آخرها 768px */
                     @media only screen and (max-width: 768px) {
                         .element-to-hide {
                             display: none;
@@ -3527,7 +3566,7 @@
                     })();
                 </script>
                 <style>
-                    /* إخفاء أيقونة الحساب هنا في الهواتف لأن مكانها الآن بجانب السلة والمنيو بدلاً من مراسلة */
+                    /* إخفاء أيقونة الحساب هنا في الشاشات التي آخرها 768px */
                     @media only screen and (max-width: 768px) {
                         .user-icon {
                             display: none;
@@ -3575,7 +3614,7 @@
             <!-- العناصر على اليسار -->
             <div class="left-elements">
                 <style>
-                    /* إخفاء البلد في كل الشاشات التي يظهر بها أدجر بالأعلى (768px فأقل) */
+                    /* إخفاء البلد في كل الشاشات التي آخرها 768px */
                     @media only screen and (max-width: 768px) {
                         .container22,
                         .hide-on-mobile {
@@ -3726,11 +3765,6 @@
               </style>
           </head>
           <body>
-
-            
-            
-
-
 
 
 

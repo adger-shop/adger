@@ -170,7 +170,7 @@
     /* أزرار الإجراءات في النافبار وتحسين زر المفضلة */
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     
-@media (min-width: 1001px) {
+@media (min-width: 1201px) {
   .hijri-pill,
   .nav-links {
     margin-inline-end: auto;
@@ -1264,37 +1264,19 @@
       .stories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* ملاءمة الروابط والتاريخ الهجري من 1001 إلى 1380 بكسل مع الحفاظ على الشعار بحجمه الكامل */
-    @media (max-width: 1380px) and (min-width: 1001px) {
+    /* ملاءمة الروابط والتاريخ الهجري من 1201 إلى 1380 بكسل مع الحفاظ على الشعار بحجمه الكامل */
+    @media (max-width: 1380px) and (min-width: 1201px) {
       .nav-container { padding: 0 10px; gap: 6px; }
       .hijri-pill { padding: 4px 10px; font-size: 0.76rem; }
       .nav-links a, .nav-links button { padding: 6px 6px; font-size: 0.78rem; }
       .icon-btn { width: 36px; height: 36px; font-size: 1.05rem; }
     }
 
-    @media (max-width: 1180px) and (min-width: 1001px) {
-      .nav-container { padding: 0 8px; gap: 5px; }
-      .hijri-pill {
-        padding: 3px 9px;
-        font-size: 0.7rem;
-        white-space: normal;
-        text-align: center;
-        line-height: 1.25;
-        max-width: 135px;
-      }
-      .nav-links a, .nav-links button { padding: 5px 4px; font-size: 0.72rem; gap: 2px; }
-      .icon-btn { width: 34px; height: 34px; font-size: 1rem; }
-      .nav-actions { gap: 5px; }
-    }
-
     @media (max-width: 1200px) {
       .sheikhs-grid, .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .books-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .stories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-
-    /* إزالة عناصر القائمة من الشريط ووضعها في القائمة المنسدلة بدءاً من أقل من 1000 بكسل، مع تقليل المسافة بين التاريخ والشعار */
-    @media (max-width: 1000px) {
+      /* إخفاء عناصر القائمة قبل اقترابها من الحواف ووضعها في القائمة المنسدلة */
       .menu-toggle { display: grid; }
       .hijri-pill {
         margin-inline-end: auto;
@@ -1315,11 +1297,15 @@
         background: rgba(255, 255, 255, 0.05);
       }
       .nav-hijri-mobile { display: none; }
+      /* وضع خلفية الآية في بداية الموسوعة عند التكديس العمودي في الشاشات المتوسطة والصغيرة */
+      .hero-grid { grid-template-columns: minmax(0, 1fr); width: 100%; }
+      .hero-grid > * { min-width: 0; width: 100%; max-width: 100%; }
+      .hero-grid .ayah-box { order: -1; width: 100%; max-width: 100%; min-width: 0; margin: 0; box-sizing: border-box; }
     }
 
     /* تحويل الفهرس إلى درج جانبي سلس (Drawer) للشاشات الصغيرة */
     @media (max-width: 980px) {
-      .hero-grid, .fiqh-grid { grid-template-columns: 1fr; }
+      .fiqh-grid { grid-template-columns: 1fr; }
       .dock-inner { grid-template-columns: 1fr; gap: 8px; }
       #playerDock .dock-right { justify-content: flex-start; gap: 6px; width: 100%; }
       #playerDock .dock-right > button:last-child { margin-inline-start: auto; flex-shrink: 0; }
@@ -1375,6 +1361,7 @@
 
     @media (max-width: 780px) {
       .container { padding: 0 8px; }
+      .section-head, .books-tabs, .stories-tabs, .load-more-wrap { padding-inline: 10px; }
       .sheikhs-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .books-grid, .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .book-info { padding: 12px 10px; }
@@ -1383,9 +1370,32 @@
     }
 
     @media (max-width: 720px) {
-      .hero { padding: 24px 18px; border-radius: 18px; margin: 14px auto 24px; }
+      /* إعادة خلفية الموسوعة كما كانت في الشاشات أكبر من 499 بكسل */
+      .hero { padding: 24px 18px; border-radius: 18px; margin: 14px auto 6px; }
       .stats-row { grid-template-columns: repeat(2, 1fr); }
-      .fiqh-panel, .trivia-card, .adhkar-banner { padding: 18px 16px; }
+      /* تقليل وتوحيد المسافة أعلى جميع الأقسام الرئيسية في الهواتف */
+      main section[id] {
+        padding-top: 12px;
+        margin-top: 6px;
+      }
+      .section-head { gap: 10px; margin-bottom: 14px; }
+      .section-head h2 { font-size: clamp(1.25rem, 4.4vw, 1.55rem); line-height: 1.35; align-items: flex-start; gap: 7px; }
+      .section-head p { font-size: 0.84rem; line-height: 1.55; margin-top: 3px; }
+      /* تقليل الحشوة يمين ويسار قسم الفقه لتقترب من حدود البطاقة البيضاء والشاشة كالخطب والصوتيات */
+      .fiqh-panel { padding: 10px 0; border-radius: 14px; border-inline: none; }
+      .fiqh-tabs { gap: 5px; padding: 0 6px 10px; margin-bottom: 10px; }
+      .fiqh-tab { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
+      .fiqh-grid { gap: 12px; }
+      .fiqh-lesson-box { padding: 10px 4px; border-radius: 10px; border-left: none; border-right: none; }
+      .fiqh-lesson-box h3 { font-size: 1.24rem; margin-bottom: 8px; padding-inline: 6px; }
+      .fiqh-points { gap: 7px; margin-bottom: 12px; }
+      .fiqh-points li { padding: 9px 9px; border-radius: 9px; font-size: 0.86rem; }
+      .quiz-box { padding: 10px 6px; border-radius: 10px; }
+      .quiz-opt { padding: 8px 10px; font-size: 0.85rem; }
+      #fiqhContent > div:last-child { padding-inline: 4px; }
+      #fiqhContent > div:last-child > h3 { padding-inline: 4px; font-size: 1.2rem !important; }
+      #fiqhContent > div:last-child > div { padding: 10px 9px !important; border-radius: 11px !important; }
+      .trivia-card, .adhkar-banner { padding: 16px 12px; }
       .modal-backdrop { padding: 6px; }
       .adhkar-window, .reader-window { height: 95dvh; border-radius: 16px; }
       .adhkar-win-head {
@@ -1399,6 +1409,85 @@
         justify-content: space-between;
         align-items: center;
       }
+      /* تصغير الجزء العلوي لنافذة الأذكار وإبقاء زر الإغلاق دائماً على اليسار بحجمه الصغير في نفس السطر */
+      #adhkarModal .adhkar-win-head {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        padding: 7px 10px;
+        gap: 8px;
+      }
+      #adhkarModal .adhkar-win-head > div:first-child {
+        display: block !important;
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: right;
+      }
+      #adhkarModal .adhkar-win-head strong {
+        font-size: 0.96rem !important;
+        line-height: 1.25;
+        display: block;
+      }
+      #adhkarModal .adhkar-win-head > div:first-child > div {
+        font-size: 0.65rem !important;
+        line-height: 1.2;
+      }
+      #adhkarModal .adhkar-win-head > .dock-btn {
+        order: 0 !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: fit-content !important;
+        min-width: 0 !important;
+        align-self: center !important;
+        margin: 0 !important;
+        padding: 5px 10px;
+        font-size: 0.85rem;
+        line-height: 1;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #adhkarModal .adhkar-close-label { display: none; }
+      #adhkarModal .adhkar-win-tabs {
+        padding: 6px 8px;
+        gap: 5px;
+      }
+      #adhkarModal .adhkar-win-tabs > div:first-child {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px !important;
+        width: 100%;
+      }
+      #adhkarModal .adhkar-tab-btn {
+        padding: 5px 6px;
+        font-size: 0.74rem;
+        border-radius: 8px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      #adhkarModal .adhkar-progress-wrap {
+        width: 100%;
+        justify-content: space-between;
+        gap: 7px;
+        font-size: 0.72rem;
+      }
+      #adhkarModal .progress-bar-bg {
+        flex: 1;
+        width: auto;
+        height: 7px;
+      }
+      #adhkarModal .adhkar-progress-wrap .chip {
+        padding: 2px 8px !important;
+        font-size: 0.69rem !important;
+      }
+      #adhkarModal .adhkar-win-body { padding: 9px 7px; gap: 9px; }
+      #adhkarModal .win-dhikr-item { padding: 11px 9px; border-radius: 12px; }
+      #adhkarModal .win-dhikr-top { margin-bottom: 5px; font-size: 0.74rem; }
+      #adhkarModal .dhikr-arabic { font-size: 1.15rem; line-height: 1.82; }
+      #adhkarModal .win-dhikr-actions { margin-top: 9px; padding-top: 8px; gap: 6px; }
+      #adhkarModal .count-btn { padding: 6px 12px; font-size: 0.78rem; border-radius: 9px; }
       .reader-actions-row {
         display: flex;
         align-items: center;
@@ -1536,6 +1625,62 @@
       }
     }
 
+    /* تصغير وتنظيم خلفية الموسوعة حصراً للشاشات 499 بكسل فأقل */
+    @media (max-width: 499px) {
+      .hero { padding: 8px 8px; margin: 6px auto 6px; border-radius: 14px; }
+      .hero::before { font-size: 120px; left: -18px; top: -26px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; width: 100%; }
+      .hero-grid > * { min-width: 0; width: 100%; max-width: 100%; }
+      .hero-btn-extra-word { display: none; }
+      .hero-grid .ayah-box { order: -1; width: 100%; max-width: 100%; min-width: 0; margin: 0; padding: 8px 8px; border-radius: 11px; box-sizing: border-box; }
+      .ayah-text { font-size: 0.92rem; line-height: 1.42; margin-bottom: 2px; overflow-wrap: break-word; word-wrap: break-word; }
+      .ayah-ref { font-size: 0.65rem; margin-bottom: 4px; }
+      .ayah-box .play-all-btn { padding: 2px 9px; font-size: 0.65rem; line-height: 1.25; }
+      .stats-row { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+      .stat-mini { padding: 3px 2px; border-radius: 7px; }
+      .stat-mini strong { font-size: 0.85rem; line-height: 1.15; }
+      .stat-mini span { font-size: 0.56rem; line-height: 1.15; display: block; }
+      .hero h1 { font-size: clamp(1.12rem, 4.7vw, 1.32rem); line-height: 1.22; margin-bottom: 3px; text-align: center; }
+      .hero p { font-size: 0.66rem; line-height: 1.38; margin: 0 auto 6px; text-align: center; }
+      .hero-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .hero-btns a, .hero-btns button {
+        width: 100%;
+        padding: 5px 4px;
+        font-size: 0.68rem;
+        line-height: 1.2;
+        min-height: 31px;
+        border-radius: 8px;
+        gap: 3px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sync-banner { margin-top: 5px; font-size: 0.64rem; line-height: 1.35; min-height: 0; text-align: center; }
+      /* ضبط ارتفاع ونصوص بطاقات القصص في الشاشات 499 بكسل فأقل */
+      .story-card { padding: 11px 9px; gap: 6px; border-radius: 14px; border-top-width: 3px; }
+      .story-card .cat-badge { font-size: 0.65rem; padding: 2px 7px; max-width: 100%; }
+      .story-title { font-size: 1.02rem; line-height: 1.32; }
+      .story-excerpt {
+        font-size: 0.72rem;
+        line-height: 1.45;
+        flex: 0 0 auto;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .story-read-btn {
+        height: 34px;
+        min-height: 34px;
+        max-height: 34px;
+        margin-top: auto;
+        font-size: 0.76rem;
+        border-radius: 9px;
+        gap: 4px;
+      }
+    }
+
     @media (max-width: 480px) {
       .sheikhs-grid, .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1615,6 +1760,17 @@
 
       :root { --nav-height: 64px; }
       .container { padding: 0 6px; }
+      .section-head, .books-tabs, .stories-tabs, .load-more-wrap { padding-inline: 12px; }
+      /* تقليل حشوة خلفية الفقه في الشاشات الصغيرة جداً لتتطابق مع حدود الصوتيات والخطب */
+      .fiqh-panel { padding: 8px 0; border-radius: 14px; border-inline: none; }
+      .fiqh-tabs { padding: 0 4px 9px; }
+      .fiqh-lesson-box { padding: 9px 2px; border-radius: 10px; border-left: none; border-right: none; }
+      .fiqh-lesson-box h3 { font-size: 1.15rem; padding-inline: 6px; }
+      .fiqh-points li { padding: 8px 8px; font-size: 0.83rem; }
+      .quiz-box { padding: 8px 5px; }
+      #fiqhContent > div:last-child { padding-inline: 2px; }
+      #fiqhContent > div:last-child > h3 { padding-inline: 5px; font-size: 1.12rem !important; }
+      #fiqhContent > div:last-child > div { padding: 9px 8px !important; }
       .nav-container { padding: 0 8px; gap: 5px; }
       .brand { gap: 5px; }
       .brand-icon { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
@@ -1642,7 +1798,6 @@
       .nav-actions { gap: 4px; }
       .badge-count { min-width: 15px; height: 15px; font-size: 0.62rem; top: -2px; left: -2px; }
       
-      .hero-btns a, .hero-btns button { width: 100%; }
       .sheikh-select { width: 100%; }
 
       /* ضبط سطر الفلاتر والبطاقات لمنع كبر كلمة العقيدة والتوحيد */
@@ -1674,6 +1829,12 @@
 
     @media (max-width: 380px) {
       .container { padding: 0 4px; }
+      .section-head, .books-tabs, .stories-tabs, .load-more-wrap { padding-inline: 14px; }
+      .hero { padding: 7px 6px; }
+      .hero p { font-size: 0.63rem; line-height: 1.34; }
+      .hero-btns a, .hero-btns button { font-size: 0.64rem; padding: 4px 3px; min-height: 29px; }
+      .stat-mini strong { font-size: 0.8rem; }
+      .stat-mini span { font-size: 0.53rem; }
       .sheikhs-grid, .cards-grid, .books-grid, .stories-grid { gap: 5px; }
       .lecture-card { padding: 10px 8px 10px 6px; }
       .lecture-card::before { width: 3.5px; }
@@ -1682,6 +1843,10 @@
       .card-actions .act-audio,
       .card-actions .act-dl { font-size: 0.69rem; padding: 0 2px; gap: 2px; }
       .card-actions .act-dl svg { width: 12px; height: 12px; }
+      .story-card { padding: 9px 7px; gap: 5px; }
+      .story-title { font-size: 0.94rem; }
+      .story-excerpt { font-size: 0.68rem; line-height: 1.4; }
+      .story-read-btn { height: 32px; min-height: 32px; max-height: 32px; font-size: 0.72rem; }
     }
 
     @media (max-width: 355px) {
@@ -1798,7 +1963,7 @@
             آلاف الدروس والخطب الصوتية المباشرة لكبار أئمة السلفية ومشايخ أهل السنة (ابن باز، الألباني، ابن عثيمين، صالح الفوزان، صالح اللحيدان، عبد العزيز بن عبد الله آل الشيخ، عبد العزيز الطريفي، عثمان الخميس، خالد الراشد، العريفي، محمد حسين يعقوب، محمد حسان)، مع ٢٤ كتاباً كاملاً و٣٢ قصة كاملة.
           </p>
           <div class="hero-btns">
-            <button class="btn-gold" onclick="playRandomSermon()">🎧 تشغيل مادة صوتية عشوائية</button>
+            <button class="btn-gold" onclick="playRandomSermon()"><span>🎧 تشغيل مادة <span class="hero-btn-extra-word">صوتية </span>عشوائية</span></button>
             <button class="btn-outline-light" onclick="openAdhkarWindow('morning')">☀️ أذكار الصباح والمساء</button>
             <a href="#books" class="btn-outline-light">📖 ٢٤ كتاباً كاملاً</a>
             <a href="#stories" class="btn-outline-light">✨ ٣٢ قصة كاملة</a>
@@ -1983,7 +2148,7 @@
           <strong style="font-size:1.35rem; font-family:'Amiri',serif;">حصن المسلم — أذكار الصباح والمساء</strong>
           <div style="font-size:0.8rem; color:#f9dc98;">مرتبة ومضبوطة بالشكل مع الفضل وعداد التكرار</div>
         </div>
-        <button class="dock-btn" onclick="closeModal('adhkarModal')">إغلاق ✕</button>
+        <button class="dock-btn" aria-label="إغلاق" onclick="closeModal('adhkarModal')"><span class="adhkar-close-label">إغلاق </span>✕</button>
       </div>
 
       <div class="adhkar-win-tabs">

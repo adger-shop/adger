@@ -730,6 +730,28 @@
       flex-shrink: 0;
     }
 
+    #adhkarModal .adhkar-win-head {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 10px;
+    }
+    #adhkarModal .adhkar-win-head > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+      text-align: right;
+    }
+    #adhkarModal .adhkar-win-head > .dock-btn {
+      order: 0;
+      flex: 0 0 auto;
+      width: auto;
+      max-width: fit-content;
+      min-width: 0;
+      align-self: center;
+      margin: 0;
+    }
+
     .adhkar-win-tabs {
       display: flex; gap: 10px; padding: 11px 20px;
       background: var(--surface-soft); border-bottom: 1px solid var(--border);
@@ -1382,19 +1404,19 @@
       .section-head h2 { font-size: clamp(1.25rem, 4.4vw, 1.55rem); line-height: 1.35; align-items: flex-start; gap: 7px; }
       .section-head p { font-size: 0.84rem; line-height: 1.55; margin-top: 3px; }
       /* تقليل الحشوة يمين ويسار قسم الفقه لتقترب من حدود البطاقة البيضاء والشاشة كالخطب والصوتيات */
-      .fiqh-panel { padding: 10px 0; border-radius: 14px; border-inline: none; }
-      .fiqh-tabs { gap: 5px; padding: 0 6px 10px; margin-bottom: 10px; }
+      .fiqh-panel { padding: 8px 0; border-radius: 14px; border-inline: none; }
+      .fiqh-tabs { gap: 5px; padding: 0 6px 9px; margin-bottom: 8px; }
       .fiqh-tab { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
-      .fiqh-grid { gap: 12px; }
-      .fiqh-lesson-box { padding: 10px 4px; border-radius: 10px; border-left: none; border-right: none; }
-      .fiqh-lesson-box h3 { font-size: 1.24rem; margin-bottom: 8px; padding-inline: 6px; }
-      .fiqh-points { gap: 7px; margin-bottom: 12px; }
-      .fiqh-points li { padding: 9px 9px; border-radius: 9px; font-size: 0.86rem; }
-      .quiz-box { padding: 10px 6px; border-radius: 10px; }
+      .fiqh-grid { gap: 10px; }
+      .fiqh-lesson-box { padding: 9px 0; border-radius: 0; border-left: none; border-right: none; }
+      .fiqh-lesson-box h3 { font-size: 1.24rem; margin-bottom: 8px; padding-inline: 8px; }
+      .fiqh-points { gap: 7px; margin-bottom: 10px; padding-inline: 0; }
+      .fiqh-points li { padding: 9px 9px; border-radius: 8px; font-size: 0.86rem; }
+      .quiz-box { padding: 9px 7px; border-radius: 9px; }
       .quiz-opt { padding: 8px 10px; font-size: 0.85rem; }
-      #fiqhContent > div:last-child { padding-inline: 4px; }
-      #fiqhContent > div:last-child > h3 { padding-inline: 4px; font-size: 1.2rem !important; }
-      #fiqhContent > div:last-child > div { padding: 10px 9px !important; border-radius: 11px !important; }
+      #fiqhContent > div:last-child { padding-inline: 0; }
+      #fiqhContent > div:last-child > h3 { padding-inline: 8px; font-size: 1.2rem !important; }
+      #fiqhContent > div:last-child > div { padding: 10px 9px !important; border-radius: 9px !important; }
       .trivia-card, .adhkar-banner { padding: 16px 12px; }
       .modal-backdrop { padding: 6px; }
       .adhkar-window, .reader-window { height: 95dvh; border-radius: 16px; }
@@ -1658,25 +1680,27 @@
       }
       .sync-banner { margin-top: 5px; font-size: 0.64rem; line-height: 1.35; min-height: 0; text-align: center; }
       /* ضبط ارتفاع ونصوص بطاقات القصص في الشاشات 499 بكسل فأقل */
-      .story-card { padding: 11px 9px; gap: 6px; border-radius: 14px; border-top-width: 3px; }
-      .story-card .cat-badge { font-size: 0.65rem; padding: 2px 7px; max-width: 100%; }
-      .story-title { font-size: 1.02rem; line-height: 1.32; }
+      .story-card { padding: 10px 8px; gap: 5px; border-radius: 13px; border-top-width: 3px; }
+      .story-card > div:first-child { line-height: 1.1; }
+      .story-card .cat-badge { font-size: 0.64rem; padding: 2px 7px; max-width: 100%; }
+      .story-title { font-size: 0.96rem; line-height: 1.28; }
       .story-excerpt {
-        font-size: 0.72rem;
-        line-height: 1.45;
+        font-size: 0.69rem;
+        line-height: 1.42;
+        max-height: 2.84em;
         flex: 0 0 auto;
         display: -webkit-box;
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
       .story-read-btn {
-        height: 34px;
-        min-height: 34px;
-        max-height: 34px;
+        height: 32px;
+        min-height: 32px;
+        max-height: 32px;
         margin-top: auto;
-        font-size: 0.76rem;
-        border-radius: 9px;
+        font-size: 0.74rem;
+        border-radius: 8px;
         gap: 4px;
       }
     }
@@ -1762,14 +1786,14 @@
       .container { padding: 0 6px; }
       .section-head, .books-tabs, .stories-tabs, .load-more-wrap { padding-inline: 12px; }
       /* تقليل حشوة خلفية الفقه في الشاشات الصغيرة جداً لتتطابق مع حدود الصوتيات والخطب */
-      .fiqh-panel { padding: 8px 0; border-radius: 14px; border-inline: none; }
-      .fiqh-tabs { padding: 0 4px 9px; }
-      .fiqh-lesson-box { padding: 9px 2px; border-radius: 10px; border-left: none; border-right: none; }
-      .fiqh-lesson-box h3 { font-size: 1.15rem; padding-inline: 6px; }
+      .fiqh-panel { padding: 6px 0; border-radius: 12px; border-inline: none; }
+      .fiqh-tabs { padding: 0 4px 8px; }
+      .fiqh-lesson-box { padding: 8px 0; border-radius: 0; border-left: none; border-right: none; }
+      .fiqh-lesson-box h3 { font-size: 1.14rem; padding-inline: 7px; }
       .fiqh-points li { padding: 8px 8px; font-size: 0.83rem; }
-      .quiz-box { padding: 8px 5px; }
-      #fiqhContent > div:last-child { padding-inline: 2px; }
-      #fiqhContent > div:last-child > h3 { padding-inline: 5px; font-size: 1.12rem !important; }
+      .quiz-box { padding: 8px 6px; }
+      #fiqhContent > div:last-child { padding-inline: 0; }
+      #fiqhContent > div:last-child > h3 { padding-inline: 7px; font-size: 1.12rem !important; }
       #fiqhContent > div:last-child > div { padding: 9px 8px !important; }
       .nav-container { padding: 0 8px; gap: 5px; }
       .brand { gap: 5px; }
@@ -1843,10 +1867,10 @@
       .card-actions .act-audio,
       .card-actions .act-dl { font-size: 0.69rem; padding: 0 2px; gap: 2px; }
       .card-actions .act-dl svg { width: 12px; height: 12px; }
-      .story-card { padding: 9px 7px; gap: 5px; }
-      .story-title { font-size: 0.94rem; }
-      .story-excerpt { font-size: 0.68rem; line-height: 1.4; }
-      .story-read-btn { height: 32px; min-height: 32px; max-height: 32px; font-size: 0.72rem; }
+      .story-card { padding: 8px 6px; gap: 4px; }
+      .story-title { font-size: 0.9rem; }
+      .story-excerpt { font-size: 0.66rem; line-height: 1.38; max-height: 2.76em; }
+      .story-read-btn { height: 30px; min-height: 30px; max-height: 30px; font-size: 0.7rem; }
     }
 
     @media (max-width: 355px) {

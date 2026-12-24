@@ -634,11 +634,21 @@
       font-size: clamp(22px, 3.6vw, 34px);
       text-align: center;
       color: var(--ink);
-      margin: 8px auto 28px;
-      padding-inline: 12px;
+      margin: 24px auto 20px;
+      padding: 0 12px var(--bismillah-bottom-pad, 0.70em);
       max-width: 100%;
       overflow-wrap: break-word;
-      line-height: 1.95;
+      line-height: 1.55;
+    }
+    .bismillah + .mushaf-continuous {
+      padding-top: 0;
+      margin-top: clamp(-36px, calc(-0.5em * (var(--quran-leading) - var(--mushaf-top-trim, 0.90))), 0px);
+    }
+    .bismillah + .ayah-list > .ayah-row:first-child:not(.playing) {
+      padding-top: 0;
+    }
+    .bismillah + .ayah-list > .ayah-row:first-child.playing {
+      margin-top: 0;
     }
 
     /* Continuous Mushaf Flow */
@@ -694,7 +704,7 @@
       font-size: 0.72em;
       color: var(--gold);
       margin: 0;
-      margin-inline-start: 0.08em;
+      margin-inline-start: 0.16em;
       padding: 0;
       font-weight: 700;
       white-space: nowrap;
@@ -703,8 +713,15 @@
       vertical-align: baseline;
     }
     .mushaf-continuous .ayah-marker {
-      margin-inline-start: 0.08em;
-      margin-inline-end: -0.05em;
+      margin-inline-start: 0.17em;
+      margin-inline-end: 0;
+    }
+    .mushaf-continuous .ayah-sep {
+      font-family: 'Amiri', 'Amiri Quran', serif;
+      font-size: 0.42em;
+      line-height: 1;
+      letter-spacing: 0;
+      word-spacing: 0;
     }
     .rub-mark {
       display: inline;
@@ -2681,7 +2698,7 @@
     }
     body.focus-mode .quick-strip,
     body.focus-mode .reader-toolbar {
-      padding: 10px clamp(12px, 2vw, 24px) 10px;
+      padding: 12px max(clamp(14px, 1.8vw, 24px), env(safe-area-inset-right, 0px)) 10px max(clamp(14px, 1.8vw, 24px), env(safe-area-inset-left, 0px));
     }
     body.focus-mode .app-shell.mushaf-fullbleed .footer-quiet {
       padding-left: max(clamp(6px, 0.6vw, 10px), env(safe-area-inset-left, 0px));
@@ -3157,6 +3174,7 @@
       #tafsirSelect { min-width: 0 !important; flex: 1 1 140px; max-width: 100%; }
       .explore-search { max-width: 100%; width: 100%; flex: 1 1 100%; }
       .surah-banner { padding: 18px 12px 14px; margin-bottom: 20px; border-radius: 12px; }
+      .bismillah { margin: 22px auto 18px; }
       .surah-banner-corner { width: 30px; height: 30px; }
       .surah-side-ornament { max-width: 44px; min-width: 12px; }
       .surah-side-ornament svg { width: 14px; height: 14px; }
@@ -6157,6 +6175,9 @@
       }
       document.documentElement.setAttribute('data-theme', state.theme);
       document.documentElement.style.setProperty('--quran-font', state.fontFamily);
+      const isAmiriQuranFont = /amiri\s*quran/i.test(state.fontFamily || '');
+      document.documentElement.style.setProperty('--bismillah-bottom-pad', isAmiriQuranFont ? '0.70em' : '0px');
+      document.documentElement.style.setProperty('--mushaf-top-trim', isAmiriQuranFont ? '0.90' : '1.35');
       document.documentElement.style.setProperty('--ui-font', state.uiFontFamily || defaultState.uiFontFamily);
       document.documentElement.style.setProperty('--quran-size', `${state.fontSize}px`);
       document.documentElement.style.setProperty('--quran-leading', String(state.lineHeight));
@@ -6282,8 +6303,16 @@
         if (!reciteState.words.length) prepareReciteSession();
       }
       if (viewId === 'explore') { renderExploreView(); }
-      if (viewId === 'mushaf' && typeof scheduleBalanceMushafContinuous === 'function') {
-        scheduleBalanceMushafContinuous(true);
+      if (viewId === 'mushaf') {
+        if (state.displayMode === 'continuous') {
+          const cont = document.querySelector('#mushafCanvas .mushaf-continuous');
+          if (cont && typeof balanceMushafContinuousLines === 'function') {
+            balanceMushafContinuousLines(cont, false);
+          }
+        }
+        if (typeof balanceBismillahSpacing === 'function') {
+          balanceBismillahSpacing();
+        }
       }
       scrollPageToTopInstant();
     }
@@ -6611,7 +6640,7 @@
           const isBm = isBookmarked(currentSurahNum, a.n);
           return `<span id="ayah-el-${currentSurahNum}-${a.n}" class="mushaf-ayah-inline ${isPlay ? 'playing' : ''} ${isBm ? 'bookmarked' : ''}" data-inline-ayah="${a.n}" title="اضغط للتشغيل أو الحفظ">${ayahHtml}\u2060<span class="ayah-marker">﴿${toArabicDigits(a.n)}﴾</span></span>`;
         });
-        html += parts.join(' ');
+        html += parts.join('<span class="ayah-sep"> </span>');
         html += `</div>`;
       } else {
         html += `<div class="ayah-list">`;
@@ -6736,6 +6765,9 @@
         const cont = canvas.querySelector('.mushaf-continuous');
         if (cont) balanceMushafContinuousLines(cont);
       }
+      if (typeof balanceBismillahSpacing === 'function') {
+        balanceBismillahSpacing();
+      }
     }
 
     // ==================== MUSHAF CONTINUOUS KASHIDA JUSTIFICATION ====================
@@ -6743,6 +6775,7 @@
     const KASHIDA_RIGHT_JOIN_B = new Set('اأإآٱبتثجحخدذرزسشصضطظعغفقكلمنهةيى'.split(''));
     const KASHIDA_COMBINING_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06DF-\u06E8\u06EA-\u06ED]/;
     const KASHIDA_SENSITIVE_MARK_RE = /[\u0670\u0653\u0654\u0655\u06E2\u06E3\u06E5\u06E6\u06E7\u06E8]/;
+    const KASHIDA_SENSITIVE_B_RE = /[\u0653\u0654\u0655\u06E2\u06E3\u06E5\u06E6\u06E7\u06E8]/;
     const KASHIDA_STROKE_SET_A = new Set('سشصضكطظعغفق'.split(''));
     const KASHIDA_PREF_SET_B = new Set('منيورزدتقفب'.split(''));
     const KASHIDA_VERT_STACK_A = new Set('بتثنيلفم'.split(''));
@@ -6814,7 +6847,7 @@
           if (A.sep || B.sep || A.endOffset !== B.baseOffset) continue;
           if (!KASHIDA_DUAL_JOIN_A.has(A.base) || !KASHIDA_RIGHT_JOIN_B.has(B.base)) continue;
           if (A.base === 'ل' && 'اأإآٱ'.includes(B.base)) continue;
-          if (KASHIDA_SENSITIVE_MARK_RE.test(A.marks) || KASHIDA_SENSITIVE_MARK_RE.test(B.marks)) continue;
+          if (KASHIDA_SENSITIVE_MARK_RE.test(A.marks) || KASHIDA_SENSITIVE_B_RE.test(B.marks)) continue;
           if (allahRanges.some(([s, e]) => A.pIdx >= s && B.pIdx <= e)) continue;
 
           let score = 60;
@@ -6832,7 +6865,7 @@
           if (A.base === 'ل' && B.base === 'ل') score -= 25;
           if (k === 0 && tokens.length >= 4) score -= 14;
 
-          if (score >= 30) {
+          if (score >= 20) {
             slots.push({ node: nodeRef, offset: A.endOffset, score, wordId, wordStart, wordEnd });
           }
         }
@@ -6906,18 +6939,18 @@
     }
 
     function balanceMushafContinuousLines(container, forceRebalance) {
-      if (!container || !container.isConnected) return;
+      if (!container || !container.isConnected) return false;
       const cs = getComputedStyle(container);
       const cRect = container.getBoundingClientRect();
       const padLeft = parseFloat(cs.paddingLeft) || 0;
       const padRight = parseFloat(cs.paddingRight) || 0;
       const contentLeft = cRect.left + padLeft;
       const contentWidth = (cRect.right - padRight) - contentLeft;
-      if (contentWidth < 120) return;
+      if (contentWidth < 120) return false;
 
       const fontSize = parseFloat(cs.fontSize) || 26;
       const key = `${Math.round(contentWidth)}|${cs.fontFamily}|${fontSize.toFixed(1)}|${cs.lineHeight}|${cs.fontWeight}`;
-      if (!forceRebalance && container.dataset.balKey === key) return;
+      if (!forceRebalance && container.dataset.balKey === key) return false;
 
       // Restore original text before measuring
       const restoreWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
@@ -6931,7 +6964,7 @@
       const ff = (cs.fontFamily || '').toLowerCase();
       if (ff.includes('gulzar') || ff.includes('aref ruqaa')) {
         container.dataset.balKey = key;
-        return;
+        return true;
       }
 
       const prevTextAlign = container.style.textAlign;
@@ -6941,20 +6974,21 @@
 
       try {
         const ctx = getKashidaMeasureCtx();
-        let kashidaW = fontSize * 0.28;
+        let kashidaW = fontSize * 0.185;
         if (ctx) {
           ctx.font = `${cs.fontWeight || 400} ${cs.fontSize} ${cs.fontFamily}`;
-          const d1 = ctx.measureText('سـم').width - ctx.measureText('سم').width;
-          const d2 = ctx.measureText('بـي').width - ctx.measureText('بي').width;
-          const avg = (d1 > 0 && d2 > 0) ? (d1 + d2) * 0.5 : (d1 > 0 ? d1 : d2);
-          if (avg > 0) kashidaW = avg;
+          const d1 = ctx.measureText('ســم').width - ctx.measureText('سـم').width;
+          const d2 = ctx.measureText('بــي').width - ctx.measureText('بـي').width;
+          const d3 = ctx.measureText('نــم').width - ctx.measureText('نـم').width;
+          const diffs = [d1, d2, d3].filter(d => d > 0);
+          if (diffs.length) kashidaW = diffs.reduce((a, b) => a + b, 0) / diffs.length;
         }
-        kashidaW = Math.max(fontSize * 0.16, Math.min(fontSize * 0.45, kashidaW));
+        kashidaW = Math.max(fontSize * 0.06, Math.min(fontSize * 0.45, kashidaW));
 
         const lines = collectVisualLines(container, fontSize);
         if (lines.length < 2) {
           container.dataset.balKey = key;
-          return;
+          return true;
         }
 
         const lineYThreshold = Math.max(8, fontSize * 0.68);
@@ -6966,12 +7000,12 @@
           const val = tn.nodeValue;
           if (!val) continue;
           const parentEl = tn.parentElement;
-          if (parentEl && parentEl.closest('.ayah-marker, .waqf-mark, .rub-mark, .sajda-mark')) continue;
+          if (parentEl && parentEl.closest('.ayah-marker, .ayah-sep, .waqf-mark, .rub-mark, .sajda-mark')) continue;
 
           if (/^[ \t\r\n]+$/.test(val)) {
             range.selectNodeContents(tn);
             const rects = range.getClientRects();
-            if (rects.length) {
+            if (rects.length && rects[0].width > 0.5) {
               const r = rects[0];
               const li = findLineIndexForY(lines, (r.top + r.bottom) * 0.5);
               lines[li].spaces++;
@@ -7034,8 +7068,8 @@
           const line = lines[i];
           const slack = line.minLeft - contentLeft;
           const spaceCount = Math.max(1, line.spaces);
-          const allowSlack = Math.max(12, Math.min(24, spaceCount * Math.max(2.0, fontSize * 0.09)));
-          const targetGain = slack - allowSlack - kashidaW * 0.35;
+          const allowSlack = Math.min(3.5, spaceCount * 0.35);
+          const targetGain = slack - allowSlack;
           const needed = Math.floor(targetGain / kashidaW);
           if (needed <= 0 || !line.slots.length) continue;
 
@@ -7064,18 +7098,53 @@
               rem--;
             }
           }
+          // Round 3: up to 3 per slot, 4 per word
+          if (rem > 0) {
+            for (let s = 0; s < sorted.length && rem > 0; s++) {
+              const sl = sorted[s];
+              const wCount = wordUsed.get(sl.wordId) || 0;
+              const sCount = chosenMap.get(sl) || 0;
+              if (sCount >= 3 || wCount >= 4) continue;
+              wordUsed.set(sl.wordId, wCount + 1);
+              chosenMap.set(sl, sCount + 1);
+              rem--;
+            }
+          }
+          // Round 4 fallback on sparse lines so CSS justify never balloons word spaces
+          if (rem > 0 && rem * kashidaW > spaceCount * Math.max(1.2, fontSize * 0.05)) {
+            for (let pass = 0; pass < 2 && rem > 0; pass++) {
+              for (let s = 0; s < sorted.length && rem > 0; s++) {
+                const sl = sorted[s];
+                const wCount = wordUsed.get(sl.wordId) || 0;
+                const sCount = chosenMap.get(sl) || 0;
+                if (sCount >= 5 || wCount >= 6) continue;
+                wordUsed.set(sl.wordId, wCount + 1);
+                chosenMap.set(sl, sCount + 1);
+                rem--;
+              }
+            }
+          }
 
           if (chosenMap.size) {
             const edits = [];
             chosenMap.forEach((count, sl) => edits.push({ slot: sl, count }));
             edits.sort((a, b) => a.slot.score - b.slot.score); // lowest score first for trimming
-            linePlans.push({ lineIdx: i, line, edits });
+            linePlans.push({
+              lineIdx: i,
+              line,
+              edits,
+              sorted,
+              wordUsed,
+              chosenMap,
+              allowSlack,
+              trimmed: false
+            });
           }
         }
 
         if (!linePlans.length) {
           container.dataset.balKey = key;
-          return;
+          return true;
         }
 
         const applyPlans = () => {
@@ -7106,46 +7175,214 @@
 
         let appliedEditsByNode = applyPlans();
 
-        // Overflow guard: trim 1 kashida from any line that wrapped its last word
-        for (let guard = 0; guard < 2; guard++) {
-          const postLines = collectVisualLines(container, fontSize);
-          if (postLines.length <= lines.length) break;
-          let trimmedAny = false;
+        const runOverflowGuard = (maxGuards) => {
+          let postLines = collectVisualLines(container, fontSize);
+          for (let guard = 0; guard < maxGuards; guard++) {
+            if (postLines.length <= lines.length) break;
+            let trimmedAny = false;
+            for (let p = 0; p < linePlans.length; p++) {
+              const lp = linePlans[p];
+              const anc = lp.line.lastAnchor;
+              if (!anc) continue;
+              const nodeEds = appliedEditsByNode.get(anc.node) || [];
+              let shiftStart = 0;
+              let shiftEnd = 0;
+              for (let ei = 0; ei < nodeEds.length; ei++) {
+                if (nodeEds[ei].offset < anc.start) shiftStart += nodeEds[ei].count;
+                if (nodeEds[ei].offset < anc.end) shiftEnd += nodeEds[ei].count;
+              }
+              const maxLen = anc.node.nodeValue.length;
+              range.setStart(anc.node, Math.min(anc.start + shiftStart, maxLen));
+              range.setEnd(anc.node, Math.min(anc.end + shiftEnd, maxLen));
+              const r = range.getBoundingClientRect();
+              const newMidY = (r.top + r.bottom) * 0.5;
+              if (newMidY > lp.line.midY + lineYThreshold) {
+                for (let e = 0; e < lp.edits.length; e++) {
+                  if (lp.edits[e].count > 0) {
+                    lp.edits[e].count--;
+                    lp.trimmed = true;
+                    trimmedAny = true;
+                    break;
+                  }
+                }
+                break;
+              }
+            }
+            if (!trimmedAny) break;
+            appliedEditsByNode = applyPlans();
+            postLines = collectVisualLines(container, fontSize);
+          }
+          return postLines;
+        };
+
+        const postLines = runOverflowGuard(12);
+
+        // Top-up pass for lines that remained noticeably under-filled due to metric differences
+        if (postLines.length === lines.length) {
+          let toppedUp = false;
           for (let p = 0; p < linePlans.length; p++) {
             const lp = linePlans[p];
-            const anc = lp.line.lastAnchor;
-            if (!anc) continue;
-            const nodeEds = appliedEditsByNode.get(anc.node) || [];
-            let shiftStart = 0;
-            let shiftEnd = 0;
-            for (let ei = 0; ei < nodeEds.length; ei++) {
-              if (nodeEds[ei].offset < anc.start) shiftStart += nodeEds[ei].count;
-              if (nodeEds[ei].offset < anc.end) shiftEnd += nodeEds[ei].count;
-            }
-            const maxLen = anc.node.nodeValue.length;
-            range.setStart(anc.node, Math.min(anc.start + shiftStart, maxLen));
-            range.setEnd(anc.node, Math.min(anc.end + shiftEnd, maxLen));
-            const r = range.getBoundingClientRect();
-            const newMidY = (r.top + r.bottom) * 0.5;
-            if (newMidY > lp.line.midY + lineYThreshold) {
-              for (let e = 0; e < lp.edits.length; e++) {
-                if (lp.edits[e].count > 0) {
-                  lp.edits[e].count--;
-                  trimmedAny = true;
-                  break;
+            if (lp.trimmed) continue;
+            const postLine = postLines[lp.lineIdx];
+            if (!postLine) continue;
+            const remSlack = postLine.minLeft - contentLeft;
+            const spaceCount = Math.max(1, lp.line.spaces);
+            if (remSlack <= Math.max(4.5, spaceCount * 0.9)) continue;
+            const extra = Math.floor((remSlack - lp.allowSlack) / kashidaW);
+            if (extra <= 0) continue;
+
+            let added = 0;
+            const editBySlot = new Map(lp.edits.map(ed => [ed.slot, ed]));
+            for (let pass = 0; pass < 3 && added < extra; pass++) {
+              for (let s = 0; s < lp.sorted.length && added < extra; s++) {
+                const sl = lp.sorted[s];
+                const wCount = lp.wordUsed.get(sl.wordId) || 0;
+                const sCount = lp.chosenMap.get(sl) || 0;
+                if (sCount >= 4 || wCount >= 5) continue;
+                lp.wordUsed.set(sl.wordId, wCount + 1);
+                lp.chosenMap.set(sl, sCount + 1);
+                let ed = editBySlot.get(sl);
+                if (ed) {
+                  ed.count++;
+                } else {
+                  ed = { slot: sl, count: 1 };
+                  lp.edits.push(ed);
+                  editBySlot.set(sl, ed);
                 }
+                added++;
+                toppedUp = true;
               }
-              break;
             }
           }
-          if (!trimmedAny) break;
-          appliedEditsByNode = applyPlans();
+          if (toppedUp) {
+            appliedEditsByNode = applyPlans();
+            runOverflowGuard(6);
+          }
         }
 
         container.dataset.balKey = key;
+        return true;
       } finally {
         container.style.textAlign = prevTextAlign;
         container.style.textAlignLast = prevTextAlignLast;
+      }
+    }
+
+    function balanceBismillahSpacing() {
+      const canvas = document.getElementById('mushafCanvas');
+      if (!canvas) return;
+      const banner = canvas.querySelector('.surah-banner');
+      const bismillah = canvas.querySelector('.bismillah');
+      const nextEl = bismillah ? bismillah.nextElementSibling : null;
+      if (!banner || !bismillah || !nextEl) return;
+
+      bismillah.style.marginTop = '';
+      bismillah.style.marginBottom = '';
+      nextEl.style.marginTop = '';
+
+      const bBox = bismillah.getBoundingClientRect();
+      if (bBox.width <= 0 || bBox.height <= 0) return;
+
+      const ctx = getKashidaMeasureCtx();
+      const bCs = getComputedStyle(bismillah);
+      ctx.font = `${bCs.fontStyle || 'normal'} ${bCs.fontWeight || '400'} ${bCs.fontSize} ${bCs.fontFamily}`;
+      const bText = (bismillah.textContent || '').trim();
+      const bMetrics = ctx.measureText(bText);
+      if (!('fontBoundingBoxAscent' in bMetrics) || !('actualBoundingBoxAscent' in bMetrics)) return;
+
+      const bRange = document.createRange();
+      bRange.selectNodeContents(bismillah);
+      const bRects = Array.from(bRange.getClientRects()).filter(r => r.width > 1 && r.height > 1);
+      if (!bRects.length) return;
+
+      const bFontH = bMetrics.fontBoundingBoxAscent + bMetrics.fontBoundingBoxDescent;
+      const firstLineRect = bRects.reduce((a, b) => (b.top < a.top ? b : a));
+      const lastLineRect = bRects.reduce((a, b) => (b.bottom > a.bottom ? b : a));
+      const firstBaseY = firstLineRect.top + (firstLineRect.height - bFontH) / 2 + bMetrics.fontBoundingBoxAscent;
+      const lastBaseY = lastLineRect.top + (lastLineRect.height - bFontH) / 2 + bMetrics.fontBoundingBoxAscent;
+
+      const bInkTopY = firstBaseY - bMetrics.actualBoundingBoxAscent;
+      const bInkBottomY = lastBaseY + bMetrics.actualBoundingBoxDescent;
+      const bannerOuterBottom = banner.getBoundingClientRect().bottom + 4.5;
+      const topSpace = bInkTopY - bannerOuterBottom;
+
+      let nextInkTopY = NaN;
+      if (nextEl.classList.contains('mushaf-continuous')) {
+        const walker = document.createTreeWalker(nextEl, NodeFilter.SHOW_TEXT);
+        let firstTxtNode = null;
+        while (walker.nextNode()) {
+          const tn = walker.currentNode;
+          if (!tn.nodeValue || !tn.nodeValue.trim()) continue;
+          const parentEl = tn.parentElement;
+          if (parentEl && (parentEl.closest('.ayah-marker') || parentEl.closest('.rub-mark'))) continue;
+          firstTxtNode = tn;
+          break;
+        }
+        if (firstTxtNode) {
+          const nRange = document.createRange();
+          nRange.selectNodeContents(firstTxtNode);
+          const nRects = Array.from(nRange.getClientRects()).filter(r => r.width > 1 && r.height > 1);
+          if (nRects.length) {
+            const topNRect = nRects.reduce((a, b) => (b.top < a.top ? b : a));
+            const nCs = getComputedStyle(nextEl);
+            ctx.font = `${nCs.fontStyle || 'normal'} ${nCs.fontWeight || '400'} ${nCs.fontSize} ${nCs.fontFamily}`;
+            const sample = (nextEl.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 36);
+            const nMetrics = ctx.measureText(sample);
+            if ('fontBoundingBoxAscent' in nMetrics && 'actualBoundingBoxAscent' in nMetrics) {
+              const nFontH = nMetrics.fontBoundingBoxAscent + nMetrics.fontBoundingBoxDescent;
+              const nBaseY = topNRect.top + (topNRect.height - nFontH) / 2 + nMetrics.fontBoundingBoxAscent;
+              nextInkTopY = nBaseY - nMetrics.actualBoundingBoxAscent;
+            } else {
+              nextInkTopY = topNRect.top;
+            }
+          }
+        }
+      } else if (nextEl.classList.contains('ayah-list')) {
+        const firstRow = nextEl.querySelector('.ayah-row');
+        if (firstRow) {
+          if (firstRow.classList.contains('playing')) {
+            nextInkTopY = firstRow.getBoundingClientRect().top;
+          } else {
+            const head = firstRow.querySelector('.ayah-row-head');
+            if (head) {
+              const candidates = [];
+              const refEl = head.querySelector('.ayah-ref');
+              const btnEl = head.querySelector('.ayah-action-btn');
+              [refEl, btnEl].forEach(el => {
+                if (!el || !el.firstChild) return;
+                const r = document.createRange();
+                r.selectNodeContents(el);
+                const rects = Array.from(r.getClientRects()).filter(x => x.width > 0.5 && x.height > 0.5);
+                if (rects.length) {
+                  const cs = getComputedStyle(el);
+                  ctx.font = `${cs.fontStyle || 'normal'} ${cs.fontWeight || '400'} ${cs.fontSize} ${cs.fontFamily}`;
+                  const tm = ctx.measureText((el.textContent || '').trim());
+                  if ('fontBoundingBoxAscent' in tm && 'actualBoundingBoxAscent' in tm) {
+                    const fh = tm.fontBoundingBoxAscent + tm.fontBoundingBoxDescent;
+                    const by = rects[0].top + (rects[0].height - fh) / 2 + tm.fontBoundingBoxAscent;
+                    candidates.push(by - tm.actualBoundingBoxAscent);
+                  } else {
+                    candidates.push(rects[0].top);
+                  }
+                }
+              });
+              nextInkTopY = candidates.length ? Math.min(...candidates) : head.getBoundingClientRect().top;
+            }
+          }
+        }
+      }
+
+      if (!Number.isFinite(topSpace) || !Number.isFinite(nextInkTopY)) return;
+      const bottomSpace = nextInkTopY - bInkBottomY;
+      const diff = topSpace - bottomSpace;
+      if (!Number.isFinite(diff) || Math.abs(diff) <= 0.75 || Math.abs(diff) > 90) return;
+
+      if (diff > 0) {
+        const curMb = parseFloat(getComputedStyle(bismillah).marginBottom) || 0;
+        bismillah.style.marginBottom = `${(curMb + diff).toFixed(2)}px`;
+      } else {
+        const curNextMt = parseFloat(getComputedStyle(nextEl).marginTop) || 0;
+        nextEl.style.marginTop = `${(curNextMt + diff).toFixed(2)}px`;
       }
     }
 
@@ -7153,9 +7390,14 @@
       if (_mushafBalanceRaf) cancelAnimationFrame(_mushafBalanceRaf);
       _mushafBalanceRaf = requestAnimationFrame(() => {
         _mushafBalanceRaf = 0;
-        if (state.displayMode !== 'continuous') return;
-        const cont = document.querySelector('#mushafCanvas .mushaf-continuous');
-        if (cont) balanceMushafContinuousLines(cont, Boolean(forceRebalance));
+        let didRebalance = false;
+        if (state.displayMode === 'continuous') {
+          const cont = document.querySelector('#mushafCanvas .mushaf-continuous');
+          if (cont) didRebalance = balanceMushafContinuousLines(cont, Boolean(forceRebalance));
+        }
+        if (forceRebalance || didRebalance) {
+          balanceBismillahSpacing();
+        }
       });
     }
 
@@ -11564,6 +11806,9 @@
     });
 
     document.getElementById('toggleFocusModeBtn').addEventListener('click', () => {
+      const toolbar = document.querySelector('#view-mushaf .reader-toolbar');
+      const beforeTop = toolbar ? toolbar.getBoundingClientRect().top : 0;
+      const wasScrolled = window.scrollY > 12;
       const on = document.body.classList.toggle('focus-mode');
       const focusBtn = document.getElementById('toggleFocusModeBtn');
       const sbBtn = document.getElementById('mobileSidebarBtn');
@@ -11573,16 +11818,30 @@
       }
       if (sbBtn) sbBtn.textContent = on ? 'إظهار الفهرس' : 'فهرس السور';
       if (!on) closeSidebarDrawer();
-      if (on) {
-        requestAnimationFrame(() => {
-          const toolbar = document.querySelector('#view-mushaf .reader-toolbar');
+
+      if (_mushafBalanceRaf) {
+        cancelAnimationFrame(_mushafBalanceRaf);
+        _mushafBalanceRaf = 0;
+      }
+      if (state.displayMode === 'continuous') {
+        const cont = document.querySelector('#mushafCanvas .mushaf-continuous');
+        if (cont) balanceMushafContinuousLines(cont, true);
+      }
+      if (typeof balanceBismillahSpacing === 'function') {
+        balanceBismillahSpacing();
+      }
+
+      if (toolbar) {
+        if (on) {
           const header = document.querySelector('.topbar');
           const headerH = header ? header.offsetHeight : 64;
-          if (toolbar) {
-            const targetY = Math.max(0, toolbar.getBoundingClientRect().top + window.scrollY - (headerH + 10));
-            try { window.scrollTo({ top: targetY, behavior: 'smooth' }); } catch { window.scrollTo(0, targetY); }
-          }
-        });
+          const targetY = Math.max(0, Math.round(toolbar.getBoundingClientRect().top + window.scrollY - (headerH + 10)));
+          window.scrollTo(0, targetY);
+        } else if (wasScrolled) {
+          const afterTop = toolbar.getBoundingClientRect().top;
+          const delta = Math.round(afterTop - beforeTop);
+          if (Math.abs(delta) > 2) window.scrollBy(0, delta);
+        }
       }
     });
 

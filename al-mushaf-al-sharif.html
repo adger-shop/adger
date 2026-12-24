@@ -647,10 +647,11 @@
       font-size: clamp(18px, var(--quran-size), 46px);
       line-height: var(--quran-leading);
       font-weight: var(--quran-weight);
-      text-align: right;
+      text-align: justify;
       text-align-last: right;
+      text-justify: inter-word;
       color: var(--ink);
-      word-spacing: normal;
+      word-spacing: -0.02em;
       letter-spacing: 0;
       font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
       text-rendering: optimizeLegibility;
@@ -693,13 +694,17 @@
       font-size: 0.72em;
       color: var(--gold);
       margin: 0;
-      margin-inline-start: 0.06em;
+      margin-inline-start: 0.08em;
       padding: 0;
       font-weight: 700;
       white-space: nowrap;
       letter-spacing: 0;
       word-spacing: 0;
       vertical-align: baseline;
+    }
+    .mushaf-continuous .ayah-marker {
+      margin-inline-start: 0.08em;
+      margin-inline-end: -0.05em;
     }
     .rub-mark {
       display: inline;
@@ -3139,8 +3144,8 @@
       .mushaf-continuous {
         font-size: clamp(18px, var(--quran-size), 7.4vw);
         padding: 4px 0 12px;
-        word-spacing: normal;
-        text-align: right;
+        word-spacing: -0.02em;
+        text-align: justify;
         text-align-last: right;
       }
       .ayah-text-block {
@@ -6213,6 +6218,9 @@
       const lr = state.lastRead;
       const sm = getSurahMeta(lr.surah);
       document.getElementById('resumeText').textContent = `سورة ${sm[1]} · الآية ${lr.ayah} · الصفحة ${lr.page || sm[5]}`;
+      if (typeof scheduleBalanceMushafContinuous === 'function') {
+        scheduleBalanceMushafContinuous();
+      }
     }
 
     // ==================== NAVIGATION ====================
@@ -6274,6 +6282,9 @@
         if (!reciteState.words.length) prepareReciteSession();
       }
       if (viewId === 'explore') { renderExploreView(); }
+      if (viewId === 'mushaf' && typeof scheduleBalanceMushafContinuous === 'function') {
+        scheduleBalanceMushafContinuous(true);
+      }
       scrollPageToTopInstant();
     }
 
@@ -6720,7 +6731,452 @@
       document.getElementById('prevSurahBtn')?.addEventListener('click', () => { openSurah(currentSurahNum - 1); });
       document.getElementById('nextSurahBtn')?.addEventListener('click', () => { openSurah(currentSurahNum + 1); });
       document.getElementById('footerReciteSurahBtn')?.addEventListener('click', () => launchReciteAt(currentSurahNum, 1));
+
+      if (state.displayMode === 'continuous') {
+        const cont = canvas.querySelector('.mushaf-continuous');
+        if (cont) balanceMushafContinuousLines(cont);
+      }
     }
+
+    // ==================== MUSHAF CONTINUOUS KASHIDA JUSTIFICATION ====================
+    const KASHIDA_DUAL_JOIN_A = new Set('بتثجحخسشصضطظعغفقكلمنهيئ'.split(''));
+    const KASHIDA_RIGHT_JOIN_B = new Set('اأإآٱبتثجحخدذرزسشصضطظعغفقكلمنهةيى'.split(''));
+    const KASHIDA_COMBINING_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06DF-\u06E8\u06EA-\u06ED]/;
+    const KASHIDA_SENSITIVE_MARK_RE = /[\u0670\u0653\u0654\u0655\u06E2\u06E3\u06E5\u06E6\u06E7\u06E8]/;
+    const KASHIDA_STROKE_SET_A = new Set('سشصضكطظعغفق'.split(''));
+    const KASHIDA_PREF_SET_B = new Set('منيورزدتقفب'.split(''));
+    const KASHIDA_VERT_STACK_A = new Set('بتثنيلفم'.split(''));
+    const KASHIDA_VERT_STACK_B = new Set('حجخم'.split(''));
+    let _kashidaCanvasCtx = null;
+    let _mushafBalanceRaf = 0;
+
+    function getKashidaMeasureCtx() {
+      if (!_kashidaCanvasCtx) {
+        const c = document.createElement('canvas');
+        _kashidaCanvasCtx = c.getContext('2d');
+      }
+      return _kashidaCanvasCtx;
+    }
+
+    function extractNodeWordSlots(text, nodeRef, nodeUid) {
+      const words = [];
+      const len = text.length;
+      let pos = 0;
+      let wordIdx = 0;
+      while (pos < len) {
+        while (pos < len && (text[pos] === ' ' || text[pos] === '\t' || text[pos] === '\n' || text[pos] === '\r')) pos++;
+        if (pos >= len) break;
+        const wordStart = pos;
+        while (pos < len && text[pos] !== ' ' && text[pos] !== '\t' && text[pos] !== '\n' && text[pos] !== '\r') pos++;
+        const wordEnd = pos;
+        const w = text.slice(wordStart, wordEnd);
+
+        const tokens = [];
+        let i = 0;
+        while (i < w.length) {
+          const ch = w[i];
+          if (ch === '\u0640' || ch === '\u2060' || ch === '\u200C') {
+            tokens.push({ base: ch, baseOffset: wordStart + i, endOffset: wordStart + i + 1, marks: '', sep: true });
+            i++;
+            continue;
+          }
+          if (KASHIDA_COMBINING_RE.test(ch)) {
+            i++;
+            continue;
+          }
+          const baseOffset = wordStart + i;
+          i++;
+          let marks = '';
+          while (i < w.length && KASHIDA_COMBINING_RE.test(w[i])) {
+            marks += w[i];
+            i++;
+          }
+          tokens.push({ base: ch, baseOffset, endOffset: wordStart + i, marks, sep: false });
+        }
+
+        const plain = tokens.map(t => (t.sep ? '' : t.base)).join('');
+        const allahRanges = [];
+        let aIdx = plain.indexOf('لله');
+        while (aIdx !== -1) {
+          allahRanges.push([aIdx, aIdx + 2]);
+          aIdx = plain.indexOf('لله', aIdx + 1);
+        }
+        let p = 0;
+        for (let t = 0; t < tokens.length; t++) {
+          tokens[t].pIdx = tokens[t].sep ? -1 : p++;
+        }
+
+        const slots = [];
+        const wordId = `${nodeUid}:${wordIdx++}`;
+        for (let k = 0; k < tokens.length - 1; k++) {
+          const A = tokens[k];
+          const B = tokens[k + 1];
+          if (A.sep || B.sep || A.endOffset !== B.baseOffset) continue;
+          if (!KASHIDA_DUAL_JOIN_A.has(A.base) || !KASHIDA_RIGHT_JOIN_B.has(B.base)) continue;
+          if (A.base === 'ل' && 'اأإآٱ'.includes(B.base)) continue;
+          if (KASHIDA_SENSITIVE_MARK_RE.test(A.marks) || KASHIDA_SENSITIVE_MARK_RE.test(B.marks)) continue;
+          if (allahRanges.some(([s, e]) => A.pIdx >= s && B.pIdx <= e)) continue;
+
+          let score = 60;
+          if (KASHIDA_STROKE_SET_A.has(A.base)) score += 28;
+          else if ('بتثمني'.includes(A.base)) score += 12;
+          else if ('حجخ'.includes(A.base)) score += 6;
+          else if (A.base === 'ل') score += 4;
+          else if (A.base === 'ه' || A.base === 'ئ') score -= 8;
+
+          if (k === tokens.length - 2) score += 12;
+          if (KASHIDA_PREF_SET_B.has(B.base)) score += 6;
+          if (A.base === 'ل' && k === 1 && tokens[0] && (tokens[0].base === 'ٱ' || tokens[0].base === 'ا')) score -= 22;
+          if (!KASHIDA_STROKE_SET_A.has(A.base) && 'اأإآٱ'.includes(B.base)) score -= 8;
+          if (KASHIDA_VERT_STACK_A.has(A.base) && KASHIDA_VERT_STACK_B.has(B.base)) score -= 28;
+          if (A.base === 'ل' && B.base === 'ل') score -= 25;
+          if (k === 0 && tokens.length >= 4) score -= 14;
+
+          if (score >= 30) {
+            slots.push({ node: nodeRef, offset: A.endOffset, score, wordId, wordStart, wordEnd });
+          }
+        }
+        words.push({ wordStart, wordEnd, slots });
+      }
+      return words;
+    }
+
+    function collectVisualLines(container, fontSize) {
+      const ayahEls = container.querySelectorAll('.mushaf-ayah-inline');
+      const lineYThreshold = Math.max(8, fontSize * 0.68);
+      const minMainHeight = fontSize * 0.52;
+      const lines = [];
+      const smallRects = [];
+
+      for (let i = 0; i < ayahEls.length; i++) {
+        const rects = ayahEls[i].getClientRects();
+        for (let j = 0; j < rects.length; j++) {
+          const r = rects[j];
+          if (r.width <= 0.4 || r.height <= 0.4) continue;
+          const midY = (r.top + r.bottom) * 0.5;
+          if (r.height < minMainHeight) {
+            smallRects.push({ left: r.left, midY });
+            continue;
+          }
+          let found = null;
+          let bestDist = lineYThreshold;
+          for (let k = lines.length - 1; k >= 0; k--) {
+            const d = Math.abs(lines[k].midY - midY);
+            if (d < bestDist) {
+              bestDist = d;
+              found = lines[k];
+              break;
+            }
+            if (lines[k].midY < midY - lineYThreshold * 2) break;
+          }
+          if (!found) {
+            lines.push({ midY, minLeft: r.left, slots: [], spaces: 0, lastAnchor: null });
+          } else {
+            if (r.left < found.minLeft) found.minLeft = r.left;
+          }
+        }
+      }
+
+      lines.sort((a, b) => a.midY - b.midY);
+      for (let i = 0; i < smallRects.length && lines.length; i++) {
+        const sr = smallRects[i];
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let k = 0; k < lines.length; k++) {
+          const d = Math.abs(lines[k].midY - sr.midY);
+          if (d < bestDist) { bestDist = d; bestIdx = k; }
+        }
+        if (sr.left < lines[bestIdx].minLeft) lines[bestIdx].minLeft = sr.left;
+      }
+      return lines;
+    }
+
+    function findLineIndexForY(lines, midY) {
+      let lo = 0;
+      let hi = lines.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (lines[mid].midY < midY) lo = mid + 1;
+        else hi = mid;
+      }
+      if (lo > 0 && Math.abs(lines[lo - 1].midY - midY) < Math.abs(lines[lo].midY - midY)) {
+        return lo - 1;
+      }
+      return lo;
+    }
+
+    function balanceMushafContinuousLines(container, forceRebalance) {
+      if (!container || !container.isConnected) return;
+      const cs = getComputedStyle(container);
+      const cRect = container.getBoundingClientRect();
+      const padLeft = parseFloat(cs.paddingLeft) || 0;
+      const padRight = parseFloat(cs.paddingRight) || 0;
+      const contentLeft = cRect.left + padLeft;
+      const contentWidth = (cRect.right - padRight) - contentLeft;
+      if (contentWidth < 120) return;
+
+      const fontSize = parseFloat(cs.fontSize) || 26;
+      const key = `${Math.round(contentWidth)}|${cs.fontFamily}|${fontSize.toFixed(1)}|${cs.lineHeight}|${cs.fontWeight}`;
+      if (!forceRebalance && container.dataset.balKey === key) return;
+
+      // Restore original text before measuring
+      const restoreWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      let tn;
+      while ((tn = restoreWalker.nextNode())) {
+        if (tn._origText !== undefined && tn.nodeValue !== tn._origText) {
+          tn.nodeValue = tn._origText;
+        }
+      }
+
+      const ff = (cs.fontFamily || '').toLowerCase();
+      if (ff.includes('gulzar') || ff.includes('aref ruqaa')) {
+        container.dataset.balKey = key;
+        return;
+      }
+
+      const prevTextAlign = container.style.textAlign;
+      const prevTextAlignLast = container.style.textAlignLast;
+      container.style.textAlign = 'right';
+      container.style.textAlignLast = 'right';
+
+      try {
+        const ctx = getKashidaMeasureCtx();
+        let kashidaW = fontSize * 0.28;
+        if (ctx) {
+          ctx.font = `${cs.fontWeight || 400} ${cs.fontSize} ${cs.fontFamily}`;
+          const d1 = ctx.measureText('سـم').width - ctx.measureText('سم').width;
+          const d2 = ctx.measureText('بـي').width - ctx.measureText('بي').width;
+          const avg = (d1 > 0 && d2 > 0) ? (d1 + d2) * 0.5 : (d1 > 0 ? d1 : d2);
+          if (avg > 0) kashidaW = avg;
+        }
+        kashidaW = Math.max(fontSize * 0.16, Math.min(fontSize * 0.45, kashidaW));
+
+        const lines = collectVisualLines(container, fontSize);
+        if (lines.length < 2) {
+          container.dataset.balKey = key;
+          return;
+        }
+
+        const lineYThreshold = Math.max(8, fontSize * 0.68);
+        const range = document.createRange();
+        const textWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        let nodeUid = 0;
+
+        while ((tn = textWalker.nextNode())) {
+          const val = tn.nodeValue;
+          if (!val) continue;
+          const parentEl = tn.parentElement;
+          if (parentEl && parentEl.closest('.ayah-marker, .waqf-mark, .rub-mark, .sajda-mark')) continue;
+
+          if (/^[ \t\r\n]+$/.test(val)) {
+            range.selectNodeContents(tn);
+            const rects = range.getClientRects();
+            if (rects.length) {
+              const r = rects[0];
+              const li = findLineIndexForY(lines, (r.top + r.bottom) * 0.5);
+              lines[li].spaces++;
+            }
+            continue;
+          }
+
+          const words = extractNodeWordSlots(val, tn, nodeUid++);
+          const hasAnySlots = words.some(w => w.slots.length > 0);
+          const spaceCountInNode = (val.match(/ /g) || []).length;
+          if (!hasAnySlots && spaceCountInNode === 0) continue;
+
+          range.selectNodeContents(tn);
+          const tnRects = range.getClientRects();
+          let singleLineIdx = -1;
+          if (tnRects.length === 1) {
+            singleLineIdx = findLineIndexForY(lines, (tnRects[0].top + tnRects[0].bottom) * 0.5);
+          } else if (tnRects.length > 1) {
+            const firstIdx = findLineIndexForY(lines, (tnRects[0].top + tnRects[0].bottom) * 0.5);
+            let allSame = true;
+            for (let ri = 1; ri < tnRects.length; ri++) {
+              if (findLineIndexForY(lines, (tnRects[ri].top + tnRects[ri].bottom) * 0.5) !== firstIdx) {
+                allSame = false;
+                break;
+              }
+            }
+            if (allSame) singleLineIdx = firstIdx;
+          }
+
+          if (singleLineIdx >= 0) {
+            const ln = lines[singleLineIdx];
+            ln.spaces += spaceCountInNode;
+            for (let wi = 0; wi < words.length; wi++) {
+              for (let si = 0; si < words[wi].slots.length; si++) {
+                ln.slots.push(words[wi].slots[si]);
+              }
+              ln.lastAnchor = { node: tn, start: words[wi].wordStart, end: words[wi].wordEnd };
+            }
+          } else {
+            for (let wi = 0; wi < words.length; wi++) {
+              const w = words[wi];
+              range.setStart(tn, w.wordStart);
+              range.setEnd(tn, w.wordEnd);
+              const wRect = range.getBoundingClientRect();
+              if (wRect.width <= 0 && wRect.height <= 0) continue;
+              const li = findLineIndexForY(lines, (wRect.top + wRect.bottom) * 0.5);
+              const ln = lines[li];
+              if (wi < words.length - 1) ln.spaces++;
+              for (let si = 0; si < w.slots.length; si++) {
+                ln.slots.push(w.slots[si]);
+              }
+              ln.lastAnchor = { node: tn, start: w.wordStart, end: w.wordEnd };
+            }
+          }
+        }
+
+        // Plan kashida insertions for every non-final line
+        const linePlans = [];
+        for (let i = 0; i < lines.length - 1; i++) {
+          const line = lines[i];
+          const slack = line.minLeft - contentLeft;
+          const spaceCount = Math.max(1, line.spaces);
+          const allowSlack = Math.max(12, Math.min(24, spaceCount * Math.max(2.0, fontSize * 0.09)));
+          const targetGain = slack - allowSlack - kashidaW * 0.35;
+          const needed = Math.floor(targetGain / kashidaW);
+          if (needed <= 0 || !line.slots.length) continue;
+
+          const sorted = line.slots.slice().sort((a, b) => b.score - a.score);
+          const wordUsed = new Map();
+          const chosenMap = new Map();
+          let rem = needed;
+
+          // Round 1: max 1 kashida per distinct word
+          for (let s = 0; s < sorted.length && rem > 0; s++) {
+            const sl = sorted[s];
+            if (wordUsed.get(sl.wordId)) continue;
+            wordUsed.set(sl.wordId, 1);
+            chosenMap.set(sl, 1);
+            rem--;
+          }
+          // Round 2: up to 2 per slot, 3 per word
+          for (let pass = 0; pass < 2 && rem > 0; pass++) {
+            for (let s = 0; s < sorted.length && rem > 0; s++) {
+              const sl = sorted[s];
+              const wCount = wordUsed.get(sl.wordId) || 0;
+              const sCount = chosenMap.get(sl) || 0;
+              if (sCount >= 2 || wCount >= 3) continue;
+              wordUsed.set(sl.wordId, wCount + 1);
+              chosenMap.set(sl, sCount + 1);
+              rem--;
+            }
+          }
+
+          if (chosenMap.size) {
+            const edits = [];
+            chosenMap.forEach((count, sl) => edits.push({ slot: sl, count }));
+            edits.sort((a, b) => a.slot.score - b.slot.score); // lowest score first for trimming
+            linePlans.push({ lineIdx: i, line, edits });
+          }
+        }
+
+        if (!linePlans.length) {
+          container.dataset.balKey = key;
+          return;
+        }
+
+        const applyPlans = () => {
+          const byNode = new Map();
+          for (let p = 0; p < linePlans.length; p++) {
+            const edits = linePlans[p].edits;
+            for (let e = 0; e < edits.length; e++) {
+              const ed = edits[e];
+              if (ed.count <= 0) continue;
+              if (!byNode.has(ed.slot.node)) byNode.set(ed.slot.node, []);
+              byNode.get(ed.slot.node).push({ offset: ed.slot.offset, count: ed.count });
+            }
+          }
+          const appliedEditsByNode = new Map();
+          byNode.forEach((nodeEdits, node) => {
+            if (node._origText === undefined) node._origText = node.nodeValue;
+            let txt = node._origText;
+            nodeEdits.sort((a, b) => b.offset - a.offset);
+            for (let idx = 0; idx < nodeEdits.length; idx++) {
+              const ne = nodeEdits[idx];
+              txt = txt.slice(0, ne.offset) + '\u0640'.repeat(ne.count) + txt.slice(ne.offset);
+            }
+            if (node.nodeValue !== txt) node.nodeValue = txt;
+            appliedEditsByNode.set(node, nodeEdits);
+          });
+          return appliedEditsByNode;
+        };
+
+        let appliedEditsByNode = applyPlans();
+
+        // Overflow guard: trim 1 kashida from any line that wrapped its last word
+        for (let guard = 0; guard < 2; guard++) {
+          const postLines = collectVisualLines(container, fontSize);
+          if (postLines.length <= lines.length) break;
+          let trimmedAny = false;
+          for (let p = 0; p < linePlans.length; p++) {
+            const lp = linePlans[p];
+            const anc = lp.line.lastAnchor;
+            if (!anc) continue;
+            const nodeEds = appliedEditsByNode.get(anc.node) || [];
+            let shiftStart = 0;
+            let shiftEnd = 0;
+            for (let ei = 0; ei < nodeEds.length; ei++) {
+              if (nodeEds[ei].offset < anc.start) shiftStart += nodeEds[ei].count;
+              if (nodeEds[ei].offset < anc.end) shiftEnd += nodeEds[ei].count;
+            }
+            const maxLen = anc.node.nodeValue.length;
+            range.setStart(anc.node, Math.min(anc.start + shiftStart, maxLen));
+            range.setEnd(anc.node, Math.min(anc.end + shiftEnd, maxLen));
+            const r = range.getBoundingClientRect();
+            const newMidY = (r.top + r.bottom) * 0.5;
+            if (newMidY > lp.line.midY + lineYThreshold) {
+              for (let e = 0; e < lp.edits.length; e++) {
+                if (lp.edits[e].count > 0) {
+                  lp.edits[e].count--;
+                  trimmedAny = true;
+                  break;
+                }
+              }
+              break;
+            }
+          }
+          if (!trimmedAny) break;
+          appliedEditsByNode = applyPlans();
+        }
+
+        container.dataset.balKey = key;
+      } finally {
+        container.style.textAlign = prevTextAlign;
+        container.style.textAlignLast = prevTextAlignLast;
+      }
+    }
+
+    function scheduleBalanceMushafContinuous(forceRebalance) {
+      if (_mushafBalanceRaf) cancelAnimationFrame(_mushafBalanceRaf);
+      _mushafBalanceRaf = requestAnimationFrame(() => {
+        _mushafBalanceRaf = 0;
+        if (state.displayMode !== 'continuous') return;
+        const cont = document.querySelector('#mushafCanvas .mushaf-continuous');
+        if (cont) balanceMushafContinuousLines(cont, Boolean(forceRebalance));
+      });
+    }
+
+    (function initMushafBalanceObservers() {
+      const canvasEl = document.getElementById('mushafCanvas');
+      if (canvasEl && typeof ResizeObserver !== 'undefined') {
+        let lastObservedW = 0;
+        const ro = new ResizeObserver((entries) => {
+          const w = Math.round(entries[0]?.contentRect?.width || 0);
+          if (w > 100 && w !== lastObservedW) {
+            lastObservedW = w;
+            scheduleBalanceMushafContinuous(false);
+          }
+        });
+        ro.observe(canvasEl);
+      }
+      if (document.fonts) {
+        document.fonts.ready.then(() => scheduleBalanceMushafContinuous(true));
+        document.fonts.addEventListener?.('loadingdone', () => scheduleBalanceMushafContinuous(true));
+      }
+    })();
 
     // Toolbar controls
     document.querySelectorAll('[data-mode]').forEach(btn => {

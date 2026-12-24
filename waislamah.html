@@ -686,8 +686,10 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 20px; margin-bottom: 22px;
     }
-    .adhkar-banner h3 { font-size: 1.8rem; color: #ffe39e; margin-bottom: 4px; }
+    .adhkar-banner h3 { font-size: 1.8rem; font-weight: 400; color: #ffe39e; margin-bottom: 4px; }
     .adhkar-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .adhkar-banner-actions .btn-gold,
+    .adhkar-banner-actions .btn-outline-light { font-weight: 600; }
 
     .adhkar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 16px; }
     .dhikr-card {
@@ -698,10 +700,10 @@
     }
     .dhikr-card:hover { border-color: var(--primary); }
     .dhikr-card.done { opacity: 0.6; background: var(--surface-soft); }
-    .dhikr-arabic { font-size: 1.38rem; line-height: 2; color: var(--text); }
-    .dhikr-virtue { font-size: 0.82rem; color: var(--text-muted); background: var(--bg); padding: 8px 12px; border-radius: 10px; }
-    .dhikr-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 700; color: var(--primary); }
-    .dhikr-count-pill { background: var(--primary); color: #fff; padding: 4px 14px; border-radius: 999px; }
+    .dhikr-arabic { font-size: 1.38rem; font-weight: 400; line-height: 2; color: var(--text); }
+    .dhikr-virtue { font-size: 0.82rem; font-weight: 400; color: var(--text-muted); background: var(--bg); padding: 8px 12px; border-radius: 10px; }
+    .dhikr-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 400; color: var(--primary); }
+    .dhikr-count-pill { background: var(--primary); color: #fff; font-weight: 600; padding: 4px 14px; border-radius: 999px; }
 
     /* النوافذ المنبثقة الشاملة */
     .modal-backdrop {
@@ -1417,118 +1419,124 @@
       #fiqhContent > div:last-child { padding-inline: 0; }
       #fiqhContent > div:last-child > h3 { padding-inline: 8px; font-size: 1.2rem !important; }
       #fiqhContent > div:last-child > div { padding: 10px 9px !important; border-radius: 9px !important; }
-      /* تصغير تحدي الثقافة ولافتة أذكار الصباح والمساء وبطاقات الأذكار في الهواتف */
+      /* موازنة حجم تحدي الثقافة ولافتة أذكار الصباح والمساء وبطاقات الأذكار في الهواتف بخط غير عريض */
       .trivia-card, #triviaBox {
-        margin-top: 20px !important;
-        padding: 13px 11px;
-        border-radius: 15px;
+        margin-top: 24px !important;
+        padding: 18px 15px;
+        border-radius: 18px;
       }
       #triviaBox > div:first-child {
-        margin-bottom: 10px !important;
-        gap: 8px !important;
+        margin-bottom: 12px !important;
+        gap: 10px !important;
       }
       #triviaBox > div:first-child h3 {
-        font-size: 1.18rem !important;
-        line-height: 1.3;
-        margin-bottom: 2px;
+        font-size: 1.38rem !important;
+        line-height: 1.35;
+        margin-bottom: 3px;
       }
       #triviaBox > div:first-child p {
-        font-size: 0.78rem !important;
-        line-height: 1.45;
+        font-size: 0.85rem !important;
+        line-height: 1.5;
       }
       #triviaBox > div:first-child > div:last-child {
-        padding: 4px 10px !important;
-        font-size: 0.76rem !important;
-        border-radius: 9px !important;
+        padding: 6px 12px !important;
+        font-size: 0.84rem !important;
+        border-radius: 10px !important;
       }
       #triviaStage > div {
-        padding: 12px 10px !important;
-        border-radius: 12px !important;
+        padding: 16px 14px !important;
+        border-radius: 14px !important;
       }
       #triviaStage > div > div:nth-child(1) {
-        font-size: 0.74rem !important;
-        margin-bottom: 4px !important;
-      }
-      #triviaStage > div > div:nth-child(2) {
-        font-size: 0.96rem !important;
-        line-height: 1.5;
-        margin-bottom: 10px !important;
-      }
-      #triviaStage > div > div:nth-child(3) {
-        gap: 7px !important;
-      }
-      #triviaStage .quiz-opt {
-        padding: 7px 10px;
-        font-size: 0.8rem;
-        border-radius: 8px;
-        line-height: 1.4;
-      }
-      #triviaStage h4 {
-        font-size: 1.16rem !important;
+        font-size: 0.8rem !important;
         margin-bottom: 6px !important;
       }
+      #triviaStage > div > div:nth-child(2) {
+        font-size: 1.06rem !important;
+        line-height: 1.58;
+        margin-bottom: 12px !important;
+      }
+      #triviaStage > div > div:nth-child(3) {
+        gap: 8px !important;
+      }
+      #triviaStage .quiz-opt {
+        padding: 9px 12px;
+        font-size: 0.88rem;
+        border-radius: 10px;
+        line-height: 1.45;
+      }
+      #triviaStage h4 {
+        font-size: 1.32rem !important;
+        margin-bottom: 8px !important;
+      }
       #triviaStage p {
-        font-size: 0.82rem !important;
-        margin-bottom: 10px !important;
+        font-size: 0.88rem !important;
+        margin-bottom: 12px !important;
       }
       #triviaStage .btn-gold {
-        padding: 7px 14px;
-        font-size: 0.8rem;
-        border-radius: 9px;
+        padding: 9px 16px;
+        font-size: 0.86rem;
+        border-radius: 10px;
       }
 
       .adhkar-banner {
-        padding: 14px 12px;
-        border-radius: 15px;
-        gap: 10px;
-        margin-bottom: 14px;
+        padding: 18px 16px;
+        border-radius: 18px;
+        gap: 13px;
+        margin-bottom: 18px;
       }
       .adhkar-banner h3 {
-        font-size: 1.2rem;
-        line-height: 1.32;
-        margin-bottom: 3px;
+        font-size: 1.42rem;
+        font-weight: 400;
+        line-height: 1.38;
+        margin-bottom: 4px;
       }
       .adhkar-banner p {
-        font-size: 0.78rem;
-        line-height: 1.48;
+        font-size: 0.85rem;
+        font-weight: 400;
+        line-height: 1.55;
       }
       .adhkar-banner-actions {
         width: 100%;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
+        gap: 8px;
       }
       .adhkar-banner-actions .btn-gold,
       .adhkar-banner-actions .btn-outline-light {
         width: 100%;
-        padding: 7px 8px;
-        font-size: 0.76rem;
-        border-radius: 9px;
-        gap: 4px;
+        padding: 9px 10px;
+        font-size: 0.83rem;
+        font-weight: 500;
+        border-radius: 10px;
+        gap: 5px;
         justify-content: center;
       }
 
-      .adhkar-grid { gap: 10px; }
+      .adhkar-grid { gap: 13px; }
       .dhikr-card {
-        padding: 12px 11px;
-        gap: 8px;
-        border-radius: 13px;
+        padding: 16px 15px;
+        gap: 10px;
+        border-radius: 15px;
         border-top-width: 3px;
       }
       .dhikr-arabic {
-        font-size: 1.1rem;
-        line-height: 1.78;
+        font-size: 1.24rem;
+        font-weight: 400;
+        line-height: 1.88;
       }
       .dhikr-virtue {
-        font-size: 0.74rem;
-        line-height: 1.45;
-        padding: 6px 9px;
-        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 400;
+        line-height: 1.52;
+        padding: 7px 11px;
+        border-radius: 9px;
       }
-      .dhikr-foot { font-size: 0.76rem; }
+      .dhikr-foot { font-size: 0.82rem; font-weight: 400; }
       .dhikr-count-pill {
-        padding: 3px 10px;
-        font-size: 0.74rem;
+        padding: 4px 12px;
+        font-size: 0.78rem;
+        font-weight: 500;
       }
       .modal-backdrop { padding: 6px; }
       .adhkar-window, .reader-window { height: 95dvh; border-radius: 16px; }
@@ -1619,9 +1627,10 @@
       #adhkarModal .adhkar-win-body { padding: 9px 7px; gap: 9px; }
       #adhkarModal .win-dhikr-item { padding: 11px 9px; border-radius: 12px; }
       #adhkarModal .win-dhikr-top { margin-bottom: 5px; font-size: 0.74rem; }
-      #adhkarModal .dhikr-arabic { font-size: 1.15rem; line-height: 1.82; }
+      #adhkarModal .win-dhikr-top strong { font-weight: 600; }
+      #adhkarModal .dhikr-arabic { font-size: 1.15rem; font-weight: 400; line-height: 1.82; }
       #adhkarModal .win-dhikr-actions { margin-top: 9px; padding-top: 8px; gap: 6px; }
-      #adhkarModal .count-btn { padding: 6px 12px; font-size: 0.78rem; border-radius: 9px; }
+      #adhkarModal .count-btn { padding: 6px 12px; font-size: 0.78rem; font-weight: 600; border-radius: 9px; }
       .reader-actions-row {
         display: flex;
         align-items: center;
@@ -1639,12 +1648,11 @@
         white-space: nowrap;
       }
       /* جعل أزرار الأوضاع أصغر في الشاشات الصغيرة لتجنب التداخل */
-      #modeBtnSepia, #modeBtnWhite, #modeBtnNight {
+      #modeBtnWhite, #modeBtnNight {
         font-size: 0;
         width: 38px;
         padding: 0;
       }
-      #modeBtnSepia::before { content: "📜"; font-size: 0.95rem; }
       #modeBtnWhite::before { content: "☀️"; font-size: 0.95rem; }
       #modeBtnNight::before { content: "🌙"; font-size: 0.95rem; }
       .adhkar-win-tabs { padding: 10px 14px; }
@@ -1974,25 +1982,25 @@
       #fiqhContent > div:last-child { padding-inline: 0; }
       #fiqhContent > div:last-child > h3 { padding-inline: 7px; font-size: 1.12rem !important; }
       #fiqhContent > div:last-child > div { padding: 9px 8px !important; }
-      .trivia-card, #triviaBox { padding: 11px 9px; border-radius: 13px; }
-      #triviaBox > div:first-child h3 { font-size: 1.08rem !important; }
-      #triviaBox > div:first-child p { font-size: 0.74rem !important; }
-      #triviaBox > div:first-child > div:last-child { padding: 3px 8px !important; font-size: 0.72rem !important; }
-      #triviaStage > div { padding: 10px 8px !important; border-radius: 10px !important; }
-      #triviaStage > div > div:nth-child(2) { font-size: 0.9rem !important; margin-bottom: 8px !important; }
-      #triviaStage .quiz-opt { padding: 6px 8px; font-size: 0.76rem; }
-      .adhkar-banner { padding: 12px 10px; border-radius: 13px; gap: 8px; margin-bottom: 12px; }
-      .adhkar-banner h3 { font-size: 1.1rem; }
-      .adhkar-banner p { font-size: 0.74rem; }
-      .adhkar-banner-actions { gap: 6px; }
+      .trivia-card, #triviaBox { padding: 15px 13px; border-radius: 16px; }
+      #triviaBox > div:first-child h3 { font-size: 1.28rem !important; }
+      #triviaBox > div:first-child p { font-size: 0.81rem !important; }
+      #triviaBox > div:first-child > div:last-child { padding: 5px 10px !important; font-size: 0.8rem !important; }
+      #triviaStage > div { padding: 14px 12px !important; border-radius: 12px !important; }
+      #triviaStage > div > div:nth-child(2) { font-size: 1rem !important; margin-bottom: 10px !important; }
+      #triviaStage .quiz-opt { padding: 8px 11px; font-size: 0.84rem; }
+      .adhkar-banner { padding: 16px 13px; border-radius: 16px; gap: 11px; margin-bottom: 15px; }
+      .adhkar-banner h3 { font-size: 1.3rem; font-weight: 400; }
+      .adhkar-banner p { font-size: 0.81rem; font-weight: 400; }
+      .adhkar-banner-actions { gap: 7px; }
       .adhkar-banner-actions .btn-gold,
-      .adhkar-banner-actions .btn-outline-light { padding: 6px 6px; font-size: 0.72rem; }
-      .adhkar-grid { gap: 8px; }
-      .dhikr-card { padding: 10px 9px; gap: 7px; border-radius: 12px; }
-      .dhikr-arabic { font-size: 1.04rem; line-height: 1.72; }
-      .dhikr-virtue { font-size: 0.71rem; padding: 5px 8px; }
-      .dhikr-foot { font-size: 0.73rem; }
-      .dhikr-count-pill { padding: 2px 9px; font-size: 0.7rem; }
+      .adhkar-banner-actions .btn-outline-light { padding: 8px 8px; font-size: 0.79rem; font-weight: 500; }
+      .adhkar-grid { gap: 11px; }
+      .dhikr-card { padding: 14px 13px; gap: 9px; border-radius: 14px; }
+      .dhikr-arabic { font-size: 1.18rem; font-weight: 400; line-height: 1.82; }
+      .dhikr-virtue { font-size: 0.77rem; font-weight: 400; padding: 6px 10px; }
+      .dhikr-foot { font-size: 0.79rem; font-weight: 400; }
+      .dhikr-count-pill { padding: 3px 11px; font-size: 0.75rem; font-weight: 500; }
       .nav-container { padding: 0 8px; gap: 5px; }
       .brand { gap: 5px; }
       .brand-icon { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
@@ -2403,7 +2411,6 @@
           <div id="readerSubtitle" style="font-size:0.8rem; color:#f9dc98;">التصنيف / المؤلف</div>
         </div>
         <div class="reader-actions-row">
-          <button class="dock-btn" id="modeBtnSepia" onclick="changeReaderMode('sepia')">ورقي 📜</button>
           <button class="dock-btn" id="modeBtnWhite" onclick="changeReaderMode('white')">أبيض ☀️</button>
           <button class="dock-btn" id="modeBtnNight" onclick="changeReaderMode('night')">ليلي 🌙</button>
           <button class="dock-btn" onclick="adjustReaderFont(2)">أ+</button>
@@ -4880,7 +4887,7 @@
         keyword: 'منهج السالكين|عمدة الفقه|فقه'
       },
       {
-        id: 'usool', tab: '📜 العقيدة وأصول الفقه', title: 'أصول العقيدة السلفية وأصول الفقه والحديث',
+        id: 'usool', tab: '📗 العقيدة وأصول الفقه', title: 'أصول العقيدة السلفية وأصول الفقه والحديث',
         points: [
           { h: 'أصول التلقي عند أهل السنة', p: 'الرجوع إلى الكتاب والسنة الصحيحة بفهم السلف الصالح من الصحابة والتابعين.' },
           { h: 'القواعد الفقهية الخمس الكبرى', p: 'الأمور بمقاصدها، اليقين لا يزول بالشك، المشقة تجلب التيسير، الضرر يزال، والعادة محكّمة.' },
@@ -7390,7 +7397,7 @@ if (booksGridObserver) {
       document.getElementById('btnViewPdf').style.display = book.archiveId ? 'inline-flex' : 'none';
       document.getElementById('readerModal').classList.add('open');
       updateReaderDownloadButtons();
-      changeReaderMode('sepia');
+      changeReaderMode('white');
       toggleReaderSidebar(false);
 
       if (mode === 'pdf' && book.archiveId) {
@@ -8199,7 +8206,7 @@ if (booksGridObserver) {
       document.getElementById('readerLayout').style.gridTemplateColumns = '';
       document.getElementById('readerModal').classList.add('open');
       updateReaderDownloadButtons();
-      changeReaderMode('sepia');
+      changeReaderMode('white');
       toggleReaderSidebar(false);
 
       const sidebar = document.getElementById('readerSidebar');
@@ -8476,14 +8483,13 @@ if (booksGridObserver) {
       if (m === 'white') page.classList.add('mode-white');
       if (m === 'sepia' || m === 'paper') page.classList.add('mode-sepia');
 
-      ['modeBtnSepia', 'modeBtnWhite', 'modeBtnNight'].forEach(id => {
+      ['modeBtnWhite', 'modeBtnNight'].forEach(id => {
         const btn = document.getElementById(id);
         if (btn) btn.classList.remove('active-mode');
       });
 
-      if (m === 'sepia' || m === 'paper') document.getElementById('modeBtnSepia')?.classList.add('active-mode');
-      else if (m === 'white') document.getElementById('modeBtnWhite')?.classList.add('active-mode');
-      else if (m === 'night') document.getElementById('modeBtnNight')?.classList.add('active-mode');
+      if (m === 'night') document.getElementById('modeBtnNight')?.classList.add('active-mode');
+      else document.getElementById('modeBtnWhite')?.classList.add('active-mode');
     }
 
     function adjustReaderFont(delta) {
@@ -8621,7 +8627,7 @@ if (booksGridObserver) {
         return `
           <div class="dhikr-card ${done ? 'done' : ''}" onclick="tapGeneralDhikr('${d.id}', ${d.target})">
             <div class="dhikr-arabic">${d.text}</div>
-            <div class="dhikr-virtue">✨ ${d.virtue}</div>
+            <div class="dhikr-virtue">📖 ${d.virtue}</div>
             <div class="dhikr-foot">
               <span>${done ? 'تمت القراءة بحمد الله ✓' : 'اضغط للعد'}</span>
               <span class="dhikr-count-pill">${done ? 'مكتمل ✓' : rem + ' مرات'}</span>

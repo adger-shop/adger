@@ -9,12 +9,11 @@
 </body>
 </html>
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عربة التسوق</title>
     <style>
@@ -141,6 +140,51 @@
 
         /* --- END: أنماط جديدة --- */
 
+        /* توضيح الشراء المنفرد وسعر الشحن */
+        .cart-shipping-notice {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 20px 0 20px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #f0f7ff 0%, #f8fbff 100%);
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            border-right: 4px solid #007bff;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0, 123, 255, 0.06);
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .cart-shipping-notice-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background-color: rgba(0, 123, 255, 0.12);
+            color: #007bff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-shipping-notice-icon svg {
+            width: 21px;
+            height: 21px;
+            display: block;
+        }
+
+        .cart-shipping-notice-text {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #1e293b;
+        }
+
+        .cart-shipping-notice-text strong {
+            color: #0056b3;
+            font-weight: 700;
+        }
+
         .carttext {
             display: none;
         }
@@ -149,14 +193,14 @@
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            justify-content: center;
-            padding: 20px;
+            justify-content: flex-start; /* اصطفاف المنتجات من اليمين */
+            padding: 14px 20px 20px 20px;
             margin-bottom: 75px;
         }
 
         .image-container {
-            flex: 1 1 calc(16.666% - 20px);
-            max-width: calc(16.666% - 20px);
+            flex: 0 0 calc(16.666% - 8.33px);
+            max-width: calc(16.666% - 8.33px);
             box-sizing: border-box;
             position: relative;
         }
@@ -242,12 +286,52 @@
             font-weight: 400;
         }
 
+        /* تنسيق السعر المعتمد */
         .text-under .container {
             display: flex;
-            align-items: center;
-            gap: 5px;
+            align-items: baseline;
+            gap: 3px;
             width: 100%;
-            margin: 0 0 4px 0;
+            margin: -2px 0 3px 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        @media (min-width: 769px) {
+            .text-under .container {
+                margin-bottom: 10px;
+            }
+        }
+
+        .text-under .container .number {
+            font-family: 'Cairo', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+            margin-right: 0;
+        }
+
+        .text-under .container .price-dec {
+            font-family: 'Cairo', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #666666;
+            direction: ltr;
+            unicode-bidi: isolate;
+            position: relative;
+            top: 4px;
+            line-height: 1;
+        }
+
+        .text-under .container .letter {
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            position: relative;
+            top: 4px;
+            margin-right: 1px;
+            line-height: 1;
         }
 
         .text-under h3 {
@@ -305,15 +389,6 @@
             background-color: #f0f0f0;
         }
 
-        .number {
-            font-size: 20px;
-            margin-right: 4px;
-        }
-
-        .letter {
-            font-size: 17px;
-        }
-
         @media (min-width: 1270px) {
             .text-under h1 {
                 font-size: 18px;
@@ -321,29 +396,61 @@
         }
 
         @media (max-width: 1268px) {
-            .number {
-                font-size: 16px;
+            .text-under .container {
+                gap: 2px;
             }
-            .letter {
-                font-size: 14px;
+            .text-under .container .number {
+                font-size: 17px !important;
+            }
+            .text-under .container .price-dec {
+                font-size: 11px !important;
+                top: 3px !important;
+            }
+            .text-under .container .letter {
+                font-size: 12.5px !important;
+                top: 3px !important;
             }
         }
 
         @media (max-width: 1024px) and (min-width: 769px) {
             .image-container {
-                flex: 1 1 calc(25% - 10px);
-                max-width: calc(25% - 10px);
+                flex: 0 0 calc(25% - 7.5px);
+                max-width: calc(25% - 7.5px);
             }
         }
 
         @media (max-width: 768px) {
+            .cart-shipping-notice {
+                margin: 12px 5px 0 5px;
+                padding: 10px 12px;
+                gap: 10px;
+                border-radius: 12px;
+            }
+
+            .cart-shipping-notice-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 9px;
+            }
+
+            .cart-shipping-notice-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .cart-shipping-notice-text {
+                font-size: 12.5px;
+                line-height: 1.55;
+            }
+
             .gallery {
+                padding-top: 12px;
                 padding-left: 5px;
                 padding-right: 5px;
             }
 
             .image-container {
-                flex: 1 1 calc(50% - 5px);
+                flex: 0 0 calc(50% - 5px);
                 max-width: calc(50% - 5px);
             }
 
@@ -358,8 +465,8 @@
 
         @media (min-width: 1025px) {
             .image-container {
-                flex: 1 1 calc(20% - 20px);
-                max-width: calc(20% - 20px);
+                flex: 0 0 calc(20% - 8px);
+                max-width: calc(20% - 8px);
             }
         }
 
@@ -407,6 +514,110 @@
             outline: none;
             -webkit-tap-highlight-color: transparent;
         }
+
+      /* --- علامة الوصول لنهاية العربة بشكل أنيق --- */
+.gallery.has-end-indicator {
+    margin-bottom: 10px;
+}
+
+.cart-end-indicator {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 14px 20px 80px 20px;
+    font-family: 'Cairo', sans-serif;
+    box-sizing: border-box;
+    animation: endFadeIn 0.35s ease;
+}
+
+@keyframes endFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cart-end-indicator .end-line {
+    position: relative;
+    flex: 1;
+    height: 1.5px;
+    border-radius: 2px;
+}
+
+.cart-end-indicator .end-line:first-child {
+    background: linear-gradient(to left, transparent 0%, rgba(148, 163, 184, 0.25) 45%, rgba(0, 123, 255, 0.38) 100%);
+}
+
+.cart-end-indicator .end-line:last-child {
+    background: linear-gradient(to right, transparent 0%, rgba(148, 163, 184, 0.25) 45%, rgba(0, 123, 255, 0.38) 100%);
+}
+
+/* نقطتان ناعمتان عند طرفي الخط بجانب الشارة */
+.cart-end-indicator .end-line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: rgba(0, 123, 255, 0.5);
+}
+
+.cart-end-indicator .end-line:first-child::after {
+    left: 0;
+}
+
+.cart-end-indicator .end-line:last-child::after {
+    right: 0;
+}
+
+.cart-end-indicator .end-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px 6px 18px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(0, 123, 255, 0.08);
+}
+
+.cart-end-indicator .end-badge svg {
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #eff6ff, #dbeafe);
+    color: #007bff;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .cart-end-indicator {
+        margin: 10px 10px 76px 10px;
+        gap: 10px;
+    }
+    .cart-end-indicator .end-badge {
+        padding: 5px 13px 5px 15px;
+        font-size: 12px;
+        gap: 7px;
+    }
+    .cart-end-indicator .end-badge svg {
+        width: 20px;
+        height: 20px;
+    }
+}
     </style>
 </head>
 <body>
@@ -419,7 +630,33 @@
         </div>
     </div>
 
+    <div class="cart-shipping-notice" id="cart-shipping-notice">
+        <div class="cart-shipping-notice-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+        </div>
+        <div class="cart-shipping-notice-text">
+            <strong>ملاحظة الشراء والشحن:</strong> كل منتج في العربة <strong>يُشترى بشكل منفرد</strong>، والسعر الظاهر <strong>لا يشمل سعر الشحن</strong>؛ حيث يوجد <strong>سعر شحن منفرد لكل منتج</strong>.
+        </div>
+    </div>
+
     <div class="gallery" id="cart-items"></div>
+
+<div class="cart-end-indicator" id="cart-end-indicator" aria-hidden="true">
+    <span class="end-line"></span>
+    <span class="end-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="9 12 11.5 14.5 15.5 9.5"></polyline>
+        </svg>
+        <span>وصلت إلى نهاية العربة</span>
+    </span>
+    <span class="end-line"></span>
+</div>
 
     <div id="empty-cart-message">
         <div style="width: 150px; height: 150px; background-color: #e0e0e0; border-radius: 10px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
@@ -434,7 +671,7 @@
 
     <div class="footer">
         <div class="total-price">
-            السعر الإجمالي: <span id="totalPrice">0.00</span> EGP
+            السعر الإجمالي: <span id="totalPrice">0.00</span> جنيه
         </div>
         <button class="back-button" onclick="goBack()">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -445,9 +682,11 @@
     </div>
 
     <script>
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+     let cart = JSON.parse(localStorage.getItem('cart')) || [];
         const cartItemsElement = document.getElementById('cart-items');
         const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartShippingNotice = document.getElementById('cart-shipping-notice');
+        const cartEndIndicator = document.getElementById('cart-end-indicator');
         
         let isSelectionMode = false;
         let selectedIndices = new Set();
@@ -455,12 +694,28 @@
         const cancelSelectionBtn = document.getElementById('cancel-selection-btn');
         const deleteSelectedBtn = document.getElementById('delete-selected-btn');
 
+        function updateEndIndicator() {
+            if (!cartEndIndicator) return;
+            if (cart.length === 0) {
+                cartEndIndicator.style.display = 'none';
+                cartItemsElement.classList.remove('has-end-indicator');
+                return;
+            }
+            const galleryBottom = cartItemsElement.offsetTop + cartItemsElement.offsetHeight;
+            const needsScroll = galleryBottom > (window.innerHeight - 55);
+            cartEndIndicator.style.display = needsScroll ? 'flex' : 'none';
+            cartItemsElement.classList.toggle('has-end-indicator', needsScroll);
+        }
+
+        window.addEventListener('resize', updateEndIndicator);
+
         function updateCartDisplay() {
             document.getElementById('itemCount').textContent = cart.length;
 
             if (cart.length === 0) {
                 emptyCartMessage.style.display = 'block';
                 cartItemsElement.style.display = 'none';
+                if (cartShippingNotice) cartShippingNotice.style.display = 'none';
                 selectModeBtn.style.display = 'none';
                  // إذا كانت العربة فارغة، اخرج من وضع التحديد
                 if (isSelectionMode) {
@@ -469,6 +724,7 @@
             } else {
                 emptyCartMessage.style.display = 'none';
                 cartItemsElement.style.display = 'flex';
+                if (cartShippingNotice) cartShippingNotice.style.display = 'flex';
                 // أظهر زر التحديد فقط إذا لم نكن في وضع التحديد بالفعل
                 if (!isSelectionMode) {
                     selectModeBtn.style.display = 'block';
@@ -476,12 +732,9 @@
                 cartItemsElement.innerHTML = '';
 
                 cart.forEach((product, originalIndex) => {
-                    const priceStr = String(product.price);
-                    const firstDigit = priceStr.charAt(0);
-                    const specialDigits = ['2', '3', '5', '6', '8', '9'];
-                    const letterMargin = specialDigits.includes(firstDigit) ? '-4px' : '-4px';
                     const productPrice = parseFloat(product.price);
                     const formattedPrice = !isNaN(productPrice) ? productPrice.toFixed(2) : '0.00';
+                    const [intPrice, decPrice] = formattedPrice.split('.');
 
                     const productElement = document.createElement('div');
                     productElement.className = 'image-container';
@@ -503,9 +756,9 @@
                                 <h1>${product.name}</h1>
                                 <h2>${product.sold}</h2>
                                 <div class="container">
-                                    <div class="zero" style="font-size: 24px;"></div>
-                                    <div class="number">${formattedPrice}</div>
-                                    <div class="letter" style="margin-right: ${letterMargin};">EGP</div>
+                                    <div class="price-dec">.${decPrice}</div>
+                                    <div class="number">${intPrice}</div>
+                                    <div class="letter">جنيه</div>
                                 </div>
                                 <h3>${product.discount}</h3>
                             </div>
@@ -517,6 +770,7 @@
 
             calculateTotalPrice();
             localStorage.setItem('cart', JSON.stringify(cart));
+            requestAnimationFrame(updateEndIndicator);
         }
         
         function toggleSelectionMode() {

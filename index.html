@@ -354,7 +354,6 @@
 </body>
 </html>
     
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -377,7 +376,7 @@
         .main-container {
             --right-bg: #f3f3f3;
             margin-top: 137px;
-            margin-bottom: -94px;
+            margin-bottom: 0;
             width: 100%;
             height: 350px;
             background-color: var(--right-bg);
@@ -1597,11 +1596,12 @@
             top: -6px;   
             margin-bottom: -22px;
         }
-        @media (min-width: 1250px) {
-            .content {
-                display: none;
-            }
-        }
+     @media (min-width: 1250px) {
+    .white-bar,
+    .content {
+        display: none;
+    }
+}
 
         .slideshow-container {
             position: relative;
@@ -1902,12 +1902,24 @@
 
 
 
-
-
-
-
-
-
+<style>
+@media (min-width: 1250px) {
+    .main-container {
+        margin-bottom: 0 !important;
+    }
+    .white-bar {
+        display: none !important;
+    }
+    .prices,
+    .disco {
+        margin-top: 26px !important;
+        margin-bottom: 26px !important;
+    }
+    .line {
+        margin-top: 32px !important;
+    }
+}
+</style>
 
 
 <!DOCTYPE html>
@@ -2045,17 +2057,24 @@
         قسم الأسعار
     </h1>
        <style>
+    .prices {
+        line-height: 1.35;
+        margin-top: 18px;
+        margin-bottom: 18px;
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .prices {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+    }
     @media (max-width: 768px) {
-   .prices{
-        font-size: 19px !important;
-        margin-top: 12px;
+        .prices {
+            font-size: 19px !important;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
     }
-}
-@media (min-width: 768px) {
-   .prices{
-      margin-top: 21px;
-    }
-}
    </style>
    
 <!DOCTYPE html>
@@ -2276,18 +2295,24 @@
     قسم الخصومات
 </h1>
  <style>
+    .disco {
+        line-height: 1.35;
+        margin-top: 18px;
+        margin-bottom: 18px;
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .disco {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+    }
     @media (max-width: 768px) {
-   .disco{
-        font-size: 19px !important;
-        margin-bottom: 5px;
+        .disco {
+            font-size: 19px !important;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
     }
-}
-@media (min-width: 768px) {
-   .disco{
-      margin-top: 21px;
-      margin-bottom: 3px;
-    }
-}
  </style>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -2306,7 +2331,7 @@
             scroll-behavior: smooth;
             scrollbar-width: none;
             direction: rtl;
-            padding: 15px 10px; 
+            padding: 0 10px; 
             gap: 12px; 
         }
         .carousel::-webkit-scrollbar { display: none; }
@@ -2381,7 +2406,7 @@
 }
 
 @media (max-width: 768px) {
-    .carousel { gap: 8px; padding: 10px 5px; } 
+    .carousel { gap: 8px; padding: 0 5px; } 
     /* تم إرجاع الارتفاع لـ 285px ليتناسب مع زيادة المسافة */
     .carousel-item { width: 155px; height: 275px; }
     .carousel-item img { height: 140px; }
@@ -2547,7 +2572,6 @@
 </body>
 </html>
     <div class="line" style="margin-top: 25px;"></div>
-
 
 
 
@@ -3978,23 +4002,60 @@
         </div>
     </body>
     </html>
-<br>
 
 
-
-    
 <style>
-    @media (max-width: 768px) { /* للهواتف */
-    .almohtoya {
-        margin-top: 1px;
+    /* إخفاء <br> إن وُجد فوق المحتوى حتى لا يضيف مسافة زائدة في الأعلى */
+    br:has(+ style + .almohtoya),
+    br:has(+ .almohtoya) {
+        display: none;
     }
-}
+
+    .almohtoya {
+        font-family: 'Cairo', sans-serif;
+        color: #464646;
+        font-size: 21px; /* مكبّر للشاشات الكبيرة */
+        text-align: center;
+        line-height: 1.5;
+        margin: 24px 0 !important; /* الكمبيوتر: 24px أعلى و24px أسفل */
+    }
+
+    /* التابلت */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .almohtoya {
+            font-size: 21px;
+            margin: 20px 0 !important; /* 20px أعلى و20px أسفل */
+        }
+    }
+
+    /* الهواتف: حجم أصغر ومسافة أصغر أعلى وأسفل بالتساوي */
+    @media (max-width: 768px) {
+        .almohtoya {
+            font-size: 19px;
+            margin: 19px 0 !important; /* 12px أعلى و12px أسفل */
+        }
+    }
+
+      /* الهواتف: حجم أصغر ومسافة أصغر أعلى وأسفل بالتساوي */
+    @media (max-width: 499px) {
+        .almohtoya {
+            font-size: 16px;
+            margin: 19px 0 !important; /* 12px أعلى و12px أسفل */
+        }
+    }
+
+    /* تصفير الحشو والهامش العلوي للـ gallery حتى تكون المسافة أسفل النص مساوية تماماً لأعلاه */
+    .gallery {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
 </style>
 
-
-<h1 class="almohtoya" style="font-family: 'Cairo', sans-serif; color: #464646; font-size: 16px; text-align: center;">
+<h1 class="almohtoya">
     *اَلـــمـــحـــتـــوى*
 </h1>
+
+
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -4993,6 +5054,48 @@
             </span>
         </p>
     </div>
+<script>
+    (function () {
+        function initMenuResetScroll() {
+            const menu = document.getElementById('menuPopup');
+            if (!menu) return;
+
+            let wasOpen = menu.classList.contains('active') && !menu.classList.contains('closing');
+
+            function scrollToTop() {
+                menu.scrollTop = 0;
+                if (typeof menu.scrollTo === 'function') {
+                    menu.scrollTo({ top: 0, behavior: 'auto' });
+                }
+            }
+
+            function checkMenuState() {
+                const style = window.getComputedStyle(menu);
+                const isClosing = menu.classList.contains('closing');
+                const isOpen = (menu.classList.contains('active') || style.display !== 'none') && !isClosing && style.visibility !== 'hidden';
+
+                if (isOpen && !wasOpen) {
+                    scrollToTop();
+                    requestAnimationFrame(scrollToTop);
+                }
+                wasOpen = isOpen;
+            }
+
+            if (typeof MutationObserver !== 'undefined') {
+                new MutationObserver(checkMenuState).observe(menu, {
+                    attributes: true,
+                    attributeFilter: ['class', 'style']
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMenuResetScroll);
+        } else {
+            initMenuResetScroll();
+        }
+    })();
+</script>
 
    <script>
         (function () {

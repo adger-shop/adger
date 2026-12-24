@@ -3806,203 +3806,305 @@
 
     <br>
 
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمرير الصور والنصوص</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS */
+        /* الخلفية الخضراء */
+        .green-background {
+            width: 100%;
+            padding: 20px;
+            background-color: rgba(0, 255, 13, 0.534);
+            box-sizing: border-box;
+        }
 
+        /* توزيع المربعين جنبًا إلى جنب */
+        .groups-container {
+            display: flex;
+            gap: 20px; /* المسافة بين المربعين */
+        }
 
-    <!DOCTYPE html>
-    <html lang="ar">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>تمرير الصور والنصوص</title>
-        <style>
-            /* CSS */
-            /* الخلفية الخضراء */
-            .green-background {
-                width: 100%;
-                padding: 20px;
-                background-color: rgba(0, 255, 13, 0.534);
-                box-sizing: border-box;
-            }
-    
-            /* توزيع المربعين جنبًا إلى جنب */
+        /* مربع حول كل مجموعة */
+        .group {
+            border-radius: 10px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.596); /* خلفية شبه شفافة */
+            flex: 1; /* لجعل المربعين متساويين في العرض */
+        }
+
+        /* عنوان المجموعة */
+        .group h2 {
+            color: rgb(0, 0, 0);
+            font-family: 'Cairo', sans-serif;
+            text-align: right;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        /* --- تصميم كلمة مميز الجديد الفخم والمتدرج --- */
+        .group h2.special-title {
+            margin: 0 0 14px 0;
+            font-size: 24px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #e11d48 0%, #f43f5e 35%, #ff4800 70%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(244, 63, 94, 0.25));
+            letter-spacing: 0.5px;
+        }
+
+        .special-star {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ffe4e6 0%, #ffedd5 100%);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            box-shadow: 0 2px 8px rgba(225, 29, 72, 0.18);
+            flex-shrink: 0;
+        }
+
+        .special-star svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ترتيب المنتجات جنبًا إلى جنب */
+        .products {
+            display: flex;
+            gap: 15px; /* المسافة بين المنتجات */
+        }
+
+        /* تصميم كل منتج */
+        .promda {
+            background-color: white;
+            border-radius: 10px;
+            padding: 0; /* إزالة الحشوة لملء الصورة من الأعلى واليمين واليسار */
+            overflow: hidden; /* للحفاظ على انحناء الحواف العلوية والسفلية */
+            text-align: right; /* محاذاة السعر إلى اليمين */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex: 1; /* لجعل المنتجات متساوية في العرض */
+            min-width: 0; /* مهم لضمان عمل اختصار النص (...) بشكل صحيح داخل flexbox */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* إضافة انتقال سلس */
+            -webkit-tap-highlight-color: transparent; /* لإزالة الهايلايت الأزرق في الجوال */
+            outline: none; /* إزالة الإطار عند النقر */
+            -webkit-focus-ring-color: transparent; /* إزالة الإطار الأزرق في بعض المتصفحات */
+        }
+
+        /* تأثير التكبير عند التمرير */
+        .promda:hover {
+            transform: scale(1.05); /* تكبير العنصر بنسبة 5% */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* زيادة الظل */
+        }
+
+        .promda img {
+            width: 100%;
+            display: block; /* منع أي فراغ إضافي أسفل الصورة */
+            aspect-ratio: 1 / 1; /* نسبة العرض إلى الارتفاع 1:1 */
+            border-radius: 0;
+            object-fit: cover; /* لجعل الصورة تملأ المساحة دون تشويه */
+            cursor: pointer; /* تغيير المؤشر إلى يد عند التمرير فوق الصورة */
+            transition: transform 0.3s ease; /* إضافة انتقال سلس للصورة */
+
+            -webkit-tap-highlight-color: transparent; /* لإزالة الهايلايت الأزرق في الجوال */
+            outline: none; /* إزالة الإطار عند النقر */
+            -webkit-focus-ring-color: transparent; /* إزالة الإطار الأزرق في بعض المتصفحات */
+        }
+
+        /* اسم المنتج واختصاره إذا كان كبيراً بوضع ... */
+        .product-title {
+            margin: 8px 10px 4px 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: rgb(36, 36, 36);
+            font-family: 'Cairo', sans-serif;
+            text-align: right;
+            direction: rtl;
+            white-space: nowrap; /* منع النزول لسطر جديد */
+            overflow: hidden; /* إخفاء النص الزائد */
+            text-overflow: ellipsis; /* وضع ثلاث نقاط (...) عند زيادة النص */
+        }
+
+        /* خلفية حول السعر فقط */
+        .promda p {
+            display: inline-block; /* ليأخذ حجم النص فقط وليس العرض كاملاً */
+            background-color: #444444; /* لون مميز حول السعر */
+            color: #ffffff; /* لون النص أبيض */
+            font-weight: 700;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+            padding: 4px 10px; /* حشوة داخلية حول السعر */
+            border-radius: 6px; /* استدارة ناعمة لحواف السعر */
+            margin: 4px 10px 8px 10px; /* مسافة متناسقة في الأعلى والأسفل */
+            direction: rtl; /* جعل النص يبدأ من اليمين */
+        }
+
+        /* === حل مشكلة انضغاط المنتجات في بداية ظهور الشقين (من 969px إلى 1200px) === */
+        @media (min-width: 969px) and (max-width: 1200px) {
             .groups-container {
-                display: flex;
-                gap: 20px; /* المسافة بين المربعين */
+                gap: 14px; /* تقليل المسافة بين المربعين */
             }
-    
-            /* مربع حول كل مجموعة */
             .group {
-    border-radius: 10px;
-    padding: 20px;
-    background-color: rgba(255, 255, 255, 0.596); /* خلفية شبه شفافة */
-    flex: 1; /* لجعل المربعين متساويين في العرض */
-}
-    /* التصميم المتجاوب */
-    @media (max-width: 968px) {
-                 .group  {
-                    margin-top: -8px;
-                    margin-bottom: -8px;
-                    margin-left: -8px; /* مسافة 2px من اليسار */
-                    margin-right: -8px; /* مسافة 2px من اليمين */
-                }}
-    
-            /* عنوان المجموعة */
-            .group h2 {
-                color: rgb(0, 0, 0);
-                font-family: Cairo, sans-serif;
-                text-align: right;
-                margin-top: 0;
-                font-size: 24px;
+                padding: 14px; /* تقليل حشوة المربع لتوفير مساحة */
             }
-    
-            /* ترتيب المنتجات جنبًا إلى جنب */
             .products {
-                display: flex;
-                gap: 15px; /* المسافة بين المنتجات */
+                gap: 12px;
             }
-    
-            /* تصميم كل منتج */
-            .promda {
-                background-color: white;
-                border-radius: 10px;
-                padding: 15px;
-                text-align: center;
-                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-                flex: 1; /* لجعل المنتجات متساوية في العرض */
-                transition: transform 0.3s ease, box-shadow 0.3s ease; /* إضافة انتقال سلس */
-                -webkit-tap-highlight-color: transparent; /* لإزالة الهايلايت الأزرق في الجوال */
-                outline: none; /* إزالة الإطار عند النقر */
-                -webkit-focus-ring-color: transparent; /* إزالة الإطار الأزرق في بعض المتصفحات */
+            /* إخفاء المنتج الثالث في هذه الشاشات ليظهر منتجان فقط بحجم واسع ومريح */
+            .products .promda:nth-child(3) {
+                display: none;
             }
-    
-            /* تأثير التكبير عند التمرير */
-            .promda:hover {
-                transform: scale(1.05); /* تكبير العنصر بنسبة 5% */
-                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* زيادة الظل */
-            }
-    
-            .promda img {
-                width: 100%;
-                aspect-ratio: 1 / 1; /* نسبة العرض إلى الارتفاع 1:1 */
-                border-radius: 10px;
-                object-fit: cover; /* لجعل الصورة تملأ المساحة دون تشويه */
-                cursor: pointer; /* تغيير المؤشر إلى يد عند التمرير فوق الصورة */
-                transition: transform 0.3s ease; /* إضافة انتقال سلس للصورة */
+        }
 
-                -webkit-tap-highlight-color: transparent; /* لإزالة الهايلايت الأزرق في الجوال */
-                outline: none; /* إزالة الإطار عند النقر */
-                -webkit-focus-ring-color: transparent; /* إزالة الإطار الأزرق في بعض المتصفحات */
+        /* التصميم المتجاوب للشاشات الصغيرة والتابلت */
+        @media (max-width: 968px) {
+            .group {
+                margin-top: -8px;
+                margin-bottom: -8px;
+                margin-left: -8px;
+                margin-right: -8px;
             }
-    
-            .promda p {
-                margin-top: 10px;
-                font-size: 15px;
-                color: rgb(36, 36, 36);
-                font-family: Cairo, sans-serif;
-                text-align: right; /* محاذاة النص إلى اليمين */
-                direction: rtl; /* جعل النص يبدأ من اليمين */
+
+            .groups-container {
+                flex-direction: column; /* تغيير اتجاه المربعين إلى عمودي على الشاشات الصغيرة */
             }
-    
-            /* التصميم المتجاوب */
-            @media (max-width: 968px) {
-                .groups-container {
-                    flex-direction: column; /* تغيير اتجاه المربعين إلى عمودي على الشاشات الصغيرة */
-                }
-    
-                /* إخفاء المربع الثاني على الشاشات الصغيرة */
-                #second-group {
-                    display: none;
-                }
-    
-                /* جعل المربع الأول يتقلص ليتناسب مع عرض الشاشة */
-                .group {
-                    flex: 1 1 auto;
-                }
-    
-                /* جعل المنتجات تظهر جنبًا إلى جنب حتى على الهواتف */
-                .products {
-                    flex-direction: row;
-                }
-    
-                /* تصغير حجم المنتجات على الشاشات الصغيرة */
-                .promda {
-                    flex: 1 1 30%; /* جعل كل منتج يشغل حوالي ثلث العرض */
-                }
+
+            /* إخفاء المربع الثاني على الشاشات الصغيرة */
+            #second-group {
+                display: none;
             }
-    
-            /* إخفاء المنتج الثالث في الشاشات الأقل من 500px */
-            @media (max-width: 500px) {
-                .products .promda:nth-child(3) {
-                    display: none;
-                }
+
+            /* جعل المربع الأول يتقلص ليتناسب مع عرض الشاشة */
+            .group {
+                flex: 1 1 auto;
             }
-        </style>
-    </head>
-    <body>
-        <!-- الخلفية الخضراء -->
-        <div class="green-background">
-            <!-- حاوية المربعين -->
-            <div class="groups-container">
-          <!-- المربع الأول -->
-<div class="group">
-    <h2>موضة</h2>
-    <div class="products">
-        <!-- المنتج 1: حذاء جلد -->
-        <div class="promda">
-            <a href="prod.html?id=2">
-                <img src="https://i.postimg.cc/GmhV26Fd/1703917866-DSC04769.jpg" alt="حذاء جلد سكاي مريح">
-            </a>
-            <p>360.00 جنيه</p>
-        </div>
-        <!-- المنتج 2: شنطة كروس ميكي (تم تغييرها لتصبح المنتج الثاني) -->
-        <div class="promda">
-            <a href="prod.html?id=8">
-                <img src="https://i.postimg.cc/c4tztV8s/1742285437temp7370626005691229244.jpg" alt="شنطة كروس ميكي">
-            </a>
-            <p>200.00 جنيه</p>
-        </div>
-        <!-- المنتج 3: شنطة كروس Jeep -->
-        <div class="promda">
-            <a href="prod.html?id=5">
-                <img src="https://i.postimg.cc/Jn7GxnYB/1726421816652454993-removebg-preview.png" alt="شنطة كروس Jeep">
-            </a>
-            <p>225.00 جنيه</p>
-        </div>
-    </div>
-</div>
-    
-                <!-- المربع الثاني -->
-                <div class="group" id="second-group">
-                    <h2>إلكترونيات</h2>
-                    <div class="products">
-                        <!-- المنتج 1: الطابعة -->
-                        <div class="promda">
-                            <a href="prod.html?id=10">
-                                <img src="https://i.postimg.cc/gJTzW3fP/1740299607img-20250223-102854-892-removebg-preview-2.png" alt="طابعة USB">
-                            </a>
-                            <p>999.00 جنيه</p>
-                        </div>
-                        <!-- المنتج 2: هولدر تصوير -->
-                        <div class="promda">
-                            <a href="prod.html?id=9">
-                                <img src="https://i.postimg.cc/rmt1cw7K/2025-04-03-13-30-49-5707d50e-removebg-preview.png" alt="هولدر تصوير AY49">
-                            </a>
-                            <p>520.00 جنيه</p>
-                        </div>
-                        <!-- المنتج 3: رامة DDR4 -->
-                        <div class="promda">
-                            <a href="prod.html?id=6">
-                                <img src="https://i.postimg.cc/CM7QL9Hm/CRUCIAL-4-GB-2133-MHz.jpg" alt="رامة DDR4 4G">
-                            </a>
-                            <p>300.00 جنيه</p>
-                        </div>
+
+            /* جعل المنتجات تظهر جنبًا إلى جنب حتى على الهواتف */
+            .products {
+                flex-direction: row;
+            }
+
+            /* تصغير حجم المنتجات على الشاشات الصغيرة */
+            .promda {
+                flex: 1 1 30%;
+            }
+        }
+
+        /* إخفاء المنتج الثالث في الشاشات الأقل من 500px */
+        @media (max-width: 500px) {
+            .products .promda:nth-child(3) {
+                display: none;
+            }
+
+            .group h2.special-title {
+                font-size: 20px;
+            }
+
+            .special-star {
+                width: 24px;
+                height: 24px;
+            }
+
+            .special-star svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية الخضراء -->
+    <div class="green-background">
+        <!-- حاوية المربعين -->
+        <div class="groups-container">
+            <!-- المربع الأول: مميز -->
+            <div class="group">
+                <h2 class="special-title">
+                    <span class="special-star" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <defs>
+                                <linearGradient id="star-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e11d48" />
+                                    <stop offset="100%" stop-color="#ff6a00" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#star-gradient)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </span>
+                    <span>مميز</span>
+                </h2>
+                <div class="products">
+                    <!-- المنتج 1: حذاء جلد -->
+                    <div class="promda">
+                        <a href="prod.html?id=2">
+                            <img src="https://i.postimg.cc/GmhV26Fd/1703917866-DSC04769.jpg" alt="حذاء جلد سكاي مريح">
+                        </a>
+                        <h3 class="product-title" title="حذاء جلد سكاي مريح">حذاء جلد سكاي مريح</h3>
+                        <p>360.00 جنيه</p>
+                    </div>
+                    <!-- المنتج 2: شنطة كروس ميكي -->
+                    <div class="promda">
+                        <a href="prod.html?id=8">
+                            <img src="https://i.postimg.cc/c4tztV8s/1742285437temp7370626005691229244.jpg" alt="شنطة كروس ميكي">
+                        </a>
+                        <h3 class="product-title" title="شنطة كروس ميكي">شنطة كروس ميكي</h3>
+                        <p>200.00 جنيه</p>
+                    </div>
+                    <!-- المنتج 3: شنطة كروس Jeep -->
+                    <div class="promda">
+                        <a href="prod.html?id=5">
+                            <img src="https://i.postimg.cc/Jn7GxnYB/1726421816652454993-removebg-preview.png" alt="شنطة كروس Jeep">
+                        </a>
+                        <h3 class="product-title" title="شنطة كروس Jeep">شنطة كروس Jeep</h3>
+                        <p>225.00 جنيه</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المربع الثاني: إلكترونيات -->
+            <div class="group" id="second-group">
+                <h2>إلكترونيات</h2>
+                <div class="products">
+                    <!-- المنتج 1: الطابعة -->
+                    <div class="promda">
+                        <a href="prod.html?id=10">
+                            <img src="https://i.postimg.cc/gJTzW3fP/1740299607img-20250223-102854-892-removebg-preview-2.png" alt="طابعة USB">
+                        </a>
+                        <h3 class="product-title" title="طابعة USB">طابعة USB</h3>
+                        <p>999.00 جنيه</p>
+                    </div>
+                    <!-- المنتج 2: هولدر تصوير -->
+                    <div class="promda">
+                        <a href="prod.html?id=9">
+                            <img src="https://i.postimg.cc/rmt1cw7K/2025-04-03-13-30-49-5707d50e-removebg-preview.png" alt="هولدر تصوير AY49">
+                        </a>
+                        <h3 class="product-title" title="هولدر تصوير AY49">هولدر تصوير AY49</h3>
+                        <p>520.00 جنيه</p>
+                    </div>
+                    <!-- المنتج 3: رامة DDR4 -->
+                    <div class="promda">
+                        <a href="prod.html?id=6">
+                            <img src="https://i.postimg.cc/CM7QL9Hm/CRUCIAL-4-GB-2133-MHz.jpg" alt="رامة DDR4 4G">
+                        </a>
+                        <h3 class="product-title" title="رامة DDR4 4G">رامة DDR4 4G</h3>
+                        <p>300.00 جنيه</p>
                     </div>
                 </div>
             </div>
         </div>
-    </body>
-    </html>
-
+    </div>
+</body>
+</html>
 
 <style>
     /* إخفاء <br> إن وُجد فوق المحتوى حتى لا يضيف مسافة زائدة في الأعلى */

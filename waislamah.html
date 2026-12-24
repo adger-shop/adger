@@ -1404,7 +1404,7 @@
       .section-head h2 { font-size: clamp(1.25rem, 4.4vw, 1.55rem); line-height: 1.35; align-items: flex-start; gap: 7px; }
       .section-head p { font-size: 0.84rem; line-height: 1.55; margin-top: 3px; }
       /* تقليل الحشوة يمين ويسار قسم الفقه لتقترب من حدود البطاقة البيضاء والشاشة كالخطب والصوتيات */
-      .fiqh-panel { padding: 8px 0; border-radius: 14px; border-inline: none; }
+      .fiqh-panel { padding: 8px 0; border-radius: 0; border-inline: none; }
       .fiqh-tabs { gap: 5px; padding: 0 6px 9px; margin-bottom: 8px; }
       .fiqh-tab { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
       .fiqh-grid { gap: 10px; }
@@ -1460,13 +1460,13 @@
         flex: 0 0 auto !important;
         width: auto !important;
         max-width: fit-content !important;
-        min-width: 0 !important;
+        min-width: 36px !important;
         align-self: center !important;
         margin: 0 !important;
-        padding: 5px 10px;
-        font-size: 0.85rem;
-        line-height: 1;
-        border-radius: 8px;
+        padding: 6px 8px;
+        font-size: 0.75rem;
+        border-radius: 9px;
+        white-space: nowrap;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1539,6 +1539,51 @@
       .reader-page, .adhkar-win-body { padding: 16px 14px; }
       .hadith-entry, .tafsir-entry { padding: 14px; font-size: 1.22rem; }
       .quran-ayah-text { font-size: 1.35rem; }
+
+      /* تقليل ارتفاع بطاقات الكتب وتصغير زر عرض المزيد في الهواتف */
+      .book-card { border-radius: 14px; }
+      .book-cover-stage { height: 168px; padding: 11px; }
+      .book-3d-frame { height: 146px; width: 104px; border-radius: 5px 10px 10px 5px; }
+      .book-fallback-cover { padding: 8px 6px; }
+      .book-fallback-cover strong { font-size: 0.92rem; line-height: 1.3; margin-bottom: 4px; }
+      .book-fallback-cover span { font-size: 0.65rem; }
+      .book-info { padding: 10px 9px; gap: 5px; }
+      .book-author {
+        font-size: 0.72rem;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .book-title {
+        font-size: 1.02rem;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .book-desc {
+        font-size: 0.74rem;
+        line-height: 1.45;
+        flex: 0 0 auto;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .book-btns { margin-top: auto; padding-top: 6px; gap: 5px; }
+      .book-btns .act-btn { height: 34px; font-size: 0.74rem; border-radius: 9px; }
+      .load-more-wrap { margin-top: 16px; }
+      #loadMoreBtn {
+        padding: 8px 16px;
+        font-size: 0.82rem;
+        border-radius: 10px;
+        gap: 5px;
+        box-shadow: 0 4px 12px rgba(198, 150, 54, 0.25);
+      }
+      #loadMoreBtn svg { width: 13px; height: 13px; }
 
       .toast {
         top: calc(var(--nav-height) + 10px);
@@ -1647,47 +1692,47 @@
       }
     }
 
-    /* تصغير وتنظيم خلفية الموسوعة حصراً للشاشات 499 بكسل فأقل */
+    /* توازن وتنظيم خلفية الموسوعة حصراً للشاشات 499 بكسل فأقل بدون ضغط مزعج */
     @media (max-width: 499px) {
-      .hero { padding: 8px 8px; margin: 6px auto 6px; border-radius: 14px; }
-      .hero::before { font-size: 120px; left: -18px; top: -26px; }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; width: 100%; }
+      .hero { padding: 14px 12px; margin: 10px auto 8px; border-radius: 16px; }
+      .hero::before { font-size: 145px; left: -20px; top: -28px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
       .hero-grid > * { min-width: 0; width: 100%; max-width: 100%; }
       .hero-btn-extra-word { display: none; }
-      .hero-grid .ayah-box { order: -1; width: 100%; max-width: 100%; min-width: 0; margin: 0; padding: 8px 8px; border-radius: 11px; box-sizing: border-box; }
-      .ayah-text { font-size: 0.92rem; line-height: 1.42; margin-bottom: 2px; overflow-wrap: break-word; word-wrap: break-word; }
-      .ayah-ref { font-size: 0.65rem; margin-bottom: 4px; }
-      .ayah-box .play-all-btn { padding: 2px 9px; font-size: 0.65rem; line-height: 1.25; }
-      .stats-row { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
-      .stat-mini { padding: 3px 2px; border-radius: 7px; }
-      .stat-mini strong { font-size: 0.85rem; line-height: 1.15; }
-      .stat-mini span { font-size: 0.56rem; line-height: 1.15; display: block; }
-      .hero h1 { font-size: clamp(1.12rem, 4.7vw, 1.32rem); line-height: 1.22; margin-bottom: 3px; text-align: center; }
-      .hero p { font-size: 0.66rem; line-height: 1.38; margin: 0 auto 6px; text-align: center; }
-      .hero-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .hero-grid .ayah-box { order: -1; width: 100%; max-width: 100%; min-width: 0; margin: 0; padding: 12px 10px; border-radius: 13px; box-sizing: border-box; }
+      .ayah-text { font-size: 1.06rem; line-height: 1.6; margin-bottom: 4px; overflow-wrap: break-word; word-wrap: break-word; }
+      .ayah-ref { font-size: 0.72rem; margin-bottom: 7px; }
+      .ayah-box .play-all-btn { padding: 4px 12px; font-size: 0.72rem; line-height: 1.3; }
+      .stats-row { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+      .stat-mini { padding: 6px 3px; border-radius: 9px; }
+      .stat-mini strong { font-size: 0.98rem; line-height: 1.2; }
+      .stat-mini span { font-size: 0.62rem; line-height: 1.25; display: block; }
+      .hero h1 { font-size: clamp(1.26rem, 5.2vw, 1.48rem); line-height: 1.32; margin-bottom: 6px; text-align: center; }
+      .hero p { font-size: 0.76rem; line-height: 1.55; margin: 0 auto 10px; text-align: center; }
+      .hero-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
       .hero-btns a, .hero-btns button {
         width: 100%;
-        padding: 5px 4px;
-        font-size: 0.68rem;
-        line-height: 1.2;
-        min-height: 31px;
-        border-radius: 8px;
-        gap: 3px;
+        padding: 7px 6px;
+        font-size: 0.74rem;
+        line-height: 1.3;
+        min-height: 36px;
+        border-radius: 10px;
+        gap: 4px;
         text-align: center;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .sync-banner { margin-top: 5px; font-size: 0.64rem; line-height: 1.35; min-height: 0; text-align: center; }
-      /* ضبط ارتفاع ونصوص بطاقات القصص في الشاشات 499 بكسل فأقل */
-      .story-card { padding: 10px 8px; gap: 5px; border-radius: 13px; border-top-width: 3px; }
-      .story-card > div:first-child { line-height: 1.1; }
-      .story-card .cat-badge { font-size: 0.64rem; padding: 2px 7px; max-width: 100%; }
-      .story-title { font-size: 0.96rem; line-height: 1.28; }
+      .sync-banner { margin-top: 8px; font-size: 0.7rem; line-height: 1.5; min-height: 0; text-align: center; }
+      /* ضبط حجم بطاقات القصص بشكل متوازن ومريح للقراءة في الشاشات 499 بكسل فأقل */
+      .story-card { padding: 13px 10px; gap: 7px; border-radius: 15px; border-top-width: 3.5px; }
+      .story-card > div:first-child { line-height: 1.2; }
+      .story-card .cat-badge { font-size: 0.68rem; padding: 3px 8px; max-width: 100%; }
+      .story-title { font-size: 1.08rem; line-height: 1.35; }
       .story-excerpt {
-        font-size: 0.69rem;
-        line-height: 1.42;
-        max-height: 2.84em;
+        font-size: 0.76rem;
+        line-height: 1.5;
+        max-height: 3em;
         flex: 0 0 auto;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -1695,13 +1740,13 @@
         overflow: hidden;
       }
       .story-read-btn {
-        height: 32px;
-        min-height: 32px;
-        max-height: 32px;
+        height: 37px;
+        min-height: 37px;
+        max-height: 37px;
         margin-top: auto;
-        font-size: 0.74rem;
-        border-radius: 8px;
-        gap: 4px;
+        font-size: 0.8rem;
+        border-radius: 10px;
+        gap: 5px;
       }
     }
 
@@ -1724,27 +1769,49 @@
       .toolbar {
         padding: 12px 10px;
       }
+      .book-cover-stage {
+        height: 142px;
+        padding: 9px;
+      }
+      .book-3d-frame {
+        height: 124px;
+        width: 88px;
+        border-radius: 5px 9px 9px 5px;
+      }
       .book-info {
-        padding: 10px 8px;
-        gap: 6px;
+        padding: 8px 7px;
+        gap: 4px;
+      }
+      .book-author {
+        font-size: 0.68rem;
       }
       .book-title {
-        font-size: 1.12rem;
+        font-size: 0.96rem;
+        line-height: 1.28;
       }
       .book-desc {
-        font-size: 0.79rem;
-        line-height: 1.5;
+        font-size: 0.71rem;
+        line-height: 1.42;
       }
       .book-btns {
         gap: 4px;
-        margin-top: 8px;
+        padding-top: 5px;
+        margin-top: auto;
       }
       .book-btns .act-btn {
-        height: 36px;
+        height: 33px;
         padding: 0 3px;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         gap: 2px;
       }
+      .load-more-wrap { margin-top: 14px; }
+      #loadMoreBtn {
+        padding: 7px 14px;
+        font-size: 0.78rem;
+        border-radius: 9px;
+        gap: 4px;
+      }
+      #loadMoreBtn svg { width: 12px; height: 12px; }
       .sheikh-card {
         padding: 11px 10px;
         min-height: 132px;
@@ -1786,7 +1853,7 @@
       .container { padding: 0 6px; }
       .section-head, .books-tabs, .stories-tabs, .load-more-wrap { padding-inline: 12px; }
       /* تقليل حشوة خلفية الفقه في الشاشات الصغيرة جداً لتتطابق مع حدود الصوتيات والخطب */
-      .fiqh-panel { padding: 6px 0; border-radius: 12px; border-inline: none; }
+      .fiqh-panel { padding: 6px 0; border-radius: 0; border-inline: none; }
       .fiqh-tabs { padding: 0 4px 8px; }
       .fiqh-lesson-box { padding: 8px 0; border-radius: 0; border-left: none; border-right: none; }
       .fiqh-lesson-box h3 { font-size: 1.14rem; padding-inline: 7px; }
@@ -1854,23 +1921,27 @@
     @media (max-width: 380px) {
       .container { padding: 0 4px; }
       .section-head, .books-tabs, .stories-tabs, .load-more-wrap { padding-inline: 14px; }
-      .hero { padding: 7px 6px; }
-      .hero p { font-size: 0.63rem; line-height: 1.34; }
-      .hero-btns a, .hero-btns button { font-size: 0.64rem; padding: 4px 3px; min-height: 29px; }
-      .stat-mini strong { font-size: 0.8rem; }
-      .stat-mini span { font-size: 0.53rem; }
+      .hero { padding: 12px 10px; }
+      .hero p { font-size: 0.72rem; line-height: 1.48; }
+      .hero-btns a, .hero-btns button { font-size: 0.7rem; padding: 6px 4px; min-height: 34px; }
+      .stat-mini strong { font-size: 0.92rem; }
+      .stat-mini span { font-size: 0.59rem; }
       .sheikhs-grid, .cards-grid, .books-grid, .stories-grid { gap: 5px; }
       .lecture-card { padding: 10px 8px 10px 6px; }
       .lecture-card::before { width: 3.5px; }
-      .book-info { padding: 9px 6px; }
-      .book-btns .act-btn { font-size: 0.69rem; padding: 0 2px; gap: 2px; }
+      .book-cover-stage { height: 128px; padding: 8px; }
+      .book-3d-frame { height: 112px; width: 79px; }
+      .book-info { padding: 7px 6px; }
+      .book-title { font-size: 0.9rem; }
+      .book-desc { font-size: 0.68rem; }
+      .book-btns .act-btn { height: 31px; font-size: 0.66rem; padding: 0 2px; gap: 2px; }
       .card-actions .act-audio,
       .card-actions .act-dl { font-size: 0.69rem; padding: 0 2px; gap: 2px; }
       .card-actions .act-dl svg { width: 12px; height: 12px; }
-      .story-card { padding: 8px 6px; gap: 4px; }
-      .story-title { font-size: 0.9rem; }
-      .story-excerpt { font-size: 0.66rem; line-height: 1.38; max-height: 2.76em; }
-      .story-read-btn { height: 30px; min-height: 30px; max-height: 30px; font-size: 0.7rem; }
+      .story-card { padding: 11px 8px; gap: 6px; }
+      .story-title { font-size: 1rem; }
+      .story-excerpt { font-size: 0.72rem; line-height: 1.46; max-height: 2.92em; }
+      .story-read-btn { height: 35px; min-height: 35px; max-height: 35px; font-size: 0.76rem; }
     }
 
     @media (max-width: 355px) {

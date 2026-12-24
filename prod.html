@@ -3328,7 +3328,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-
 <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
@@ -3337,62 +3336,62 @@ document.addEventListener('DOMContentLoaded', () => {
         <title>الصفحة الرئيسية</title>
         <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
-        /* =====================================================================
-   لوحة التحكم بالمسافات
-   ===================================================================== */
-:root {
-    /* 1. الحشوة الافتراضية يمين ويسار الشريط العلوي */
-    --bar-edge-space: 14px;
+            /* =====================================================================
+               لوحة التحكم بالمسافات
+               ===================================================================== */
+            :root {
+                /* 1. الحشوة الافتراضية يمين ويسار الشريط العلوي */
+                --bar-edge-space: 14px;
 
-    /* 2. المسافة المتساوية بين كل عنصر وآخر في الشريط العلوي (شاملاً سهم الرجوع) */
-    --header-items-gap: 14px;
-}
+                /* 2. المسافة المتساوية بين كل عنصر وآخر في الشريط العلوي (شاملاً سهم الرجوع) */
+                --header-items-gap: 14px;
+            }
 
-/* الشاشات المتوسطة الصغيرة (500px إلى 768px) */
-@media (min-width: 500px) and (max-width: 768px) {
-    :root {
-        --bar-edge-space: 10px;
-        --header-items-gap: 10px;
-    }
-}
+            /* الشاشات المتوسطة الصغيرة (500px إلى 768px) */
+            @media (min-width: 500px) and (max-width: 768px) {
+                :root {
+                    --bar-edge-space: 10px;
+                    --header-items-gap: 10px;
+                }
+            }
 
-/* شاشات التابلت (769px إلى 1024px) */
-@media (min-width: 769px) and (max-width: 1024px) {
-    :root {
-        --bar-edge-space: 12px;
-        --header-items-gap: 11px;
-    }
-}
+            /* شاشات التابلت (769px إلى 1024px) */
+            @media (min-width: 769px) and (max-width: 1024px) {
+                :root {
+                    --bar-edge-space: 12px;
+                    --header-items-gap: 11px;
+                }
+            }
 
-/* الشاشات الأكبر من الهواتف بقليل (769px إلى 860px) */
-@media (min-width: 769px) and (max-width: 860px) {
-    :root {
-        --bar-edge-space: 10px;
-        --header-items-gap: 10px;
-    }
-}
+            /* الشاشات الأكبر من الهواتف بقليل (769px إلى 860px) */
+            @media (min-width: 769px) and (max-width: 860px) {
+                :root {
+                    --bar-edge-space: 10px;
+                    --header-items-gap: 10px;
+                }
+            }
 
-/* الشاشات المتوسطة واللابتوب (1025px إلى 1567px) */
-@media (min-width: 1025px) and (max-width: 1567px) {
-    :root {
-        --bar-edge-space: 15px;
-    }
-}
+            /* الشاشات المتوسطة واللابتوب (1025px إلى 1567px) */
+            @media (min-width: 1025px) and (max-width: 1567px) {
+                :root {
+                    --bar-edge-space: 15px;
+                }
+            }
 
-/* توسيع المسافة بين عناصر الشريط العلوي بدءاً من 1200px */
-@media (min-width: 1200px) {
-    :root {
-        --header-items-gap: 24px;
-    }
-}
+            /* توسيع المسافة بين عناصر الشريط العلوي بدءاً من 1200px */
+            @media (min-width: 1200px) {
+                :root {
+                    --header-items-gap: 24px;
+                }
+            }
 
-/* الشاشات الكبيرة جداً (1568px فأكثر) */
-@media (min-width: 1568px) {
-    :root {
-        --bar-edge-space: 18px;
-        --header-items-gap: 24px;
-    }
-}
+            /* الشاشات الكبيرة جداً (1568px فأكثر) */
+            @media (min-width: 1568px) {
+                :root {
+                    --bar-edge-space: 18px;
+                    --header-items-gap: 24px;
+                }
+            }
 
             /* التنسيق العام */
             body {
@@ -3422,7 +3421,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 gap: var(--header-items-gap); /* مسافة متساوية بين المجموعات وصندوق البحث */
                 height: 74px;
                 background-color: white;
-                padding: 0 var(--bar-edge-space); /* حشوة متطابقة يميناً ويساراً */
+                padding: 0 var(--bar-edge-space); /* حشوة صغيرة متطابقة يميناً ويساراً */
                 box-sizing: border-box;
                 z-index: 997;
                 box-shadow: 0 3px 1px -2px rgba(37, 37, 37, 0.1);

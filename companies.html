@@ -9,29 +9,38 @@
 </head>
 </html>
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شركات عالمية</title>
+    <title>شركات عالمية - أدجر</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* ------------------------- */
-        /*          إعدادات عامة       */
+        /*      المتغيرات والألوان     */
         /* ------------------------- */
         :root {
-            --primary-color: #007bff;
-            --background-color: #f8f9fa;
-            --card-background: #ffffff;
-            --text-color: #333;
-            --light-gray: #e9ecef;
-            --border-color: #ddd; 
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            --border-radius: 12px;
+            --brand-primary: #f37420;
+            --brand-secondary: #ff9c57;
+            --accent-blue: #2563eb;
+            --accent-blue-soft: rgba(37, 99, 235, 0.1);
+            --bg: #f4f6fa;
+            --bg-elevated: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.9);
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(15, 23, 42, 0.08);
+            --border-strong: rgba(15, 23, 42, 0.14);
+            --pill-bg: #eef2f7;
+            --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+            --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+            --logo-plate: #f8fafc;
+            --danger: #e11d48;
+            --radius: 18px;
         }
 
         * {
@@ -40,148 +49,582 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: var(--background-color);
-            color: var(--text-color);
-            line-height: 1.6;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        button, input, select {
+            font-family: inherit;
         }
 
         /* ------------------------- */
-        /*      الشريط العلوي (الجديد والمحسن)   */
+        /*      الشريط العلوي         */
         /* ------------------------- */
         header {
-            background-color: var(--card-background);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
-            padding: 12px 0;
             position: sticky;
             top: 0;
-            width: 100%;
             z-index: 1000;
+            width: 100%;
+            background-color: var(--header-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
         }
 
         .header-content {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 12px 20px;
             display: flex;
             align-items: center;
-            gap: 15px;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px; 
+            gap: 14px;
         }
-        
-        .back-button {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 5px;
+
+        .header-right {
             display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-elevated);
+            color: var(--text);
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            transform: none !important;
+        }
+
+        .back-button:hover,
+        .back-button:active,
+        .back-button:focus {
+            border-color: var(--border-strong);
+            background-color: var(--pill-bg);
+            transform: none !important;
+            outline: none;
         }
 
         .back-button svg {
-            width: 28px;
-            height: 28px;
-            fill: var(--text-color);
-            transition: transform 0.2s ease-in-out;
+            width: 20px;
+            height: 20px;
+            display: block;
+            transform: none !important;
+            transition: none !important;
         }
 
-        .back-button:hover svg {
-            transform: translateX(-5px);
+        .brand-title {
+            display: flex;
+            flex-direction: column;
+            gap: 6px; /* مسافة مناسبة بين شركات عالمية والنص أسفلها */
+            line-height: 1.25;
         }
 
         header h1 {
-            font-size: 1.5rem;
-            color: var(--primary-color);
+            font-size: 1.25rem;
+            font-weight: 800;
             margin: 0;
+            line-height: 1.2;
+            white-space: nowrap;
+            background: linear-gradient(120deg, var(--brand-primary), #e11d48);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.2;
             white-space: nowrap;
         }
 
         .search-container {
             position: relative;
-            flex-grow: 1;
+            flex: 1 1 auto;
+            min-width: 0;
         }
 
         #search-box {
             width: 100%;
-            height: 45px;
-            padding: 10px 20px 10px 45px;
-            font-size: 1rem;
-            font-family: 'Tajawal', sans-serif;
-            border-radius: 25px; 
-            border: 1px solid var(--border-color);
-            background-color: var(--background-color);
-            transition: all 0.3s ease;
-        }
-        #search-box:focus {
+            height: 44px;
+            padding: 0 42px 0 42px;
+            font-size: 0.96rem;
+            color: var(--text);
+            background-color: var(--pill-bg);
+            border: 1.5px solid transparent;
+            border-radius: 999px;
             outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
-            background-color: var(--card-background);
+            transition: all 0.22s ease;
         }
 
-        .search-container svg {
+        #search-box::placeholder {
+            color: var(--text-muted);
+        }
+
+        #search-box:focus {
+            background-color: var(--bg-elevated);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 4px rgba(243, 116, 32, 0.14);
+        }
+
+        #search-box::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            display: none;
+        }
+
+        .search-icon {
             position: absolute;
-            left: 15px;
+            right: 14px;
             top: 50%;
             transform: translateY(-50%);
-            width: 20px;
-            height: 20px;
-            fill: #999;
+            width: 19px;
+            height: 19px;
+            color: var(--text-muted);
             pointer-events: none;
         }
-        
-        .page-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+
+        .search-clear {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: transparent !important;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, color 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
         }
-        
+
+        .search-clear svg {
+            width: 16px;
+            height: 16px;
+            display: block;
+            pointer-events: none;
+        }
+
+        .search-clear.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .search-clear:hover,
+        .search-clear:active,
+        .search-clear:focus {
+            background: transparent !important;
+            color: var(--text);
+            outline: none;
+        }
+
+        /* ------------------------- */
+        /*      حاوية الصفحة          */
+        /* ------------------------- */
+        .page-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 20px 20px 56px;
+        }
+
+        /* ------------------------- */
+        /*      بانر تعريفي أنيق      */
+        /* ------------------------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #3b1d0c 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(40px);
+            opacity: 0.45;
+        }
+
+        .hero::before {
+            width: 240px;
+            height: 240px;
+            background: #f37420;
+            top: -110px;
+            left: -40px;
+        }
+
+        .hero::after {
+            width: 200px;
+            height: 200px;
+            background: #2563eb;
+            bottom: -100px;
+            right: 18%;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #fb923c;
+            box-shadow: 0 0 8px #fb923c;
+        }
+
+        .hero h2 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .hero p {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 560px;
+        }
+
+        .hero-stats {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .stat-box {
+            min-width: 88px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #ffbe8f;
+        }
+
+        .stat-box span {
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.85);
+            white-space: nowrap;
+        }
+
+        /* ------------------------- */
+        /*     شريط شاهدت مؤخراً      */
+        /* ------------------------- */
+        .recent-section {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .recent-section.visible {
+            display: block;
+        }
+
+        .recent-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .recent-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .recent-clear {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 8px;
+        }
+
+        .recent-clear:hover {
+            background-color: rgba(225, 29, 72, 0.08);
+        }
+
+        .recent-list {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 2px;
+        }
+
+        .recent-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .recent-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: 0.84rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .recent-chip:hover {
+            border-color: var(--brand-primary);
+        }
+
+        .recent-chip img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 50%;
+            padding: 2px;
+        }
+
         /* ------------------------- */
         /*        أزرار الفلترة        */
         /* ------------------------- */
+        .filters-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
         .filters {
             display: flex;
             flex-wrap: nowrap;
             overflow-x: auto;
             justify-content: flex-start;
-            gap: 10px;
-            margin-bottom: 30px;
-            
-            margin-right: -20px; 
-            margin-left: -20px;
-            padding-right: 20px;
-            padding-left: 20px;
-            padding-bottom: 10px;
-            
-            /* إخفاء شريط التمرير لمظهر أنظف */
+            gap: 8px;
+            padding: 4px 2px 8px;
             -ms-overflow-style: none;
             scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
         }
+
         .filters::-webkit-scrollbar {
             display: none;
         }
 
         .filter-btn {
-            padding: 10px 20px;
-            border: 1px solid var(--light-gray);
-            border-radius: 20px;
-            background-color: var(--card-background);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background-color: var(--bg-elevated);
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 600;
             cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s ease;
             white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .filter-btn:hover {
-            background-color: var(--light-gray);
+            border-color: rgba(243, 116, 32, 0.45);
             transform: translateY(-2px);
         }
 
+        .filter-btn .count-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: var(--pill-bg);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
         .filter-btn.active {
-            background-color: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--brand-primary), #ea580c);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(243, 116, 32, 0.32);
+        }
+
+        .filter-btn.active .count-pill {
+            background-color: rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+        }
+
+        .filter-btn.fav-tab.active {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.3);
+        }
+
+        /* ------------------------- */
+        /*    شريط النتائج والترتيب   */
+        /* ------------------------- */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .results-info {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .results-info strong {
+            color: var(--text);
+            font-weight: 800;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-select {
+            height: 36px;
+            padding: 0 12px 0 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-elevated);
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 10px center;
+            transition: border-color 0.2s ease;
+        }
+
+        .sort-select:hover,
+        .sort-select:focus {
+            border-color: var(--brand-primary);
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 10px;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border);
+        }
+
+        .view-btn {
+            width: 30px;
+            height: 28px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .view-btn.active {
+            background-color: var(--brand-primary);
+            color: #ffffff;
+        }
+
+        .view-btn svg {
+            width: 16px;
+            height: 16px;
         }
 
         /* ------------------------- */
@@ -189,206 +632,1059 @@
         /* ------------------------- */
         .container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 20px;
-            text-align: center;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 16px;
+        }
+
+        .container.list-view {
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
         }
 
         .item {
-            background-color: var(--card-background);
-            border-radius: var(--border-radius);
-            padding: 20px 10px;
+            position: relative;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 14px 16px;
             cursor: pointer;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+            animation: cardFadeUp 0.35s ease both;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+            opacity: 0;
+            transition: opacity 0.25s ease;
         }
 
         .item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(243, 116, 32, 0.35);
         }
-        
+
+        .item:hover::before {
+            opacity: 1;
+        }
+
+        .item:active {
+            transform: translateY(-2px) scale(0.99);
+        }
+
+        @keyframes cardFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background-color: var(--bg-elevated);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .fav-btn:hover {
+            color: var(--danger);
+            border-color: rgba(225, 29, 72, 0.3);
+        }
+
+        .fav-btn.is-fav {
+            color: var(--danger);
+            background-color: rgba(225, 29, 72, 0.1);
+            border-color: rgba(225, 29, 72, 0.28);
+        }
+
+        .fav-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
         .logo-container {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 15px;
+            width: 82px;
+            height: 82px;
+            padding: 13px;
+            margin-bottom: 13px;
+            border-radius: 20px;
+            background-color: var(--logo-plate);
+            border: 1px solid rgba(15, 23, 42, 0.06);
             display: flex;
             justify-content: center;
             align-items: center;
+            flex-shrink: 0;
+            transition: transform 0.28s ease;
+        }
+
+        .item:hover .logo-container {
+            transform: scale(1.06);
         }
 
         .logo-container img {
             max-width: 100%;
             max-height: 100%;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
+            display: block;
+        }
+
+        .logo-fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--brand-primary), #ea580c);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        .item-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+            width: 100%;
         }
 
         .item-name {
-            font-weight: 500;
-            font-size: 1rem;
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            margin-bottom: 5px;
         }
 
-        #no-results {
+        .item-category {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background-color: var(--pill-bg);
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .item-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            opacity: 0.85;
+            transition: all 0.2s ease;
+        }
+
+        .item:hover .item-cta {
+            opacity: 1;
+            gap: 7px;
+        }
+
+        .item-cta svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        /* وضع القائمة List View */
+        .container.list-view .item {
+            flex-direction: row;
+            text-align: right;
+            padding: 12px 14px 12px 52px;
+            gap: 14px;
+        }
+
+        .container.list-view .logo-container {
+            width: 58px;
+            height: 58px;
+            padding: 9px;
+            margin-bottom: 0;
+            border-radius: 14px;
+        }
+
+        .container.list-view .item-body {
+            align-items: flex-start;
+        }
+
+        .container.list-view .item-name {
+            margin-bottom: 3px;
+        }
+
+        .container.list-view .item-category {
+            margin-bottom: 0;
+        }
+
+        .container.list-view .item-cta {
+            display: none;
+        }
+
+        .container.list-view .fav-btn {
+            top: 50%;
+            transform: translateY(-50%);
+            left: 12px;
+        }
+
+        /* ------------------------- */
+        /*       حالة لا توجد نتائج   */
+        /* ------------------------- */
+        .no-results-box {
             grid-column: 1 / -1;
-            padding: 40px;
-            font-size: 1.2rem;
-            color: #888;
+            background-color: var(--bg-elevated);
+            border: 1px dashed var(--border-strong);
+            border-radius: 22px;
+            padding: 48px 20px;
+            text-align: center;
+        }
+
+        .no-results-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background-color: var(--pill-bg);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .no-results-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .no-results-box h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .no-results-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .reset-btn {
+            padding: 9px 22px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--brand-primary), #ea580c);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(243, 116, 32, 0.28);
+            transition: transform 0.2s ease;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ------------------------- */
+        /*     زر العودة للأعلى       */
+        /* ------------------------- */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--brand-primary), #ea580c);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(243, 116, 32, 0.36);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px);
+            transition: all 0.25s ease;
+            z-index: 900;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .scroll-top-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ------------------------- */
+        /*       إشعار Toast          */
+        /* ------------------------- */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 1200;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         /* ------------------------- */
         /*        تصميم متجاوب        */
         /* ------------------------- */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-wrap: wrap;
+        @media (max-width: 900px) {
+            .hero {
+                padding: 20px;
             }
-            .search-container {
-                width: 100%;
-                order: 3;
-                margin-top: 10px;
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+            .container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 14px;
             }
         }
-        
-        @media (max-width: 480px) {
+
+        @media (max-width: 680px) {
+            .header-content {
+                flex-wrap: wrap;
+                padding: 10px 12px;
+                gap: 10px;
+            }
+            .header-right {
+                order: 1;
+                width: 100%;
+            }
+            .brand-title {
+                gap: 4px;
+            }
+            .header-subtitle {
+                font-size: 0.72rem;
+            }
+            .search-container {
+                order: 2;
+                flex: 0 0 100%;
+                width: 100%;
+            }
+            .page-container {
+                padding: 14px 12px 48px;
+            }
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 18px 16px;
+                border-radius: 18px;
+                gap: 14px;
+            }
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+            .hero p {
+                font-size: 0.84rem;
+            }
+            .hero-stats {
+                width: 100%;
+            }
+            .stat-box {
+                flex: 1;
+                padding: 9px 10px;
+            }
+            .stat-box strong {
+                font-size: 1.15rem;
+            }
+            .filters-wrap {
+                margin-right: -12px;
+                margin-left: -12px;
+            }
+            .filters {
+                padding-right: 12px;
+                padding-left: 12px;
+            }
             .container {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
+                gap: 11px;
+            }
+            .container.list-view {
+                grid-template-columns: 1fr;
+            }
+            .item {
+                padding: 18px 10px 14px;
+                border-radius: 16px;
+            }
+            .logo-container {
+                width: 72px;
+                height: 72px;
+                padding: 11px;
+                border-radius: 16px;
+            }
+            .item-name {
+                font-size: 0.94rem;
+            }
+            .fav-btn {
+                width: 28px;
+                height: 28px;
+                top: 8px;
+                left: 8px;
+            }
+            .fav-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+            .scroll-top-btn {
+                bottom: 16px;
+                left: 14px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                gap: 9px;
+            }
+            .item {
+                padding: 16px 8px 12px;
+            }
+            .logo-container {
+                width: 64px;
+                height: 64px;
+                padding: 9px;
+            }
+            .toolbar {
+                gap: 8px;
+            }
+            .sort-select {
+                font-size: 0.8rem;
+                padding: 0 8px 0 26px;
             }
         }
     </style>
 </head>
 <body>
-    
+
     <header>
         <div class="header-content">
-            <button class="back-button" onclick="history.back()" aria-label="الرجوع">
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none" opacity=".87"/><path d="M6.49 3.87L8.27 2.1 18.16 12l-9.9 9.9-1.77-1.77L14.62 12l-8.13-8.13z"/></svg>
-            </button>
-            <h1>شركات عالمية</h1>
+            <div class="header-right">
+                <button class="back-button" onclick="history.back()" aria-label="الرجوع" title="الرجوع">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+                <div class="brand-title">
+                    <h1>شركات عالمية</h1>
+                    <span class="header-subtitle">دليل العلامات التجارية</span>
+                </div>
+            </div>
+
             <div class="search-container">
-                <input type="search" id="search-box" placeholder="ابحث عن شركة..." autocomplete="off">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-box" placeholder="ابحث عن شركة بالعربي أو الإنجليزي..." autocomplete="off">
+                <button type="button" class="search-clear" id="search-clear" aria-label="مسح البحث">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
         </div>
     </header>
 
     <div class="page-container">
-        <div class="filters">
-            <button class="filter-btn active" data-category="all">الكل</button>
-            <button class="filter-btn" data-category="إلكترونيات">إلكترونيات</button>
-            <button class="filter-btn" data-category="سيارات">سيارات</button>
-            <button class="filter-btn" data-category="أزياء">أزياء</button>
-            <button class="filter-btn" data-category="تجزئة">تجزئة</button>
-            <button class="filter-btn" data-category="طعام">طعام وشراب</button>
-            <button class="filter-btn" data-category="تقنية">تقنية</button>
+        <!-- البانر التعريفي -->
+        <section class="hero">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>تسوّق حسب الماركة</span>
+                </div>
+                <h2>أشهر الشركات العالمية في مكان واحد</h2>
+                <p>اختر علامتك التجارية المفضلة لاستعراض كافة المنتجات المتوفرة منها على أدجر بسرعة وسهولة.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <strong id="stat-total">0</strong>
+                    <span>شركة</span>
+                </div>
+                <div class="stat-box">
+                    <strong id="stat-categories">6</strong>
+                    <span>تصنيفات</span>
+                </div>
+                <div class="stat-box">
+                    <strong id="stat-favs">0</strong>
+                    <span>مفضلة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاهدت مؤخراً -->
+        <section class="recent-section" id="recent-section" aria-label="شاهدت مؤخراً">
+            <div class="recent-header">
+                <span class="recent-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>زرتها مؤخراً</span>
+                </span>
+                <button type="button" class="recent-clear" id="recent-clear">مسح السجل</button>
+            </div>
+            <div class="recent-list" id="recent-list"></div>
+        </section>
+
+        <!-- أزرار الفلترة -->
+        <div class="filters-wrap">
+            <div class="filters" id="filters-bar">
+                <button class="filter-btn active" data-category="all">
+                    <span>الكل</span>
+                    <span class="count-pill" data-count="all">0</span>
+                </button>
+                <button class="filter-btn fav-tab" data-category="__favorites__">
+                    <span>المفضلة</span>
+                    <span class="count-pill" data-count="__favorites__">0</span>
+                </button>
+                <button class="filter-btn" data-category="إلكترونيات">
+                    <span>إلكترونيات</span>
+                    <span class="count-pill" data-count="إلكترونيات">0</span>
+                </button>
+                <button class="filter-btn" data-category="سيارات">
+                    <span>سيارات</span>
+                    <span class="count-pill" data-count="سيارات">0</span>
+                </button>
+                <button class="filter-btn" data-category="أزياء">
+                    <span>أزياء</span>
+                    <span class="count-pill" data-count="أزياء">0</span>
+                </button>
+                <button class="filter-btn" data-category="تجزئة">
+                    <span>تجزئة</span>
+                    <span class="count-pill" data-count="تجزئة">0</span>
+                </button>
+                <button class="filter-btn" data-category="طعام">
+                    <span>طعام وشراب</span>
+                    <span class="count-pill" data-count="طعام">0</span>
+                </button>
+                <button class="filter-btn" data-category="تقنية">
+                    <span>تقنية</span>
+                    <span class="count-pill" data-count="تقنية">0</span>
+                </button>
+            </div>
         </div>
 
+        <!-- شريط النتائج والترتيب وطريقة العرض -->
+        <div class="toolbar">
+            <div class="results-info" id="results-info">عرض <strong>0</strong> شركة</div>
+            <div class="toolbar-controls">
+                <select class="sort-select" id="sort-select" aria-label="ترتيب الشركات">
+                    <option value="default">الترتيب: الافتراضي</option>
+                    <option value="az">أبجدي: أ - ي</option>
+                    <option value="za">أبجدي: ي - أ</option>
+                </select>
+                <div class="view-toggle" role="group" aria-label="طريقة العرض">
+                    <button type="button" class="view-btn active" id="view-grid" title="عرض شبكي" aria-label="عرض شبكي">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                    </button>
+                    <button type="button" class="view-btn" id="view-list" title="عرض قائمة" aria-label="عرض قائمة">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- حاوية الشركات -->
         <div class="container" id="company-container">
             <!-- سيتم إضافة العناصر هنا بواسطة JavaScript -->
         </div>
     </div>
 
+    <!-- زر العودة للأعلى -->
+    <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="العودة للأعلى" title="العودة للأعلى">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- إشعار سريع -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const companies = [
-                { name: 'ابل', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/448212/apple.svg' },
-                { name: 'مكتبة جرير', category: 'تجزئة', logo: 'https://www.svgrepo.com/show/353957/jarir-bookstore.svg' },
-                { name: 'HP', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/303482/hp-2-logo.svg' },
-                { name: 'شاومي', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/303254/xiaomi-logo.svg' },
-                { name: 'لويس فويتون', category: 'أزياء', logo: 'https://www.svgrepo.com/show/354020/louis-vuitton.svg' },
-                { name: 'هواوي', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/353880/huawei.svg' },
-                { name: 'سامسونج', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/354284/samsung.svg' },
-                { name: 'تويوتا', category: 'سيارات', logo: 'https://www.svgrepo.com/show/444458/toyota-logo.svg' },
-                { name: 'مرسيدس بنز', category: 'سيارات', logo: 'https://www.svgrepo.com/show/354054/mercedes-benz.svg' },
-                { name: 'نايكي', category: 'أزياء', logo: 'https://www.svgrepo.com/show/448259/nike.svg' },
-                { name: 'أديداس', category: 'أزياء', logo: 'https://www.svgrepo.com/show/353342/adidas.svg' },
-                { name: 'أمازون', category: 'تجزئة', logo: 'https://www.svgrepo.com/show/448224/amazon.svg' },
-                { name: 'علي بابا', category: 'تجزئة', logo: 'https://www.svgrepo.com/show/353351/alibaba-com.svg' },
-                { name: 'ماكدونالدز', category: 'طعام', logo: 'https://www.svgrepo.com/show/354045/mcdonald-s.svg' },
-                { name: 'ستاربكس', category: 'طعام', logo: 'https://www.svgrepo.com/show/354366/starbucks.svg' },
-                { name: 'جوجل', category: 'تقنية', logo: 'https://www.svgrepo.com/show/448227/google.svg' },
-                { name: 'مايكروسوفت', category: 'تقنية', logo: 'https://www.svgrepo.com/show/354059/microsoft.svg' },
-                { name: 'تسلا', category: 'سيارات', logo: 'https://www.svgrepo.com/show/354428/tesla.svg' },
-                { name: 'فيسبوك (ميتا)', category: 'تقنية', logo: 'https://www.svgrepo.com/show/448229/meta.svg' },
-                { name: 'كوكا كولا', category: 'طعام', logo: 'https://www.svgrepo.com/show/448226/coca-cola.svg' },
-                { name: 'سوني', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/354359/sony.svg' },
-                { name: 'فيراري', category: 'سيارات', logo: 'https://www.svgrepo.com/show/353729/ferrari.svg' },
-                { name: 'جوتشي', category: 'أزياء', logo: 'https://www.svgrepo.com/show/353835/gucci.svg' },
-                { name: 'إنتل', category: 'تقنية', logo: 'https://www.svgrepo.com/show/353916/intel.svg' },
-                { name: 'أدجر', category: 'تقنية', logo: 'https://via.placeholder.com/80?text=ADGER' }
+                { name: 'ابل', keywords: 'apple أبل آبل', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/448212/apple.svg' },
+                { name: 'مكتبة جرير', keywords: 'jarir bookstore جرير', category: 'تجزئة', logo: 'https://www.svgrepo.com/show/353957/jarir-bookstore.svg' },
+                { name: 'HP', keywords: 'hp اتش بي هيوليت', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/303482/hp-2-logo.svg' },
+                { name: 'شاومي', keywords: 'xiaomi mi شاومى', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/303254/xiaomi-logo.svg' },
+                { name: 'لويس فويتون', keywords: 'louis vuitton lv', category: 'أزياء', logo: 'https://www.svgrepo.com/show/354020/louis-vuitton.svg' },
+                { name: 'هواوي', keywords: 'huawei هواوى', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/353880/huawei.svg' },
+                { name: 'سامسونج', keywords: 'samsung galaxy سامسونغ', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/354284/samsung.svg' },
+                { name: 'تويوتا', keywords: 'toyota', category: 'سيارات', logo: 'https://www.svgrepo.com/show/444458/toyota-logo.svg' },
+                { name: 'مرسيدس بنز', keywords: 'mercedes benz', category: 'سيارات', logo: 'https://www.svgrepo.com/show/354054/mercedes-benz.svg' },
+                { name: 'نايكي', keywords: 'nike نايكى نايك', category: 'أزياء', logo: 'https://www.svgrepo.com/show/448259/nike.svg' },
+                { name: 'أديداس', keywords: 'adidas اديداس', category: 'أزياء', logo: 'https://www.svgrepo.com/show/353342/adidas.svg' },
+                { name: 'أمازون', keywords: 'amazon امازون', category: 'تجزئة', logo: 'https://www.svgrepo.com/show/448224/amazon.svg' },
+                { name: 'علي بابا', keywords: 'alibaba على بابا', category: 'تجزئة', logo: 'https://www.svgrepo.com/show/353351/alibaba-com.svg' },
+                { name: 'ماكدونالدز', keywords: 'mcdonalds mcdonald', category: 'طعام', logo: 'https://www.svgrepo.com/show/354045/mcdonald-s.svg' },
+                { name: 'ستاربكس', keywords: 'starbucks', category: 'طعام', logo: 'https://www.svgrepo.com/show/354366/starbucks.svg' },
+                { name: 'جوجل', keywords: 'google قوقل', category: 'تقنية', logo: 'https://www.svgrepo.com/show/448227/google.svg' },
+                { name: 'مايكروسوفت', keywords: 'microsoft', category: 'تقنية', logo: 'https://www.svgrepo.com/show/354059/microsoft.svg' },
+                { name: 'تسلا', keywords: 'tesla تيسلا', category: 'سيارات', logo: 'https://www.svgrepo.com/show/354428/tesla.svg' },
+                { name: 'فيسبوك (ميتا)', keywords: 'facebook meta فيس بوك', category: 'تقنية', logo: 'https://www.svgrepo.com/show/448229/meta.svg' },
+                { name: 'كوكا كولا', keywords: 'coca cola coke كوكاكولا', category: 'طعام', logo: 'https://www.svgrepo.com/show/448226/coca-cola.svg' },
+                { name: 'سوني', keywords: 'sony سونى', category: 'إلكترونيات', logo: 'https://www.svgrepo.com/show/354359/sony.svg' },
+                { name: 'فيراري', keywords: 'ferrari فيرارى', category: 'سيارات', logo: 'https://www.svgrepo.com/show/353729/ferrari.svg' },
+                { name: 'جوتشي', keywords: 'gucci جوتشى قوتشي', category: 'أزياء', logo: 'https://www.svgrepo.com/show/353835/gucci.svg' },
+                { name: 'إنتل', keywords: 'intel انتل', category: 'تقنية', logo: 'https://www.svgrepo.com/show/353916/intel.svg' },
+                { name: 'أدجر', keywords: 'adger ادجر', category: 'تقنية', logo: '', customLogo: 'أدجر' }
             ];
 
-            const container = document.getElementById('company-container');
-            const searchBox = document.getElementById('search-box');
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            let currentCategory = 'all';
+            const categoryLabels = {
+                'إلكترونيات': 'إلكترونيات',
+                'سيارات': 'سيارات',
+                'أزياء': 'أزياء',
+                'تجزئة': 'تجزئة',
+                'طعام': 'طعام وشراب',
+                'تقنية': 'تقنية'
+            };
 
-            function renderCompanies() {
-                container.innerHTML = '';
-                const searchTerm = searchBox.value.toLowerCase().trim();
+            const STORAGE_FAVS = 'adger_fav_companies';
+            const STORAGE_RECENT = 'adger_recent_companies';
 
-                const filteredCompanies = companies.filter(company => {
-                    const matchesCategory = currentCategory === 'all' || company.category === currentCategory;
-                    const matchesSearch = company.name.toLowerCase().includes(searchTerm);
-                    return matchesCategory && matchesSearch;
-                });
-
-                if (filteredCompanies.length > 0) {
-                    filteredCompanies.forEach(company => {
-                        const item = document.createElement('div');
-                        item.className = 'item';
-                        item.onclick = () => {
-                            window.location.href = `adger.search.html?search=${encodeURIComponent(company.name)}`;
-                        };
-
-                        item.innerHTML = `
-                            <div class="logo-container">
-                                <img src="${company.logo}" alt="شعار ${company.name}" loading="lazy">
-                            </div>
-                            <p class="item-name">${company.name}</p>
-                        `;
-                        container.appendChild(item);
-                    });
-                } else {
-                     container.innerHTML = '<p id="no-results">عذراً، لم يتم العثور على نتائج.</p>';
+            function readJSON(key, fallback) {
+                try {
+                    const val = JSON.parse(localStorage.getItem(key));
+                    return val ?? fallback;
+                } catch {
+                    return fallback;
                 }
             }
 
-            searchBox.addEventListener('input', renderCompanies);
+            function writeStorage(key, val) {
+                try {
+                    localStorage.setItem(key, typeof val === 'string' ? val : JSON.stringify(val));
+                } catch {}
+            }
 
-            searchBox.addEventListener('keydown', function(event) {
+            const container = document.getElementById('company-container');
+            const searchBox = document.getElementById('search-box');
+            const searchClear = document.getElementById('search-clear');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const sortSelect = document.getElementById('sort-select');
+            const resultsInfo = document.getElementById('results-info');
+            const viewGridBtn = document.getElementById('view-grid');
+            const viewListBtn = document.getElementById('view-list');
+            const recentSection = document.getElementById('recent-section');
+            const recentList = document.getElementById('recent-list');
+            const recentClear = document.getElementById('recent-clear');
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+            const toastEl = document.getElementById('toast');
+
+            let currentCategory = 'all';
+            let currentSort = 'default';
+            let favorites = new Set(readJSON(STORAGE_FAVS, []));
+            let recentNames = readJSON(STORAGE_RECENT, []);
+            let toastTimer = null;
+
+            function normalize(str) {
+                return (str || '')
+                    .toLowerCase()
+                    .replace(/[أإآ]/g, 'ا')
+                    .replace(/ى/g, 'ي')
+                    .replace(/ة/g, 'ه')
+                    .trim();
+            }
+
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
+            }
+
+            function goToCompany(name) {
+                recentNames = [name, ...recentNames.filter(n => n !== name)].slice(0, 6);
+                writeStorage(STORAGE_RECENT, recentNames);
+                window.location.href = `adger.search.html?search=${encodeURIComponent(name)}`;
+            }
+
+            function updateCounts() {
+                document.getElementById('stat-total').textContent = companies.length;
+                document.getElementById('stat-favs').textContent = favorites.size;
+
+                document.querySelectorAll('.count-pill').forEach(pill => {
+                    const cat = pill.dataset.count;
+                    if (cat === 'all') {
+                        pill.textContent = companies.length;
+                    } else if (cat === '__favorites__') {
+                        pill.textContent = favorites.size;
+                    } else {
+                        pill.textContent = companies.filter(c => c.category === cat).length;
+                    }
+                });
+            }
+
+            function renderRecent() {
+                const validRecent = recentNames
+                    .map(name => companies.find(c => c.name === name))
+                    .filter(Boolean);
+
+                if (!validRecent.length) {
+                    recentSection.classList.remove('visible');
+                    recentList.innerHTML = '';
+                    return;
+                }
+
+                recentSection.classList.add('visible');
+                recentList.innerHTML = '';
+
+                validRecent.forEach(company => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'recent-chip';
+                    chip.addEventListener('click', () => goToCompany(company.name));
+
+                    if (company.logo) {
+                        const img = document.createElement('img');
+                        img.src = company.logo;
+                        img.alt = '';
+                        img.onerror = () => img.remove();
+                        chip.appendChild(img);
+                    }
+
+                    const label = document.createElement('span');
+                    label.textContent = company.name;
+                    chip.appendChild(label);
+                    recentList.appendChild(chip);
+                });
+            }
+
+            function createLogoElement(company) {
+                const logoContainer = document.createElement('div');
+                logoContainer.className = 'logo-container';
+
+                const makeFallback = (text) => {
+                    const fb = document.createElement('div');
+                    fb.className = 'logo-fallback';
+                    fb.textContent = text;
+                    return fb;
+                };
+
+                if (company.customLogo || !company.logo) {
+                    logoContainer.appendChild(makeFallback(company.customLogo || company.name.slice(0, 2)));
+                    return logoContainer;
+                }
+
+                const img = document.createElement('img');
+                img.src = company.logo;
+                img.alt = `شعار ${company.name}`;
+                img.loading = 'lazy';
+                img.onerror = () => {
+                    logoContainer.innerHTML = '';
+                    logoContainer.appendChild(makeFallback(company.name.slice(0, 2)));
+                };
+                logoContainer.appendChild(img);
+                return logoContainer;
+            }
+
+            function toggleFavorite(name, btn) {
+                if (favorites.has(name)) {
+                    favorites.delete(name);
+                    btn.classList.remove('is-fav');
+                    btn.setAttribute('aria-pressed', 'false');
+                    btn.innerHTML = heartSvg(false);
+                    showToast(`تمت إزالة "${name}" من المفضلة`);
+                } else {
+                    favorites.add(name);
+                    btn.classList.add('is-fav');
+                    btn.setAttribute('aria-pressed', 'true');
+                    btn.innerHTML = heartSvg(true);
+                    showToast(`تمت إضافة "${name}" إلى المفضلة`);
+                }
+
+                writeStorage(STORAGE_FAVS, Array.from(favorites));
+                updateCounts();
+
+                if (currentCategory === '__favorites__') {
+                    renderCompanies();
+                }
+            }
+
+            function heartSvg(filled) {
+                return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
+            }
+
+            function resetAllFilters() {
+                searchBox.value = '';
+                searchClear.classList.remove('visible');
+                currentCategory = 'all';
+                currentSort = 'default';
+                sortSelect.value = 'default';
+                filterBtns.forEach(b => b.classList.toggle('active', b.dataset.category === 'all'));
+                renderCompanies();
+            }
+
+            function renderCompanies() {
+                container.innerHTML = '';
+                const rawTerm = searchBox.value.trim();
+                const searchNorm = normalize(rawTerm);
+
+                searchClear.classList.toggle('visible', rawTerm.length > 0);
+
+                let filtered = companies.filter(company => {
+                    const matchesCategory =
+                        currentCategory === 'all' ||
+                        (currentCategory === '__favorites__' ? favorites.has(company.name) : company.category === currentCategory);
+
+                    if (!matchesCategory) return false;
+                    if (!searchNorm) return true;
+
+                    const haystack = normalize(`${company.name} ${company.keywords || ''} ${company.category}`);
+                    return haystack.includes(searchNorm);
+                });
+
+                if (currentSort === 'az') {
+                    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+                } else if (currentSort === 'za') {
+                    filtered = [...filtered].sort((a, b) => b.name.localeCompare(a.name, 'ar'));
+                }
+
+                resultsInfo.innerHTML = `عرض <strong>${filtered.length}</strong> من <strong>${companies.length}</strong> شركة`;
+
+                if (filtered.length > 0) {
+                    const fragment = document.createDocumentFragment();
+                    filtered.forEach((company, index) => {
+                        const item = document.createElement('div');
+                        item.className = 'item';
+                        item.style.animationDelay = `${Math.min(index * 22, 260)}ms`;
+                        item.setAttribute('role', 'button');
+                        item.setAttribute('tabindex', '0');
+                        item.setAttribute('aria-label', `تصفح منتجات ${company.name}`);
+
+                        item.addEventListener('click', () => goToCompany(company.name));
+                        item.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                goToCompany(company.name);
+                            }
+                        });
+
+                        const isFav = favorites.has(company.name);
+                        const favBtn = document.createElement('button');
+                        favBtn.type = 'button';
+                        favBtn.className = `fav-btn${isFav ? ' is-fav' : ''}`;
+                        favBtn.setAttribute('aria-label', isFav ? `إزالة ${company.name} من المفضلة` : `إضافة ${company.name} للمفضلة`);
+                        favBtn.setAttribute('aria-pressed', String(isFav));
+                        favBtn.innerHTML = heartSvg(isFav);
+                        favBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            toggleFavorite(company.name, favBtn);
+                        });
+
+                        const body = document.createElement('div');
+                        body.className = 'item-body';
+
+                        const nameEl = document.createElement('p');
+                        nameEl.className = 'item-name';
+                        nameEl.textContent = company.name;
+
+                        const catEl = document.createElement('span');
+                        catEl.className = 'item-category';
+                        catEl.textContent = categoryLabels[company.category] || company.category;
+
+                        const ctaEl = document.createElement('span');
+                        ctaEl.className = 'item-cta';
+                        ctaEl.innerHTML = `<span>تصفح المنتجات</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+
+                        body.appendChild(nameEl);
+                        body.appendChild(catEl);
+                        body.appendChild(ctaEl);
+
+                        item.appendChild(favBtn);
+                        item.appendChild(createLogoElement(company));
+                        item.appendChild(body);
+                        fragment.appendChild(item);
+                    });
+                    container.appendChild(fragment);
+                } else {
+                    const box = document.createElement('div');
+                    box.className = 'no-results-box';
+
+                    const icon = document.createElement('div');
+                    icon.className = 'no-results-icon';
+                    icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>`;
+
+                    const title = document.createElement('h3');
+                    title.textContent = currentCategory === '__favorites__' && !rawTerm
+                        ? 'قائمة المفضلة فارغة حالياً'
+                        : 'عذراً، لم يتم العثور على شركات مطابقة';
+
+                    const desc = document.createElement('p');
+                    desc.textContent = currentCategory === '__favorites__' && !rawTerm
+                        ? 'اضغط على أيقونة القلب بجانب أي شركة لحفظها هنا والوصول إليها بسرعة.'
+                        : (rawTerm ? `لا توجد نتائج تطابق "${rawTerm}" ضمن الفئة المحددة.` : 'جرّب اختيار فئة أخرى أو إعادة ضبط الفلاتر.');
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'reset-btn';
+                    btn.textContent = 'عرض كل الشركات';
+                    btn.addEventListener('click', resetAllFilters);
+
+                    box.appendChild(icon);
+                    box.appendChild(title);
+                    box.appendChild(desc);
+                    box.appendChild(btn);
+                    container.appendChild(box);
+                }
+            }
+
+            // البحث
+            searchBox.addEventListener('input', renderCompanies);
+            searchBox.addEventListener('keydown', function (event) {
                 if (event.key === 'Enter') {
-                    event.preventDefault(); 
-                    searchBox.blur();       
+                    event.preventDefault();
+                    searchBox.blur();
+                } else if (event.key === 'Escape') {
+                    searchBox.value = '';
+                    renderCompanies();
+                    searchBox.blur();
+                }
+            });
+
+            searchClear.addEventListener('click', () => {
+                searchBox.value = '';
+                renderCompanies();
+                searchBox.focus();
+            });
+
+            // اختصار "/" للتركيز السريع على البحث
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement !== searchBox && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                    e.preventDefault();
+                    searchBox.focus();
                 }
             });
 
             // الفلترة حسب الفئة
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    // 1. تحديث الحالة البصرية للأزرار
                     filterBtns.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
 
-                    // 2. *** الإضافة الجديدة هنا ***
-                    // تمرير الشريط أفقياً لجعل الزر المختار في المنتصف
                     btn.scrollIntoView({
-                        behavior: 'smooth', // تمرير ناعم
-                        inline: 'center',   // محاذاة أفقية للمنتصف
-                        block: 'nearest'    // أقرب محاذاة عمودية (لمنع الصفحة من القفز)
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest'
                     });
 
-                    // 3. تحديث الفئة وإعادة عرض الشركات
                     currentCategory = btn.dataset.category;
                     renderCompanies();
                 });
             });
 
-            // العرض الأولي للشركات
+            // الترتيب
+            sortSelect.addEventListener('change', () => {
+                currentSort = sortSelect.value;
+                renderCompanies();
+            });
+
+            // تبديل طريقة العرض (شبكة / قائمة)
+            function setView(mode) {
+                const isList = mode === 'list';
+                container.classList.toggle('list-view', isList);
+                viewListBtn.classList.toggle('active', isList);
+                viewGridBtn.classList.toggle('active', !isList);
+            }
+
+            viewGridBtn.addEventListener('click', () => setView('grid'));
+            viewListBtn.addEventListener('click', () => setView('list'));
+
+            // مسح سجل المشاهدة الأخيرة
+            recentClear.addEventListener('click', () => {
+                recentNames = [];
+                writeStorage(STORAGE_RECENT, recentNames);
+                renderRecent();
+                showToast('تم مسح سجل الزيارات');
+            });
+
+            // زر العودة للأعلى
+            window.addEventListener('scroll', () => {
+                scrollTopBtn.classList.toggle('visible', window.scrollY > 320);
+            }, { passive: true });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // البدء دائماً بوضع المربعات (Grid) وتهيئة الصفحة
+            setView('grid');
+            updateCounts();
+            renderRecent();
             renderCompanies();
         });
     </script>
